@@ -1,0 +1,98 @@
+{
+  "version": "3.0",
+  "task": "deterministic-ground-station-pass-and-picking-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Every orbit has radius 8.",
+      "action": "Inspect the live scene at the initial state and evaluate all three satellite transforms at t=0.",
+      "expected": "Earth radius is 4; satellite radii are 0.28; A=(8,0,0), B=(0,4,4√3), C=(-8,0,0), and each orbit contains 128 segments. (Tolerance: 1e-5 per coordinate or dimension)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "A satellite is visible from the station exactly when s.y>0; horizon points with s.y=0 are not visible.",
+      "action": "Call setTime(30) and inspect satellite positions, elevations, visible IDs, and station-link visibility.",
+      "expected": "A=(0,4√3,4) at elevation 60° and is the only visible satellite; B=(-4√2,-2√2,-2√6), C=(8,0,0), and only A has a station link. (Tolerance: 1e-5 for positions and elevations)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "Display time, selected ID, sorted visible IDs, and each elevation as text.",
+      "action": "Reset and read the state and text readouts at the horizon boundary t=0.",
+      "expected": "Time is 0, selectedId is null, visibleIds is exactly [\"sat-B\"], A and C have elevation 0°, and B has elevation 30°. (Tolerance: 1e-5 degrees; exact IDs)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "Canvas pointer selection must raycast only the three satellite meshes, not the Earth, station, links, or orbit lines, and choose the nearest satellite hit.",
+      "action": "At t=0, project sat-B to NDC, call pick at those coordinates, then call pick(0,0).",
+      "expected": "The first pick returns sat-B, selects it, sets scale 1.5 and color #ffcc00 without moving time or camera; the center empty-space pick returns null and clears selection. (Tolerance: 1e-5 for transforms; exact ID and color)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "set the controls target to s, place the camera at s+(6,4,6), and make the camera look at s",
+      "action": "At t=30, call focus(\"sat-A\") and inspect the live camera and controls target.",
+      "expected": "Target is (0,4√3,4), camera position is (6,4+4√3,10), the camera looks at the target, and time and selection are unchanged. (Tolerance: 1e-5 per coordinate)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "Reset restores t=0, no selection, the initial camera and target, and removes no scene objects.",
+      "action": "Call setTime(999), step(), setTime(NaN), select sat-C, and then reset; inspect state and scene object names.",
+      "expected": "Time clamps to 120, Step remains at 120, NaN leaves it unchanged, and reset yields t=0, null selection, camera (14,10,18), target (0,0,0), with all original objects retained. (Tolerance: 1e-5; exact state and object membership)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

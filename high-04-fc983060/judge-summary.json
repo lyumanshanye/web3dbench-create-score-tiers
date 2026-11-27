@@ -1,0 +1,63 @@
+{
+  "Q_human": null,
+  "Q_vlm": 100.0,
+  "browser_calls": 56,
+  "end_to_end_Q_vlm": 100.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-10-00-221Z.jpeg",
+        "evidence/page-2026-11-26T22-11-23-063Z.jpeg",
+        "evidence/page-2026-11-26T22-11-41-883Z.jpeg",
+        "evidence/page-2026-11-26T22-13-06-597Z.jpeg"
+      ],
+      "reason": "All tested requirements were delivered coherently: scene setup, fixture transforms, deterministic 60 ms processing, null hiding, validation, picking, state/history, reset, and responsive UI.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-11-41-883Z.jpeg",
+        "evidence/page-2026-11-26T22-11-55-911Z.jpeg",
+        "evidence/page-2026-11-26T22-13-06-597Z.jpeg"
+      ],
+      "reason": "Fixture selection, timed advancement, target picking, deselect, null processing, reset, repeated operations, and keyboard activation remained reliable and gave clear state feedback.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-10-42-341Z.jpeg",
+        "evidence/page-2026-11-26T22-11-23-063Z.jpeg",
+        "evidence/page-2026-11-26T22-13-21-964Z.jpeg"
+      ],
+      "reason": "Geometry, target spacing, anchor proportions, depth, occlusion, and camera projection serve the task consistently across multiple views and fixture poses.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-12-33-164Z.jpeg",
+        "evidence/page-2026-11-26T22-13-06-597Z.jpeg",
+        "evidence/page-2026-11-26T22-13-31-920Z.jpeg"
+      ],
+      "reason": "Desktop and mobile layouts remained usable through repeated processing, null recovery, invalid input, selection, and reset. Reload restored the initial state, with no console errors and only same-origin resources.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-10-00-221Z.jpeg",
+        "evidence/page-2026-11-26T22-11-41-883Z.jpeg",
+        "evidence/page-2026-11-26T22-12-16-675Z.jpeg"
+      ],
+      "reason": "The restrained dark composition, clear title hierarchy, coherent target colors, yellow selection feedback, and unobtrusive metric panels support the synthetic-vision docking task.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 10
+}

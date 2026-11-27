@@ -1,0 +1,61 @@
+{
+  "Q_human": null,
+  "Q_vlm": 100.0,
+  "browser_calls": 60,
+  "end_to_end_Q_vlm": 100.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-44-40-551Z.jpeg",
+        "evidence/page-2026-11-27T00-48-31-377Z.jpeg",
+        "evidence/page-2026-11-27T00-49-54-731Z.jpeg"
+      ],
+      "reason": "All explicitly requested states, API behaviors, controls, displayed readouts and reset semantics were observed working coherently, including the equality threshold and completion guard.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-44-09-291Z.jpeg",
+        "evidence/page-2026-11-27T00-48-31-377Z.jpeg",
+        "evidence/page-2026-11-27T00-49-54-731Z.jpeg"
+      ],
+      "reason": "Primary and repeated flows, keyboard activation, boundary behavior, invalid inputs and reset recovery all worked with clear time, run count, visible-cell and threshold feedback.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-43-08-240Z.jpeg",
+        "evidence/page-2026-11-27T00-47-25-213Z.jpeg",
+        "evidence/page-2026-11-27T00-48-04-925Z.jpeg"
+      ],
+      "reason": "The eight fixed signed-grid cubes, perspective camera, floor reference, lighting and orbitable depth consistently serve the scalar-field task. Multiple viewpoints showed correct occlusion and coherent geometry.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-50-16-453Z.jpeg",
+        "evidence/page-2026-11-27T00-54-23-355Z.jpeg"
+      ],
+      "reason": "Desktop/mobile layouts, lower controls, keyboard focus, reset and reload were stable. All application requests succeeded. The only console error was a nonblocking missing favicon.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-43-08-240Z.jpeg",
+        "evidence/page-2026-11-27T00-45-31-443Z.jpeg",
+        "evidence/page-2026-11-27T00-54-23-355Z.jpeg"
+      ],
+      "reason": "Composition, typography, restrained palette, lighting and readable state transitions consistently support the lab concept on both tested viewport sizes.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 12
+}

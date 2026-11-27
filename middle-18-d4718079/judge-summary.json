@@ -1,0 +1,59 @@
+{
+  "Q_human": null,
+  "Q_vlm": 83.8,
+  "browser_calls": 95,
+  "end_to_end_Q_vlm": 83.8,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-26T20-44-14-227Z.jpeg",
+        "evidence/page-2026-11-26T20-51-49-940Z.jpeg"
+      ],
+      "reason": "All enumerated requirements are implemented and verified: dual scenes, camera params, inspectorLab API, transforms, bounds helper, picking, controls and reset. Minor omission: applyTransform does not ignore an invalid space argument (treated as world), contrary to the 'ignore ... spaces' rule.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-26T20-43-41-829Z.jpeg",
+        "evidence/page-2026-11-26T20-48-54-109Z.jpeg",
+        "evidence/page-2026-11-26T20-51-29-772Z.jpeg"
+      ],
+      "reason": "Selection via registry and canvas, scene/space switching, repeated accumulates, Reset and invalid-input recovery work reliably with clear readout feedback. Local issues: a rare first-frame pick-null and the step field silently reverting invalid/zero values without an explicit message.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-26T20-43-06-876Z.jpeg",
+        "evidence/page-2026-11-26T20-45-01-485Z.jpeg",
+        "evidence/page-2026-11-26T20-48-54-109Z.jpeg"
+      ],
+      "reason": "Geometry, parent transforms, world/local conversions, rotation composition, bounds extents and lighting are numerically exact and visually consistent across multiple viewpoints and both scenes.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-26T20-53-49-116Z.jpeg",
+        "evidence/page-2026-11-26T20-51-49-940Z.jpeg"
+      ],
+      "reason": "Reload, resize, repeated transforms and reset remain stable with no runtime exceptions and only a favicon 404. Local non-blocking issues: poor mobile viewport usability and a possible first pick() miss after reload.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-26T20-43-06-876Z.jpeg",
+        "evidence/page-2026-11-26T20-52-25-521Z.jpeg"
+      ],
+      "reason": "Purposeful, coherent technical-lab aesthetic with strong hierarchy, distinct scene palettes and legible numeric readouts. On narrow mobile the panels crowd the viewport and the 3D subject is nearly hidden, weakening state comprehension there.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 15
+}

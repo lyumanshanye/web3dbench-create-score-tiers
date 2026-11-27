@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WAVE SLIDE — Replay Bench</title>
+    <meta name="description" content="A procedural Three.js wave slide replay bench." />
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/low-22-d8e6fc1d/site/assets/index-CvSZuVJq.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/low-22-d8e6fc1d/site/assets/index-L6p0-vJA.css">
+  </head>
+  <body>
+    <div class="page">
+      <header class="masthead">
+        <a class="brand" href="#" aria-label="Wave Slide home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="brand-text">WAVE<span>SLIDE</span></span>
+        </a>
+        <nav class="nav" aria-label="Main navigation">
+          <a class="nav-link" href="#slides">Slides</a>
+          <a class="nav-link" href="#replay">Replay</a>
+          <a class="nav-link" href="#about">About</a>
+        </nav>
+        <span class="mode"><span class="status-dot"></span>Replay lab</span>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="release">Experimental wave system <span>·</span> v2.6</div>
+          <h1>Shape the <em>space</em><br />between slides.</h1>
+          <p class="hero-copy">
+            A replay bench for four procedural slides and the soft wave that carries one into the next.
+            Move through time, or move your cursor across the surface.
+          </p>
+          <div class="hero-meta">
+            <span><b>01</b> / Four slides</span>
+            <span><b>02</b> / Procedural mesh</span>
+            <span><b>03</b> / Deterministic replay</span>
+          </div>
+        </section>
+
+        <section class="workspace" id="replay" aria-label="Slide replay bench">
+          <div class="workspace-top">
+            <div>
+              <div class="eyebrow"><span class="status-dot"></span>Replay bench</div>
+              <div class="now-playing">
+                <span class="now-label">Now showing</span>
+                <h2 id="slide-name">MODERN</h2>
+                <span class="now-index" id="slide-index">Slide 00 / 04</span>
+              </div>
+            </div>
+
+            <div class="transport" aria-label="Playback controls">
+              <button class="control" id="prev-button" type="button" aria-label="Previous slide">
+                <span aria-hidden="true">←</span>
+                <span class="control-label">Previous</span>
+              </button>
+              <button class="control control-primary" id="next-button" type="button" aria-label="Next slide">
+                <span aria-hidden="true">→</span>
+                <span class="control-label">Next</span>
+              </button>
+              <button class="control control-reset" id="reset-button" type="button" aria-label="Reset replay">
+                <span aria-hidden="true">↺</span>
+                <span class="control-label">Reset</span>
+              </button>
+            </div>
+
+            <div class="readouts">
+              <div class="readout">
+                <span class="readout-label">Progress</span>
+                <output id="slide-progress">00%</output>
+              </div>
+              <div class="readout">
+                <span class="readout-label">Direction</span>
+                <output id="slide-direction">→ Forward</output>
+              </div>
+            </div>
+          </div>
+
+          <div class="viewport-frame">
+            <div class="viewport" id="viewport" aria-label="Interactive wave slide viewport">
+              <canvas aria-label="Three.js wave slide"></canvas>
+              <div class="viewport-caption"><span>Live surface</span><span>Move to warp</span></div>
+              <span class="corner tl" aria-hidden="true"></span>
+              <span class="corner tr" aria-hidden="true"></span>
+              <span class="corner bl" aria-hidden="true"></span>
+              <span class="corner br" aria-hidden="true"></span>
+            </div>
+            <div class="timeline" aria-hidden="true">
+              <span class="timeline-label">T+</span>
+              <div class="timeline-track"><div class="timeline-fill" id="timeline-fill"></div></div>
+              <span class="timeline-value" id="timeline-value">00.00s</span>
+            </div>
+          </div>
+
+          <div class="slide-strip" id="slides">
+            <button type="button" class="tile" data-index="0" style="--tile:#27172e">
+              <span class="tile-num">01</span>
+              <span class="tile-art modern" aria-hidden="true"></span>
+              <span class="tile-name">MODERN</span>
+              <span class="tile-sub">Structured / clean</span>
+            </button>
+            <button type="button" class="tile" data-index="1" style="--tile:#1f1322">
+              <span class="tile-num">02</span>
+              <span class="tile-art retro" aria-hidden="true"></span>
+              <span class="tile-name">RETRO</span>
+              <span class="tile-sub">Warm / familiar</span>
+            </button>
+            <button type="button" class="tile" data-index="2" style="--tile:#454d53">
+              <span class="tile-num">03</span>
+              <span class="tile-art metal" aria-hidden="true"></span>
+              <span class="tile-name">METAL</span>
+              <span class="tile-sub">Hard / reflective</span>
+            </button>
+            <button type="button" class="tile" data-index="3" style="--tile:#2d1f2d">
+              <span class="tile-num">04</span>
+              <span class="tile-art emotion" aria-hidden="true"></span>
+              <span class="tile-name">EMOTION</span>
+              <span class="tile-sub">Soft / expressive</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="notes" id="about">
+          <div class="note">
+            <span class="note-num">[ 01 ]</span>
+            <h3>Fixed geometry. Living surface.</h3>
+            <p>1,089 vertices, no changed coordinates in X or Y. The wave only lives in Z, built from the base grid.</p>
+          </div>
+          <div class="note">
+            <span class="note-num">[ 02 ]</span>
+            <h3>Replay any moment.</h3>
+            <p>The timeline is deterministic. Seeking moves the transition without waiting on the wall clock.</p>
+          </div>
+          <div class="note">
+            <span class="note-num">[ 03 ]</span>
+            <h3>Touch the wave.</h3>
+            <p>A soft bump follows the pointer across the plane, then fades beyond a two-unit radius.</p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>WAVE SLIDE — REPLAY BENCH</span>
+        <span>BUILT WITH THREE.JS / NO ASSETS</span>
+        <span>© 2026 WAVE LAB</span>
+      </footer>
+    </div>
+  </body>
+</html>

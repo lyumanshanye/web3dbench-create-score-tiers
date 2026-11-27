@@ -1,0 +1,59 @@
+{
+  "Q_human": null,
+  "Q_vlm": 83.8,
+  "browser_calls": 56,
+  "end_to_end_Q_vlm": 83.8,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-35-26-025Z.jpeg",
+        "evidence/page-2026-11-27T01-35-50-802Z.jpeg"
+      ],
+      "reason": "Most explicitly requested flows and the visible lab are delivered coherently. The API picking contract is only partially implemented: pickAt does not set or clear selection state, though canvas clicks do.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-35-36-282Z.jpeg",
+        "evidence/page-2026-11-27T01-36-54-310Z.jpeg"
+      ],
+      "reason": "Timeline, canvas picking, repeat/reverse, keyboard reset, and recovery work reliably. The exported pickAt interaction is incomplete, a minor but explicit API flow omission.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-34-47-864Z.jpeg",
+        "evidence/page-2026-11-27T01-35-26-025Z.jpeg",
+        "evidence/page-2026-11-27T01-36-33-489Z.jpeg"
+      ],
+      "reason": "Target shapes and positions, floor, camera perspective, light volumes, selection scaling, and orbit views are spatially coherent with correct depth and occlusion.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-37-15-614Z.jpeg",
+        "evidence/page-2026-11-27T01-37-42-638Z.jpeg",
+        "evidence/page-2026-11-27T01-38-28-071Z.jpeg"
+      ],
+      "reason": "Desktop loading, repeated controls, reset, invalid-input recovery, and reload were stable with no console errors or remote requests. The narrow viewport has a major horizontal-overflow issue that hides controls and clips the canvas.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-34-47-864Z.jpeg",
+        "evidence/page-2026-11-27T01-36-10-193Z.jpeg"
+      ],
+      "reason": "Composition, typography, emitter colors, hierarchy, and 3D falloff volumes form a coherent lab presentation. The visual treatment serves the task without relying on textures.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 11
+}

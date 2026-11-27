@@ -1,0 +1,98 @@
+{
+  "version": "3.0",
+  "task": "deterministic-homography-calibration-and-surface-picking-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Build `surface` as an indexed mesh with 8 subdivisions in u and 4 in v, exactly 45 vertices in row-major v-then-u order",
+      "action": "Load the app and inspect the live surface geometry's position count, index count, first vertex, last vertex, and center-row vertices.",
+      "expected": "There are 45 vertices and 64 triangles; vertex 0 is (-2,-1,0), vertex 44 is (2,1,0), and the initial grid follows x=-2+4u and y=-1+2v. (Tolerance: 0.00001 per coordinate)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Recompute positions after every accepted corner edit; do not merely transform the whole mesh.",
+      "action": "Call setCorner(2,3,2), then inspect the destination state, handle2 transform, and surface vertex 44; also verify vertex 0 remains fixed.",
+      "expected": "The call returns true, corner 2 and handle2 become (3,2,0), vertex 44 becomes (3,2,0), and vertex 0 remains (-2,-1,0). (Tolerance: 0.00001 per coordinate)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Invalid or degenerate edits return false and change nothing; accepted edits return true and update geometry and handles atomically.",
+      "action": "Capture getState and surface positions, attempt setCorner(1,-2,-1), setCorner(0,99,0), and setCorner(-1,0,0), then compare all state and geometry.",
+      "expected": "All three calls return false because they are degenerate, out of range, or invalidly indexed; corners, handles, surface positions, and other state remain unchanged. (Tolerance: Exact state equality and 0.00001 coordinate tolerance)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Recover surface u,v by inverting H at the intersection, not by linearly interpolating a triangle's UVs.",
+      "action": "After reset, call pick(0,0), then call project([0,0,0]) and inspect the camera and returned intersection.",
+      "expected": "The center ray returns type surface with u=0.5, v=0.5, point (0,0,0); project([0,0,0]) returns NDC x=0 and y=0. (Tolerance: 0.00001 for UV, point, and NDC values)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "At time t, set u=(t mod 4)/4 and v=0.5, placing the marker at H(u,v) with z=0.25.",
+      "action": "Reset, call setTime(1), inspect the marker, then call setTime(2) and inspect it again without enabling playback.",
+      "expected": "At t=1 the marker is (-1,0,0.25); at t=2 it is (0,0,0.25), and time changes while playing remains false. (Tolerance: 0.00001 per coordinate)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "`reset()` restores the initial corners, time 0, paused playback, and no selection, and rebuilds all dependent geometry.",
+      "action": "Accept a corner edit, select a handle, setPlaying(true), advance time, call reset, and inspect state, handles, marker, and surface.",
+      "expected": "The original rectangle and all 45 initial surface positions are restored, time is 0, playing is false, selected is null, and the marker is (-2,0,0.25). (Tolerance: 0.00001 per coordinate)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

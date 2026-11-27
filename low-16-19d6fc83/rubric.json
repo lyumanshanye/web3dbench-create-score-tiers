@@ -1,0 +1,106 @@
+{
+  "version": "3.0",
+  "task": "deterministic-raycast-voxel-slice-bench",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Use a fixed 6 × 4 × 4 grid of unit cells.",
+      "action": "Load the app and inspect the source mesh, initial voxel records, and rendered cube transforms.",
+      "expected": "The source box is 6 by 4 by 4 at the origin; initial surface mode contains 80 visible 0.9-unit cubes at the specified centers. (Tolerance: Positions and dimensions within 1e-6; exact voxel count.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "In `surface` mode keep only cells on the outer grid shell (80 voxels); in `solid` mode keep every cell whose center is inside the box (96 voxels).",
+      "action": "Switch between solid and surface modes and inspect all returned indices and colors.",
+      "expected": "Solid mode returns all 96 grid cells; surface mode returns exactly the 80 outer-shell cells, with formula-derived RGB colors. (Tolerance: Exact sets and integer colors.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Thus clip 3 shows 52 surface or 64 solid voxels.",
+      "action": "Set clip to 3 in surface mode, then switch to solid mode and inspect visible transforms and records.",
+      "expected": "Surface mode shows 52 voxels and solid mode shows 64; every visible x-index is at most 3 and selection is cleared. (Tolerance: Exact counts and indices.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Clicking a visible voxel must set `state.selected` to its `\"x,y,z\"` key",
+      "action": "Project the center of voxel [5,3,3] through the initial camera, dispatch a click there, then click an empty canvas region.",
+      "expected": "The voxel click selects key 5,3,3 and highlights that instance; the empty-space click clears selection without camera movement. (Tolerance: Pointer coordinates within 2 pixels; exact selection key.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Include only visible voxels and sort by x, then y, then z.",
+      "action": "Set solid mode and clip 2, call exportJSON, and inspect dimensions, records, centers, colors, and ordering.",
+      "expected": "The export has dimensions [6,4,4], mode solid, clip 2, and 48 lexicographically sorted records matching the specified formulas. (Tolerance: Exact JSON values and ordering.)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "Invalid modes or clip values must throw `RangeError` without changing state.",
+      "action": "Attempt setMode('wire'), setClip(-1), setClip(2.5), and setClip(6) from a known nondefault state.",
+      "expected": "Every call throws RangeError and mode, clip, selection, and visible voxel records remain unchanged. (Tolerance: Exact error type and deep state equality.)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T07",
+      "requirement": "`reset()` must restore surface mode, clip 5, no selection, and the initial camera and controls target.",
+      "action": "Change mode and clip, select a voxel, orbit the camera, then call reset and inspect scene and camera state.",
+      "expected": "Surface mode, clip 5, 80 voxels, null selection, camera position (10,8,12), and target (0,0,0) are restored. (Tolerance: Camera and target components within 1e-6; other values exact.)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

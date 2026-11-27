@@ -1,0 +1,65 @@
+{
+  "Q_human": null,
+  "Q_vlm": 100.0,
+  "browser_calls": 40,
+  "end_to_end_Q_vlm": 100.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-26T21-25-56-943Z.jpeg",
+        "evidence/page-2026-11-26T21-29-12-692Z.jpeg",
+        "evidence/page-2026-11-26T21-28-06-703Z.jpeg",
+        "evidence/page-2026-11-26T21-33-47-944Z.jpeg"
+      ],
+      "reason": "All tested stated requirements are delivered: scene setup, named hierarchy and geometry, deterministic linear scrub, three-viewport scroll region, slider/readout synchronization, exact-time values, input clamping/guarding, reset, exposure API, resize, and no autonomous pose drift. The 8s clip/key metadata itself was not directly observable, but the specified 0-2s state contract was fully correct.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-26T21-28-06-703Z.jpeg",
+        "evidence/page-2026-11-26T21-35-17-639Z.jpeg",
+        "evidence/page-2026-11-26T21-33-47-944Z.jpeg",
+        "evidence/page-2026-11-26T21-39-33-525Z.jpeg"
+      ],
+      "reason": "Scroll, direct slider interaction, keyboard stepping, API updates, endpoint clamping, invalid-input recovery, repeated operations, and reset remain reliable. The readouts and 3D pose update in lockstep.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-26T21-25-56-943Z.jpeg",
+        "evidence/page-2026-11-26T21-28-06-703Z.jpeg",
+        "evidence/page-2026-11-26T21-35-17-639Z.jpeg",
+        "evidence/page-2026-11-26T21-39-33-525Z.jpeg"
+      ],
+      "reason": "The robot's proportions, pivot hierarchy, arm bending, grounded feet, occlusion, and lighting remain coherent across poses and both viewports. The ground plane and background give credible depth and scale.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-26T21-38-51-436Z.jpeg",
+        "evidence/page-2026-11-26T21-39-33-525Z.jpeg",
+        "evidence/page-2026-11-26T21-40-46-504Z.jpeg"
+      ],
+      "reason": "Desktop/mobile resize, below-the-fold control access, repeat and recovery flows, and reload all worked. Console was clean, resources loaded locally, and no breakage appeared after repeated operations.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-26T21-25-56-943Z.jpeg",
+        "evidence/page-2026-11-26T21-35-17-639Z.jpeg",
+        "evidence/page-2026-11-26T21-38-51-436Z.jpeg"
+      ],
+      "reason": "The editorial lab styling, restrained palette, typographic hierarchy, geometric ground marking, and state readouts consistently support the procedural motion-study purpose; desktop and mobile compositions are both clear.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 7
+}

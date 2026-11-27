@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "procedural-hierarchical-rig-and-keyframe-inspector",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Create each part as a named `THREE.Mesh` using `THREE.BoxGeometry` with the fixture's exact width, height, and depth in world units.",
+      "action": "Load the default fixture and inspect torsoBox and armBox geometry parameters, names, parents, and bounding boxes.",
+      "expected": "torsoBox is 2 by 3 by 1 and centered at its frame; armBox is 3 by 0.6 by 0.6 with local bounds x=0 to 3. (Tolerance: 1e-6 world units for dimensions and bounds)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Build one named `THREE.Group` per frame, preserving the specified parent relationships and local positions, beneath `rigRoot`.",
+      "action": "Inspect the default scene graph and world transforms at time zero.",
+      "expected": "root contains torso and torso contains arm; torso world position is [0,2,0], arm world position is [2,2,0], and armBox world center is [3.5,2,0]. (Tolerance: 1e-6 per position component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Linearly interpolate angles in degrees between adjacent keys, convert to radians for Three.js, and loop with `time=((seconds%duration)+duration)%duration`.",
+      "action": "Call setTime at 0.5, 1, 2, and -0.5 seconds and inspect arm rotation and the transformed local endpoint [3,0,0].",
+      "expected": "Angles are 45, 90, 0, and 135 degrees respectively; at 1 second the endpoint is [2,5,0], and at 0.5 seconds it is [2+3/sqrt(2),2+3/sqrt(2),0]. (Tolerance: 1e-5 degrees and 1e-5 per endpoint component)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "Raycast pointer clicks against part meshes; clicking a part sets `selectedPartId`, gives that part a distinct emissive highlight, and removes highlighting from the previous selection.",
+      "action": "At time zero project the armBox world center and dispatch a pointer click there, then click the torso and finally empty space.",
+      "expected": "Selection changes from armBox to torsoBox to null, with only the currently selected part highlighted. (Tolerance: Exact IDs and exclusive highlight state)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "On rejection, leave the existing scene, selection, and time unchanged and show the message `Invalid fixture` in `fixtureError`.",
+      "action": "Select a part, set a nonzero time, then attempt loads with malformed JSON, a duplicate frame ID, a cycle, and a zero tick rate.",
+      "expected": "Every attempt preserves the prior rig object state, selection, and time while displaying Invalid fixture. (Tolerance: Exact state preservation and error text)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "Provide a Reset button that restores the original default fixture and textarea, rebuilds the rig, pauses playback, sets time to 0, clears selection and errors, and restores the initial camera and controls target.",
+      "action": "Modify and load a valid variant, change time and camera, create an error, and activate Reset.",
+      "expected": "The default fixture and text return, state is paused at zero with null selection and empty error, camera is [8,6,10], and target is [0,2,0]. (Tolerance: 1e-6 for camera, target, and time; exact remaining state)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "version": "3.0",
+  "task": "deterministic-head-locked-relay-picking-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04",
+    "T06"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Parent panel directly to the camera at local position (0,0,-2), with zero local rotation and unit scale.",
+      "action": "Inspect the live scene graph, panel geometry, and canvas texture after initialization.",
+      "expected": "The camera is in the scene; panel is its direct child at the specified local transform, with 2.4×1.35 geometry and a 640×360 texture. (Tolerance: 1e-5 for transforms and dimensions; exact texture size)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "set rotation to (pitchDeg converted to radians, yawDeg converted to radians, 0), update matrices, render, and return true.",
+      "action": "Call setPose(1,2,3,90,0), update world matrices, and inspect camera and panel transforms.",
+      "expected": "The call returns true; camera position is (1,2,3), YXZ rotation is (0,π/2,0), and panel world position is (-1,2,3). (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "u=(ndc.x+1)/2 and v=(1-ndc.y)/2 after projecting the marker’s current world position.",
+      "action": "Reset and call projectMarker('m0').",
+      "expected": "At frame 0, m0 is (-2,1,0), giving u=0.2834936491, v=0.3556624404, and visible=true. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Otherwise raycast from NDC (2u-1,1-2v) against only the four marker meshes, select the nearest hit or null",
+      "action": "Reset, project m1, pick its projected center, then pick normalized coordinate (0.5,0.02).",
+      "expected": "The first pick returns m1 and scales only m1 to 1.35; the second returns null and restores every marker scale to 1. (Tolerance: 1e-5)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "invalid input returns false and changes nothing.",
+      "action": "Capture state, then call step(1.5), step(-1), step(601), and setPose(NaN,0,0,0,0).",
+      "expected": "Every call returns false and frame, camera, markers, and selection remain unchanged. (Tolerance: exact state equality)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "baseY+0.2*sin(2π*frame/120+iπ/2)",
+      "action": "Reset and call step(30), then inspect all marker positions and frame.",
+      "expected": "Frame is 30 and marker Y coordinates from m0 through m3 are 1.2, 1, -1.2, and -1; X and Z equal their bases. (Tolerance: 1e-5)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T07",
+      "requirement": "reset() restores frame 0, the initial camera pose, marker positions from that formula, and null selection with unit scales.",
+      "action": "Change pose, advance 75 frames, select a marker, and call reset().",
+      "expected": "Frame is 0, camera is at (0,0,6) with zero rotation, marker Y values are 1,1.2,-1,-1.2, selection is null, and scales are 1. (Tolerance: 1e-5)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

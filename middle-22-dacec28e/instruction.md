@@ -1,0 +1,11 @@
+Build a standalone Three.js browser app called “Grid Plane Beacon Lab.” Use only local starter dependencies and procedural geometry/materials; make no runtime network requests and load no models, textures, fonts, or data files. Use Y-up world units and numeric tolerance 0.0001.
+
+1. Provide a full-window canvas, resize handling, a PerspectiveCamera with FOV 40, near 0.01, far 4000, initial position (10,10,10), and OrbitControls initially targeting (0,0,0). Add ambient and directional lighting. Expose `window.gridLab` with `scene`, `camera`, `controls`, `grid`, `beacons`, `setPlane(name)`, `setTarget(x,y,z)`, `projectPoint(x,y,z)`, `projectBeacon(id)`, `pickAt(ndcX,ndcY)`, `getState()`, and `reset()`.
+
+2. Create `grid` as a Group whose local geometry spans -10 through 10 inclusive. Build `minorGrid` LineSegments with 1-unit spacing: 21 lines parallel to local Z and 21 parallel to local X, for 42 segments total. Build `majorGrid` with 10 segments at coordinates -10,-5,0,5,10 in both directions, plus two distinct axis lines. `setPlane` accepts only XZ, XY, or ZY and rotates the group so its normal is respectively Y, Z, or X; invalid names throw RangeError without changing state.
+
+3. After every controls update and `setTarget`, recenter the grid using major spacing S=5 and snap(v)=5*floor(v/S). For target (x,y,z), grid.position is (snap(x),0,snap(z)) on XZ, (snap(x),snap(y),0) on XY, and (0,snap(y),snap(z)) on ZY. Beacon positions never move with the grid.
+
+4. Create three pickable 0.6-unit box beacons with IDs A, B, C at (2,1,-3), (-4,1.5,2), and (0,2,5), colored red, green, and blue. `projectPoint` returns `{x,y,z}` in camera NDC using the current camera; `projectBeacon` projects a beacon's world center. `pickAt` raycasts only beacon meshes and returns the nearest hit ID or null. Canvas clicks use the canvas bounding rectangle for NDC conversion. Selection changes the chosen beacon to yellow, restores the previous beacon's original color, and updates a text readout to its ID or “None”.
+
+5. Provide plane controls, a Reset button, and readouts for plane, snapped grid position, and selection. `getState()` returns plane, target, gridPosition, and selectedId. `reset()` restores XZ, target (0,0,0), the initial camera position, no selection, and original beacon colors; it also clears any orbit damping delta.

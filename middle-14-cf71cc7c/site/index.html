@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Airboat Inspection Lab</title>
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/middle-14-cf71cc7c/site/assets/index-DUMVKgUV.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/middle-14-cf71cc7c/site/assets/index-DafxJ72y.css">
+  </head>
+  <body>
+    <main class="lab">
+      <header>
+        <p class="eyebrow">Procedural Inspection Bay</p>
+        <h1>Airboat Inspection Lab</h1>
+      </header>
+      <section class="workbench">
+        <div class="stage-frame">
+          <canvas id="stage" width="800" height="600" aria-label="Interactive 3D airboat"></canvas>
+        </div>
+        <aside class="panel" aria-label="Inspection controls">
+          <section class="panel-section">
+            <h2>Selection</h2>
+            <p class="status" id="status"><span class="dot" aria-hidden="true"></span><span id="statusText">No part selected</span></p>
+            <button id="focusButton" type="button" disabled>Focus selected</button>
+          </section>
+          <section class="panel-section">
+            <h2>Paint</h2>
+            <label for="colorInput">Part colour</label>
+            <div class="color-row">
+              <input id="colorInput" type="text" value="#336699" spellcheck="false" autocomplete="off" aria-describedby="colorHint" />
+              <button id="applyButton" type="button" disabled>Apply</button>
+            </div>
+            <p class="hint" id="colorHint">Hex format: #rrggbb</p>
+          </section>
+          <section class="panel-section parts-section">
+            <h2>Parts</h2>
+            <div class="part-list" id="partList"></div>
+          </section>
+          <section class="panel-section">
+            <button id="resetButton" type="button" class="secondary">Reset lab</button>
+          </section>
+        </aside>
+      </section>
+      <footer>Click a part or select it from the list. Drag to orbit; scroll to zoom.</footer>
+    </main>
+  </body>
+</html>

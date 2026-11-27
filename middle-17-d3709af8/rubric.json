@@ -1,0 +1,107 @@
+{
+  "version": "3.0",
+  "task": "deterministic-data-card-constellation-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Make 30 Mesh cards named card-00 through card-29 in a Group named cards, using BoxGeometry(2.4,1.5,0.08)",
+      "action": "Inspect the live scene graph and each card’s geometry parameters.",
+      "expected": "The cards group contains exactly 30 uniquely named meshes with width 2.4, height 1.5, and depth 0.08. (Tolerance: 1e-5 for dimensions; exact names and count)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Initialize exactly at grid with no automatic intro.",
+      "action": "Load the page and inspect card-00, card-12, and card-29 before issuing commands.",
+      "expected": "Their positions are respectively (-8,8,-6), (0,0,-6), and (8,8,0), all rotations are zero, and state is grid, not transitioning, elapsed 0. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Sphere: phi=acos(-1+2*i/30), theta=sqrt(29*PI)*phi, p=(10*cos(theta)*sin(phi),10*sin(theta)*sin(phi),10*cos(phi)); orient with lookAt(2*p).",
+      "action": "Call setLayout('sphere',true), seek(1200), and compare all live cards with the published targets.",
+      "expected": "Every card matches its analytic sphere position and rotation; card-00 is at approximately (0,0,-10) and card-29 has z=9.3333333333. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "For elapsed e, use p=clamp(e/1200,0,1), independently interpolating each position and Euler component without easing.",
+      "action": "Reset, call setLayout('helix',true), then seek(600) and inspect card-00 before seeking to 1200.",
+      "expected": "At 600 ms card-00 is at approximately (-4.8467200482,7,2.9399244112), halfway from grid (-8,8,-6) to helix (-1.6934400964,6,11.8798488223); at 1200 ms it exactly matches the helix target. (Tolerance: 1e-5)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "setLayout(name, manual=false) cancels any active transition, captures every card’s current position and Euler rotation",
+      "action": "Reset, start a manual helix transition, seek(600), start a manual sphere transition, and inspect state and card-00 at elapsed zero.",
+      "expected": "The new transition starts from approximately (-4.8467200482,7,2.9399244112), with no jump to the old start or target, and its elapsed value is zero. (Tolerance: 1e-5)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "An invalid name must throw RangeError without changing scene or state.",
+      "action": "Capture state and transforms, call setLayout('invalid',true), catch the error, then call reset().",
+      "expected": "The invalid call throws RangeError and changes nothing; reset restores grid transforms, initial camera, zero elapsed, and null selection without recreating cards. (Tolerance: 1e-5; object identities unchanged)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T07",
+      "requirement": "Select the nearest hit, set only that card’s material emissive to #336699, return its name, and expose the selection as selectedId",
+      "action": "Reset and call pick(0,0), then pick(0.99,0.99).",
+      "expected": "The center ray selects card-12 and only its emissive changes; the corner miss returns null, clears selectedId, and removes the highlight. (Tolerance: Exact IDs, colors, and null results)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

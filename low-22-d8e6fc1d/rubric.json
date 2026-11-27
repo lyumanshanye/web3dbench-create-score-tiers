@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "deterministic-wave-slide-replay-bench",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Create one XY `PlaneGeometry(12,8,32,32)` named `wave-slide`; its 1089 unmodified base positions span x=-6..6 and y=-4..4.",
+      "action": "Inspect the initial live mesh, geometry position count, bounds, and camera.",
+      "expected": "The named mesh has 1089 positions, x/y bounds -6..6 and -4..4, initial z=0, and the specified camera at z=50. (Tolerance: 1e-6 per coordinate and exact position count)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "For every vertex, set local `z=A*sin(5*x+10*time*direction)` plus the pointer displacement below; never alter base x or y.",
+      "action": "Call reset(), next(), then seek(0.5), and inspect state and the center vertex at local x=0,y=0.",
+      "expected": "State is current=0,next=1,direction=1,time=progress=0.5,active=true,amplitude=2.5; center z=2.5*sin(5), approximately -2.397310687. (Tolerance: 1e-6 for state and 1e-5 for z)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "At time>=1, finish exactly: current becomes next, p=1, A=0, all non-pointer z values become 0, and navigation unlocks.",
+      "action": "From the previous state call seek(1.2), inspect every position, then invoke next() again.",
+      "expected": "The first transition completes on slide 1 with zero amplitude and zero z everywhere; a new transition to slide 2 can start. (Tolerance: 1e-6 per vertex and exact state)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "With `r=sqrt(x*x+y*y)` and `s=clamp(r/2,0,1)`, pointer displacement is `1.5*(1-s*s*(3-2*s))`; outside radius 2 it is zero.",
+      "action": "Reset, call setPointerFromUV(0.5,0.5), inspect center z, then use UV(0.75,0.5) and clearPointer().",
+      "expected": "Center UV produces z=1.5; UV(0.75,0.5) maps to x=3 and produces zero displacement; clearing restores all z to zero. (Tolerance: 1e-6 per coordinate)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Ignore navigation while active.",
+      "action": "Reset, call next(), seek(0.25), then call prev() and next() before completion.",
+      "expected": "Both extra navigation calls are ignored: next remains 1, direction remains 1, and time remains 0.25. (Tolerance: Exact state equality)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "Reset stops any transition, clears the pointer, restores slide 0 and its color, zeroes every z, sets direction=1 and time=progress=0, and updates all DOM readouts.",
+      "action": "Start a previous transition, set a pointer, seek(0.4), click Reset, and inspect scene, state, and DOM.",
+      "expected": "Slide 0 and #27172e are restored, pointer and all z values are cleared, direction=1, time=progress=0, and readouts show MODERN, 0, 0, and 1. (Tolerance: 1e-6 for numeric scene values; exact DOM text after trimming)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

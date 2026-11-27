@@ -1,0 +1,98 @@
+{
+  "version": "3.0",
+  "task": "deterministic-head-pose-constraint-and-picking-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T05",
+    "T06"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Add a group named `faceRig`, a child group named `headPivot`, and beneath it a unit box named `head` with `userData.pickId=\"head\"`.",
+      "action": "Inspect the live scene graph and geometry dimensions after initialization.",
+      "expected": "faceRig contains headPivot; headPivot contains a 1×1×1 head box, the specified nose, and the antenna with their required local placements. (Tolerance: Dimensions and local positions within 1e-6.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Let `h=tan(30°)`, `DFront=1/(2*s*h)`, and `D=DFront+0.5`.",
+      "action": "Reset, then apply {detected:1,x:0.5,y:-0.25,s:0.25,rx:0,ry:0,rz:0} and inspect faceRig.position.",
+      "expected": "Position is approximately (1.144337567,-0.572168784,-3.964101615), using D=3.964101615 and h=1/sqrt(3). (Tolerance: Each component within 1e-6.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Otherwise clamp detected to [0,1], x and y to [-0.8,0.8], s to [0.1,0.6], rx to [-45,45], ry to [-60,60], and rz to [-30,30], then return true.",
+      "action": "Apply the Clamped fixture and read the snapshot and headPivot Euler rotation.",
+      "expected": "The stored state is clamped to x=0.8,y=-0.8,s=0.6,rx=45,ry=30,rz=-30; rotation order is ZYX and degrees convert to radians. (Tolerance: Numeric values within 1e-6.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Visibility uses inclusive hysteresis: show at detected ≥0.75, hide at detected ≤0.4, and retain the previous visibility strictly between those values.",
+      "action": "From reset, apply detected 0.6, then 0.4, then 0.6 with changed pose, then 0.75; also submit a NaN field.",
+      "expected": "The rig remains visible, hides, remains hidden with frozen pose, then shows with the latest pose; NaN returns false and leaves the snapshot unchanged. (Tolerance: Exact visibility and return values; transforms within 1e-6.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "If visible, set `phase=(phase+2*dt) modulo 2π` and `antenna.rotation.y=phase`; if hidden, freeze both.",
+      "action": "Reset, call step(0.25), step(0.5), hide, and call step(1).",
+      "expected": "Phase and antenna Y rotation are 0.5 then 1.5 radians, and remain 1.5 while hidden; negative dt returns false without changes. (Tolerance: Angles within 1e-9.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "Return null for no hit, otherwise `{id,point}` where id is the nearest hit’s pickId and point is its world-space three-number array.",
+      "action": "Reset and call pick(0,0), then pick(0.9,0.9).",
+      "expected": "The center hit returns id nose and point approximately (0,0,-3.164101615); the corner ray returns null. (Tolerance: World point components within 1e-5.)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

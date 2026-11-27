@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0e1116" />
+    <link rel="icon" href="/web3dbench-create-score-tiers/middle-19-d726a2f6/site/favicon.svg" type="image/svg+xml" />
+    <title>Transform Command Workbench</title>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/middle-19-d726a2f6/site/assets/index-BLPDObcx.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/middle-19-d726a2f6/site/assets/index-BVLgNUkj.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="viewport" aria-label="Three-dimensional transform workspace"></canvas>
+
+      <header class="masthead panel">
+        <div class="eyebrow"><span class="status-dot"></span> LOCAL SCENE / METERS</div>
+        <h1>Transform<br /><em>Command</em> Workbench</h1>
+        <p>Nested local transforms, world targeting, and atomic undo history.</p>
+      </header>
+
+      <aside class="inspector panel" aria-label="Transform inspector">
+        <div class="section-heading">
+          <span>INSPECTOR</span>
+          <span class="live-label"><i></i> LIVE</span>
+        </div>
+        <div class="selection">
+          <div>
+            <span class="muted">SELECTED OBJECT</span>
+            <strong id="selected-name">CRATE</strong>
+          </div>
+          <span class="object-chip" id="selected-chip">MESH</span>
+        </div>
+
+        <div class="transform-block">
+          <div class="row-label"><span>POSITION</span><span class="unit-tag">m</span></div>
+          <div class="vector-fields" id="position-fields"></div>
+          <div class="row-label"><span>ROTATION <small>XYZ</small></span><span class="unit-tag">deg</span></div>
+          <div class="vector-fields" id="rotation-fields"></div>
+          <div class="row-label"><span>SCALE</span><span class="unit-tag">×</span></div>
+          <div class="vector-fields" id="scale-fields"></div>
+        </div>
+
+        <div class="world-readout">
+          <span class="muted">CRATE WORLD POSITION</span>
+          <output id="world-position">—</output>
+        </div>
+
+        <div class="button-row">
+          <button id="apply-button" class="primary">Apply local</button>
+          <button id="world-button">Set crate world</button>
+        </div>
+        <div id="message" class="message" role="status">Ready. Select an object or edit its values.</div>
+      </aside>
+
+      <nav class="hierarchy panel" aria-label="Scene hierarchy">
+        <div class="section-heading">
+          <span>SCENE / HIERARCHY</span><span class="count">04</span>
+        </div>
+        <button class="hierarchy-item" data-id="carrier">
+          <span class="tree-glyph">◆</span><span class="tree-name">carrier</span><span class="tree-meta">GROUP</span>
+        </button>
+        <button class="hierarchy-item child" data-id="arm">
+          <span class="tree-line"></span><span class="tree-glyph">◇</span><span class="tree-name">arm</span><span class="tree-meta">GROUP</span>
+        </button>
+        <button class="hierarchy-item child-deep" data-id="crate">
+          <span class="tree-line"></span><span class="tree-glyph">■</span><span class="tree-name">crate</span><span class="tree-meta">MESH</span>
+        </button>
+        <button class="hierarchy-item" data-id="goal">
+          <span class="tree-glyph goal-glyph">▣</span><span class="tree-name">goal</span><span class="tree-meta">MESH</span>
+        </button>
+        <div class="hierarchy-foot">
+          <span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> select</span>
+          <span><kbd>ESC</kbd> cancel</span>
+        </div>
+      </nav>
+
+      <footer class="toolbar panel">
+        <div class="history-controls">
+          <button id="undo-button" title="Undo (Ctrl+Z)" aria-label="Undo"><span>↶</span> Undo</button>
+          <button id="redo-button" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">Redo <span>↷</span></button>
+          <div class="history-depth"><span id="undo-depth">0</span> undo / <span id="redo-depth">0</span> redo</div>
+        </div>
+        <div class="mode-line">
+          <span class="mode-label">TRANSACTION</span>
+          <span id="transaction-label">IDLE</span>
+        </div>
+        <button id="reset-button" class="reset-button" title="Reset scene and history">Reset scene</button>
+      </footer>
+
+      <div class="coordinate-note">Y-UP · EULER XYZ · TOLERANCE 1e-5</div>
+    </div>
+  </body>
+</html>

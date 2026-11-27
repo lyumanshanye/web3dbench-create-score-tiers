@@ -1,0 +1,106 @@
+{
+  "version": "3.0",
+  "task": "deterministic-staggered-particle-morph-sequencer",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T03",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "The initial position of vertex i is x=((i mod 25)-12)*0.12, y=(floor(i/25)-11.5)*0.12, z=0.",
+      "action": "Load the page and inspect the cloud geometry before starting any morph.",
+      "expected": "There are exactly 600 vertices; vertices 0, 25, and 599 match the initial grid formula and z is zero throughout. (Tolerance: 1e-6 per coordinate)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "“sphere”: let q=1-2*(i+0.5)/600, r=sqrt(1-q*q), and a=i*2.399963229728653; use x=1.35*r*cos(a), y=1.35*q, z=1.35*r*sin(a).",
+      "action": "Inspect the exposed sphere target and compare representative vertices with the formula.",
+      "expected": "The target contains 1800 numeric values and vertices 0, 299, and 599 match the specified spherical construction. (Tolerance: 1e-6 per coordinate)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "For vertex i, delay d=0.6*((i mod 20)/19), u=clamp((elapsed-d)/1.4,0,1), and eased e=u*u*(3-2*u).",
+      "action": "Start helix from the initial grid, call seek(1), and inspect vertices 0, 19, and 20.",
+      "expected": "Each vertex equals source+(helix-source)*e using its own delay; vertex 19 uses u=(1-0.6)/1.4 rather than vertex 0's timing. (Tolerance: 1e-5 per coordinate)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "at elapsed=2 every vertex equals its target within floating-point error",
+      "action": "From the previous state call seek(2), then inspect all positions, rotation, and state.",
+      "expected": "All 600 positions equal helix, rotation is (0,0.4,0), elapsed is 2, playing is false, and target is helix. (Tolerance: 1e-5 per coordinate and rotation component)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Seeking pauses playback, sets elapsed to the supplied value clamped to [0,2], and evaluates the same morph from the original source snapshot.",
+      "action": "Start sphere, seek(0.5), record the source-dependent result, seek(1.5), then seek(0.5) again.",
+      "expected": "Both 0.5-second evaluations are identical, playback remains paused, and seeking uses the original startShape snapshot rather than the last displayed positions. (Tolerance: 1e-6 per coordinate)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "An unrecognized shape name must leave positions, rotation, elapsed, target, and playing state unchanged.",
+      "action": "Start lattice, seek(0.75), call startShape('invalid'), and compare the complete observable state.",
+      "expected": "No position, rotation, elapsed, target, or playing value changes after the invalid request. (Tolerance: Exact state equality; 1e-6 for arrays)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T07",
+      "requirement": "Provide Reset, which stops playback, restores the exact initial grid, clears the active target and source snapshot, sets elapsed=0 and cloud.rotation=(0,0,0), and resets the slider.",
+      "action": "After a completed morph call reset and inspect geometry, object transform, API state, and slider.",
+      "expected": "The initial grid and zero rotation are restored, elapsed is 0, playing is false, target is null, and the slider value is 0. (Tolerance: 1e-6 per numeric coordinate)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

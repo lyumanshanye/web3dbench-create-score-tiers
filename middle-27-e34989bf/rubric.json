@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "deterministic-case-globe-timeline-laboratory",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "place the mesh at 10*n in `globeRoot`, and quaternion-align local +Y to n. At value v, set only scale.y to h=0.5+4*v/400",
+      "action": "Inspect the initial scene and all four bar meshes at t=0.",
+      "expected": "A, B, C, and D have bases at 10 times their specified unit directions, local +Y aligned radially, and heights 1.5, 1, 0.5, and 4.5 respectively. (Tolerance: 1e-5 for positions, directions, and heights)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Time t ranges from 0 through 2 and selects linear interpolation between values[floor(t)] and values[ceil(t)], with fractional weight t-floor(t)",
+      "action": "Call setTime(0.5), update world matrices, and inspect heights and globeRoot rotation.",
+      "expected": "Heights are A=2, B=1, C=1, D=3.5, and globeRoot.rotation.y is PI/8. (Tolerance: 1e-5)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "`step(frames)` accepts a nonnegative integer and, only while playing, advances time by frames/60 seconds through the same clamped timeline; reaching t=2 automatically pauses.",
+      "action": "From reset, step while paused, then play and step 30 frames, then step enough frames to pass the end.",
+      "expected": "Paused stepping leaves t=0; playing 30 frames gives t=0.5; overshooting clamps to t=2 and sets playing=false. (Tolerance: 1e-5)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "`projectBar(id)` returns the current world-space bar tip, obtained from local point (0,1,0), projected to `{x,y}` in normalized device coordinates.",
+      "action": "At t=0, project A, compare its world tip with (11.5,0,0), then call pick using the returned NDC coordinates.",
+      "expected": "The projected point corresponds to world tip (11.5,0,0), and pick returns A with selectedId A and a selection-only emissive change. (Tolerance: 1e-5 for world position; 1e-4 for projected NDC)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "`setTime(t)` clamps finite input to [0,2], ignores nonnumeric or nonfinite input without changing time, updates all heights",
+      "action": "Call setTime(99), then setTime(NaN), and inspect state and final heights.",
+      "expected": "Time becomes and remains 2 after NaN; heights are A=4.5, B=1, C=2.5, D=0.5. (Tolerance: 1e-5)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "`reset()` restores t=0, paused playback, no selection, initial bar heights and globe rotation, and the initial camera and controls target.",
+      "action": "Change time, selection, playback, and camera, then call reset and inspect the complete state.",
+      "expected": "Time is 0, playing is false, selectedId is null, initial heights and zero globe rotation return, camera is (0,12,28), and controls target is the origin. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

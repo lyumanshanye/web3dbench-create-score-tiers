@@ -1,0 +1,64 @@
+{
+  "Q_human": null,
+  "Q_vlm": 40.0,
+  "browser_calls": 83,
+  "end_to_end_Q_vlm": 0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-24-42-619Z.jpeg",
+        "evidence/page-2026-11-27T01-25-17-124Z.jpeg",
+        "evidence/page-2026-11-27T01-25-33-685Z.jpeg"
+      ],
+      "reason": "The page is a recognizable Geo Anchor Lab with controls and API, and one main flow works. But substantial explicit requirements fail: origin latching and rig displacement/distance on accepted fixes, exact 800x600 canvas, center projection, and coherent visual 3D heading behavior.",
+      "score": 2
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-25-42-425Z.jpeg",
+        "evidence/page-2026-11-27T01-26-15-175Z.jpeg",
+        "evidence/page-2026-11-27T01-26-54-516Z.jpeg",
+        "evidence/page-2026-11-27T01-27-02-055Z.jpeg"
+      ],
+      "reason": "Required controls are discoverable and repeatable: ingest validation, sliders, place selection, pointer canvas picking, Escape, filter selection clearing, and reset all work with feedback. This is capped below 4 by local issues: numeric projection mismatch, inaccurate accepted-fix readout, and awkward tiny slider hit areas with focus scrolling on mobile.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-24-42-619Z.jpeg",
+        "evidence/page-2026-11-27T01-25-33-685Z.jpeg",
+        "evidence/page-2026-11-27T01-27-50-771Z.jpeg"
+      ],
+      "reason": "Scene status is FAIL because valid task-relevant visible 3D spatial behavior is absent. Only a distant flat blue marker renders; heading and fix changes do not produce visible depth/parallax or spatial change, and the ground/horizon is an incoherent slab. Per rubric, spatial is 0 when valid 3D is lacking despite hidden correctly positioned box meshes.",
+      "score": 0
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-26-37-111Z.jpeg",
+        "evidence/page-2026-11-27T01-26-47-176Z.jpeg",
+        "evidence/page-2026-11-27T01-27-11-937Z.jpeg"
+      ],
+      "reason": "The page reliably loads, repeats operations, reaches lower controls on mobile, and resets correctly. Major layout/rendering problems remain: incorrect desktop canvas size, mobile client/buffer mismatch, cramped mobile view, and focus-induced scroll, so the highest fully satisfied anchor is 2.",
+      "score": 2
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-24-42-619Z.jpeg",
+        "evidence/page-2026-11-27T01-25-42-425Z.jpeg",
+        "evidence/page-2026-11-27T01-26-37-111Z.jpeg",
+        "evidence/page-2026-11-27T01-26-47-176Z.jpeg"
+      ],
+      "reason": "Composition, typography, color, hierarchy, and state styling form a coherent technical-lab expression on desktop and mobile. Score is capped by scene rendering defects that undermine the central visualization rather than by overall visual styling.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": false,
+  "runtime_status": "PASS",
+  "scene_status": "FAIL",
+  "verified_images": 16
+}

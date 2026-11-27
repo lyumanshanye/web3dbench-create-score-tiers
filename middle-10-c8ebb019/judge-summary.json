@@ -1,0 +1,59 @@
+{
+  "Q_human": null,
+  "Q_vlm": 83.8,
+  "browser_calls": 48,
+  "end_to_end_Q_vlm": 83.8,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-06-12-282Z.jpeg",
+        "evidence/page-2026-11-26T22-05-55-862Z.jpeg"
+      ],
+      "reason": "Most explicitly requested API, hierarchy, gaze, speech, reset, validation, and controls are delivered coherently. The specified blink timing contract fails and the blink DOM readout does not update, leaving two concrete requested behaviors incorrect.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-06-43-715Z.jpeg",
+        "evidence/page-2026-11-26T22-07-05-166Z.jpeg",
+        "evidence/page-2026-11-26T22-08-12-133Z.jpeg"
+      ],
+      "reason": "Advertised keyboard and pointer actions work, including repeated toggles and reset recovery. Gaze and speech provide meaningful scene feedback, but blink has incorrect temporal boundary behavior and its DOM readout is stale, making the signal bench less reliable.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-05-36-752Z.jpeg",
+        "evidence/page-2026-11-26T22-05-55-862Z.jpeg",
+        "evidence/page-2026-11-26T22-07-00-973Z.jpeg"
+      ],
+      "reason": "Shapes, eye/effector placement, YXZ head rotation, hierarchy-following effector, perspective, occlusion and lighting consistently serve the task. Inspected frontal, yawed, pitched, and reset views agree with runtime transforms.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-08-12-133Z.jpeg",
+        "evidence/page-2026-11-26T22-08-25-379Z.jpeg"
+      ],
+      "reason": "Reload, repeated controls, reset, invalid-input rejection, and both tested viewports remain responsive and loaded. The only console issue is a missing favicon, and the mobile panel overlap is nonblocking. Blink and readout logic defects are assessed separately.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-05-36-752Z.jpeg",
+        "evidence/page-2026-11-26T22-07-10-498Z.jpeg"
+      ],
+      "reason": "Desktop composition, typography, color hierarchy, and procedural 3D form are coherent and purposefully styled. The mobile layout's signal panel covers much of the actor's torso, a localized layout defect rather than unreadability.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 14
+}

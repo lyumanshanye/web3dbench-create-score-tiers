@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Staff Ribbon Replay Lab — a local, procedural Three.js timeline study."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090d18'/%3E%3Ccircle cx='32' cy='30' r='11' fill='%230018f9'/%3E%3Cpath d='M10 49h44' stroke='%23f4f8ff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <title>Staff Ribbon Replay Lab</title>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/high-20-ebb5fbff/site/assets/index-67S5HHpb.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/high-20-ebb5fbff/site/assets/index-BgRN5j5e.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Local Three.js study</p>
+          <h1>Staff Ribbon <span>Replay Lab</span></h1>
+          <p class="hero-copy">
+            Six procedural notes, one absolute timeline. Seek, replay, and pick a sphere to
+            inspect its event.
+          </p>
+        </div>
+        <div class="hero-meta" aria-label="Scene facts">
+          <span>Y-up world</span>
+          <span>8 beat timeline</span>
+          <span>No external assets</span>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="viewport-card" aria-labelledby="viewport-title">
+          <div class="viewport-bar">
+            <div>
+              <span class="section-kicker">Scene</span>
+              <h2 id="viewport-title">Ribbon view</h2>
+            </div>
+            <div class="viewport-badges">
+              <span class="status-pill" id="status-pill">Ready</span>
+              <span>Click a sphere</span>
+            </div>
+          </div>
+          <div class="canvas-frame">
+            <div id="canvas-stage" aria-label="Staff Ribbon Replay Lab 800 by 600 canvas"></div>
+            <div class="canvas-overlay canvas-overlay-top">
+              <span>Perspective 45°</span>
+              <span>Playhead <strong id="playhead-readout">0.00</strong></span>
+            </div>
+            <div class="canvas-overlay canvas-overlay-bottom">
+              <span>Beat <strong id="canvas-beat-readout">0.00</strong> / 8</span>
+              <span>Selected <strong id="canvas-selected-readout">None</strong></span>
+            </div>
+          </div>
+        </section>
+
+        <aside class="control-panel" aria-label="Replay controls">
+          <section class="panel-section panel-intro">
+            <div class="panel-heading">
+              <span class="section-kicker">Transport</span>
+              <span class="transport-state" id="transport-state">Paused at 0.00</span>
+            </div>
+            <div class="transport-buttons">
+              <button type="button" id="play-button" class="button button-primary">Play</button>
+              <button type="button" id="pause-button" class="button">Pause</button>
+              <button type="button" id="reset-button" class="button button-quiet">Reset</button>
+            </div>
+          </section>
+
+          <section class="panel-section">
+            <div class="field-grid">
+              <label class="field" for="time-input">
+                <span>Time</span>
+                <span class="input-wrap">
+                  <input
+                    id="time-input"
+                    type="number"
+                    min="0"
+                    max="8"
+                    step="0.01"
+                    inputmode="decimal"
+                    value="0.00"
+                  />
+                  <span class="input-suffix">beat</span>
+                </span>
+              </label>
+              <label class="field" for="tempo-input">
+                <span>Tempo</span>
+                <span class="input-wrap">
+                  <input
+                    id="tempo-input"
+                    type="number"
+                    min="0.25"
+                    max="2"
+                    step="0.01"
+                    inputmode="decimal"
+                    value="1.00"
+                  />
+                  <span class="input-suffix">×</span>
+                </span>
+              </label>
+            </div>
+            <div class="timeline-meter" aria-hidden="true">
+              <span id="timeline-fill"></span>
+              <i id="timeline-marker"></i>
+            </div>
+          </section>
+
+          <section class="panel-section">
+            <div class="metric-row">
+              <span>Triggered</span>
+              <strong id="triggered-readout">1 / 6</strong>
+            </div>
+            <div class="note-chips" id="note-chips" aria-label="Timeline events"></div>
+          </section>
+
+          <section class="panel-section selection-card">
+            <span class="section-kicker">Selection</span>
+            <div class="selection-title" id="selection-title">No note selected</div>
+            <p class="selection-copy" id="selection-copy">
+              Click any sphere in the scene to inspect its fixture values.
+            </p>
+          </section>
+
+          <footer class="panel-footer">
+            <span>Absolute-time animation</span>
+            <span>Tempo 0.25–2.00×</span>
+          </footer>
+        </aside>
+      </main>
+    </div>
+
+  </body>
+</html>

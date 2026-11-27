@@ -1,0 +1,64 @@
+{
+  "Q_human": null,
+  "Q_vlm": 83.8,
+  "browser_calls": 72,
+  "end_to_end_Q_vlm": 83.8,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-49-24-242Z.jpeg",
+        "evidence/page-2026-11-27T00-49-44-156Z.jpeg",
+        "evidence/page-2026-11-27T00-50-00-279Z.jpeg",
+        "evidence/page-2026-11-27T00-50-16-737Z.jpeg"
+      ],
+      "reason": "The core app and nearly every requested flow work, including geometry, controls, playback, validation, picking, slots, and reset. The specific minor omissions are selection restoration on startup and exact reset autosave consistency.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-49-44-156Z.jpeg",
+        "evidence/page-2026-11-27T00-50-08-157Z.jpeg",
+        "evidence/page-2026-11-27T00-50-16-737Z.jpeg",
+        "evidence/page-2026-11-27T00-50-50-443Z.jpeg"
+      ],
+      "reason": "Visible controls, playback, picking, slots, and recovery work repeatedly with clear feedback. Local issues remain: a Reset can retain stale autosaved selection, and the mobile canvas failed to repaint after numeric state changes.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-48-51-086Z.jpeg",
+        "evidence/page-2026-11-27T00-49-09-787Z.jpeg",
+        "evidence/page-2026-11-27T00-49-24-242Z.jpeg"
+      ],
+      "reason": "Panel dimensions, attachment, opposing hinge rotations, bus/mast relationships, perspective camera, depth, occlusion, and lighting all serve the solar-array task coherently across tested views.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-50-00-279Z.jpeg",
+        "evidence/page-2026-11-27T00-50-08-157Z.jpeg",
+        "evidence/page-2026-11-27T00-51-12-528Z.jpeg"
+      ],
+      "reason": "Reloads, resources, desktop/mobile layouts, repeated actions, slots, validation, and reset remain usable. Local defects are the missing selection restoration, inconsistent reset autosave, and a nonblocking mobile render update issue.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-48-51-086Z.jpeg",
+        "evidence/page-2026-11-27T00-50-45-334Z.jpeg",
+        "evidence/page-2026-11-27T00-50-50-443Z.jpeg"
+      ],
+      "reason": "Composition, color, typography, material hierarchy, and the 3D form are coherent and readable. The mobile canvas state lag is a localized visual/state transition defect rather than a general presentation failure.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 13
+}

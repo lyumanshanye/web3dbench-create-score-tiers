@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "deterministic-lookup-school-laboratory",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T03",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Create one THREE.InstancedMesh named `school` using a 0.04×0.04×0.12 BoxGeometry and 26 instances.",
+      "action": "Inspect the live scene mesh, base geometry bounds, instance count, and lookup attribute values for instances 0, 5, and 25.",
+      "expected": "The mesh has 26 instances, base dimensions 0.04×0.04×0.12, lookupSize 6, and lookups (0.0833333,0.0833333), (0.9166667,0.0833333), and (0.25,0.75). (Tolerance: 1e-6)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Initialize p=((col-2.5)*0.25,(2.5-row)*0.25,0), positions[i]=p, and previousPositions[i]=p-v0*h.",
+      "action": "Read all initial vectors, advance the simulation, then invoke reset and read them again.",
+      "expected": "Every position and previous position matches the published col/row formulas both initially and after reset. (Tolerance: 1e-6)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "next=positions[i]+0.98*d+a*h*h with constant a=(0,-0.1,0.05)",
+      "action": "Call step(1), then step(59), independently iterate the recurrence, and inspect instance matrix translations and basis vectors.",
+      "expected": "After 60 total substeps, steps=60 and every matrix translation matches the recurrence; each basis is right-handed orthonormal with z aligned to the latest d. (Tolerance: 1e-6)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "count must be an integer from 1 through 600; otherwise throw RangeError without changing state.",
+      "action": "Attempt step with 0, 601, 1.5, and a non-number, then render several frames while paused.",
+      "expected": "Each invalid call throws RangeError, all vectors and matrices remain unchanged, and paused frames do not increment steps. (Tolerance: exact state equality)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T05",
+      "requirement": "`pick(ndcX,ndcY)` raycasts from the camera using normalized device coordinates, selects the nearest hit instanceId, returns that integer, and returns null with selected=null on a miss.",
+      "action": "Project an isolated instance center to NDC, call pick there, then pick an empty corner and inspect selection and colors.",
+      "expected": "The center pick returns that instance ID and colors it red; the miss returns null, clears selection, and restores blue without changing steps or positions. (Tolerance: 1e-6 for projected coordinates)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "`reset()` restores every initial position, previous position, matrix, color, steps=0, selected=null, and playing=false.",
+      "action": "Select an instance, start playback, advance several steps, and activate the Reset button.",
+      "expected": "The complete simulation, matrices, colors, selection, step counter, and playback flag return to their specified initial values. (Tolerance: 1e-6)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

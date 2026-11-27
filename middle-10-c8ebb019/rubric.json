@@ -1,0 +1,106 @@
+{
+  "version": "3.0",
+  "task": "deterministic-actor-signal-and-gaze-bench",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Add an Object3D named `effector` at local (0,0.12,0.42), exactly their midpoint.",
+      "action": "Inspect the initial scene hierarchy and local transforms of the head, eyes, and effector.",
+      "expected": "The head is at (0,1.6,0), the eyes are at the specified symmetric local positions, and the effector is a child of the head at (0,0.12,0.42). (Tolerance: 1e-6 per position component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "For elapsed blink time t, closure is t/0.048 for 0<=t<0.048, 1 for 0.048<=t<0.096, and 1-(t-0.096)/0.072 for 0.096<=t<0.168; afterwards it is 0 and inactive.",
+      "action": "Reset, start a blink, and inspect state after 4, 6, 20, and 21 total fixed steps from blink start.",
+      "expected": "Closure is respectively 0.6944444444, 1, 0.0185185185, and 0; eyelid scale.y follows max(0.05,1-0.95*closure). (Tolerance: 1e-6)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "If d<0.8, update speech by `(target-state.speech)*(d/0.8)`; otherwise assign target directly.",
+      "action": "Reset, set speech target to 0.4, advance two steps, then set target to 1 and advance one step.",
+      "expected": "Speech is 0.2 after step one, 0.25 after step two, and 0.953125 after the final step because d=0.75; mouth scale.y is respectively 1.8, 2, and 4.8125. (Tolerance: 1e-6)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "With gaze enabled, move each current angle toward its desired angle by at most 200 degrees per second per step, without overshoot.",
+      "action": "Reset, set the gaze target to (2,1.6,0), advance one step, and then advance 29 more steps.",
+      "expected": "After one step yaw is 5*pi/540 radians; after 30 total steps yaw reaches the 50-degree clamp, 5*pi/18, with pitch zero and no overshoot. (Tolerance: 1e-6 radians)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "Assign `head.rotation.order='YXZ'`, `head.rotation.y=yaw`, and `head.rotation.x=-pitch`.",
+      "action": "With the head at yaw 50 degrees and zero pitch, update world matrices and inspect the effector's world position.",
+      "expected": "The effector world position is approximately (0.3217386661,1.72,0.2699707961), confirming that it follows the rotated head hierarchy. (Tolerance: 1e-6 per component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "Reset must restore the default target (0,1.6,4), enable gaze, zero simulation/blink/speech state, restore identity head rotation and unit eyelid/mouth scales, and leave camera and geometry unchanged.",
+      "action": "Change gaze, speech, and blink state, disable gaze, advance steps, invoke reset, and inspect the complete public state and transforms.",
+      "expected": "All listed simulation and pose values return to their defaults while the camera transform and actor geometry remain unchanged. (Tolerance: 1e-6)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T07",
+      "requirement": "Require an integer n from 0 through 100000, otherwise throw RangeError. Reject non-finite coordinates or speech values with TypeError.",
+      "action": "Call step with -1, 1.5, and 100001, then call target and speech setters with NaN and Infinity.",
+      "expected": "The invalid step counts throw RangeError, every non-finite coordinate or speech input throws TypeError, and no rejected call advances simulation state. (Tolerance: Exact error classes and unchanged state)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050914" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050914'/%3E%3Cpath d='M12 42c9-28 31 12 40-20' fill='none' stroke='%235de2ff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='42' r='5' fill='%23ffcc00'/%3E%3Ccircle cx='52' cy='22' r='5' fill='%233388ff'/%3E%3C/svg%3E"
+    />
+    <title>Spline Tour Lab</title>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/middle-13-ced8182c/site/assets/index-CqdsiXaC.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/middle-13-ced8182c/site/assets/index-C3XLzBII.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="masthead">
+        <div class="brand-block">
+          <span class="eyebrow"><i></i> Procedural navigation study</span>
+          <h1>Spline Tour <span>Lab</span></h1>
+        </div>
+        <div class="local-badge" aria-label="All assets are local and procedural">
+          <span class="local-dot"></span>
+          LOCAL / PROCEDURAL
+        </div>
+      </header>
+
+      <main class="lab-grid">
+        <section class="viewport-panel" aria-label="Interactive spline tour viewport">
+          <div class="viewport-frame">
+            <canvas id="tour-canvas" width="800" height="600" aria-label="Three.js tour canvas"></canvas>
+            <div class="canvas-topline" aria-hidden="true">
+              <span>CAM / SPLINE-LOCK</span>
+              <span>Y-UP · 4:3</span>
+            </div>
+            <div class="canvas-reticle" aria-hidden="true"><span></span></div>
+            <div class="canvas-hint">SCROLL TO STEP · CLICK A BEACON</div>
+          </div>
+          <div class="viewport-caption">
+            <span>CLOSED CATMULL-ROM</span>
+            <span>6 CONTROL POINTS</span>
+            <span>200 TUBULAR SEGMENTS</span>
+          </div>
+        </section>
+
+        <aside class="telemetry-panel" aria-label="Tour telemetry and controls">
+          <div class="panel-heading">
+            <span class="eyebrow">Live telemetry</span>
+            <span class="status-chip" id="motion-status">IDLE</span>
+          </div>
+
+          <div class="primary-readout">
+            <span class="readout-label">WRAPPED PROGRESS</span>
+            <strong id="progress-value">0.0000</strong>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="readout-grid">
+            <div class="readout-card">
+              <span class="readout-label">TARGET</span>
+              <strong id="target-value">0.0000</strong>
+            </div>
+            <div class="readout-card">
+              <span class="readout-label">SELECTED</span>
+              <strong id="selected-value">None</strong>
+            </div>
+            <div class="readout-card">
+              <span class="readout-label">RAW CURRENT</span>
+              <strong id="current-value">0.0000</strong>
+            </div>
+            <div class="readout-card">
+              <span class="readout-label">EASING</span>
+              <strong id="elapsed-value">0 / 400 ms</strong>
+            </div>
+          </div>
+
+          <div class="control-section">
+            <span class="readout-label">SIMULATION CONTROLS</span>
+            <div class="wheel-controls">
+              <button class="control-button" type="button" data-action="reverse" aria-label="Step backward five percent">
+                <span>−</span> 5%
+              </button>
+              <button class="control-button" type="button" data-action="forward" aria-label="Step forward five percent">
+                <span>+</span> 5%
+              </button>
+            </div>
+            <div class="time-controls">
+              <button class="control-button compact" type="button" data-action="advance">+100 ms</button>
+              <button class="control-button compact" type="button" data-action="settle">SETTLE</button>
+            </div>
+            <button class="reset-button" type="button" data-action="reset">RESET TO ORIGIN</button>
+          </div>
+
+          <div class="beacon-legend" aria-label="Beacon path locations">
+            <div class="legend-heading">
+              <span class="readout-label">BEACON INDEX</span>
+              <span>PATH FRACTION</span>
+            </div>
+            <div class="beacon-list" id="beacon-list"></div>
+          </div>
+
+          <p class="panel-note">
+            Camera position is driven only by explicit wheel, advance, progress, and reset operations.
+          </p>
+        </aside>
+      </main>
+    </div>
+
+  </body>
+</html>

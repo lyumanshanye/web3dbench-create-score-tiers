@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "deterministic-ribbon-route-camera-and-picking-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T02",
+    "T03",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Expose `window.routeLab` with `scene`, `camera`, `renderer`, `routes`, `pick(ndcX, ndcY)`, `fitCamera(id)`, `getState()`, and `reset()`.",
+      "action": "Load the page and inspect the exported API, renderer dimensions, and initial camera.",
+      "expected": "All API members exist; the drawing buffer is 800×600, aspect is 4/3, camera position is (0,0,12), and routeCount is 3. (Tolerance: 1e-5 for numeric values)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "For vertex j, use p=j/(n-1) and width w=baseWidth*(0.25+0.75*sin(PI*p)).",
+      "action": "Inspect all three live route meshes, their stored widths, positions, and indices.",
+      "expected": "Each route has two independent quads and twelve vertices; alpha widths are [0.1,0.4,0.1], beta [0.15,0.6,0.15], and gamma [0.2,0.8,0.2], with positions following the specified normals. (Tolerance: 1e-5 per coordinate and width)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Return `{routeId,segmentIndex,t,point:[x,y,0],distance}` or null.",
+      "action": "Project world point (-2.5,2,0) through the initial camera and pass the resulting NDC to pick.",
+      "expected": "The result identifies alpha segment 0 with t=0.5, point [-2.5,2,0], and distance 0. (Tolerance: 1e-5 for t, point, and distance)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "accept distances up to halfWidth inclusive",
+      "action": "Project (-2.5,2.2,0), call pick, then test nonfinite NDC input.",
+      "expected": "The world-point query returns null because distance 0.2 exceeds alpha’s local halfWidth 0.125 and hits no other route; nonfinite input also returns null. (Tolerance: 1e-5)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Set distance=max(halfH/tan(fov/2),halfW/(tan(fov/2)*aspect))+1, position the camera at (c.x,c.y,distance), look at c, update matrices, and return true.",
+      "action": "Call fitCamera('alpha'), inspect the live camera and target, then call fitCamera('missing').",
+      "expected": "The valid call returns true and places the camera at approximately (-1,2,6.794113), targeting (-1,2,0); the invalid call returns false and changes nothing. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "`reset()` clears selection and colors, restores the exact initial camera and target, updates the readout, and leaves route geometry unchanged.",
+      "action": "Select a route, focus alpha, record geometry, invoke reset, and inspect state, materials, camera, readout, and geometry.",
+      "expected": "Selection is null, readout is selected: none, original colors and initial camera are restored, and all geometry buffers are unchanged. (Tolerance: 1e-5; exact colors and geometry values)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

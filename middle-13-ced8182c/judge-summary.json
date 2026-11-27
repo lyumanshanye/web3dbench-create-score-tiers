@@ -1,0 +1,62 @@
+{
+  "Q_human": null,
+  "Q_vlm": 83.8,
+  "browser_calls": 75,
+  "end_to_end_Q_vlm": 83.8,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-26T23-31-21-365Z.jpeg",
+        "evidence/page-2026-11-26T23-32-28-492Z.jpeg",
+        "evidence/page-2026-11-26T23-33-19-188Z.jpeg"
+      ],
+      "reason": "All stated requirements were delivered coherently across idle, easing, reverse, wrap, selection, miss, invalid-input, reset, reload, and responsive states. No requested flow was found missing.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-26T23-32-28-492Z.jpeg",
+        "evidence/page-2026-11-26T23-32-35-594Z.jpeg",
+        "evidence/page-2026-11-26T23-33-44-863Z.jpeg"
+      ],
+      "reason": "All required controls and recovery sequences work, including real wheel input and direct canvas picking, but discoverability is limited because unlabeled cubes disappear from view and the next beacon is rarely visible ahead.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-26T23-31-21-365Z.jpeg",
+        "evidence/page-2026-11-26T23-33-31-855Z.jpeg",
+        "evidence/page-2026-11-26T23-33-44-863Z.jpeg"
+      ],
+      "reason": "Geometry, camera framing, depth, lighting, and occlusion are coherent across views, but target visibility is a notable local spatial weakness: often only one cube is visible and most beacons lie beyond the camera's forward cone at many progress values.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-26T23-32-57-027Z.jpeg",
+        "evidence/page-2026-11-26T23-33-09-960Z.jpeg",
+        "evidence/page-2026-11-26T23-33-19-188Z.jpeg"
+      ],
+      "reason": "Desktop, mobile, below-the-fold controls, keyboard activation, repeated actions, reset, and reload were stable. No console messages occurred and every observed request was a local app asset returning HTTP 200.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-26T23-31-21-365Z.jpeg",
+        "evidence/page-2026-11-26T23-32-57-027Z.jpeg",
+        "evidence/page-2026-11-26T23-33-31-855Z.jpeg"
+      ],
+      "reason": "The technical dashboard styling, cohesive cyan/blue palette, clear telemetry hierarchy, and mobile adaptation are coherent. Sparse target identification and some empty 3D regions are local visual defects.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 15
+}

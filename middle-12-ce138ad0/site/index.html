@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050912" />
+    <meta
+      name="description"
+      content="Highway Trail Lab — a deterministic Three.js motion and selection playground."
+    />
+    <title>Highway Trail Lab</title>
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/middle-12-ce138ad0/site/assets/index-BBjkMf7A.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/middle-12-ce138ad0/site/assets/index-DEj0TdOy.css">
+  </head>
+  <body>
+    <main id="app" aria-label="Highway Trail Lab">
+      <header class="masthead">
+        <a class="brand" href="/" aria-label="Highway Trail Lab home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>
+            <span class="brand-kicker">Deterministic motion study</span>
+            <span class="brand-title">Highway Trail Lab</span>
+          </span>
+        </a>
+        <div class="status-pill" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          Time locked
+        </div>
+      </header>
+
+      <section class="instructions" aria-label="Instructions">
+        <p>Click a vehicle to inspect its trail.</p>
+        <p class="instructions-dim">Simulation advances only through <code>setTime()</code>.</p>
+      </section>
+
+      <section class="console" aria-label="Trail lab controls and telemetry">
+        <div class="controls">
+          <button id="boost" type="button" aria-pressed="false">
+            <span class="button-icon" aria-hidden="true">↗</span>
+            Boost
+          </button>
+          <button id="reset" type="button" class="secondary">
+            <span class="button-icon" aria-hidden="true">↺</span>
+            Reset
+          </button>
+        </div>
+
+        <dl class="telemetry" aria-live="polite">
+          <div class="readout">
+            <dt>Time</dt>
+            <dd id="time-readout">0.000 s</dd>
+          </div>
+          <div class="readout">
+            <dt>FOV</dt>
+            <dd id="fov-readout">60°</dd>
+          </div>
+          <div class="readout">
+            <dt>Selected</dt>
+            <dd id="selection-readout">—</dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+  </body>
+</html>

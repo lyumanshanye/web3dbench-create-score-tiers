@@ -1,0 +1,57 @@
+{
+  "Q_human": null,
+  "Q_vlm": 100.0,
+  "browser_calls": 90,
+  "end_to_end_Q_vlm": 100.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-19-24-129Z.jpeg",
+        "evidence/page-2026-11-27T01-22-15-597Z.jpeg"
+      ],
+      "reason": "All explicitly stated requirements were delivered and verified: full-window renderer, camera/lighting/ground spec, exact seeded cone generation, complete window.arenaLab API, time/rotation semantics, picking/scaling, visible controls, and full reset.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-20-00-861Z.jpeg",
+        "evidence/page-2026-11-27T01-21-41-964Z.jpeg"
+      ],
+      "reason": "Sequences, repeat operations and recovery are reliable: seed entry, regenerate, play/pause, reset, click-select and click-to-deselect all produce immediate and correct state/visual feedback. A minor polish gap is that Enter within the seed field alone does not regenerate (Tab to the button works).",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-20-50-297Z.jpeg",
+        "evidence/page-2026-11-27T01-20-58-793Z.jpeg"
+      ],
+      "reason": "Geometry, scale and spatial relations consistently serve the brief: two concentric rings of faceted cones with varied heights/radii sit cleanly on a lit circular arena, with convincing depth, occlusion and directional shading across multiple views.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-21-13-507Z.jpeg",
+        "evidence/page-2026-11-27T01-22-40-798Z.jpeg"
+      ],
+      "reason": "Stable across reload, repeated regenerate/reset, play/pause cycles and both viewports; no runtime errors besides a harmless missing favicon, no external requests, and no layout overflow on mobile.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-19-24-129Z.jpeg",
+        "evidence/page-2026-11-27T01-21-06-769Z.jpeg"
+      ],
+      "reason": "Purposeful, coherent visual identity: editorial typography, restrained palette, legible low-contrast panel labels and live status readouts, and a highlighted selection state all improve understanding.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 14
+}

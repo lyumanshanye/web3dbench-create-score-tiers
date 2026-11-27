@@ -1,0 +1,98 @@
+{
+  "version": "3.0",
+  "task": "deterministic-terrain-window-and-scan-probe-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Initially `clipped` must have 20 vertices and 24 triangles.",
+      "action": "Load the page and inspect source and clipped geometry and visibility.",
+      "expected": "Clipped has exactly 20 retained vertices and 24 triangles, source is invisible, clipped is visible, and retained coordinates satisfy the terrain formula. (Tolerance: 1e-6 for coordinates; exact counts)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "A probe is active exactly when its point is inside the current inclusive window.",
+      "action": "Call setWindow(0,3,-2,1), then inspect geometry, probes, and getState.",
+      "expected": "The call returns true; clipped has 16 vertices and 18 triangles; only C is active at (0,0.75,0). (Tolerance: 1e-6; exact IDs and counts)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "otherwise it returns false and changes nothing.",
+      "action": "After a valid nondefault window, call setWindow(2,2,-1,1) and setWindow(NaN,3,-2,1).",
+      "expected": "Both calls return false and the window, geometry, probes, scanner, time, and selection remain unchanged. (Tolerance: Exact state preservation)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T04",
+      "requirement": "At t=0 and t=2 the scanner reaches the current window’s minimum and maximum x boundaries respectively.",
+      "action": "Reset, call setTime(0), inspect the scanner, then call setTime(2) and inspect again.",
+      "expected": "Positions are (-2,0.9,0.5) and (2,2.0,0.5), with getState reporting times 0 and 2. (Tolerance: 1e-6 per component)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "On a hit, show `selection` at hit.point+(0,0.2,0), store that position, and return true; on a miss, hide it, store null, and return false.",
+      "action": "Pick an NDC ray known to intersect clipped, compare selection with the raycast hit, then pick outside the canvas terrain silhouette.",
+      "expected": "The hit returns true and selection is exactly 0.2 above the intersection in Y; the miss returns false and clears selection. (Tolerance: 1e-6 per component)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "`reset()` and a Reset button restore the initial window, t=0, initial camera and controls target, and clear selection without recreating the terrain.",
+      "action": "Change window and time, make a selection, move the camera, then invoke reset and compare object identities and state.",
+      "expected": "Initial window, time, camera (7,7,8), target (0,0,0), and null selection are restored; source and clipped object identities are retained. (Tolerance: 1e-6 for vectors; exact identity and state)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

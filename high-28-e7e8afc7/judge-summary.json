@@ -1,0 +1,62 @@
+{
+  "Q_human": null,
+  "Q_vlm": 100.0,
+  "browser_calls": 62,
+  "end_to_end_Q_vlm": 100.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-26T20-55-10-524Z.jpeg",
+        "evidence/page-2026-11-26T20-57-35-841Z.jpeg",
+        "evidence/page-2026-11-26T21-03-18-333Z.jpeg"
+      ],
+      "reason": "Every stated API, transform, deformation, timing, picking, control and reset requirement was delivered and verified. lookAt(0,0,0) is implicit for the default camera orientation and non-finite amplitude is ignored by retaining the previous value; neither breaks the tested contract or flows.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-26T20-57-35-841Z.jpeg",
+        "evidence/page-2026-11-26T20-57-50-379Z.jpeg",
+        "evidence/page-2026-11-26T21-00-40-908Z.jpeg"
+      ],
+      "reason": "Slider, Play/Pause with status badge, wheel shuttle, canvas raycast selection with badge and list highlight, empty-click deselection, and Reset all work and combine reliably; keyboard focus and Enter activation also work.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-26T20-58-55-020Z.jpeg",
+        "evidence/page-2026-11-26T20-59-35-724Z.jpeg",
+        "evidence/page-2026-11-26T20-56-36-651Z.jpeg"
+      ],
+      "reason": "Card shapes, widths, wave deformation and wrap spacing are consistently correct; perspective depth and occlusion are evident when the canvas is enlarged (nearer cards larger and overlapping farther ones), and center-Z readouts track the wave.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-26T21-00-11-041Z.jpeg",
+        "evidence/page-2026-11-26T21-03-18-333Z.jpeg",
+        "evidence/page-2026-11-26T21-01-04-887Z.jpeg"
+      ],
+      "reason": "Reload returns to defaults, repeated reset/step/scroll cycles are stable, mobile layout stacks cleanly with reachable below-fold controls, and diagnostics show zero console errors and only local resources.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-26T20-55-10-524Z.jpeg",
+        "evidence/page-2026-11-26T21-00-11-041Z.jpeg",
+        "evidence/page-2026-11-26T20-56-36-651Z.jpeg"
+      ],
+      "reason": "Coherent editorial control-desk composition with strong typographic hierarchy, lime accent and a clear color-coded frame list; live center-Z values and status badges reinforce understanding of state across views and viewports.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 15
+}

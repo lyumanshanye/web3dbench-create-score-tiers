@@ -1,0 +1,13 @@
+Build a standalone Three.js browser app called “Avatar Pose Lab.” Use only procedural geometry and local dependencies; do not load models, textures, fonts, or remote data. Use meters, Y-up coordinates, Euler order XYZ, and degrees for pose inputs. All numeric comparisons use tolerance 1e-4.
+
+1. Create a full-window scene, ambient and directional lighting, a 10×10 ground grid at y=0, and a PerspectiveCamera(50, aspect, 0.1, 100) at (6,4,8) looking at (0,1,0). Build this hierarchy: `avatarRoot` Group at (2,0,-1), yaw 30°; child `torso` Group at (0,1,0); its child `headPivot` Group at (0,0.8,0); and `head`, a BoxGeometry(0.3,0.3,0.3) mesh parented to `headPivot` at (0,0.25,0). Add `leftArmPivot` and `rightArmPivot` to `torso` at (-0.6,0.6,0) and (0.6,0.6,0). Parent `leftHand` and `rightHand`, SphereGeometry(0.12,16,12) meshes, to their corresponding pivots at (0,-0.5,0). Add `marker`, a BoxGeometry(0.16,0.16,0.16) mesh, initially parented to `rightHand` at (0,-0.2,0).
+
+2. Expose `window.poseLab` with `scene`, `camera`, `avatarRoot`, `headPivot`, `leftHand`, `rightHand`, `marker`, `setPose(pose)`, `setTime(seconds)`, `attachMarker(target)`, `project(name)`, `pick(ndcX,ndcY)`, `getState()`, and `reset()`. `setPose` accepts a complete object `{root:[x,y,z],yaw,torsoPitch,headYaw,leftArmSwing,rightArmSwing}`. Assign root position/yaw, torso X rotation, headPivot Y rotation, and arm-pivot X rotations accordingly, then reapply the current time’s animation offsets. `getState()` returns the time, stored pose, marker parent name, selected name, and local and world positions for every named node.
+
+3. `setTime(t)` is deterministic and does not depend on frame rate. Starting from the stored pose, set root Y to `root[1] + 0.1*sin(2πt/4)`, headPivot X to `0.25*sin(πt)` radians, leftArmPivot X to `leftArmSwing + 0.4*sin(2πt/3)` radians, and rightArmPivot X to `rightArmSwing - 0.4*sin(2πt/3)` radians. Preserve all other stored pose values. Update world matrices before returning.
+
+4. `attachMarker(target)` accepts only `"head"` or `"rightHand"`. Reparent the marker while preserving its world position, quaternion, and scale, including when animated. Any other target must throw `RangeError` and leave the entire scene unchanged.
+
+5. `project(name)` returns the named mesh center as `[ndcX,ndcY]`. `pick` raycasts only `head`, `leftHand`, `rightHand`, and `marker`, returns the closest hit mesh’s name or null, and stores it as selected. Also support canvas pointer picking and buttons for attaching to the head, attaching to the right hand, and resetting.
+
+6. `reset()` restores the exact initial hierarchy and pose, time 0, marker local position (0,-0.2,0), and null selection. It must also restore the initial camera and clear animation offsets.

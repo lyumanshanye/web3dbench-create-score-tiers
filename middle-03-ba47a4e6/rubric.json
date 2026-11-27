@@ -1,0 +1,99 @@
+{
+  "version": "3.0",
+  "task": "deterministic-hex-prism-foundry",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "For radius R=2, place each cell at x=R√3(q+r/2), z=1.5Rr.",
+      "action": "Inspect the initial seven prism meshes and their fixture metadata.",
+      "expected": "There are seven named cells; hex-1 is at XZ (2√3,0), and hex-2 is at XZ (√3,3). (Tolerance: 1e-5 per coordinate)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Its height is h=value*k/10, where k initially equals 1.",
+      "action": "Inspect initial CylinderGeometry parameters and mesh transforms for hex-0 and hex-3.",
+      "expected": "Their heights are 8 and 1, their Y positions are 4 and 0.5, and both use radius 2 with six radial segments. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "`setScale(k)` accepts finite values from 0.25 through 3 inclusive",
+      "action": "Call setScale(0.5), inspect cells, then attempt setScale(0) and setScale(NaN).",
+      "expected": "At scale 0.5, hex-0 has height 4 and Y=2 while its XZ position is unchanged; invalid calls leave scale, geometry, selection, and time unchanged. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "`pick(ndcX,ndcY)` raycasts recursively against the prism meshes, selects the nearest hit or null on a miss",
+      "action": "Project hex-4’s center to NDC, pick that point, then pick an empty corner.",
+      "expected": "The first pick returns hex-4 and only its emissive is 0x224488; the empty pick returns null and restores all emissive values to 0x000000. (Tolerance: NDC projection tolerance 1e-4)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "a=2π(t mod 4)/4, and its position is (x+2.5cos(a),h+0.5,z+2.5sin(a))",
+      "action": "Reset, select hex-1, call setTime(1), and inspect the live marker.",
+      "expected": "With hex-1 at x=2√3, z=0 and h=4, markerPosition is (2√3,4.5,2.5). (Tolerance: 1e-5 per component)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "`step(n)` advances exactly n/60 seconds only while playing",
+      "action": "Reset, call step(60), then setPlaying(true), step(60), and setTime(5) before reset().",
+      "expected": "Paused stepping leaves time 0; playing step yields time 1; setTime(5) yields marker angle π/2, and reset restores all specified initial state. (Tolerance: 1e-5)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

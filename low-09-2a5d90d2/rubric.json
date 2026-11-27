@@ -1,0 +1,106 @@
+{
+  "version": "3.0",
+  "task": "deterministic-3d-flow-tracer-replay-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Create exactly 27 tracers in one InstancedMesh of radius-0.09 spheres",
+      "action": "Load the page and inspect the live scene and initial instance transforms.",
+      "expected": "One tracer InstancedMesh has count 27; IDs 13 and 17 are positioned at [0,1,0] and [2,1,2], and 27 trails exist. (Tolerance: Positions within 1e-6; exact counts.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "A step uses dt=0.05 and explicit Euler integration p'=p+dt*v(p), where base velocity v=[-0.4*z,0.2,0.4*x].",
+      "action": "With no impulses, call step once and inspect state and live instance matrices.",
+      "expected": "Tick is 1, time is 0.05, ID 13 is [0,1.01,0], and ID 17 is [1.96,1.01,2.04]. (Tolerance: 1e-6 per component.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "Each impulse adds vector*exp(-distanceSquared(p,center)/(radius*radius)) to v.",
+      "action": "Reset, inject the fixture, step once, and inspect IDs 13 and 17.",
+      "expected": "ID 13 is [0,1.01,0.1]; ID 17 is [1.96,1.01,2.0400335462627903]. (Tolerance: 1e-6 per component.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "seek(n) accepts only integers from 0 through 120. It must pause, clear trails, and deterministically recompute n steps from the initial grid using the currently retained impulses",
+      "action": "Inject the fixture, seek(40), record state, take a different step/seek history, then seek(40) again.",
+      "expected": "Both results have identical positions and trails, tick 40, time 2, playing false, and one retained impulse. (Tolerance: Exact state equality within 1e-6 for numeric arrays.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Raycast pointer clicks against the tracer InstancedMesh.",
+      "action": "Project an unoccluded tracer center to canvas coordinates, click it, then click empty canvas space.",
+      "expected": "The click selects the corresponding instance ID and displays its current world position; empty-space click clears selection without changing tick. (Tolerance: Exact ID and tick; position within 1e-6.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "malformed or out-of-range input returns false without changing state, while valid input returns true.",
+      "action": "Call addImpulse with radius 0 and with a valid impulse, then attempt seek(2.5) and seek(121).",
+      "expected": "Invalid impulse returns false and is atomic; valid impulse returns true; both invalid seeks preserve the complete prior state. (Tolerance: Exact booleans and unchanged state.)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T07",
+      "requirement": "Reset leaves camera and OrbitControls state unchanged.",
+      "action": "Move the camera, inject an impulse, select a tracer, advance, and reset.",
+      "expected": "Initial tracer state, slider 0, no impulses or selection, and paused playback are restored while camera and controls target remain unchanged. (Tolerance: Camera and target within 1e-6; exact reset counts.)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

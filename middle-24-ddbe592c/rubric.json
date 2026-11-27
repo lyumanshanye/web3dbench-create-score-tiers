@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "deterministic-geofence-patrol-timeline-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Build four wall boxes of thickness 0.2 and height 4, centered at y=2.",
+      "action": "Inspect the initial live scene, wall meshes, path vertices, and drone hierarchy.",
+      "expected": "Four walls enclose the specified square at height 4; the closed path has the six named vertices; drone and four named rotors exist at the required initial altitude. (Tolerance: 1e-4 meters for dimensions and coordinates)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "For phase t in [0,16), use distance d=4t, select the segment containing d, and linearly interpolate its XZ endpoints; y remains 6.",
+      "action": "Call seek(2), seek(7), seek(10), and seek(16), reading getState after each call.",
+      "expected": "Positions are [-4,6,0], [12,6,4], [4,6,8], and [-12,6,0]; yaws are PI/2, 0, -PI/2, and PI/2 respectively, with final time 0. (Tolerance: 1e-4 for time, position, and wrapped angular comparison)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "inside intervals are [0.5,5.5) and [8.5,13.5), with all other phases outside.",
+      "action": "Seek to 0, 0.5, 5.5, 8.5, and 13.5 and inspect state plus live wall material colors.",
+      "expected": "Inside flags are false,true,false,true,false; alarms are ALARM,INSIDE,ALARM,INSIDE,ALARM; walls are red only at 0, 5.5, and 13.5. (Tolerance: Exact state and color; phase tolerance 1e-4)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "Reset pauses, sets t=0 and speed=1, clears messages, and restores the initial pose and alarm.",
+      "action": "Seek to 10, select speed 2, play, then reset; also attempt seek(-1) and setSpeed(3).",
+      "expected": "Reset yields paused time 0, speed 1, initial pose, red walls, and zero rotor angle; invalid inputs leave state unchanged and invalid seek reports Invalid seek. (Tolerance: 1e-4 for numeric state)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T05",
+      "requirement": "Rotate every rotor about local Y by angle `(2*Math.PI*3*t) % (2*Math.PI)`.",
+      "action": "Seek to 0.25 and inspect all rotor transforms and getState, then pause and render several frames.",
+      "expected": "Every rotor angle and rotorAngle equal 1.5*PI modulo 2*PI, and no simulation value changes while paused. (Tolerance: 1e-4 radians after wrapped comparison)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "Reject speeds other than 0.5, 1, or 2 without changing state.",
+      "action": "Exercise each accepted speed and one rejected speed through both the public API and available controls.",
+      "expected": "Accepted values update speed exactly; rejected values preserve the prior speed and all other simulation state; HUD values agree with getState. (Tolerance: Exact discrete state; displayed numeric rounding no finer than 0.001)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "deterministic-grid-plane-recentering-and-beacon-picking-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Build `minorGrid` LineSegments with 1-unit spacing: 21 lines parallel to local Z and 21 parallel to local X, for 42 segments total.",
+      "action": "Inspect the initial grid geometry and count minorGrid line segments and endpoint coordinates.",
+      "expected": "minorGrid contains exactly 42 segments spanning local coordinates -10 through 10, and majorGrid contains 10 segments. (Tolerance: 0.0001 for coordinates; exact segment counts)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "For target (x,y,z), grid.position is (snap(x),0,snap(z)) on XZ, (snap(x),snap(y),0) on XY, and (0,snap(y),snap(z)) on ZY.",
+      "action": "Call setTarget(12.3,7.8,-6.2), then setPlane XY, ZY, and XZ while recording grid positions.",
+      "expected": "The positions are exactly (10,5,0), (0,5,-10), and (10,0,-10), respectively; beacons remain at their fixture positions. (Tolerance: 0.0001)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "`projectPoint` returns `{x,y,z}` in camera NDC using the current camera",
+      "action": "Reset the app and call projectPoint(0,0,0), then move the orbit target away from the origin and project the target coordinates.",
+      "expected": "Both projected points have NDC x=0 and y=0 because each is the camera's current look-at target, with finite z values. (Tolerance: 0.0001)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "`pickAt` raycasts only beacon meshes and returns the nearest hit ID or null.",
+      "action": "Reset, project beacon B, pass its NDC x/y to pickAt, then call pickAt(0.95,0.95).",
+      "expected": "The first call returns B, selects B, and turns it yellow; the second returns null when it hits no beacon and leaves no selected beacon. (Tolerance: 0.0001 for projected coordinates)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "invalid names throw RangeError without changing state.",
+      "action": "Set plane XY and target (12.3,7.8,-6.2), capture getState(), and call setPlane('bad').",
+      "expected": "A RangeError is thrown and plane, target, gridPosition, and selectedId are unchanged. (Tolerance: Exact state equality)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "`reset()` restores XZ, target (0,0,0), the initial camera position, no selection, and original beacon colors",
+      "action": "Change plane, target, camera, and selection, then invoke reset and inspect the live scene and getState().",
+      "expected": "Plane is XZ, target and grid position are zero, camera is (10,10,10), selectedId is null, and A/B/C are red/green/blue. (Tolerance: 0.0001 for vectors; exact state and colors)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

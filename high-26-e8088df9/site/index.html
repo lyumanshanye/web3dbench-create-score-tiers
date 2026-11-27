@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tetra Step Lab</title>
+    <script type="module" crossorigin src="./assets/index-rswqjMB1.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DYZC-Lza.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Interactive tetrahedron simulation"></canvas>
+      <header class="brand">
+        <span class="mark" aria-hidden="true">△</span>
+        <div>
+          <h1>Tetra Step Lab</h1>
+          <p>Position-based dynamics · 60 Hz fixed step</p>
+        </div>
+      </header>
+      <section class="readout" aria-label="Simulation state">
+        <div class="datum"><span>Gravity</span><strong id="gravity-value">-9.81 m/s²</strong></div>
+        <div class="datum"><span>State</span><strong id="paused-value">Paused</strong></div>
+        <div class="datum"><span>Step</span><strong id="step-value">0</strong></div>
+        <div class="datum"><span>Grabbed</span><strong id="grab-value">—</strong></div>
+      </section>
+      <aside class="controls" aria-label="Simulation controls">
+        <div class="control-row">
+          <button id="pause-button" class="primary" type="button">Resume</button>
+          <button id="step-button" type="button">Step</button>
+          <button id="reset-button" type="button">Reset</button>
+        </div>
+        <label class="gravity-control" for="gravity-input">
+          <span>Gravity</span>
+          <input id="gravity-input" type="range" min="-20" max="0" step="0.01" value="-9.81" />
+          <output id="gravity-output">-9.81</output>
+        </label>
+        <p class="hint">Drag a vertex to pin it. Orbit with a free drag.</p>
+        <p id="notice" class="notice" role="status" aria-live="polite"></p>
+      </aside>
+      <div class="badge">4 particles · 6 constraints · 8 iterations</div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,106 @@
+{
+  "version": "3.0",
+  "task": "persistent-procedural-trail-rig-studio",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "The default config is `{color:\"#c65a2e\",lift:2,wheelOffset:0.08,rimDiameter:17,rimWidth:9,tireDiameter:33}`.",
+      "action": "Load the app and inspect the default body, wheel groups, and wheel geometries.",
+      "expected": "Body y is 0.4699; wheel x coordinates are ±0.83, y is 0.4191, z coordinates are ±1.4; tire radius is 0.4191, rim radius is 0.2159, and cylinder height is 0.2286. (Tolerance: 1e-5 for positions and dimensions)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Compute `axleHeight=tireDiameter*0.0254/2`, `liftHeight=lift*0.0254`, and `offset=0.75+wheelOffset`.",
+      "action": "Call setConfig with lift 4, wheelOffset 0.15, rimDiameter 20, rimWidth 10, and tireDiameter 36.",
+      "expected": "The call succeeds; body y becomes 0.5588, wheel y becomes 0.4572, wheel x magnitude becomes 0.9, tire radius becomes 0.4572, rim radius becomes 0.254, and cylinder height becomes 0.254. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Reject unknown keys, non-finite numbers, and invalid values without changing state or scene; return `{ok:false,error:\"invalid\"}`.",
+      "action": "Attempt patches containing an unknown key, tireDiameter 41, rimWidth 8.5, and NaN lift.",
+      "expected": "Every attempt returns the specified invalid result and leaves both the serialized state and live vehicle transforms unchanged. (Tolerance: Exact state equality and 1e-5 transform equality)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T04",
+      "requirement": "On success set state time to t and `vehicle.rotation.y=t*0.5`, then return `{ok:true}`.",
+      "action": "Call setTime(3), then setTime(-1), and inspect state and vehicle rotation after each call.",
+      "expected": "The valid call produces time 3 and rotation.y 1.5; the invalid call returns invalid and preserves time 3 and rotation.y 1.5. (Tolerance: 1e-5)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "`save()` writes JSON `{version:1,config,time}` to localStorage key `trailRigStudio.project.v1` and returns `{ok:true}`.",
+      "action": "Save a nondefault config at time 2, change the config and time, then call load().",
+      "expected": "The stored record has the exact schema, saved becomes true, and load restores the saved config, time, body height, wheel geometry, and vehicle rotation. (Tolerance: Exact schema and state; 1e-5 for scene values)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "`importProject(text)` applies the same schema without writing storage.",
+      "action": "With storage empty, import a valid record, then try malformed JSON and records with an extra field or wrong version.",
+      "expected": "The valid import updates state but does not create storage; every invalid import returns invalid and causes no mutation. (Tolerance: Exact state and storage-key comparison)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T07",
+      "requirement": "`reset()` restores the default config and time 0, restores the initial camera and controls target, removes only `trailRigStudio.project.v1`, and returns `{ok:true}`.",
+      "action": "Save a modified project, add an unrelated storage key, call reset(), and inspect state, camera, and storage.",
+      "expected": "Defaults and initial view are restored, saved is false, the app key is absent, and the unrelated key remains. (Tolerance: 1e-5 for camera and target coordinates)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

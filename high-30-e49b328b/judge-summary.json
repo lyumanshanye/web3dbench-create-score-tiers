@@ -1,0 +1,64 @@
+{
+  "infra_status": "NORMAL",
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "must_status": "PASS",
+  "quality_status": "PENDING",
+  "Q_human": null,
+  "Q_vlm": 100.0,
+  "end_to_end_Q_vlm": 100.0,
+  "runtime_and_3d_valid": true,
+  "full_task_pass": true,
+  "quality": {
+    "instruction": {
+      "score": 4,
+      "reason": "All stated requirements were delivered and verified across initial, camera, hover, drag, clamp, invalid-input, reset, desktop/mobile, focus, and reload states.",
+      "evidence": [
+        "evidence/page-2026-11-27T01-39-39-750Z.jpeg",
+        "evidence/page-2026-11-27T01-40-38-028Z.jpeg",
+        "evidence/page-2026-11-27T01-40-54-681Z.jpeg",
+        "evidence/page-2026-11-27T01-41-51-250Z.jpeg"
+      ]
+    },
+    "spatial": {
+      "score": 4,
+      "reason": "The 3D card dimensions, depth, camera viewpoint, anchor-to-card tube, and synchronized band rebuild consistently match the task. Three views demonstrate perspective and spatial changes.",
+      "evidence": [
+        "evidence/page-2026-11-27T01-39-39-750Z.jpeg",
+        "evidence/page-2026-11-27T01-39-54-425Z.jpeg",
+        "evidence/page-2026-11-27T01-41-14-451Z.jpeg"
+      ]
+    },
+    "interaction": {
+      "score": 4,
+      "reason": "Preset switching, hover feedback, pointer dragging, clamping, invalid-input rejection, reset, repeat flows, and keyboard button activation were reliable and produced immediate state and scene feedback.",
+      "evidence": [
+        "evidence/page-2026-11-27T01-40-38-028Z.jpeg",
+        "evidence/page-2026-11-27T01-40-44-480Z.jpeg",
+        "evidence/page-2026-11-27T01-40-54-681Z.jpeg",
+        "evidence/page-2026-11-27T01-41-38-123Z.jpeg"
+      ]
+    },
+    "visual": {
+      "score": 4,
+      "reason": "The sparse lab composition, strong orange/cyan contrast, readable monospaced state panel, and coherent camera views clearly communicate the interaction study at both tested widths.",
+      "evidence": [
+        "evidence/page-2026-11-27T01-39-39-750Z.jpeg",
+        "evidence/page-2026-11-27T01-39-54-425Z.jpeg",
+        "evidence/page-2026-11-27T01-41-29-179Z.jpeg"
+      ]
+    },
+    "stability": {
+      "score": 4,
+      "reason": "Renderer and controls remained responsive through repeated drags and camera changes. Reload returned to a clean initial state, all local assets loaded with 200, and desktop/mobile layouts were readable; only a nonblocking favicon 404 appeared.",
+      "evidence": [
+        "evidence/page-2026-11-27T01-41-29-179Z.jpeg",
+        "evidence/page-2026-11-27T01-41-38-123Z.jpeg",
+        "evidence/page-2026-11-27T01-41-51-250Z.jpeg"
+      ]
+    }
+  },
+  "browser_calls": 55,
+  "verified_images": 10,
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy."
+}

@@ -1,0 +1,58 @@
+{
+  "Q_human": null,
+  "Q_vlm": 83.8,
+  "browser_calls": 65,
+  "end_to_end_Q_vlm": 83.8,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-30-36-240Z.jpeg",
+        "evidence/page-2026-11-26T22-32-51-409Z.jpeg"
+      ],
+      "reason": "All core flows and almost all explicit requirements are delivered with exact geometry/state contracts; minor omissions are the non-full-viewport layout and the empty-input seed fallback (0 instead of 7).",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-31-45-075Z.jpeg",
+        "evidence/page-2026-11-26T22-32-12-020Z.jpeg"
+      ],
+      "reason": "Primary controls, playback auto-pause, boundary seed clamping and deterministic repeat generation work; serialization and recovery have local defects (empty-seed fallback, camera restore after orbiting).",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-30-36-240Z.jpeg",
+        "evidence/page-2026-11-26T22-31-56-363Z.jpeg",
+        "evidence/page-2026-11-26T22-32-01-395Z.jpeg"
+      ],
+      "reason": "Shapes, scale, occlusion, lighting and materials are consistent across hero, oblique and top-down views; crater placement and ring/moon hierarchy match the spec exactly.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-32-21-958Z.jpeg",
+        "evidence/page-2026-11-26T22-32-33-633Z.jpeg"
+      ],
+      "reason": "No crashes, only a benign favicon 404 and deprecation warning; reload and repeat generation are reliable. Narrow layout crops the ring/moons and pushes controls below the fold, requiring scrolling.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-30-36-240Z.jpeg",
+        "evidence/page-2026-11-26T22-32-17-454Z.jpeg"
+      ],
+      "reason": "Composition, color and lighting form a coherent Saturn-like forge scene; the plain white UI panel and cropped narrow layout keep it from a higher anchor.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 11
+}

@@ -1,0 +1,13 @@
+Build a standalone Three.js browser page called “Head-Locked Relay Lab.” Use only local Three.js code, procedural geometry, solid-color materials, and a procedurally drawn CanvasTexture; load no images, video, models, fonts, controls libraries, or remote assets and make no runtime network requests. Numeric comparisons use tolerance 1e-5.
+
+1. Render an 800×600 canvas. Use Y-up coordinates and a PerspectiveCamera(60, 4/3, 0.1, 100), initially at (0,0,6) looking at the origin. Add the camera to the scene. Expose window.relayLab with scene, camera, renderer, panel, markers, setPose, projectMarker, pick, step, reset, and getState. Do not animate from wall-clock time.
+
+2. Make panel a Mesh with PlaneGeometry(2.4,1.35), MeshBasicMaterial, and a 640×360 CanvasTexture drawn as an 8-column by 4-row alternating dark-blue/light-blue checkerboard. Parent panel directly to the camera at local position (0,0,-2), with zero local rotation and unit scale. Create four SphereGeometry(0.18,16,12) marker meshes in an array named markers: m0 at base (-2,1,0), m1 at (2,1,0), m2 at (-2,-1,0), and m3 at (2,-1,0). Give each mesh its ID as mesh.name.
+
+3. setPose(x,y,z,yawDeg,pitchDeg) must reject non-finite arguments by returning false without changing state. Otherwise set the camera position, use rotation order YXZ, set rotation to (pitchDeg converted to radians, yawDeg converted to radians, 0), update matrices, render, and return true. The panel must follow solely through parenting.
+
+4. projectMarker(id) returns null for an unknown ID. Otherwise return {id,u,v,visible}, where u=(ndc.x+1)/2 and v=(1-ndc.y)/2 after projecting the marker’s current world position. visible is true exactly when the marker is in front of the camera, ndc.z is in [-1,1], and both u and v are in [0,1]; boundaries are inclusive.
+
+5. pick(u,v) returns null without changing selection if either coordinate is non-finite or outside [0,1]. Otherwise raycast from NDC (2u-1,1-2v) against only the four marker meshes, select the nearest hit or null, set selected marker scale to 1.35 and all others to 1, render, and return the selected ID or null. Ignore the panel during picking.
+
+6. step(n) accepts only integers from 0 through 600; invalid input returns false and changes nothing. Advance frame by n and set each marker i’s position to (baseX,baseY+0.2*sin(2π*frame/120+iπ/2),baseZ), then render and return true. reset() restores frame 0, the initial camera pose, marker positions from that formula, and null selection with unit scales. getState() returns frame, selected, camera position/rotation, panel local transform, and current marker positions.

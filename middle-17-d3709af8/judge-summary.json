@@ -1,0 +1,62 @@
+{
+  "Q_human": null,
+  "Q_vlm": 83.8,
+  "browser_calls": 59,
+  "end_to_end_Q_vlm": 83.8,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-26T20-51-04-691Z.jpeg",
+        "evidence/page-2026-11-26T20-53-36-355Z.jpeg",
+        "evidence/page-2026-11-26T20-54-09-894Z.jpeg"
+      ],
+      "reason": "All requested API, geometry, layout, interpolation, reset and pick contracts are present and verified, with HUD feedback for layout/elapsed/selection. The only numeric mismatch (helix z) follows the spec's own analytic formula, a minor consistency issue rather than a missing requirement.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-26T20-54-28-553Z.jpeg",
+        "evidence/page-2026-11-26T20-54-34-718Z.jpeg",
+        "evidence/page-2026-11-26T20-55-12-101Z.jpeg"
+      ],
+      "reason": "Required flows (layout buttons, reset, orbit/zoom, canvas pick, keyboard activation) are reliable and repeatable, including rapid interruptions and invalid-name recovery. Local issue: the material emissive changes for selection but the highlight is nearly imperceptible in the rendered view, weakening visual feedback; the UI exposes no manual/seek control (the spec only requires the API).",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-26T20-51-04-691Z.jpeg",
+        "evidence/page-2026-11-26T20-53-02-086Z.jpeg",
+        "evidence/page-2026-11-26T20-53-36-355Z.jpeg"
+      ],
+      "reason": "Sphere and helix distributions are geometrically coherent, correctly oriented, and show convincing depth, occlusion and parallax across views. Local defect: the initial grid layout collides rows at z=0, so cards 5-9 overlap and occlude cards 0-4, obscuring the intended 5x3x2 arrangement.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-26T20-54-48-878Z.jpeg",
+        "evidence/page-2026-11-26T20-55-27-127Z.jpeg",
+        "evidence/page-2026-11-26T20-56-17-211Z.jpeg"
+      ],
+      "reason": "Loads and reloads reliably, no runtime exceptions beyond a favicon 404, all assets local. Desktop and mobile layouts keep controls visible and readable, keyboard focus works, and repeated/interrupted transitions and reset recover cleanly.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-26T20-51-20-310Z.jpeg",
+        "evidence/page-2026-11-26T20-53-36-355Z.jpeg",
+        "evidence/page-2026-11-26T20-54-34-718Z.jpeg"
+      ],
+      "reason": "Purposeful dark editorial composition, crisp typography, consistent pastel procedural palette, and clean HUD metrics; sphere/helix layouts look intentional. Minor defects: the grid's overlapping front rows and a low-contrast (nearly invisible) selection state slightly reduce clarity.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 13
+}

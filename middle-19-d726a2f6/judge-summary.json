@@ -1,0 +1,60 @@
+{
+  "Q_human": null,
+  "Q_vlm": 83.8,
+  "browser_calls": 59,
+  "end_to_end_Q_vlm": 83.8,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-01-04-432Z.jpeg",
+        "evidence/page-2026-11-27T00-58-51-691Z.jpeg"
+      ],
+      "reason": "Nearly all specified API, hierarchy, world targeting, history, transaction, validation, reset and rendering requirements work, but the required pick-at-projection and miss-clears-selection contract is broken.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-59-06-271Z.jpeg",
+        "evidence/page-2026-11-27T00-59-12-503Z.jpeg",
+        "evidence/page-2026-11-27T00-58-51-691Z.jpeg"
+      ],
+      "reason": "Primary editing, world targeting, undo/redo, reset and transactions are responsive and recoverable, with clear feedback. Picking at the projected goal center fails and misses retain selection, a specific central interaction omission.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-58-20-356Z.jpeg",
+        "evidence/page-2026-11-27T00-59-27-510Z.jpeg",
+        "evidence/page-2026-11-27T00-59-35-193Z.jpeg"
+      ],
+      "reason": "Hierarchy geometry, perspective, shadows, depth, initial/world-target coordinates and transformations are consistent across distinct camera views.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-00-34-600Z.jpeg",
+        "evidence/page-2026-11-27T01-00-43-388Z.jpeg",
+        "evidence/page-2026-11-27T01-01-04-432Z.jpeg"
+      ],
+      "reason": "Desktop, mobile, repeated editing, undo, reset and reload remained functional; console/resources were clean. Mobile is usable but its large inspector overlay leaves little visible canvas area.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-58-20-356Z.jpeg",
+        "evidence/page-2026-11-27T01-00-18-988Z.jpeg"
+      ],
+      "reason": "Desktop composition, typography, lighting, color and hierarchy are coherent and legible; on mobile the inspector covers most of the 3D scene, creating a substantial composition issue.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 14
+}

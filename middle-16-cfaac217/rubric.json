@@ -1,0 +1,98 @@
+{
+  "version": "3.0",
+  "task": "deterministic-arc-length-spline-loft-laboratory",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Build the dense polyline with 1001 vertices at t=i/1000 for i=0…1000",
+      "action": "Inspect curveLine geometry and the live surface geometry.",
+      "expected": "curveLine has 1001 positions, endpoints P0 and P3, and vertex 500 equals (0,1.75,0). The surface has 165 vertices and 768 indices; its row-16, column-0 vertex also equals (0,1.75,0). (Tolerance: 1e-5 per component; exact counts)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "`getSpacedPoints(n)` must return exactly n points at distances iL/(n-1), i=0…n-1, for integer n>=2, and return [] otherwise.",
+      "action": "Call getSpacedPoints(21), compare with sampleAtDistance and the samples group, then test invalid counts.",
+      "expected": "There are 21 points from P0 through P3, point i matches sampleAtDistance(iL/20), consecutive cumulative arc positions differ by L/20, and the group has 21 markers. Inputs 1, 2.5, 0, and NaN return []. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "`setProgress(u)` clamps finite u to [0,1], ignores non-finite input, pauses playback, sets distance=uL, and places the probe at `sampleAtDistance(distance)`.",
+      "action": "Start playing, call setProgress(0.5), then test values outside the range and NaN.",
+      "expected": "At 0.5 the probe world position equals sampleAtDistance(L/2), state progress is 0.5, and playing is false. Values -1 and 2 produce distances 0 and L; NaN leaves state unchanged. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "While playing, each frame adds L/240 to distance and wraps with modulo L, then updates the probe.",
+      "action": "Reset, setPlaying(true), call stepFrames(60), inspect state, then reset and call stepFrames(240).",
+      "expected": "After 60 frames distance=L/4 and progress=0.25 with the probe at sampleAtDistance(L/4). After 240 frames distance wraps to 0 and the probe is at P0. (Tolerance: 1e-5)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "`reset()` sets distance=0, playing=false, updates the probe, and restores the UI without rebuilding geometry.",
+      "action": "Record geometry object identities, advance and move the slider, then click Reset.",
+      "expected": "Distance and progress are zero, playback is paused, the probe is at P0, slider value and readout are zero, and curveLine and surface geometry identities are unchanged. (Tolerance: exact state; 1e-5 position)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "Moving the slider calls `setProgress(value/1000)`; the readout shows progress to three decimals.",
+      "action": "Set the slider to 250 and dispatch its input event.",
+      "expected": "Playback is paused, distance=L/4, progress=0.25, the probe matches sampleAtDistance(L/4), and the readout displays 0.250. (Tolerance: 1e-5; exact readout text)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

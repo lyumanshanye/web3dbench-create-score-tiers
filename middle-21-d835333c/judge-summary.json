@@ -1,0 +1,62 @@
+{
+  "Q_human": null,
+  "Q_vlm": 83.8,
+  "browser_calls": 119,
+  "end_to_end_Q_vlm": 83.8,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-56-27-083Z.jpeg",
+        "evidence/page-2026-11-27T01-58-24-598Z.jpeg",
+        "evidence/page-2026-11-27T01-59-02-949Z.jpeg"
+      ],
+      "reason": "Core docking model, API, state readout, reset, cancellation, clamping, wrong-letter rejection, and invalid-input safety all work. The pointer release path failed to snap in the required projected-dock test, and mobile removes a visible Escape hint; these are substantive interaction omissions rather than a missing overall flow.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-55-26-026Z.jpeg",
+        "evidence/page-2026-11-27T01-56-49-657Z.jpeg",
+        "evidence/page-2026-11-27T01-58-24-598Z.jpeg"
+      ],
+      "reason": "Repeat, reset, Escape cancel, wrong-letter, boundary, and API recovery flows are reliable. Primary pointer dragging selects and moves correctly, but releasing at the projected matching dock did not snap and the selection has weak visual discoverability.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-54-33-789Z.jpeg",
+        "evidence/page-2026-11-27T01-54-46-492Z.jpeg",
+        "evidence/page-2026-11-27T01-56-17-354Z.jpeg",
+        "evidence/page-2026-11-27T01-57-49-848Z.jpeg"
+      ],
+      "reason": "Geometry, scale, dock alignment, depth, shadows, occlusion, and camera behavior are consistently coherent across three viewpoints. Docked and clamped crate placements remain visibly grounded on the floor with exact measured transforms.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-59-02-949Z.jpeg",
+        "evidence/page-2026-11-27T01-59-13-526Z.jpeg",
+        "evidence/page-2026-11-27T01-59-33-729Z.jpeg"
+      ],
+      "reason": "All tested repeated operations, reset, invalid inputs, and reload were stable with no console errors or failed requests. The narrow viewport has substantial scene cropping and no focusable canvas keyboard navigation, but lower controls remain available and no crash or blocking failure occurred.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-54-33-789Z.jpeg",
+        "evidence/page-2026-11-27T01-59-02-949Z.jpeg"
+      ],
+      "reason": "Desktop composition, typography, color association, and 3D lighting form a coherent expression. On mobile the workspace is cropped and some crates and docks are partly off-screen, which weakens scene comprehension at that viewport.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 12
+}

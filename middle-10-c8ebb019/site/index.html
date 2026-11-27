@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>Actor Signal Bench</title>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/middle-10-c8ebb019/site/assets/index-817oP_Ha.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/middle-10-c8ebb019/site/assets/index-CuGpK-Fu.css">
+  </head>
+  <body>
+    <canvas id="stage" aria-label="Three-dimensional actor rig"></canvas>
+
+    <header class="brand">
+      <p class="eyebrow">Rig laboratory / 01</p>
+      <h1>Actor Signal Bench</h1>
+      <p class="subtitle">Procedural face rig · fixed 120 Hz simulation</p>
+    </header>
+
+    <section class="readout" aria-label="Actor signal readout">
+      <div class="readout-heading">
+        <span>Live signals</span>
+        <span class="status-dot" aria-hidden="true"></span>
+      </div>
+      <dl>
+        <div>
+          <dt>Gaze</dt>
+          <dd id="gazeValue">ON</dd>
+        </div>
+        <div>
+          <dt>Blink</dt>
+          <dd><output id="blinkValue">0.000</output></dd>
+        </div>
+        <div>
+          <dt>Speech</dt>
+          <dd><output id="speechValue">0.000</output></dd>
+        </div>
+        <div>
+          <dt>Sim time</dt>
+          <dd><output id="timeValue">0.000 s</output></dd>
+        </div>
+      </dl>
+      <div class="target-line">
+        <span>Target</span>
+        <code id="targetValue">(0.0, 1.6, 4.0)</code>
+      </div>
+    </section>
+
+    <footer class="controls">
+      <span><kbd>Space</kbd> Gaze</span>
+      <span><kbd>B</kbd> Blink</span>
+      <span><kbd>R</kbd> Reset</span>
+      <button id="gazeButton" type="button">Toggle gaze</button>
+      <button id="blinkButton" type="button">Blink</button>
+      <button id="resetButton" type="button">Reset</button>
+    </footer>
+
+  </body>
+</html>

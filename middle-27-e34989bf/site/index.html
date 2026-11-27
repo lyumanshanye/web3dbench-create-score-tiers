@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Case Globe Timeline Lab</title>
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/middle-27-e34989bf/site/assets/index-DSZru_fZ.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/middle-27-e34989bf/site/assets/index-CaC9piPd.css">
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="scene" aria-label="Interactive globe with timeline bars"></canvas>
+
+      <header class="masthead">
+        <p class="eyebrow">Spatial Case Study</p>
+        <h1>Case Globe<br /><span>Timeline Lab</span></h1>
+        <p class="intro">Rotate the globe, select a case marker, and trace its values through time.</p>
+      </header>
+
+      <section class="status" aria-live="polite">
+        <p class="label">Selected case</p>
+        <p id="selection-readout" class="selection-empty">None</p>
+      </section>
+
+      <section class="timeline" aria-label="Timeline controls">
+        <div class="timeline-heading">
+          <div>
+            <p class="label">Timeline</p>
+            <p id="time-readout" class="time-value">0.00 <span>/ 2.00</span></p>
+          </div>
+          <div class="buttons">
+            <button id="play-button" type="button">Play</button>
+            <button id="reset-button" type="button" class="secondary">Reset</button>
+          </div>
+        </div>
+        <input id="time-slider" type="range" min="0" max="2" step="0.01" value="0" aria-label="Time" />
+        <div class="ticks" aria-hidden="true">
+          <span>T0</span><span>T1</span><span>T2</span>
+        </div>
+      </section>
+
+      <p class="hint">Drag to orbit · Scroll to zoom · Click a bar to select</p>
+    </main>
+  </body>
+</html>

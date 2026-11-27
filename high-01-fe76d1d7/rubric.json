@@ -1,0 +1,98 @@
+{
+  "version": "3.0",
+  "task": "deterministic-polygon-border-foundry",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Thus the initial ring has six walls, wall-0 is at (6,0.75,0) with yaw 105°, and wall-2 is at (0,0.75,6) with yaw 15°.",
+      "action": "Load the page and inspect borderRoot, walls, mesh names, geometry parameters, and getState().",
+      "expected": "Exactly six BoxGeometry(3,1.5,0.25) walls exist for indices 0,2,3,4,6,7; wall-0 and wall-2 match the stated positions and yaws. (Tolerance: 1e-5 per numeric component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "With θ=2πi/sides, set its position to `(radius*cos(θ),0.75,radius*sin(θ))` and its Y rotation in degrees to `baseYaw+90-i*360/sides`.",
+      "action": "Inspect every initial wall transform and compare it against the formula for its userData.index.",
+      "expected": "All six centers lie at radius 6 in XZ, y is 0.75, and each Y rotation matches the indexed tangential yaw. (Tolerance: 1e-5; angular comparison may use equivalent degrees)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "If any supplied value is invalid, return false without changing configuration, selection, or meshes.",
+      "action": "Call setConfig({sides:5,radius:4,open:[0,4],baseYaw:0}), then attempt setConfig({sides:2,radius:9}).",
+      "expected": "The valid call returns true and leaves walls 1,2,3 at radius 4; the invalid call returns false and preserves the complete prior state and mesh identities. (Tolerance: 1e-5)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T04",
+      "requirement": "When enabled is false, retain the configuration but generate zero walls.",
+      "action": "Call setConfig({enabled:false}), inspect the scene and state, then call setConfig({enabled:true}).",
+      "expected": "Disabling removes all current wall meshes without altering other config values; enabling rebuilds exactly the indices implied by that retained config. (Tolerance: exact wall counts and indices)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "`pick(ndcX,ndcY)` raycasts only current walls, selects the nearest hit, returns its source index, and returns null with no selection when nothing is hit.",
+      "action": "Reset, project wall-2, pick at the returned NDC, then pick at NDC (0.95,0.95).",
+      "expected": "The first pick returns 2 and only wall-2 has emissive 0x333333; the second returns null, selectedIndex is null, and all emissives are zero. (Tolerance: NDC projection tolerance 1e-5)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "`reset()` restores the default configuration, rebuilds the ring, clears selection, and restores the initial camera position and OrbitControls target.",
+      "action": "Apply several valid configuration changes, move the camera and controls target, select a wall, and call reset().",
+      "expected": "The default six-wall ring and config return, selectedIndex is null, camera position is (12,12,16), and controls target is (0,0,0). (Tolerance: 1e-5 per component)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

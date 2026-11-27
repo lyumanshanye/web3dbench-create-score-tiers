@@ -1,0 +1,60 @@
+{
+  "Q_human": null,
+  "Q_vlm": 83.8,
+  "browser_calls": 69,
+  "end_to_end_Q_vlm": 83.8,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-11-33-963Z.jpeg",
+        "evidence/page-2026-11-27T01-12-45-333Z.jpeg"
+      ],
+      "reason": "All core API, geometry, timeline, picking, and reset requirements work; the timeline contract includes correct automatic pause. The minor end-state UI inconsistency is a misleading Pause label after completion.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-10-07-273Z.jpeg",
+        "evidence/page-2026-11-27T01-11-33-963Z.jpeg",
+        "evidence/page-2026-11-27T01-12-45-333Z.jpeg"
+      ],
+      "reason": "Required slider, selection, reset, stepping, and Play/Pause flows work, including repeated operations from t=1. Automatic completion leaves the control label out of sync with the paused state, a localized feedback issue.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-09-46-225Z.jpeg",
+        "evidence/page-2026-11-27T01-10-48-572Z.jpeg",
+        "evidence/page-2026-11-27T01-12-45-333Z.jpeg"
+      ],
+      "reason": "Bar positions, radial orientations, minimum heights, globe geometry, lighting, depth, and occlusion consistently support the task and remain coherent across orbit views.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-11-33-963Z.jpeg",
+        "evidence/page-2026-11-27T01-10-54-021Z.jpeg",
+        "evidence/page-2026-11-27T01-12-45-333Z.jpeg"
+      ],
+      "reason": "Reload, repeated controls, and reset remain functional with no errors or failed resources. The automatic-completion label inconsistency and narrow-layout globe overflow are local, nonblocking issues.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-09-46-225Z.jpeg",
+        "evidence/page-2026-11-27T01-10-54-021Z.jpeg"
+      ],
+      "reason": "Composition, typography, color, and 3D treatment are coherent on desktop. The narrow layout lets the oversized globe obscure timeline-adjacent content and most bars.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 8
+}

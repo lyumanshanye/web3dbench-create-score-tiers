@@ -1,0 +1,60 @@
+{
+  "Q_human": null,
+  "Q_vlm": 32.5,
+  "browser_calls": 71,
+  "end_to_end_Q_vlm": 0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-48-42-060Z.jpeg",
+        "evidence/page-2026-11-27T00-49-38-062Z.jpeg"
+      ],
+      "reason": "Theme and API surface exist and ring tiling, pick/projectPanel, focus/unfocus restore, close and invalid-ID handling work, but the initially applied grid layout throws, the viewport never renders, and setView does not work - substantial requested flows are broken.",
+      "score": 2
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-49-03-478Z.jpeg",
+        "evidence/page-2026-11-27T00-49-38-062Z.jpeg",
+        "evidence/page-2026-11-27T00-50-05-094Z.jpeg"
+      ],
+      "reason": "Single actions react (click selection and inspector, Focus/Close buttons, mode labels, drag HUD yaw) but the scene never reflects them, and sequences/recovery fail because Grid, Reset and R error, leaving stale layout and stale HUD values.",
+      "score": 2
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-48-42-060Z.jpeg",
+        "evidence/page-2026-11-27T00-48-54-172Z.jpeg",
+        "evidence/page-2026-11-27T00-48-58-704Z.jpeg"
+      ],
+      "reason": "No valid effective 3D content is rendered by the delivered app: the canvas stays blank at load and after every interaction (frame count 0), only an evaluator-injected render showed imagery, and the required grid arrangement is absent (panels stacked at origin).",
+      "score": 0
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-49-41-271Z.jpeg",
+        "evidence/page-2026-11-27T00-49-44-757Z.jpeg",
+        "evidence/page-2026-11-27T00-49-38-062Z.jpeg"
+      ],
+      "reason": "The page loads reliably from local resources and desktop/mobile layouts are readable without overflow, but major repeat-operation problems remain: every grid/reset attempt throws, the canvas never draws, and reload reproduces the broken initial state.",
+      "score": 2
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-48-42-060Z.jpeg",
+        "evidence/page-2026-11-27T00-49-41-271Z.jpeg"
+      ],
+      "reason": "The UI shell is readable with a coherent dark palette, clear typography and hierarchy, but the central 3D viewport is empty in normal use - an obvious scene/layout inconsistency that blocks the visual concept.",
+      "score": 2
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": false,
+  "runtime_status": "PASS",
+  "scene_status": "FAIL",
+  "verified_images": 12
+}

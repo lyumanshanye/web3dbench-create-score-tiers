@@ -1,0 +1,62 @@
+{
+  "Q_human": null,
+  "Q_vlm": 38.8,
+  "browser_calls": 65,
+  "end_to_end_Q_vlm": 38.8,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-26-32-922Z.jpeg",
+        "evidence/page-2026-11-27T02-27-05-477Z.jpeg",
+        "evidence/page-2026-11-27T02-28-59-253Z.jpeg"
+      ],
+      "reason": "The correct orbital-lab theme and most basic controls are present, but the required state API is entirely absent and the main Focus interaction is broken. Core requirements are too incomplete for the higher instruction anchors.",
+      "score": 1
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-27-05-477Z.jpeg",
+        "evidence/page-2026-11-27T02-27-27-512Z.jpeg",
+        "evidence/page-2026-11-27T02-28-59-253Z.jpeg"
+      ],
+      "reason": "Time, Step, and selection buttons change readouts, but Focus and orbit actions throw errors without the promised scene changes. Empty-space and nearest-satellite raycast flows are unavailable, and recovery from failed Focus was not demonstrated.",
+      "score": 1
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-26-32-922Z.jpeg",
+        "evidence/page-2026-11-27T02-26-53-846Z.jpeg",
+        "evidence/page-2026-11-27T02-28-59-253Z.jpeg"
+      ],
+      "reason": "The initial view has recognizable, coherent 3D orbital geometry and depth, but stepping produces an extreme zoom and Focus/orbit operations fail. Numerical orbit/focus contracts could not be verified, so major spatial errors remain exposed by operation.",
+      "score": 2
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-28-33-575Z.jpeg",
+        "evidence/page-2026-11-27T02-27-41-227Z.jpeg",
+        "evidence/page-2026-11-27T02-28-00-416Z.jpeg"
+      ],
+      "reason": "The page uses readable desktop and mobile layouts with functional lower controls, and local resources load. However, a repeat reload showed a blank canvas, repeated Step/Focus/orbit interactions throw runtime exceptions, and focus state was not recovered by Clear selection.",
+      "score": 2
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-26-32-922Z.jpeg",
+        "evidence/page-2026-11-27T02-26-06-649Z.jpeg",
+        "evidence/page-2026-11-27T02-27-05-477Z.jpeg"
+      ],
+      "reason": "The mission-control typography, palette, panel hierarchy, and normal 3D composition are readable and coherent. Initial blank loading and the Earth filling the canvas after repeated operations are obvious display inconsistencies.",
+      "score": 2
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 12
+}

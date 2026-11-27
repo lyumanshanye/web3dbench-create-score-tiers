@@ -1,0 +1,62 @@
+{
+  "Q_human": null,
+  "Q_vlm": 83.8,
+  "browser_calls": 71,
+  "end_to_end_Q_vlm": 83.8,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-26T21-26-04-614Z.jpeg",
+        "evidence/page-2026-11-26T22-04-48-297Z.jpeg",
+        "evidence/page-2026-11-26T22-06-08-679Z.jpeg"
+      ],
+      "reason": "All stated requirements are delivered coherently across tested states, including the deterministic step() contract, terrain, drone, picking, beacon, camera, and reset behavior. The visible Frame button is always disabled; this is a minor UI affordance omission that does not negate the functioning frame-step API.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-26T21-27-42-189Z.jpeg",
+        "evidence/page-2026-11-26T21-43-19-216Z.jpeg",
+        "evidence/page-2026-11-26T22-04-48-297Z.jpeg"
+      ],
+      "reason": "Play, pause, clearance adjustment, terrain marking, marker replacement, miss clearing, orbit/zoom, keyboard focus, and full reset work with clear feedback and recovery. The only local control issue is that Frame remains disabled and cannot perform the otherwise working step operation.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-26T21-26-04-614Z.jpeg",
+        "evidence/page-2026-11-26T21-42-59-188Z.jpeg",
+        "evidence/page-2026-11-26T21-51-29-903Z.jpeg"
+      ],
+      "reason": "The terrain geometry, drone pose relative to its sampled height, clearance offsets, shadow, orbit views, and beacon surface offset are coherent. Exposed terrain faces, depth, and occlusion remain legible from all inspected views.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-26T21-52-11-185Z.jpeg",
+        "evidence/page-2026-11-26T21-55-22-585Z.jpeg",
+        "evidence/page-2026-11-26T22-06-08-679Z.jpeg"
+      ],
+      "reason": "The page loaded reliably, resize kept renderer and camera aspect synchronized, repeat operations worked, and reset restored identity and initial state. Console and network diagnostics were clean. The narrow initial framing largely loses the drone off-screen despite retained controls, a nonblocking mobile presentation issue.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-26T21-26-04-614Z.jpeg",
+        "evidence/page-2026-11-26T21-43-19-216Z.jpeg",
+        "evidence/page-2026-11-26T21-56-54-124Z.jpeg"
+      ],
+      "reason": "Composition, typography, color, lighting, and 3D form a coherent flight-lab expression, with readable telemetry and marker hierarchy. Mobile overlay density and framing are local visual defects rather than a breakdown of the style.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 14
+}

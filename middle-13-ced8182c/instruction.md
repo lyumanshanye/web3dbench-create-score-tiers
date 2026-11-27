@@ -1,0 +1,15 @@
+Build a standalone Three.js browser app called “Spline Tour Lab.” Use only local starter dependencies and procedural geometry; make no runtime network requests. Use Y-up world units and numeric tolerance 1e-5. Expose `window.tourLab` with `scene`, `camera`, `renderer`, `curve`, `beacons`, `setProgress(p)`, `wheel(deltaY)`, `advance(ms)`, `pick(ndcX,ndcY)`, `projectBeacon(id)`, `getState()`, and `reset()`.
+
+1. Render into an 800×600 canvas and create a PerspectiveCamera with FOV 60, aspect 4/3, near 0.1, and far 200. Add ambient and directional lighting. Construct a closed `THREE.CatmullRomCurve3` through, in order, `(0,2,0)`, `(6,3,4)`, `(8,2,-4)`, `(0,4,-8)`, `(-8,2,-4)`, and `(-6,3,4)`. Add a visible `TubeGeometry(curve,200,0.08,8,true)` mesh named `tour-path`.
+
+2. Create four box beacons named `beacon-0` through `beacon-3`, each with dimensions 0.6×0.6×0.6. For index i, use path fraction q=[0.10,0.35,0.60,0.85][i] and position the beacon at `curve.getPointAt(q)` plus `(0,1.5,0)`. Store these q values on the beacon objects as `userData.pathFraction`.
+
+3. Maintain unwrapped numeric state `current`, `start`, and `target`, plus `elapsed`; initially all are zero. Define `wrap(p)=((p%1)+1)%1`. After every state change, place the camera at `curve.getPointAt(wrap(current))` and aim it at `curve.getPointAt(wrap(current+0.01))`, with camera up `(0,1,0)`. `setProgress(p)` accepts any finite number, sets current=start=target=p and elapsed=400, updates the camera immediately, and ignores nonfinite input.
+
+4. A valid wheel input has finite, nonzero deltaY. It sets start=current, adds `Math.sign(deltaY)*0.05` to target, and sets elapsed=0; magnitude otherwise has no effect. Ignore zero and nonfinite input. `advance(ms)` accepts finite nonnegative milliseconds and ignores other input. Set elapsed=min(400,elapsed+ms), u=elapsed/400, and current=start+(target-start)*u*u*(3-2*u). Thus one wheel followed by advance(100) gives current 0.0078125, and advance(400) completes the move. A new wheel during motion retargets from the current interpolated value. Animation frames may render continuously but must not advance this simulation automatically.
+
+5. `projectBeacon(id)` returns that beacon center's `{x,y,z}` after projection through the tour camera. `pick(ndcX,ndcY)` raycasts only the four beacon meshes, selects the nearest hit, returns its ID, and returns null on a miss. Selection sets `selectedId`, changes the selected beacon material color to 0xffcc00, and restores other beacons to 0x3388ff; a miss clears selection and colors.
+
+6. Listen for real wheel events on the canvas and route their deltaY through the same wheel operation. Display text readouts for wrapped current progress, target, and selected beacon, updating them after every operation.
+
+7. `getState()` returns `{current,start,target,elapsed,progress:wrap(current),selectedId}`. `reset()` restores all motion values to zero, clears selection and beacon colors, updates the camera and readouts, and leaves the curve and geometry unchanged.

@@ -1,0 +1,13 @@
+Build a standalone Three.js browser app called “Spatial Tether Dock Lab.” Use only local Three.js/OrbitControls and procedural geometry with solid-color materials; make no runtime network requests and load no models, textures, fonts, audio, or physics libraries. Use meters, Y-up coordinates, and numeric tolerance 1e-5. Expose `window.tetherLab` with `scene`, `camera`, `renderer`, `controls`, `anchor`, `drone`, `tether`, `pads`, `setTarget(x,y,z)`, `step(dt)`, `pick(ndcX,ndcY)`, `reset()`, and `getState()`.
+
+1. Create a perspective camera with fov 50, near 0.1, far 100, position (4,3,6), looking at (0,1,0); OrbitControls must use that same target. Add an anchor cylinder named `anchor` at (0,1,0), a sphere named `drone` of radius 0.18 initially at (0,1,-1), and three box pads named `pad0`, `pad1`, `pad2` centered at (-2,0.5,-2), (0,0.5,-2), and (2,0.5,-2), each sized 0.6 × 0.1 × 0.6. Add a visible wireframe box spanning x,z ∈ [-3,3] and y ∈ [0.5,3].
+
+2. `setTarget` first clamps the requested point componentwise to those bounds, then constrains its distance from the anchor to [1,2.5]. If distance is below 1, place the target at radius 1 in the same direction; if above 2.5, place it at radius 2.5. For a zero-length direction use (0,0,-1). Store this constrained target without moving the drone. Nonfinite coordinates must leave all state unchanged and set `lastRejected` to `"invalid-target"`; valid calls clear it.
+
+3. `step(dt)` is the only operation that moves the drone. Move it straight toward the stored target by `min(2*dt, remainingDistance)`, with dt in seconds. Reject nonfinite or negative dt without changes and set `lastRejected` to `"invalid-step"`; otherwise clear it. Do not clamp dt, and do not use wall-clock time or frame-rate-dependent motion.
+
+4. Represent the tether with a CylinderGeometry of radius 1 and height 1 aligned to local Y. On every drone or target update, set its scale to (0.02,distance,0.02), position it at the anchor-to-drone midpoint, and rotate local +Y onto the normalized anchor-to-drone direction. `getState()` must return copies of `position` and `target` arrays plus `distance` and `lastRejected`.
+
+5. `pick(ndcX,ndcY)` must raycast the drone and pads using the current camera. Return the hit object's name, or null when none is hit. Picking a pad must also call `setTarget` at that pad center plus (0,1,0); picking the drone changes no target.
+
+6. `reset()` restores the initial drone and target positions, clears rejection, updates the tether, and restores the initial camera and controls target without recreating scene objects. Ordinary rendering and OrbitControls interaction must not advance the drone.

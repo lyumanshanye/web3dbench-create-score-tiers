@@ -1,0 +1,96 @@
+{
+  "version": "3.0",
+  "task": "deterministic-crane-docking-constraint-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Add a floor box named `floor` measuring 20×0.2×14 centered at (0,-0.1,0), a cylindrical `base` centered at (0,0.4,0), and pad `padA`: a 3×0.3×3 box centered at (4,0.15,-2), whose top is y=0.3.",
+      "action": "Load the page and inspect the named floor, base, pad, and initial crate objects.",
+      "expected": "All named objects exist with the specified dimensions and positions, and the initial mode is attached. (Tolerance: 1e-5 for positions and dimensions)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Keep `cable` vertical in world space and `hook` at H=P+L(cos(y)cos(p), sin(p), -sin(y)cos(p))+(0,-C,0), where C is cable length.",
+      "action": "Call setRig({yaw:45,pitch:30,length:8,cable:2}) and inspect world transforms.",
+      "expected": "The hook is within tolerance of (4.898979485566356,4,-4.898979485566356), the attached crate center is (4.898979485566356,3.25,-4.898979485566356), and the cable remains vertical.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Otherwise return false and leave all state and object transforms unchanged.",
+      "action": "Record state and matrices, then call setRig with an out-of-range length, a missing field, and a nonfinite yaw in separate attempts.",
+      "expected": "Each call returns false and neither getState() nor any rig, hook, cable, or crate transform changes. (Tolerance: Exact state equality and matrix tolerance 1e-5)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T04",
+      "requirement": "On success, set mode=`docked` and snap the crate center to (4,0.8,-2), leaving the rig unchanged.",
+      "action": "Set yaw=26.565051177078, pitch=30, length=5.163977794943, cable=3.031988897471, then call attemptDock('A').",
+      "expected": "The call returns true, mode becomes docked, the crate center snaps to (4,0.8,-2), and subsequent setRig calls leave the crate there. (Tolerance: 1e-5 per coordinate)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "For every failure, including an unknown pad or wrong mode, return false without changing state or transforms.",
+      "action": "From the default pose call attemptDock('A'), then attemptDock('B'), and compare complete state and transforms before and after.",
+      "expected": "Both calls return false because the default crate is not at docking height and pad B is unknown; no state or transform changes. (Tolerance: Exact state equality and transform tolerance 1e-5)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "`reset()` restores all defaults, returns the crate to attached mode, and resets every rig transform.",
+      "action": "Dock the crate, move the rig, call attach() from an invalid hook position, and then call reset().",
+      "expected": "Invalid attach returns false; reset restores yaw 0, pitch 30, length 6, cable 3.7, attached mode, and the corresponding default hook and crate positions. (Tolerance: 1e-5 per coordinate)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

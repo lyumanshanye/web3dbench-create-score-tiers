@@ -1,0 +1,60 @@
+{
+  "Q_human": null,
+  "Q_vlm": 30.0,
+  "browser_calls": 42,
+  "end_to_end_Q_vlm": 0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-17-40-389Z.jpeg",
+        "evidence/page-2026-11-27T01-17-47-258Z.jpeg",
+        "evidence/page-2026-11-27T01-18-14-705Z.jpeg"
+      ],
+      "reason": "The runtime API contracts are mostly implemented, but a main requested flow is broken: the particle scene does not render, and the primary camera timeline at t=5 faces away from its target. Mobile also omits the required pause explanation.",
+      "score": 2
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-17-07-094Z.jpeg",
+        "evidence/page-2026-11-27T01-17-40-389Z.jpeg"
+      ],
+      "reason": "Programmatic single operations work and invalid-input recovery is reliable. Scene feedback still fails visually, no visible primary controls exist, and the camera orientation makes the primary timeline view unusable, so full interaction quality is not achieved.",
+      "score": 2
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-16-12-903Z.jpeg",
+        "evidence/page-2026-11-27T01-17-40-389Z.jpeg",
+        "evidence/page-2026-11-27T01-18-14-705Z.jpeg"
+      ],
+      "reason": "Valid particle data exists, but no effective task-relevant 3D content is visible in delivered screenshots across three timeline/view captures. The key subject is absent from the rendered result.",
+      "score": 0
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-17-40-389Z.jpeg",
+        "evidence/page-2026-11-27T01-17-47-258Z.jpeg",
+        "evidence/page-2026-11-27T01-18-14-705Z.jpeg"
+      ],
+      "reason": "The page loads and remains responsive through repeated API calls and viewport changes without crashes or resource errors. However, the main scene is unreadable at both widths, and mobile hides the required pause explanation, constituting major layout/content problems.",
+      "score": 2
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-16-12-903Z.jpeg",
+        "evidence/page-2026-11-27T01-17-40-389Z.jpeg"
+      ],
+      "reason": "The small legend has a clear editorial typographic hierarchy and cohesive palette, but the principal 3D composition and material/color content are entirely missing from the viewport, producing a severe hierarchy failure for the page's purpose.",
+      "score": 1
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": false,
+  "runtime_status": "PASS",
+  "scene_status": "FAIL",
+  "verified_images": 3
+}

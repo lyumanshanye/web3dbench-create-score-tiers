@@ -1,0 +1,13 @@
+Build a standalone Three.js browser app called “Actor Signal Bench.” Use only local starter dependencies, procedural geometry, solid-color materials, and inline JavaScript. Make no runtime network requests and load no models, textures, fonts, audio, or animation files. Use meters, Y-up coordinates, radians internally, and numeric tolerance 1e-6.
+
+1. Create a full-window scene with a perspective camera at (0,2.2,6), looking at (0,1.4,0), plus ambient and directional lighting. Add an actor root at the origin and a head pivot named `head` at (0,1.6,0). Under it, make a solid-color head mesh and two eye meshes named `leftEye` and `rightEye` at local positions (-0.22,0.12,0.42) and (0.22,0.12,0.42). Add an Object3D named `effector` at local (0,0.12,0.42), exactly their midpoint. Add separate upper-eyelid meshes and a mouth mesh whose transforms can display the signals below.
+
+2. Expose `window.actorLab` with `scene`, `camera`, `head`, `leftEye`, `rightEye`, `effector`, `state`, `setGazeTarget(x,y,z)`, `setSpeech(v)`, `startBlink()`, `step(n)`, and `reset()`. Simulation uses fixed steps of exactly 1/120 second; `step(n)` advances exactly n steps without rendering or wall-clock dependence. Require an integer n from 0 through 100000, otherwise throw RangeError. Reject non-finite coordinates or speech values with TypeError.
+
+3. `startBlink()` restarts blink time at zero. For elapsed blink time t, closure is t/0.048 for 0<=t<0.048, 1 for 0.048<=t<0.096, and 1-(t-0.096)/0.072 for 0.096<=t<0.168; afterwards it is 0 and inactive. Store closure as `state.blink`, and set both eyelids’ scale.y to max(0.05,1-0.95*state.blink).
+
+4. Clamp speech input to [0,1]. On every fixed step, let d=abs(target-state.speech). If d<0.8, update speech by `(target-state.speech)*(d/0.8)`; otherwise assign target directly. Set mouth scale.y to `1+4*state.speech`. Initial speech and target are zero.
+
+5. Gaze targets are world-space. Relative to the head pivot, desired yaw is atan2(x,z), desired pitch is atan2(y,sqrt(x*x+z*z)); clamp yaw to +/-50 degrees and pitch to +/-30 degrees. With gaze enabled, move each current angle toward its desired angle by at most 200 degrees per second per step, without overshoot. Assign `head.rotation.order='YXZ'`, `head.rotation.y=yaw`, and `head.rotation.x=-pitch`. When disabled, preserve the current pose.
+
+6. Space toggles gaze, B starts a blink, and R calls reset. Reset must restore the default target (0,1.6,4), enable gaze, zero simulation/blink/speech state, restore identity head rotation and unit eyelid/mouth scales, and leave camera and geometry unchanged. Show gaze, blink, speech, and simulation time in a DOM readout updated after every step or control action.

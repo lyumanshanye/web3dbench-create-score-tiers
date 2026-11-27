@@ -1,0 +1,98 @@
+{
+  "version": "3.0",
+  "task": "persistent-procedural-skateboard-configurator",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "four wheel meshes named `Wheel1` through `Wheel4` using CylinderGeometry(0.086,0.086,0.08,24)",
+      "action": "Inspect the initialized scene hierarchy and wheel geometry parameters.",
+      "expected": "The board contains Deck, four correctly named cylinder wheels, two trucks, and Bolts at the specified local positions. (Tolerance: Positions within 1e-6; geometry parameters exact.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Pose `side` must set board position (0,0.295,0) and rotation (0,0,π/2).",
+      "action": "Call setPose('side'), inspect the board transform, then call setPose('invalid').",
+      "expected": "The side transform matches exactly and the invalid pose returns false without changing it. (Tolerance: 1e-6 for position and rotation.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "each wheel’s rotation.x to `spinning ? 0.2*t : 0`; it must not accumulate prior rotations",
+      "action": "Enable spinning, call setTime(10), setTime(5), then disable spinning and call setTime(5).",
+      "expected": "All wheel X rotations are 2, then 1, then 0, while base Z rotations remain π/2. (Tolerance: 1e-9 radians.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "`save()` stores version 1 and the seven configuration/animation fields (excluding `savedExists`) under localStorage key `board-studio-v1`",
+      "action": "Change all four options, pose, spinning, and time; save; reset; then load and inspect state and stored JSON.",
+      "expected": "The key contains exactly the versioned configuration fields, and load restores every saved value with savedExists true. (Tolerance: Exact values and key name.)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T05",
+      "requirement": "Return false without any state or storage mutation for malformed JSON, wrong version, missing fields, unknown options or poses, non-boolean `spinning`, or negative/nonfinite `time`.",
+      "action": "Save a known state, then attempt malformed, wrong-version, unknown-option, and negative-time imports.",
+      "expected": "Every import returns false and both current state and the stored string remain unchanged. (Tolerance: Exact deep equality.)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "`reset()` removes the storage key and restores every default, including upright pose, spinning false, time 0, and all wheel rotations.",
+      "action": "Modify and save a nondefault configuration, then call reset and inspect state, storage, and transforms.",
+      "expected": "Defaults and identity board pose are restored, wheel X rotations are zero, and savedExists is false. (Tolerance: Exact state; transforms within 1e-6.)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

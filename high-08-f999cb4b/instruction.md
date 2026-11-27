@@ -1,0 +1,13 @@
+Build a standalone Three.js browser app called “Terrain Window Lab.” Use only local Three.js/OrbitControls, procedural BufferGeometry, and solid-color materials; make no runtime network requests and load no models, textures, fonts, or data files. Use meters, Y-up coordinates, and numeric tolerance 1e-6. Expose `window.terrainLab` with `scene`, `camera`, `source`, `clipped`, `probes`, `scanner`, `selection`, `setWindow`, `setTime`, `pick`, `reset`, and `getState`.
+
+1. Create `source`, a terrain mesh on a 9-by-7 vertex grid. For i=0…8 and j=0…6, use x=-4+i, z=-3+j, and y=0.25*x+0.1*z+0.05*x*z+0.4. Triangulate each cell consistently. Add OrbitControls and a perspective camera initially at (7,7,8), looking at (0,0,0).
+
+2. Maintain an inclusive axis-aligned clip window, initially x∈[-2,2], z∈[-1,2]. Rebuild `clipped` by retaining original vertices inside or on the window and only source triangles whose three vertices are retained; do not resample or move vertices. Initially `clipped` must have 20 vertices and 24 triangles. Make `source` invisible and `clipped` visible. `setWindow(xMin,xMax,zMin,zMax)` returns true and rebuilds for finite values with xMin<xMax and zMin<zMax; otherwise it returns false and changes nothing.
+
+3. Create probes with IDs A=(-2,-1), B=(2,2), C=(0,0), D=(3,0), where each pair is (x,z). A probe is active exactly when its point is inside the current inclusive window. Position each active probe marker at (x,h(x,z)+0.35,z), using the terrain formula above, and hide inactive markers. Thus initial A, B, and C marker heights are 0.25, 1.65, and 0.75, while D is hidden. Update probes after every valid window change.
+
+4. Add a scanner marker constrained above the window centerline. `setTime(t)` accepts finite t≥0, stores t, and sets scanner x=xMin+(xMax-xMin)*(0.5-0.5*cos(2*PI*t/4)), z=(zMin+zMax)/2, and y=h(x,z)+1. Invalid times leave state unchanged. At t=0 and t=2 the scanner reaches the current window’s minimum and maximum x boundaries respectively. `getState()` returns the window, time, clipped vertex/triangle counts, active probe IDs, scanner position, and selection position or null.
+
+5. Implement `pick(ndcX,ndcY)` by raycasting from the camera against `clipped`. On a hit, show `selection` at hit.point+(0,0.2,0), store that position, and return true; on a miss, hide it, store null, and return false. Pointer clicks must use the same operation.
+
+6. `reset()` and a Reset button restore the initial window, t=0, initial camera and controls target, and clear selection without recreating the terrain. Display the current window, time, geometry counts, and active probe IDs as text.

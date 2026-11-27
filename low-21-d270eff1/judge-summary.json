@@ -1,0 +1,61 @@
+{
+  "Q_human": null,
+  "Q_vlm": 35.0,
+  "browser_calls": 45,
+  "end_to_end_Q_vlm": 0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-40-35-537Z.jpeg",
+        "evidence/page-2026-11-27T01-41-19-950Z.jpeg",
+        "evidence/page-2026-11-27T01-41-59-881Z.jpeg"
+      ],
+      "reason": "The primary docking sequence, deterministic stepping, HUD, controls, reset, and most state transitions work. The central spatial contract is nevertheless substantially broken: the target world is invisible, aimAt does not achieve the required view direction, and resize does not update stereo projections.",
+      "score": 2
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-41-15-620Z.jpeg",
+        "evidence/page-2026-11-27T01-41-19-950Z.jpeg",
+        "evidence/page-2026-11-27T01-41-27-562Z.jpeg"
+      ],
+      "reason": "Single controls and the repeated dock sequence work, with correct counter progression and recovery via Reset. The main interactive feedback lacks visible targets, aimAt's required orientation fails, and resizing preserves the interaction state but not updated eye projections.",
+      "score": 2
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-40-35-537Z.jpeg",
+        "evidence/page-2026-11-27T01-41-05-347Z.jpeg",
+        "evidence/page-2026-11-27T01-41-19-950Z.jpeg"
+      ],
+      "reason": "No relevant visible 3D target content is delivered in the rendered eye views. Although four boxes exist in the scene graph, every tested screenshot shows only the HUD ring, with no depth, occlusion, target materials, or parallax visible.",
+      "score": 0
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-42-29-814Z.jpeg",
+        "evidence/page-2026-11-27T01-41-59-881Z.jpeg",
+        "evidence/page-2026-11-27T01-42-05-722Z.jpeg"
+      ],
+      "reason": "Reload, repeated stepping, reset during docking, and both desktop/mobile layouts stayed usable; all network requests succeeded locally. Local nonblocking issues remain: a console renderer error, unchanged mobile eye aspects/projections, and the persistent blank world.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-40-35-537Z.jpeg",
+        "evidence/page-2026-11-27T01-41-59-881Z.jpeg"
+      ],
+      "reason": "The split-screen frame, left/right labels, monospaced telemetry, and cyan reticle create a readable basic style. The empty black world and absent target-state color feedback create an obvious scene/UI inconsistency.",
+      "score": 2
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": false,
+  "runtime_status": "PASS",
+  "scene_status": "FAIL",
+  "verified_images": 7
+}

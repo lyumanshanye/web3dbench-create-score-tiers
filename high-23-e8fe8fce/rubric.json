@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "deterministic-indoor-cell-and-navigation-graph-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Compute the fixture bounding box, set `s=20/max(maxX-minX,maxY-minY,maxZ-minZ)`",
+      "action": "Inspect the live cell and state geometry after initialization.",
+      "expected": "Scale is 2.5; each cell spans 10 by 7.5 by 10 world units, A is centered at x=-5,z=0, B at x=5,z=0, and SA/SB are at (-5,3.75,0)/(5,3.75,0). (Tolerance: 1e-5 per coordinate and dimension)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Each rectangular cell must contain exactly 12 triangles.",
+      "action": "Inspect both cell BufferGeometry instances and the named scene hierarchy.",
+      "expected": "Each cell has 12 triangles with closed caps and sides, and the CellSpaces, States, and Transitions groups contain their specified objects under IndoorFeatures. (Tolerance: Exact triangle and object counts)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "`setStateRadius(r)` replaces both sphere geometries with radius `r`, clamped to [0.1,0.8], retaining 16×8 segments; non-finite or non-number input makes no change.",
+      "action": "Call setStateRadius(2), setStateRadius(-1), setStateRadius(NaN), and inspect geometry and getState after each call.",
+      "expected": "Radii are 0.8 then 0.1; NaN leaves 0.1 unchanged, both states always match, and sphere segment parameters remain 16 and 8. (Tolerance: 1e-5 for radius; exact segments)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "`pick(ndcX,ndcY)` raycasts from the current camera against visible cell and state meshes only",
+      "action": "Hide A and B, project SA to NDC, pick at that point, hide SA, pick again, call setVisible with an unknown ID, and restore A, B, and SA to visible.",
+      "expected": "With A and B hidden, the visible SA pick returns SA; after hiding SA the same pick returns null; unknown visibility IDs return false and do not alter state; A, B, and SA are visible afterward. (Tolerance: Exact IDs and null result; projected NDC within 1e-5)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "sets `d=max(6,1.8*max(size.x,size.y,size.z))`, places the camera at center plus `(d,0.7*d,d)`",
+      "action": "Call focus('A'), inspect camera position and orientation, then call focus('unknown').",
+      "expected": "For A, center is (-5,3.75,0), d=18, and camera position is (13,16.35,18), looking at the center; the unknown ID leaves all camera values unchanged. (Tolerance: 1e-5 per position and viewing-direction component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "`reset()` restores all five objects to visible, radius 0.3, and the initial camera position and target without rebuilding the cell or transition geometry.",
+      "action": "Mutate radius, visibility, and camera; retain geometry references; call reset and inspect state and references.",
+      "expected": "All visibility flags are true, radius is 0.3, camera is (18,14,18) looking at (0,3.75,0), and cell and TAB geometry references are unchanged. (Tolerance: 1e-5 numeric; exact reference identity)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101418" />
+    <title>Catmull-Rom Track Foundry</title>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/low-12-0215bd61/site/assets/index-CwUzkO2v.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/low-12-0215bd61/site/assets/index-CyDHmPco.css">
+  </head>
+  <body>
+    <div id="app">
+      <aside class="panel">
+        <p class="eyebrow">Procedural geometry lab</p>
+        <h1>Catmull-Rom<br />Track Foundry</h1>
+        <p class="intro">Edit the control points. Watch the track rebuild in real time.</p>
+
+        <section class="readouts" aria-label="Track status">
+          <div class="readout">
+            <span>Progress</span>
+            <strong id="progress-value">0.0%</strong>
+          </div>
+          <div class="readout">
+            <span>Length</span>
+            <strong id="length-value">0.00 m</strong>
+          </div>
+          <div class="readout">
+            <span>Instances</span>
+            <strong id="count-value">0</strong>
+          </div>
+        </section>
+
+        <label class="slider-label" for="progress">Traveler progress</label>
+        <input id="progress" type="range" min="0" max="1000" step="1" value="0" />
+        <div class="button-row">
+          <button id="step-button" type="button">Step +0.5 s</button>
+          <button id="reset-button" class="secondary" type="button">Reset</button>
+        </div>
+
+        <section class="points" aria-label="Control points">
+          <div class="section-heading">
+            <h2>Control points</h2>
+            <span>drag a point to move it</span>
+          </div>
+          <div id="point-editors"></div>
+        </section>
+
+        <p class="hint">Drag to orbit · Scroll to zoom · Points snap to 0.1 m</p>
+      </aside>
+      <main id="viewport" aria-label="3D track view"></main>
+      <div class="badge">Y-up · meters</div>
+    </div>
+  </body>
+</html>

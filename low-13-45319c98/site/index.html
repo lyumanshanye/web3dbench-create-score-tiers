@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spatial Window Lab</title>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/low-13-45319c98/site/assets/index-BaFdLL-T.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/low-13-45319c98/site/assets/index-BsZBB5ho.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">Spatial computing playground</p>
+          <h1>Spatial Window Lab</h1>
+          <p class="lede">Arrange floating windows around your view. Click a window to inspect it.</p>
+        </div>
+        <div class="layout-controls" aria-label="Panel layout">
+          <span class="label">Layout</span>
+          <button type="button" data-mode="grid" class="active">Grid</button>
+          <button type="button" data-mode="ring">Ring</button>
+        </div>
+      </header>
+
+      <section class="canvas-shell">
+        <div class="canvas-header">
+          <span class="live-dot"></span>
+          <span id="view-label">Live viewport</span>
+          <span class="readout" id="camera-readout">x 0.00 · y 1.60 · z 6.00 · yaw 0°</span>
+        </div>
+        <div id="canvas-host" class="canvas-host" aria-label="3D scene viewport"></div>
+        <div class="hint">Drag to look around · Click a panel to focus · Esc to close</div>
+      </section>
+
+      <aside class="inspector">
+        <div class="inspector-heading">
+          <div>
+            <p class="eyebrow">Inspector</p>
+            <h2 id="panel-title">Select a panel</h2>
+          </div>
+          <span class="panel-swatch" id="panel-swatch"></span>
+        </div>
+        <p class="inspector-copy" id="panel-copy">Open a window from the scene to see its spatial state.</p>
+        <dl class="facts">
+          <div><dt>Mode</dt><dd id="mode-value">grid</dd></div>
+          <div><dt>Selected</dt><dd id="selected-value">—</dd></div>
+          <div><dt>Following</dt><dd id="follow-value">No</dd></div>
+        </dl>
+        <div class="actions">
+          <button id="focus-button" type="button" disabled>Focus panel</button>
+          <button id="close-button" type="button" disabled>Close panel</button>
+        </div>
+        <div class="tips">
+          <p><span>01</span> Use the view controls below to reframe the scene.</p>
+          <p><span>02</span> Focused windows follow the camera until restored.</p>
+          <p><span>03</span> Press <kbd>R</kbd> to reset the lab.</p>
+        </div>
+      </aside>
+
+      <nav class="view-controls" aria-label="Camera views">
+        <div class="view-title">
+          <span class="eyebrow">Camera</span>
+          <span id="view-name">Default view</span>
+        </div>
+        <button type="button" data-view="0,1.6,6,0">Default</button>
+        <button type="button" data-view="2,1.6,5,20">Angle</button>
+        <button type="button" data-view="0,3.2,4.5,0">Overhead</button>
+        <button type="button" class="reset-button" id="reset-button">Reset lab</button>
+      </nav>
+    </main>
+  </body>
+</html>

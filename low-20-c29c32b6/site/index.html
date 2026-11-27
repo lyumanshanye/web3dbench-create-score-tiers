@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A staggered point-cloud morph sequencer built with Three.js." />
+    <title>Staggered Morph Sequencer</title>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/low-20-c29c32b6/site/assets/index-YhFeCFyh.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/low-20-c29c32b6/site/assets/index-FQBFX5_t.css">
+  </head>
+  <body>
+    <canvas id="scene" aria-label="Animated point cloud morph"></canvas>
+    <main class="panel">
+      <header>
+        <p class="eyebrow">Three.js study · 600 points</p>
+        <h1>Staggered<br />Morph Sequencer</h1>
+      </header>
+
+      <section class="controls" aria-label="Shape controls">
+        <div class="shape-buttons">
+          <button class="shape" data-shape="lattice" type="button">Lattice</button>
+          <button class="shape" data-shape="sphere" type="button">Sphere</button>
+          <button class="shape" data-shape="helix" type="button">Helix</button>
+        </div>
+        <div class="transport">
+          <button id="play-pause" class="play" type="button">Play</button>
+          <button id="reset" class="reset" type="button">Reset</button>
+        </div>
+        <label class="timeline">
+          <span>Timeline</span>
+          <input id="timeline" type="range" min="0" max="2" step="0.01" value="0" aria-label="Morph time in seconds" />
+          <output id="time" for="timeline">0.00s</output>
+        </label>
+      </section>
+
+      <footer>
+        <span id="status">Choose a shape to begin</span>
+        <span class="hint">Drag the timeline to scrub</span>
+      </footer>
+    </main>
+  </body>
+</html>

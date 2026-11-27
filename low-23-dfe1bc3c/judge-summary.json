@@ -1,0 +1,62 @@
+{
+  "Q_human": null,
+  "Q_vlm": 35.0,
+  "browser_calls": 64,
+  "end_to_end_Q_vlm": 0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-34-20-479Z.jpeg",
+        "evidence/page-2026-11-27T02-34-29-538Z.jpeg",
+        "evidence/page-2026-11-27T02-35-27-083Z.jpeg"
+      ],
+      "reason": "Mode, brush, reset, and status readout flows work, but the central Marching Tetrahedra surface contract is broken: Plane contains x=0 vertices and wrong bounds, center picking fails, and the displayed surface is not a coherent isosurface.",
+      "score": 2
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-35-08-654Z.jpeg",
+        "evidence/page-2026-11-27T02-35-27-083Z.jpeg",
+        "evidence/page-2026-11-27T02-35-40-913Z.jpeg"
+      ],
+      "reason": "Single mode and brush actions work with meaningful readout feedback, but the primary surface click is unreliable because visible shards miss and the center pick is null. Reset, invalid rejection, and repeated brush changes work.",
+      "score": 2
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-34-20-479Z.jpeg",
+        "evidence/page-2026-11-27T02-34-29-538Z.jpeg",
+        "evidence/page-2026-11-27T02-35-54-803Z.jpeg"
+      ],
+      "reason": "The scene lacks valid required isosurface geometry. The Plane is detached into inward-facing triangles with wrong bounds, and Sphere appears as disconnected slivers rather than a coherent 3D surface.",
+      "score": 0
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-36-13-838Z.jpeg",
+        "evidence/page-2026-11-27T02-36-21-818Z.jpeg",
+        "evidence/page-2026-11-27T02-36-40-541Z.jpeg"
+      ],
+      "reason": "Desktop and mobile layouts load reliably, controls remain reachable, keyboard focus is visible, repeated operations and reset behave consistently, and the only diagnostic error is a nonblocking favicon 404. The remaining issue is local but visible geometry/click behavior.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-34-20-479Z.jpeg",
+        "evidence/page-2026-11-27T02-34-29-538Z.jpeg",
+        "evidence/page-2026-11-27T02-36-13-838Z.jpeg"
+      ],
+      "reason": "The UI has a readable, coherent dark editorial style with clear selection states, but the malformed, edge-on surface fragments substantially weaken the central visual subject.",
+      "score": 2
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": false,
+  "runtime_status": "PASS",
+  "scene_status": "FAIL",
+  "verified_images": 10
+}

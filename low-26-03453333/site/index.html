@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projector Snapshot Array Lab</title>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/low-26-03453333/site/assets/index-5w5JtDaI.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/low-26-03453333/site/assets/index-lwqZwUcg.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">Projector / saved-instance study</p>
+        <h1>Projector Snapshot Array Lab</h1>
+        <p class="lede">
+          Move the live boxes with time. Reproject freezes their current world
+          transforms into the projector's texture lookup.
+        </p>
+      </header>
+
+      <div class="stage">
+        <div id="canvas-wrap" aria-label="Three.js scene"></div>
+        <aside class="panel">
+          <div class="legend">
+            <span><i class="swatch red"></i>red</span>
+            <span><i class="swatch green"></i>green</span>
+            <span><i class="swatch blue"></i>blue</span>
+            <span><i class="swatch yellow"></i>yellow</span>
+          </div>
+          <label for="time-range">Time <output id="time-value">0.000 s</output></label>
+          <input id="time-range" type="range" min="0" max="20" step="0.001" value="0" />
+          <div class="button-row">
+            <button id="reproject">Reproject</button>
+            <button id="reset" class="secondary">Reset</button>
+          </div>
+          <section aria-live="polite">
+            <h2>Point readout</h2>
+            <pre id="point-result">No projectPoint call yet.</pre>
+          </section>
+          <p class="note">
+            Solid <span class="solid">#334455</span> means the fragment is outside
+            the saved projector frame or back-facing.
+          </p>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>

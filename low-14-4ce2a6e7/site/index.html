@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Oblate Planet Tile Foundry</title>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/low-14-4ce2a6e7/site/assets/index-_GQYaSBI.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/low-14-4ce2a6e7/site/assets/index-DQ9T-9pj.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">Orbital Survey · Foundry 07</p>
+          <h1>Oblate Planet<br /><em>Tile Foundry</em></h1>
+        </div>
+        <p class="intro">A procedural study in flattened worlds and their raised survey markers.</p>
+      </header>
+
+      <section class="viewport-panel" aria-label="Oblate planet viewport">
+        <div class="viewport-frame">
+          <div id="viewport"></div>
+          <div class="view-label">Live specimen <span id="status-light"></span></div>
+          <div class="axis-label">Y-up · world units</div>
+        </div>
+        <aside class="readout" aria-live="polite">
+          <p class="eyebrow">Readout</p>
+          <dl>
+            <div><dt>Flattening</dt><dd id="readout-q">0.350</dd></div>
+            <div><dt>Time</dt><dd id="readout-time">0.000 s</dd></div>
+            <div><dt>Selected tile</dt><dd id="readout-selected">None</dd></div>
+            <div><dt>Playback</dt><dd id="readout-playing">Paused</dd></div>
+          </dl>
+          <p class="hint">Click a survey cone to inspect it. Drag to orbit, scroll to zoom.</p>
+        </aside>
+      </section>
+
+      <section class="controls" aria-label="Foundry controls">
+        <label class="slider-control" for="flattening">
+          <span class="control-label"><span>Planet flattening</span><output id="q-output">0.350</output></span>
+          <input id="flattening" type="range" min="0.2" max="0.8" step="0.01" value="0.35" />
+        </label>
+        <button id="play" type="button" class="button button-primary">Play</button>
+        <button id="step" type="button" class="button">Step +1 frame</button>
+        <button id="reset" type="button" class="button button-quiet">Reset</button>
+        <div class="tile-list" id="tile-list" aria-label="Tile selection"></div>
+      </section>
+    </main>
+  </body>
+</html>

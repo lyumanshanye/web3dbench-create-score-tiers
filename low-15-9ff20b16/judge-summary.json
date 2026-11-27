@@ -1,0 +1,62 @@
+{
+  "Q_human": null,
+  "Q_vlm": 32.5,
+  "browser_calls": 45,
+  "end_to_end_Q_vlm": 0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-58-01-098Z.jpeg",
+        "evidence/page-2026-11-27T00-58-33-737Z.jpeg",
+        "evidence/page-2026-11-27T00-59-18-705Z.jpeg"
+      ],
+      "reason": "The HUD, Cut/Play/Reset flow, API, LUT, animation stepping, and recovery are implemented, but the main requested activity of displaying cut slice planes fails because every slice shader does not compile. The data contract is also substantially off in slice centers and X/Y rotations.",
+      "score": 2
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-58-28-647Z.jpeg",
+        "evidence/page-2026-11-27T00-58-47-860Z.jpeg",
+        "evidence/page-2026-11-27T00-59-28-260Z.jpeg"
+      ],
+      "reason": "Individual click, key, and wheel actions update the HUD, and invalid-input and reset recovery are reliable. Sequences do not deliver the promised visual scene change because activating, reversing, or playing a cut leaves the canvas blank.",
+      "score": 2
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-57-44-861Z.jpeg",
+        "evidence/page-2026-11-27T00-58-01-098Z.jpeg",
+        "evidence/page-2026-11-27T00-58-33-737Z.jpeg"
+      ],
+      "reason": "No relevant effective 3D slice content is visible. The faint off-state wireframe does not provide the task's color-mapped slice planes, and activated cuts render a blank scene due to the shader compile failure. Required slice positions and orientations also do not match.",
+      "score": 0
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-57-44-861Z.jpeg",
+        "evidence/page-2026-11-27T00-59-18-705Z.jpeg",
+        "evidence/page-2026-11-27T00-59-28-260Z.jpeg"
+      ],
+      "reason": "The page remains usable across reload, repeated actions, and both viewports, with working keyboard focus and no missing runtime resources. There is a persistent shader compile error and complete loss of the rendered volume when a cut is active; mobile HUD also overlaps the upper volume.",
+      "score": 2
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-57-44-861Z.jpeg",
+        "evidence/page-2026-11-27T00-59-14-809Z.jpeg",
+        "evidence/page-2026-11-27T00-59-18-705Z.jpeg"
+      ],
+      "reason": "The HUD composition, typography, and dark palette are readable and coherent. The core visualization is missing visually, active states are blank, and the off-state wireframe lacks the specified scalar color mapping.",
+      "score": 2
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": false,
+  "runtime_status": "PASS",
+  "scene_status": "FAIL",
+  "verified_images": 9
+}

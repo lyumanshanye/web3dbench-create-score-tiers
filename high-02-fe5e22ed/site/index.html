@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Volume Sequence Lab</title>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/high-02-fe5e22ed/site/assets/index-j6pmY2rf.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/high-02-fe5e22ed/site/assets/index-Drt9yiSl.css">
+  </head>
+  <body>
+    <div id="app">
+      <header class="masthead">
+        <div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div>
+          <p class="eyebrow">Spatial study / 01</p>
+          <h1>Volume Sequence Lab</h1>
+        </div>
+        <p class="lede">A scalar field blooming through a fixed lattice.</p>
+      </header>
+      <main>
+        <section class="viewport-panel" aria-label="3D volume visualization">
+          <div id="viewport"></div>
+          <div class="viewport-meta">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span id="mode-label">Ready</span>
+            <span class="meta-separator">/</span>
+            <span>8-cell lattice</span>
+          </div>
+        </section>
+        <aside class="control-panel">
+          <div class="panel-heading">
+            <p class="eyebrow">Sequence controls</p>
+            <span id="completion-badge" class="badge">0 runs</span>
+          </div>
+
+          <div class="time-readout">
+            <div class="readout-row">
+              <span class="readout-label">Elapsed</span>
+              <span id="time-display" class="readout-value">0.00</span>
+            </div>
+            <div class="timeline" aria-hidden="true"><span id="timeline-fill"></span></div>
+            <div class="timeline-labels"><span>0.00 s</span><span>1.20 s</span></div>
+          </div>
+
+          <div class="button-row">
+            <button id="play-pause" class="button primary" type="button"><span id="play-icon">▶</span> Play</button>
+            <button id="restart" class="button" type="button">↻ Restart</button>
+          </div>
+
+          <label class="field" for="threshold">
+            <span class="field-heading">
+              <span>Visibility threshold</span>
+              <output id="threshold-display" for="threshold">0.500</output>
+            </span>
+            <span class="field-control">
+              <input id="threshold" type="number" min="0" max="1" step="0.001" value="0.5" />
+              <span class="unit">0—1</span>
+            </span>
+          </label>
+
+          <dl class="stats">
+            <div><dt>Completed runs</dt><dd id="completion-count">0</dd></div>
+            <div><dt>Visible cells</dt><dd id="visible-count">8</dd></div>
+            <div><dt>Threshold</dt><dd id="threshold-stat">0.500</dd></div>
+          </dl>
+
+          <button id="reset" class="button reset" type="button">Reset lab</button>
+          <p class="hint">Drag to orbit · Scroll to zoom · Right-drag to pan</p>
+        </aside>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "deterministic-dual-scene-transform-inspector",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "In sceneA, add group carrierA at (1,0,0), rotated 90 degrees about Y, with child mesh crateA using BoxGeometry(2,1,1) at local (1,0.5,0).",
+      "action": "Load the app, update sceneA matrices, and inspect carrierA and crateA.",
+      "expected": "crateA has local position (1,0.5,0), world position (1,0.5,-1), and geometry parameters width 2, height 1, depth 1. (Tolerance: 1e-6 per position component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "World translation adds a world-space displacement, converted into the parent’s local coordinates without changing the parent.",
+      "action": "Select crateA, apply local translate x by 2, then world translate x by 2.",
+      "expected": "The final local position is (3,0.5,2), world position is (3,0.5,-3), and carrierA remains at (1,0,0) with its original rotation. (Tolerance: 1e-6 per component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Local rotation post-multiplies the crate quaternion by an axis-angle quaternion of delta degrees; world rotation pre-multiplies its world quaternion, then converts it back to parent-local rotation.",
+      "action": "After reset, select crateA and apply local rotate y by 90; separately reset and apply world rotate y by 90.",
+      "expected": "Local mode produces a 90-degree local Y rotation and 180-degree world Y rotation; world mode produces a 90-degree local Y rotation and a 180-degree world Y rotation. (Tolerance: 1e-6 quaternion component difference after equivalent sign normalization)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Maintain a THREE.Box3Helper computed from the selected crate’s world-space THREE.Box3, updating it after every transform.",
+      "action": "Reset, select crateA, and inspect the helper box before and after a world translation of x by 1.",
+      "expected": "Initially min is (0.5,0,-2) and max is (1.5,1,0); afterward both min.x and max.x increase by exactly 1. (Tolerance: 1e-6 per bound component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "pick(ndcX,ndcY) raycasts only crates in the active scene, selects the nearest hit, and returns its ID or null.",
+      "action": "Project crateA and pick its NDC center; switch to sceneB, project crateB, and repeat.",
+      "expected": "The picks return crateA and crateB respectively, and switching scenes clears selection before the second pick. (Tolerance: NDC projection finite; exact returned IDs)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "Scale multiplies the chosen local scale component by delta and clamps the result to [0.25,4].",
+      "action": "Select crateA, scale x by 1.5, scale y by 10, then issue an invalid scale with factor 0 and reset.",
+      "expected": "Scale becomes (1.5,4,1), factor 0 causes no change, and reset restores scale (1,1,1), sceneA active, local space, and null selection. (Tolerance: 1e-6 per scale component; exact state values)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "version": "3.0",
+  "task": "deterministic-camera-relative-spatial-window-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Each contains a body mesh named `<id>-body` using BoxGeometry(1.2,0.8,0.08), with front toward local +Z.",
+      "action": "Inspect the initial scene and all panel body geometries.",
+      "expected": "Four ordered panels exist with correctly named bodies and BoxGeometry parameters width 1.2, height 0.8, depth 0.08. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Set world position=camera.position+right*x+up*y+forward*d, scale=(1.5,1,1), and quaternion=camera.quaternion.",
+      "action": "Call setView([0,1.6,6],90), then tile('grid'), and inspect alpha and delta.",
+      "expected": "Alpha is at (-3.17,2.3,7), delta at (-3.17,0.9,5); both have scale (1.5,1,1) and the camera quaternion. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "position=camera.position+right*(5*sin(a))+forward*(5*cos(a))",
+      "action": "Reset, call tile('ring'), and inspect all four world transforms.",
+      "expected": "Alpha through delta are at (0,1.6,1), (5,1.6,6), (0,1.6,11), (-5,1.6,6), with unit scale and local +Z aimed at the camera. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "a following panel’s position is camera.position+forward*2.5 and its quaternion equals camera.quaternion",
+      "action": "In ring mode focus beta, call setView([2,2,4],90) and sync(), then unfocus.",
+      "expected": "While following, beta is (-0.5,2,4) with unit scale and camera quaternion; after unfocus its original ring position, scale, and quaternion are restored. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "`pick(ndcX,ndcY)` raycasts only open panel bodies, selects the nearest hit, and returns its id; a miss clears selection and returns null.",
+      "action": "Reset, project alpha, pick at its returned NDC coordinates, then pick at NDC (0.99,0.99).",
+      "expected": "The first pick returns alpha and sets only alpha’s emissive to 0x224422; the miss returns null, clears selection, and resets all emissives. (Tolerance: NDC input exact; state exact)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "`reset()` restores the initial camera, all four panels, grid layout, materials, and cleared selection/focus.",
+      "action": "Close beta, attempt close('missing'), then reset and compare state.",
+      "expected": "Closing beta leaves three retiled panels; the invalid close returns false without changes; reset restores four initial grid panels and initial camera with no selection or focus. (Tolerance: 1e-5 for numeric transforms; exact otherwise)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

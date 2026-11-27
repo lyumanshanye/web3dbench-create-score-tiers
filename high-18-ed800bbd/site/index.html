@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>Tiled Capture Studio</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f3b95f'/%3E%3Cpath d='M8 8h7v7H8zm9 9h7v7h-7z' fill='%23191c22'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/high-18-ed800bbd/site/assets/index-Bn5qbMKq.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/high-18-ed800bbd/site/assets/index-WIaiyfTQ.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <div>
+            <p class="eyebrow">Procedural render laboratory</p>
+            <h1>Tiled Capture Studio</h1>
+          </div>
+        </div>
+        <div class="status-chip">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="status-text" role="status" aria-live="polite">Ready</span>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="stage-panel" aria-labelledby="stage-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Viewport</p>
+              <h2 id="stage-title">Scene preview</h2>
+            </div>
+            <div class="spec">
+              <span>Perspective</span><span class="separator" aria-hidden="true"></span><span>50° FOV</span>
+            </div>
+          </div>
+
+          <div class="canvas-frame">
+            <div class="corner corner-tl" aria-hidden="true"></div>
+            <div class="corner corner-tr" aria-hidden="true"></div>
+            <div class="corner corner-bl" aria-hidden="true"></div>
+            <div class="corner corner-br" aria-hidden="true"></div>
+            <div class="canvas-wrap"><div id="viewport" aria-label="Three.js scene viewport"></div></div>
+            <div class="canvas-info" aria-hidden="true"><span>800 × 600</span><span>Y-up</span></div>
+          </div>
+
+          <div class="scene-legend" aria-label="Scene objects">
+            <span><i style="--swatch: #f3b95f"></i>core</span>
+            <span><i style="--swatch: #e66a5c"></i>left</span>
+            <span><i style="--swatch: #55b9a7"></i>right</span>
+            <span><i style="--swatch: #8a83d8"></i>back</span>
+            <span><i style="--swatch: #4f9bd9"></i>front</span>
+          </div>
+        </section>
+
+        <aside class="control-panel" aria-label="Capture controls">
+          <section class="control-section">
+            <div class="section-title">
+              <p class="eyebrow">01 · Tiling</p>
+              <div class="grid-readout" id="grid-readout">2 × 3</div>
+            </div>
+            <p class="section-copy">Split the viewport into a row-major grid. Each tile renders with a matching view offset.</p>
+            <div class="stepper-row">
+              <label for="cols-input">Columns</label>
+              <div class="stepper">
+                <button type="button" data-step="cols" data-delta="-1" aria-label="Decrease columns">−</button>
+                <input id="cols-input" type="number" min="1" max="8" step="1" value="2" inputmode="numeric" />
+                <button type="button" data-step="cols" data-delta="1" aria-label="Increase columns">+</button>
+              </div>
+            </div>
+            <div class="stepper-row">
+              <label for="rows-input">Rows</label>
+              <div class="stepper">
+                <button type="button" data-step="rows" data-delta="-1" aria-label="Decrease rows">−</button>
+                <input id="rows-input" type="number" min="1" max="8" step="1" value="3" inputmode="numeric" />
+                <button type="button" data-step="rows" data-delta="1" aria-label="Increase rows">+</button>
+              </div>
+            </div>
+            <div class="grid-pips" id="grid-pips" aria-hidden="true"></div>
+            <div class="dimension-line"><span id="capture-dimension">1600 × 1800</span><span>master image</span></div>
+            <button id="capture-button" class="button button-primary" type="button">
+              <span class="button-icon capture-icon" aria-hidden="true"></span>
+              Capture
+            </button>
+            <p id="capture-summary" class="capture-summary">No capture yet</p>
+          </section>
+
+          <div class="rule" aria-hidden="true"></div>
+
+          <section class="control-section">
+            <p class="eyebrow">02 · Presets</p>
+            <label class="field-label" for="preset-name">Preset name</label>
+            <input id="preset-name" class="text-input" type="text" maxlength="40" placeholder="e.g. wide study" autocomplete="off" spellcheck="false" />
+            <div class="button-row">
+              <button id="save-button" class="button" type="button">
+                <span class="button-icon save-icon" aria-hidden="true"></span>Save
+              </button>
+              <button id="load-button" class="button" type="button">
+                <span class="button-icon load-icon" aria-hidden="true"></span>Load
+              </button>
+            </div>
+            <div class="preset-list-heading"><span>Saved presets</span><span id="preset-count">0</span></div>
+            <ul id="preset-list" class="preset-list"><li class="preset-empty">Nothing saved yet</li></ul>
+          </section>
+
+          <button id="reset-button" class="button button-quiet reset-button" type="button">
+            <span class="button-icon reset-icon" aria-hidden="true"></span>
+            <span id="reset-label">Reset to 2 × 3</span>
+          </button>
+        </aside>
+      </main>
+
+      <footer class="footer">
+        <span>All geometry &amp; materials are procedural</span>
+        <span class="footer-meta">Three.js · Local only</span>
+      </footer>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

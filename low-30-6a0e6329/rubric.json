@@ -1,0 +1,98 @@
+{
+  "version": "3.0",
+  "task": "deterministic-geo-anchor-projection-and-picking-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Create exactly four place meshes named `near`, `east`, `north`, and `diagonal`",
+      "action": "Load the page and inspect the live scene, place geometry, positions, distances, and initial visibility.",
+      "expected": "Four 4×4×4 boxes exist at (20,1.6,0), (100,1.6,0), (0,1.6,-150), and (80,1.6,60); distances are 20,100,150,100 meters and only near is hidden. (Tolerance: 1e-4 for positions and distances)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "A fix is accepted only when all fields are finite, latitude is in [-90,90], longitude in [-180,180], accuracy is positive and at most 100",
+      "action": "Call ingestFix with an east-50-meter fix at accuracy 101, then an east-10-meter fix at accuracy 20, using geoFromOffset for longitude.",
+      "expected": "The first call returns false and changes nothing; the second returns true, preserves origin (0,0), moves cameraRig to (10,1.6,0), and updates east distance to 90 meters. (Tolerance: 1e-4)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Set the rig yaw to `-heading * Math.PI / 180`, so heading 0 faces north and heading 90 faces east.",
+      "action": "Reset, call setHeading(90), update matrices, and project east; then setHeading(0) and project north.",
+      "expected": "cameraRig rotation.y is -Math.PI/2 at heading 90, east projects to NDC x=0 and y=0, and north is centered after returning to heading 0. (Tolerance: 1e-5 for NDC and 1e-4 radians for yaw)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Hide a place exactly when `minDistance > 0 && distance < minDistance`; equality remains visible.",
+      "action": "Reset, set minDistance to 100 and inspect all places, then set it to 100.0001.",
+      "expected": "At 100, east and diagonal remain visible and near is hidden; at 100.0001, east and diagonal become hidden while north remains visible. (Tolerance: Exact visibility; 1e-4 for distances)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "`pick(ndcX,ndcY)` must raycast only visible place meshes, set `selectedId` to the closest hit ID, and return that ID",
+      "action": "Reset, setHeading(90), call pick(0,0), then setMinDistance(150) and call pick(0,0) again.",
+      "expected": "The first pick returns east and selects it; after culling, east is hidden, selection is cleared, and the second pick returns null rather than hitting a hidden place. (Tolerance: Exact IDs and null result)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "`reset()` must restore the initial accepted fix, origin, camera pose, heading 0, minDistance 40, fixture visibility/distances, and null selection.",
+      "action": "Apply valid and invalid fixes, heading 270, minDistance 500, and a selection; then call reset and inspect getState and the cameraRig.",
+      "expected": "All state returns to the documented initial values, with cameraRig at (0,1.6,0), yaw 0, near hidden, the other three places visible, and selectedId null. (Tolerance: 1e-4 for numeric state; exact discrete state)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

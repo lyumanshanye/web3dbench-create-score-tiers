@@ -1,0 +1,62 @@
+{
+  "Q_human": null,
+  "Q_vlm": 100.0,
+  "browser_calls": 122,
+  "end_to_end_Q_vlm": 100.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-07-10-557Z.jpeg",
+        "evidence/page-2026-11-27T02-09-39-949Z.jpeg",
+        "evidence/page-2026-11-27T02-11-24-428Z.jpeg"
+      ],
+      "reason": "All explicitly requested scene, geometry, validation, state, persistence, import, reset, and UI requirements worked coherently in tested states.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-08-20-276Z.jpeg",
+        "evidence/page-2026-11-27T02-09-39-949Z.jpeg",
+        "evidence/page-2026-11-27T02-10-48-898Z.jpeg"
+      ],
+      "reason": "Controls are discoverable and responsive, feedback is clear, invalid values are rejected with recovery guidance, and repeated Save/Load/Reset, mobile scrolling, and keyboard operations remain reliable.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-07-10-557Z.jpeg",
+        "evidence/page-2026-11-27T02-07-49-979Z.jpeg",
+        "evidence/page-2026-11-27T02-07-57-107Z.jpeg"
+      ],
+      "reason": "Dimensions match the specified meter-scale formulas across defaults and config changes. Wheel axes, body height, ground contact, shadows, and occlusion read correctly from three orbit views; no spatial defects affected the task.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-10-48-898Z.jpeg",
+        "evidence/page-2026-11-27T02-11-18-944Z.jpeg",
+        "evidence/page-2026-11-27T02-12-07-236Z.jpeg"
+      ],
+      "reason": "Desktop and mobile views, repeated imports and loads, invalid inputs, keyboard actions, resize, and reloads all remained usable. The only request failure was the nonblocking favicon 404.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-07-10-557Z.jpeg",
+        "evidence/page-2026-11-27T02-08-39-404Z.jpeg",
+        "evidence/page-2026-11-27T02-10-35-730Z.jpeg"
+      ],
+      "reason": "Composition, typography, accent color, procedural vehicle form, and lighting form a coherent garage/studio expression. The responsive panel preserves hierarchy and readability.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 19
+}

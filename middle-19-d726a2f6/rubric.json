@@ -1,0 +1,98 @@
+{
+  "version": "3.0",
+  "task": "deterministic-hierarchical-transform-command-workbench",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T06"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "the crate world position must be (2.813797681,1.342020143,-0.469846310)",
+      "action": "Load the page, inspect the hierarchy and local transforms, then read the crate world position.",
+      "expected": "Carrier, arm, and crate have the specified parent-child transforms, and the crate world position matches the stated vector. (Tolerance: 1e-5 per component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "converts the requested world point into the target parent’s local space using the parent’s current inverse world matrix",
+      "action": "Call setWorldPosition('crate',[0,2,0]) and inspect local and world transforms and history.",
+      "expected": "Crate world position is exactly [0,2,0], its rotation and scale are unchanged, its local position equals the inverse parent-world transformation of that point, and undoDepth increases by one. (Tolerance: 1e-5 per component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Each valid call that changes a value pushes one command storing complete old and new local transforms; a no-op pushes nothing.",
+      "action": "Change crate position and arm rotation with two setLocal calls, repeat the second patch, then undo twice and redo once.",
+      "expected": "Only two commands exist; undo restores complete prior local transforms in reverse order, and redo restores the arm command while leaving the crate at its initial transform. (Tolerance: 1e-5; exact history depths)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "`endTransform()` commits at most one command from the snapshot to the final preview and closes the transaction",
+      "action": "Begin a crate transaction, preview three different positions, end it, then begin another transaction, preview a rotation, and cancel it.",
+      "expected": "The first transaction adds exactly one command with the initial old transform and final preview transform; cancellation restores the pre-transaction rotation and adds no command. (Tolerance: 1e-5; exact history depths)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "Reject an invalid patch atomically without changing transforms or history.",
+      "action": "After creating and undoing a valid command, submit a patch with a valid position but scale [0,1,1], then submit a patch containing NaN.",
+      "expected": "Both patches are rejected with no partial position change, history depths and redo remain unchanged, and a subsequent valid commit clears redo. (Tolerance: Exact state equality)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "`pick` raycasts only crate and goal, selects the nearest hit by ID, and returns that ID or null on a miss.",
+      "action": "Project goal, pick at its projected NDC, then pick at NDC [0.95,0.95] and inspect getState.",
+      "expected": "The first pick returns and selects goal; the miss returns null and clears selectedId; project returns finite NDC coordinates for the mesh center. (Tolerance: 1e-5 for projected coordinates)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

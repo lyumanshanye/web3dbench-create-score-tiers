@@ -1,0 +1,98 @@
+{
+  "version": "3.0",
+  "task": "deterministic-mountain-arena-foundry",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Thus there are exactly 52 cones.",
+      "action": "Inspect arenaRoot, both row groups, mesh geometry parameters, names, and shared materials after initial load.",
+      "expected": "There are 36 outer cones and 16 inner cones, all named by the specified pattern, with eight radial segments, zero top radius, and one shared material per row. (Tolerance: Exact counts and names; numeric tolerance 1e-6)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Consume exactly three random draws per cone in this order: `u` for jitter, `v` for height, and `w` for base radius.",
+      "action": "Independently evaluate Mulberry32 for seed 7 and compare initial cone records and local transforms for representative outer and inner cones.",
+      "expected": "Every record matches the specified draw order and formulas, and each mesh position equals (rowRadius*cos(angle),height/2,rowRadius*sin(angle)). (Tolerance: 1e-6)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "For invalid input, leave all state unchanged and return false.",
+      "action": "Capture state, call regenerate with -1, 1.5, NaN, and 4294967296, then regenerate with 7 twice and with 8.",
+      "expected": "Every invalid call returns false with deeply unchanged state; seed 7 reproduces identical records both times, while seed 8 changes at least one geometric record and produces 52 finite transforms. (Tolerance: Deep equality for identical seeds; 1e-6 for finite values)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T04",
+      "requirement": "At every update, outerRow.rotation.y=2π*time/8 and innerRow.rotation.y=-2π*time/8.",
+      "action": "Call setTime(2), inspect rotations, then setPlaying(true), step(60), setPlaying(false), and step(60).",
+      "expected": "At time 2 the rotations are π/2 and -π/2; playing advances to time 3 with rotations 3π/4 and -3π/4; the paused step leaves time and rotations unchanged. (Tolerance: 1e-6)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Scale the selected cone uniformly to 1.15 and restore every other cone’s scale to 1; a miss clears selection.",
+      "action": "Project a cone, pick at its NDC coordinates, then pick at NDC coordinates that miss all cones.",
+      "expected": "The first pick returns that cone ID, selects it, and gives only that mesh scale 1.15; the miss returns null, clears selectedId, and restores all scales to 1. (Tolerance: NDC projection tolerance 1e-5; scale tolerance 1e-6)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "`reset()` restores seed 7, time 0, paused playback, no selection, both row rotations to 0, all cone scales to 1, and the initial camera pose.",
+      "action": "Change seed, time, playback, selection, and camera, invoke reset, and compare the complete scene and state with initialization.",
+      "expected": "All listed state and transforms return to their initial values, and the regenerated cone records exactly match the initial seed-7 records. (Tolerance: 1e-6)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

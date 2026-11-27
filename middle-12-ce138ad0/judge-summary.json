@@ -1,0 +1,62 @@
+{
+  "Q_human": null,
+  "Q_vlm": 83.8,
+  "browser_calls": 56,
+  "end_to_end_Q_vlm": 83.8,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-26T23-25-38-955Z.jpeg",
+        "evidence/page-2026-11-26T23-25-50-885Z.jpeg",
+        "evidence/page-2026-11-26T23-26-18-891Z.jpeg"
+      ],
+      "reason": "All stated requirements verified: scene graph names/dimensions, fixture, deterministic modulo motion with invalid-input handling, boost projection update, projectCar, scoped pick with miss clearing, selection ring, readouts, and full reset. No extra requirements added or missed.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-26T23-26-07-824Z.jpeg",
+        "evidence/page-2026-11-26T23-26-44-752Z.jpeg",
+        "evidence/page-2026-11-26T23-27-31-399Z.jpeg"
+      ],
+      "reason": "Boost, Reset, selection and keyboard activation all work reliably with clear telemetry feedback, but car bodies are tiny targets (~10px on desktop, smaller on mobile) so canvas clicks easily miss and the car's trail is not clickable; the hint is the only discoverability aid.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-26T23-25-38-955Z.jpeg",
+        "evidence/page-2026-11-26T23-25-50-885Z.jpeg",
+        "evidence/page-2026-11-26T23-26-14-811Z.jpeg"
+      ],
+      "reason": "Geometry, scale, road depth, lighting and marker placement are coherent, but the initial camera framing leaves cars very small and the scene is very dark, with faint distant cyan cars; these are local presentation weaknesses rather than structural errors.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-26T23-26-31-042Z.jpeg",
+        "evidence/page-2026-11-26T23-26-51-246Z.jpeg",
+        "evidence/page-2026-11-26T23-27-31-399Z.jpeg"
+      ],
+      "reason": "No console errors, only local 200 resources, responsive desktop/mobile layouts with visible controls, reload restores initial state, and repeated boost/reset/pick sequences remained stable.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-26T23-25-38-955Z.jpeg",
+        "evidence/page-2026-11-26T23-26-14-811Z.jpeg",
+        "evidence/page-2026-11-26T23-26-31-042Z.jpeg"
+      ],
+      "reason": "Cohesive night-lab aesthetic with consistent typography, cyan/orange accent colors and a clear HUD split; the heavy darkness and very subtle unselected cars slightly reduce legibility of the core subject.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 8
+}

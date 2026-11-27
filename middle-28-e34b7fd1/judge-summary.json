@@ -1,0 +1,65 @@
+{
+  "Q_human": null,
+  "Q_vlm": 83.8,
+  "browser_calls": 126,
+  "end_to_end_Q_vlm": 83.8,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-26T23-13-55-496Z.jpeg",
+        "evidence/page-2026-11-26T23-14-03-970Z.jpeg",
+        "evidence/page-2026-11-26T23-16-13-013Z.jpeg",
+        "evidence/page-2026-11-26T23-16-39-647Z.jpeg"
+      ],
+      "reason": "All core requested behaviors were delivered across tested states: grid scene, emit-free navmesh, exact initial route, route line, agent, picking, pause/resume, reset, seek, and state API. Geometry probe found one implementation deviation from the tile elevation specification.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-26T23-14-03-970Z.jpeg",
+        "evidence/page-2026-11-26T23-16-13-013Z.jpeg",
+        "evidence/page-2026-11-26T23-16-25-386Z.jpeg",
+        "evidence/page-2026-11-26T23-16-39-647Z.jpeg"
+      ],
+      "reason": "Pointer picking, invalid handling, pause/resume, repeat selection, reset, OrbitControls, keyboard focus and seek all work. Local venue click-target reliability is poor where overlapping z-fighting makes a visible walkable area report INVALID.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-26T23-13-55-496Z.jpeg",
+        "evidence/page-2026-11-26T23-15-32-118Z.jpeg",
+        "evidence/page-2026-11-26T23-14-39-050Z.jpeg"
+      ],
+      "reason": "Grid layout, 7x5 structure, blocked-box placement, agent scale, depth, occlusion, route elevation and lighting are coherent. The requested tile trip is missing: tile meshes are at y=0 while requirements specify y=0.01, causing visible z-fighting and unreliable picks in overlapping regions.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-26T23-16-39-647Z.jpeg",
+        "evidence/page-2026-11-26T23-16-41-905Z.jpeg",
+        "evidence/page-2026-11-26T23-16-53-649Z.jpeg",
+        "evidence/page-2026-11-26T23-17-34-988Z.jpeg"
+      ],
+      "reason": "Page reliably loaded and reloaded, all tested animations completed, repeated reset and goal changes succeeded, and desktop/mobile layouts stayed usable. Only local nonblocking warnings and a missing favicon were observed.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-26T23-13-55-496Z.jpeg",
+        "evidence/page-2026-11-26T23-14-07-637Z.jpeg",
+        "evidence/page-2026-11-26T23-16-41-905Z.jpeg"
+      ],
+      "reason": "Purposeful dark technical presentation with clear color coding, typography and route visualization. Composition is coherent, though the model is undersized on desktop and legend glyph icons do not visibly render.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 14
+}

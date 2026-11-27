@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050913" />
+    <title>Corridor Flight Lab</title>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/high-10-f8b23b57/site/assets/index-CAnvf-9X.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/high-10-f8b23b57/site/assets/index-DZQr2eCV.css">
+  </head>
+  <body>
+    <main id="app">
+      <div id="viewport" aria-label="Corridor Flight Lab simulation viewport"></div>
+
+      <header class="masthead">
+        <p class="eyebrow">ORBITAL SYSTEMS / TEST BAY 07</p>
+        <h1>Corridor<br /><span>Flight Lab</span></h1>
+        <p class="subtitle">Guide the courier through the lunar test corridor.</p>
+      </header>
+
+      <section class="telemetry" aria-label="Flight telemetry">
+        <div class="telemetry__row">
+          <span class="telemetry__label">Collisions</span>
+          <strong id="collisions" class="telemetry__value" data-testid="collisions">0</strong>
+        </div>
+        <div class="telemetry__row">
+          <span class="telemetry__label">Elapsed</span>
+          <strong id="elapsed" class="telemetry__value" data-testid="elapsed">0.00 s</strong>
+        </div>
+        <div class="telemetry__signal" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </section>
+
+      <aside class="controls" aria-label="Flight controls">
+        <p class="controls__title">Flight controls</p>
+        <div class="controls__keys">
+          <span class="key-cluster">
+            <kbd>W</kbd>
+            <span><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>
+          </span>
+          <span class="controls__or">or</span>
+          <span class="key-cluster">
+            <kbd>↑</kbd>
+            <span><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></span>
+          </span>
+        </div>
+        <button id="resetButton" type="button">Reset flight</button>
+      </aside>
+
+      <footer class="footer-note">
+        <span>Corridor bounds <b>8.0 × 5.0 m</b></span>
+        <span>Navigation <b>manual</b></span>
+        <span>Telemetry <b>live</b></span>
+      </footer>
+
+      <div class="vignette" aria-hidden="true"></div>
+    </main>
+  </body>
+</html>

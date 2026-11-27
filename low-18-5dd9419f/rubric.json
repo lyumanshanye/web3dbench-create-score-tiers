@@ -1,0 +1,98 @@
+{
+  "version": "3.0",
+  "task": "deterministic-block-constraint-laboratory",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "world position is `x=(cx-500)*0.01`, `y=(400-cy)*0.01`",
+      "action": "Load the page and inspect card A and card B before changing scroll.",
+      "expected": "A is at (-3,1.5,1) with scale (1,0.5,1); B is at (2,-2,0) with scale (1.3125,0.875,1) and opacity 0.35. (Tolerance: 1e-5 for every numeric component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "The active card is the non-loading card with `a<=0.03`; if several qualify, choose the earliest fixture entry, and if none qualify use null.",
+      "action": "Call setScroll(300), then setScroll(500), then setScroll(600), inspecting state after each call.",
+      "expected": "The active ids are B, null, and D respectively; loading never becomes active, and only the active card has z=1. (Tolerance: Exact ids and z values)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "`step(dt)` advances it by dt, clamped to [0,1], using no wall-clock time; negative or non-finite dt is ignored.",
+      "action": "From reset, call setScroll(300), step(0.25), step(0.75), step(-2), and step(NaN).",
+      "expected": "transitionProgress is 0 after selection, 0.25 after the first step, and 1 after the second; invalid steps leave it at 1. (Tolerance: 1e-5)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "exactly four Vector4-like records `{x,y,z,w}` for A–D in fixture order, containing world center x/y and unmultiplied halfW/halfH",
+      "action": "At scroll 300, inspect getState().blocks.",
+      "expected": "Records are A=(-3,4.5,1,0.5), B=(2,1,1.5,1), C=(1.8,5.4,0.8,0.6), D=(-0.8,-1.8,1.2,0.8), with no loading record. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "Test only card meshes, ignore glass, and return the nearest intersected card id or null.",
+      "action": "Reset, project A’s center to canvas client coordinates, call pick there, and then pick an empty canvas corner.",
+      "expected": "The center pick returns A despite glass being closer to the camera; the empty-corner pick returns null. (Tolerance: Exact returned ids)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "`reset()` restores scroll=0, activeId=A, transitionProgress=0, all transforms, opacities, and depths to their initial values.",
+      "action": "Call setScroll(-50), setScroll(Infinity), setScroll(600), step(0.4), and reset().",
+      "expected": "Negative scroll clamps to 0, Infinity makes no change, and reset restores the complete initial state including A’s opacity 1 and z=1. (Tolerance: 1e-5 for numeric state)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

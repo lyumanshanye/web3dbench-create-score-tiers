@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stereo Reticle Docking Lab</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: #05070b;
+      color: #d9f7f7;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: #05070b; }
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 14px;
+    }
+    #stage {
+      position: relative;
+      width: min(1000px, calc(100vw - 28px));
+      height: min(600px, calc((100vw - 28px) * 0.6));
+      border: 1px solid #20313d;
+      background: #070b10;
+      box-shadow: 0 0 0 1px #000, 0 18px 60px rgba(0, 0, 0, 0.55);
+    }
+    #viewport {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #viewport canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+    }
+    .eye-label {
+      position: absolute;
+      top: 8px;
+      padding: 2px 6px;
+      color: #86a9b1;
+      background: rgba(4, 8, 12, 0.72);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      pointer-events: none;
+    }
+    #eye-left { left: calc(25% - 20px); }
+    #eye-right { left: calc(75% - 24px); }
+    #divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      background: #1a2a34;
+      pointer-events: none;
+    }
+    #panel {
+      width: min(1000px, calc(100vw - 28px));
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px 24px;
+      align-items: center;
+    }
+    #readout {
+      white-space: pre-line;
+      margin: 0;
+      color: #a7c4cb;
+      font-size: 12px;
+      line-height: 1.65;
+    }
+    #readout strong { color: #f0ffff; font-weight: 600; }
+    #controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+    button {
+      appearance: none;
+      border: 1px solid #2c5360;
+      border-radius: 3px;
+      background: #0d1a21;
+      color: #c7f5f7;
+      padding: 7px 12px;
+      font: inherit;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+    button:hover { border-color: #4fc9d4; background: #122832; }
+    button:active { transform: translateY(1px); }
+    @media (max-width: 640px) {
+      #panel { grid-template-columns: 1fr; }
+      #controls { justify-content: flex-start; }
+      #readout { font-size: 11px; }
+    }
+  </style>
+  <script type="module" crossorigin src="/web3dbench-create-score-tiers/low-21-d270eff1/site/assets/index-b1_3gTnz.js"></script>
+</head>
+<body>
+  <main id="stage" aria-label="Stereo Reticle Docking Lab">
+    <div id="viewport"></div>
+    <span class="eye-label" id="eye-left">LEFT</span>
+    <span class="eye-label" id="eye-right">RIGHT</span>
+    <div id="divider"></div>
+  </main>
+  <section id="panel">
+    <pre id="readout" aria-live="polite"></pre>
+    <div id="controls">
+      <button id="reset" type="button">Reset</button>
+      <button id="step1" type="button">Step 1</button>
+      <button id="step12" type="button">Step 12</button>
+    </div>
+  </section>
+
+</body>
+</html>

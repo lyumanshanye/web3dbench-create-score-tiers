@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calorimeter Envelope Lab</title>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/low-01-725e4d27/site/assets/index-DBDVePuZ.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/low-01-725e4d27/site/assets/index-BD2ddIbW.css">
+  </head>
+  <body>
+    <main class="lab">
+      <header class="lab-header">
+        <div>
+          <p class="eyebrow">Particle flow · geometry study</p>
+          <h1>Calorimeter Envelope Lab</h1>
+        </div>
+        <div class="units"><span>METERS</span><span>Y-UP</span><span>Z BEAM</span></div>
+      </header>
+
+      <section class="layout">
+        <div class="canvas-column">
+          <div class="canvas-frame">
+            <div id="viewport" class="viewport" aria-label="Interactive calorimeter view"></div>
+            <div class="corner-label" id="view-label">3D / PERSPECTIVE</div>
+            <div class="help">Click a hit to inspect it · coordinates in NDC</div>
+          </div>
+
+          <div class="controls" role="toolbar" aria-label="Camera views">
+            <button type="button" data-view="3D" class="active">3D</button>
+            <button type="button" data-view="RPhi">R–φ</button>
+            <button type="button" data-view="RhoZ">ρ–z</button>
+            <button type="button" id="reset" class="reset">Reset</button>
+          </div>
+        </div>
+
+        <aside class="inspector">
+          <div class="inspector-head">
+            <h2>Hit register</h2>
+            <span id="hit-count">4 hits</span>
+          </div>
+          <div id="selection-card" class="selection-card empty">
+            <p class="card-kicker">Selection</p>
+            <p id="selection-title">No hit selected</p>
+            <p id="selection-detail" class="muted">Pick a turquoise box in the detector.</p>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr><th>ID</th><th>η</th><th>φ</th><th>E</th></tr>
+              </thead>
+              <tbody id="hit-rows"></tbody>
+            </table>
+          </div>
+          <form id="add-form" autocomplete="off">
+            <h3>Add a hit</h3>
+            <div class="form-grid">
+              <label>ID<input name="id" required maxlength="12" placeholder="h5" /></label>
+              <label>Energy<input name="energy" type="number" step="0.1" min="0.1" value="1" required /></label>
+              <label>η<input name="eta" type="number" step="0.1" min="-3" max="3" value="0" required /></label>
+              <label>φ (rad)<input name="phi" type="number" step="0.1" value="0" required /></label>
+            </div>
+            <button type="submit" class="add">Append hit</button>
+            <p id="form-message" class="form-message" role="status"></p>
+          </form>
+          <p class="footnote">Barrel r = 1.24 m · L = 6 m · endcaps r 0.4–2 m</p>
+        </aside>
+      </section>
+    </main>
+  </body>
+</html>

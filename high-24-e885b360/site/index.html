@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#05090f" />
+    <link rel="icon" href="data:," />
+    <title>Passthrough Portal Lab</title>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/high-24-e885b360/site/assets/index-COS2NY29.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/high-24-e885b360/site/assets/index-BYbR9ub4.css">
+  </head>
+  <body>
+    <div id="scene" aria-hidden="true"></div>
+
+    <main class="interface">
+      <header class="masthead">
+        <p class="eyebrow"><span class="signal-dot"></span>Spatial feed simulator</p>
+        <h1>Passthrough<br />Portal Lab</h1>
+        <p class="intro">Procedural stereo-space calibration for marker tracking and portal alignment.</p>
+      </header>
+
+      <section class="status-panel" aria-labelledby="status-heading">
+        <div class="panel-heading">
+          <h2 id="status-heading">Live configuration</h2>
+          <span class="live-tag">LIVE</span>
+        </div>
+        <dl class="readout" id="readout" aria-live="polite">
+          <div><dt>Feed</dt><dd data-status="feed">rear</dd></div>
+          <div><dt>Mirror</dt><dd data-status="mirror">off</dd></div>
+          <div><dt>View</dt><dd data-status="view">front</dd></div>
+          <div><dt>Selection</dt><dd data-status="selection">none</dd></div>
+        </dl>
+        <p class="hint">Click a marker to inspect it. Keys <kbd>1</kbd> <kbd>2</kbd> <kbd>M</kbd> <kbd>R</kbd> are live.</p>
+      </section>
+
+      <section class="control-deck" aria-label="Portal controls">
+        <div class="control-group">
+          <span class="control-label">Feed</span>
+          <div class="button-row">
+            <button type="button" data-feed="rear" aria-pressed="true"><kbd>1</kbd>Rear</button>
+            <button type="button" data-feed="front" aria-pressed="false"><kbd>2</kbd>Front</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <span class="control-label">View</span>
+          <div class="button-row">
+            <button type="button" data-view="front" aria-pressed="true">Front</button>
+            <button type="button" data-view="corner" aria-pressed="false">Corner</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <span class="control-label">Tracking</span>
+          <div class="button-row">
+            <button type="button" data-action="mirror" aria-pressed="false"><kbd>M</kbd>Mirror</button>
+            <button type="button" data-action="reset" class="reset-button"><kbd>R</kbd>Reset</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+  </body>
+</html>

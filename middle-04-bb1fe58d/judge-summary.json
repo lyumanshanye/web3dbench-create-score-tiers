@@ -1,0 +1,60 @@
+{
+  "Q_human": null,
+  "Q_vlm": 83.8,
+  "browser_calls": 58,
+  "end_to_end_Q_vlm": 83.8,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-46-58-489Z.jpeg",
+        "evidence/page-2026-11-27T00-55-35-025Z.jpeg"
+      ],
+      "reason": "Most requested contracts work coherently: setPose, setTime determinism, attachment, selection, reset transforms, and required buttons. The public poseLab surface omits torso, head, leftArmPivot, and rightArmPivot, and reset does not hold time 0 with cleared offsets because the timeline resumes.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-50-06-926Z.jpeg",
+        "evidence/page-2026-11-27T00-52-52-149Z.jpeg",
+        "evidence/page-2026-11-27T00-55-35-025Z.jpeg"
+      ],
+      "reason": "Attach, pick, and reset sequences worked through the UI with clear selection and marker status. Minor gaps remain: mobile initial framing hides most of the avatar, keyboard input cannot canvas-pick, and reset immediately continues animation rather than holding the cleared rest state.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-46-58-489Z.jpeg",
+        "evidence/page-2026-11-27T00-47-50-893Z.jpeg",
+        "evidence/page-2026-11-27T00-53-38-969Z.jpeg"
+      ],
+      "reason": "Across several views, the avatar has a clear hierarchy, grounded scale, depth, occlusion, shadows, and coherent procedural materials. Hands, head, torso, and marker connect and move together correctly under attachment and pose animation.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-52-22-316Z.jpeg",
+        "evidence/page-2026-11-27T00-53-38-969Z.jpeg",
+        "evidence/page-2026-11-27T00-55-35-025Z.jpeg"
+      ],
+      "reason": "Core flows and repeats were reliable, all controls stayed visible at both tested sizes, keyboard focus was visible, and reloads loaded successfully. Narrow-layout framing of the avatar is a local but obvious issue; the favicon 404 and deprecated shadow warning were nonblocking.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-46-58-489Z.jpeg",
+        "evidence/page-2026-11-27T00-52-52-149Z.jpeg"
+      ],
+      "reason": "Composition, typography, color, and 3D form a coherent dark playground aesthetic, with compact and legible controls. The desktop subject is somewhat small and the mobile composition clips the subject, which are local framing defects.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 12
+}

@@ -1,0 +1,88 @@
+{
+  "version": "3.0",
+  "task": "deterministic-partition-clearance-and-picking-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T03",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Its door opening has width 1.2, height 2.1, normalized offset t defaulting to 0.5, and center c=-4+8t.",
+      "action": "Load the app and inspect the three wall meshes and their transforms.",
+      "expected": "At c=0, left and right meshes are each 3.4×3×0.2 and centered at x=-2.3 and x=2.3; the lintel is 1.2×0.9×0.2 at (0,2.55,0). (Tolerance: 1e-4 for dimensions and positions)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "setOpening(t) returns false without changes for a non-finite input; otherwise clamp t to [0.075,0.925], rebuild or resize the three meshes, and return the clamped t.",
+      "action": "Call setOpening(0.25), then inspect state and wall geometry.",
+      "expected": "The return value and openingT are 0.25, c=-2, left width is 1.4 centered at x=-3.3, right width is 5.4 centered at x=1.3, and the lintel center x=-2. (Tolerance: 1e-4)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Reject the move, returning false and preserving the previous position, if the cabinet AABB strictly overlaps the door-clearance rectangle",
+      "action": "Reset, call moveCabinet(0,0.8), then moveCabinet(2,0.8), then moveCabinet(99,-99).",
+      "expected": "The first call returns false and leaves the cabinet at (0,0,2); the second returns true at (2,0,0.8); the third returns true and clamps the position to (3.2,0,0.4). (Tolerance: 1e-4)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "pick(ndcX,ndcY) returns “wall”, “cabinet”, or null, records that value as selectedId, and must not move geometry.",
+      "action": "Project the cabinet-body center to NDC and call pick there, then project the lintel center and call pick there.",
+      "expected": "The calls return cabinet and wall respectively, getState().selectedId matches each result, and cabinet and wall transforms remain unchanged. (Tolerance: NDC projection tolerance 1e-4; exact IDs)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "reset() restores t=0.5, cabinet position (0,0,2), selectedId=null, camera position (8,7,10), and controls target (0,1,0), without adding duplicate objects or listeners.",
+      "action": "After changes, verify NaN and Infinity inputs are rejected, call setOpening(0), and then reset twice.",
+      "expected": "Invalid calls return false without changes; setOpening(0) returns 0.075; each reset restores all listed defaults and the scene retains exactly one wall group and one cabinet group. (Tolerance: 1e-4 for numeric state; exact object counts)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

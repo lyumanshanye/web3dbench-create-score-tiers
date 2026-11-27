@@ -1,0 +1,58 @@
+{
+  "Q_human": null,
+  "Q_vlm": 36.2,
+  "browser_calls": 41,
+  "end_to_end_Q_vlm": 36.2,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-34-27-652Z.jpeg",
+        "evidence/page-2026-11-27T01-35-25-252Z.jpeg"
+      ],
+      "reason": "Most deterministic state flows work, but the primary marker projection and picking flow fails and the visible page lacks the markers central to the relay interaction.",
+      "score": 2
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-34-52-740Z.jpeg",
+        "evidence/page-2026-11-27T01-35-25-252Z.jpeg"
+      ],
+      "reason": "Pose, Step, and Reset respond with state changes, but the advertised marker click/pick operation never selects anything or produces the required scale feedback.",
+      "score": 1
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-34-27-652Z.jpeg",
+        "evidence/page-2026-11-27T01-34-43-520Z.jpeg"
+      ],
+      "reason": "The checkerboard has correct declared geometry and parenting, but marker geometry is absent visually and projections are displaced by one world unit, leaving the key subject missing from the usable view.",
+      "score": 1
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-35-03-968Z.jpeg",
+        "evidence/page-2026-11-27T01-35-17-616Z.jpeg",
+        "evidence/page-2026-11-27T01-35-47-672Z.jpeg"
+      ],
+      "reason": "Desktop reset, invalid input, repeat stepping, and reload were stable. Mobile has major fixed-canvas cropping and horizontal overflow, though lower controls remain reachable by scrolling.",
+      "score": 2
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-34-27-652Z.jpeg",
+        "evidence/page-2026-11-27T01-35-03-968Z.jpeg"
+      ],
+      "reason": "The dark-blue checkerboard, concise labels, and controls are readable and stylistically coherent, but the missing relay markers remove the main visual subject.",
+      "score": 2
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 8
+}

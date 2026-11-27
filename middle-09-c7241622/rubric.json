@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "deterministic-spherical-flow-sampling-bench",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T03",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Create one arc per flow with 33 samples",
+      "action": "Inspect the live scene nodes and all arc position attributes, then independently evaluate the supplied endpoint and control-point formulas.",
+      "expected": "Four nodes and four arcs exist with the required names; every arc has exactly 33 positions at u=k/32, and node B is at (5,0,0). (Tolerance: 1e-4 per position coordinate)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Give flow `f` a particle count `n=1+v/10`, producing 2, 3, 4, and 5 particles respectively.",
+      "action": "Count particle meshes grouped by flow and inspect their initial positions at the default paused time zero.",
+      "expected": "The flows contain 2, 3, 4, and 5 named sphere particles, positioned from their individual initial phases. (Tolerance: 1e-4 per coordinate)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "particle phase is `u=fract(t/4+offset+j/n)`",
+      "action": "Call setTime(1.25), inspect f0 particles, then call setTime(12) and compare the resulting poses with time zero.",
+      "expected": "At t=1.25, f0 phases are 0.3125 and 0.8125 and positions equal Q(u); t=12 reproduces the t=0 particle pose. (Tolerance: phase 1e-6; position 1e-4)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "With node X selected, `all` shows only arcs touching X, `in` only arcs whose importer is X, and `out` only arcs whose exporter is X.",
+      "action": "Select B and cycle through in, out, and all, recording arc and particle visibility in each mode.",
+      "expected": "Only f0 is visible for in, only f1 for out, and exactly f0 plus f1 for all; hidden arcs have no visible particles. (Tolerance: Exact visibility sets)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "Clicking a node selects it; clicking empty space clears selection.",
+      "action": "Project node A through the live camera, dispatch a click without exceeding the drag threshold, then click a background pixel.",
+      "expected": "The first click selects A and shows f0 and f3 in all mode; the background click clears selection and restores all four arcs. (Tolerance: Exact selection and visibility state)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "Reset restores `t=0`, paused state, no selection, mode `all`, and the initial camera.",
+      "action": "Exercise Play, Pause, Step, invalid setTime inputs, selection and filtering, then invoke Reset and inspect state and camera.",
+      "expected": "Pause freezes time, Step adds 0.25 modulo 12, invalid inputs leave time unchanged, and Reset restores every listed default including camera (0,6,14). (Tolerance: time 1e-6; camera 1e-6)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

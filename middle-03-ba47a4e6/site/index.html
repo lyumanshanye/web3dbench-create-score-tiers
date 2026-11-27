@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hex Prism Foundry</title>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/middle-03-ba47a4e6/site/assets/index-CNNX6iaS.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/middle-03-ba47a4e6/site/assets/index-bJkaw7tc.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">Procedural terrain study</p>
+          <h1>Hex Prism Foundry</h1>
+        </div>
+        <p class="hint">Drag to orbit · Scroll to zoom · Click a prism to inspect</p>
+      </header>
+      <section class="stage" aria-label="Hex Prism Foundry interactive scene">
+        <div id="viewport"></div>
+        <aside class="readout" aria-live="polite">
+          <div class="readout-heading">
+            <span class="status-dot"></span>
+            <span id="play-status">Paused</span>
+          </div>
+          <dl>
+            <div><dt>Selected</dt><dd id="selected-id">hex-0</dd></div>
+            <div><dt>Value</dt><dd id="selected-value">80</dd></div>
+            <div><dt>Height</dt><dd id="selected-height">8.000</dd></div>
+            <div><dt>Elapsed</dt><dd id="time-value">0.000 s</dd></div>
+          </dl>
+        </aside>
+        <div class="legend">Fixture coordinates <span>q, r</span></div>
+      </section>
+      <footer class="controls">
+        <label class="scale-control">
+          <span>Scale factor <output id="scale-output">1.00×</output></span>
+          <input id="scale" type="range" min="0.25" max="3" step="0.01" value="1" />
+        </label>
+        <button id="play" type="button">Play</button>
+        <button id="step" type="button">Step +1</button>
+        <button id="reset" type="button" class="secondary">Reset</button>
+      </footer>
+    </main>
+  </body>
+</html>

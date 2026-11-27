@@ -1,0 +1,58 @@
+{
+  "Q_human": null,
+  "Q_vlm": 83.8,
+  "browser_calls": 63,
+  "end_to_end_Q_vlm": 83.8,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-16-27-554Z.jpeg",
+        "evidence/page-2026-11-27T02-15-37-936Z.jpeg"
+      ],
+      "reason": "All primary numeric/API flows work (instancing order, day math, step/clamp/pause, pick/marker, focus, reset, no independent time advance, local-only assets). Minor omission: Reset does not restore the initial camera view after user orbiting, and mesh.type string differs from 'InstancedMesh'.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-15-37-936Z.jpeg",
+        "evidence/page-2026-11-27T02-16-27-554Z.jpeg"
+      ],
+      "reason": "Core repeat flows (Play/Pause, Reset, pick/clear, keyboard activation, boundary clamps, reload) are reliable, but Reset does not recover an orbited camera back to the initial view, Play does not visibly advance anything until step is called (per spec but potentially reads as unresponsive), and mobile hint/legend overlap.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-14-23-178Z.jpeg",
+        "evidence/page-2026-11-27T02-15-58-819Z.jpeg",
+        "evidence/page-2026-11-27T02-16-08-173Z.jpeg"
+      ],
+      "reason": "Geometry, scales, Y-up XZ orbit layout, camera framing and parallax are consistent across three views; body sizes differentiate instances and orbit rings are accurate; lighting/colors clearly serve the survey purpose.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-16-53-934Z.jpeg",
+        "evidence/page-2026-11-27T02-16-27-554Z.jpeg"
+      ],
+      "reason": "Stable across desktop/mobile, repeated operations and reload; no horizontal overflow; only nonblocking favicon 404. Local issue: reset camera recovery is incomplete after orbiting.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-14-23-178Z.jpeg",
+        "evidence/page-2026-11-27T02-16-53-934Z.jpeg"
+      ],
+      "reason": "Coherent, legible console-style design with strong hierarchy and color-coded bodies; local defects: legend overlaps the tracking hint on the narrow layout and the canvas-stage schematic sits slightly over the console border.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 9
+}

@@ -1,0 +1,98 @@
+{
+  "version": "3.0",
+  "task": "deterministic-projector-snapshot-array-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Create one InstancedMesh using BoxGeometry(1.2,1.2,1.2) and exactly three instances.",
+      "action": "Inspect the live scene, mesh geometry, instance count, texture dimensions, and both cameras.",
+      "expected": "One three-instance box mesh and a 2×2 nearest-filtered texture exist; render and projector cameras match every specified parameter and pose. (Tolerance: 1e-5 for numeric transforms and camera parameters)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Implement `projectPoint(index, localPoint, localNormal)` returning `{uv:[u,v], w, inTexture, facing, visible}` using those exact rules.",
+      "action": "At initial state call projectPoint(0,[0,0,0],[0,0,1]).",
+      "expected": "The result is uv [0.5,0.5], w sqrt(73), inTexture true, facing true, and visible true. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Update instance matrices but never saved matrices.",
+      "action": "Record savedMatrices, call setTime(1.25), then inspect instance zero and repeat the T02 projection query.",
+      "expected": "Instance zero has Y rotation 0.5 radians and unchanged position; its saved matrix remains initial and the projection query remains unchanged. (Tolerance: 1e-5)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "`reproject()` must copy the current live instance world matrices into both saved storage and shader attributes using the current projector.",
+      "action": "After setTime(1.25), call reproject() and compare all saved matrices and attribute columns with live instance world matrices.",
+      "expected": "All three saved matrices equal their corresponding live matrices, and all twelve vec4 attribute columns contain the same matrix elements. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "Return true on success and false for invalid input.",
+      "action": "Call setTime(-1), setTime(NaN), projectPoint(3,[0,0,0],[0,0,1]), and projectPoint(0,[Infinity,0,0],[0,0,1]); compare state before and after.",
+      "expected": "Both invalid setTime calls return false, both invalid projectPoint calls return null, and no transform, saved matrix, or time value changes. (Tolerance: Exact state equality)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "`reset()` must restore time 0, all initial instance transforms, the specified projector pose, and the original saved matrices.",
+      "action": "Move the projector, call setTime(2), reproject(), and then reset().",
+      "expected": "Time, projector pose, all live transforms, all saved matrices, and shader attributes return to their initial specified values. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

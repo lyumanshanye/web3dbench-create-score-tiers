@@ -1,0 +1,61 @@
+{
+  "Q_human": null,
+  "Q_vlm": 36.2,
+  "browser_calls": 57,
+  "end_to_end_Q_vlm": 36.2,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-26T20-48-48-220Z.jpeg",
+        "evidence/page-2026-11-26T20-50-46-260Z.jpeg",
+        "evidence/page-2026-11-26T20-50-10-185Z.jpeg"
+      ],
+      "reason": "A main flow works (load, stereo render, API/state contracts, normalization, reset), but substantial requested flows are broken: camera yaw is mirrored so focus/setView don't point where specified, and picking is mis-mapped so the click-to-select central interaction is unreliable.",
+      "score": 2
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-26T20-46-31-749Z.jpeg",
+        "evidence/page-2026-11-26T20-47-29-712Z.jpeg",
+        "evidence/page-2026-11-26T20-52-47-317Z.jpeg"
+      ],
+      "reason": "Controls react superficially: readout changes to a beacon and selection turns white, but clicking takes too many attempts, picks return the wrong beacon (A for B), focus aims at the wrong direction, and the 1.5x scale feedback is missing. reset() sequences do work.",
+      "score": 1
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-26T20-48-37-375Z.jpeg",
+        "evidence/page-2026-11-26T20-50-46-260Z.jpeg",
+        "evidence/page-2026-11-26T20-52-34-727Z.jpeg"
+      ],
+      "reason": "Recognizable attempt with severe spatial errors: eye offsets, frusta and beacon geometry are exact, but camera yaw sign is inverted relative to the fixture convention, so at yaw 0 the behind-camera A is drawn instead of F, focus views on D/E are empty, and the selected beacon never visibly grows to 1.5x.",
+      "score": 1
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-26T20-52-19-838Z.jpeg",
+        "evidence/page-2026-11-26T20-51-11-733Z.jpeg"
+      ],
+      "reason": "Desktop view and reload are reliable with zero console errors and only local assets, but the narrow (390x844) layout is a major problem: the fixed 800px canvas overflows to 920px document width, cutting off the right eye and readout.",
+      "score": 2
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-26T20-45-47-834Z.jpeg",
+        "evidence/page-2026-11-26T20-51-11-733Z.jpeg",
+        "evidence/page-2026-11-26T20-50-46-260Z.jpeg"
+      ],
+      "reason": "Readable, coherent dark-lab style with clear L/R split and typographic hierarchy, but the main content area is mostly empty due to the view bug, and the mobile layout overflows and hides half the stereo view.",
+      "score": 2
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 11
+}

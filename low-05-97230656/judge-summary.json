@@ -1,0 +1,58 @@
+{
+  "Q_human": null,
+  "Q_vlm": 16.2,
+  "browser_calls": 33,
+  "end_to_end_Q_vlm": 0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-02-38-663Z.jpeg",
+        "evidence/page-2026-11-27T02-03-16-268Z.jpeg"
+      ],
+      "reason": "The theme and page framing match, but the main requested flow (visible voxel arch with placement/removal on a rebuilt mesh) is wholly unavailable; only the exposed API/state shell exists.",
+      "score": 1
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-02-46-997Z.jpeg",
+        "evidence/page-2026-11-27T02-03-16-268Z.jpeg"
+      ],
+      "reason": "The required primary operation (placing/removing cubes by picking rendered faces) cannot be performed; canvas clicks and orbit drags produce no scene or camera feedback.",
+      "score": 0
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-02-38-663Z.jpeg",
+        "evidence/page-2026-11-27T02-02-46-997Z.jpeg",
+        "evidence/page-2026-11-27T02-03-16-268Z.jpeg"
+      ],
+      "reason": "No visible 3D geometry is rendered at all — the canvas is blank, so the key subject and all spatial relations are absent.",
+      "score": 0
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-02-56-983Z.jpeg",
+        "evidence/page-2026-11-27T02-03-16-268Z.jpeg"
+      ],
+      "reason": "The page loads and the layout is usable on desktop and mobile, but a persistent geometry-build ReferenceError on every load and reset breaks the main view, and repeat operations cannot be completed.",
+      "score": 2
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-02-38-663Z.jpeg",
+        "evidence/page-2026-11-27T02-02-56-983Z.jpeg"
+      ],
+      "reason": "The UI shell is readable and stylistically coherent (dark navy, gold italic accent, clear HUD), but the central visualization is empty and the 'Exposed quads' value shows '—', an obvious UI/scene inconsistency.",
+      "score": 2
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": false,
+  "runtime_status": "PASS",
+  "scene_status": "FAIL",
+  "verified_images": 4
+}

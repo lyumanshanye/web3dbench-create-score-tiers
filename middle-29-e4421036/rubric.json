@@ -1,0 +1,98 @@
+{
+  "version": "3.0",
+  "task": "deterministic-light-volume-calibration-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T03",
+    "T04",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Create exactly three pickable target meshes in `targets`: `cube`, a 2×2×2 box centered at (-3,1,0); `sphere`, a radius-1.25 sphere centered at (0,1.25,0); and `knot`, a TorusKnotGeometry with radius 0.8, tube 0.25, 128 tubular segments, 16 radial segments, p=2, q=3, centered at (3,1.5,0).",
+      "action": "Inspect target names, geometry parameters, mesh positions, and floor dimensions after initialization.",
+      "expected": "All three identifiers and specified geometry parameters and centers match, and the floor is a 16×0.2×16 box at (0,-0.1,0). (Tolerance: 1e-5 for dimensions and positions; integer parameters exact)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Create a perspective camera with FOV 45, aspect 4/3, near 0.1, far 100, position (12,10,14), and look-at/target (0,1,0).",
+      "action": "Inspect the initial camera projection parameters, position, and OrbitControls target.",
+      "expected": "The camera and target exactly match the requested initial configuration. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "At time t, set angle=phase+speed·t and position=(radius·cos(angle), 2.5+0.5·sin(angle+phase), radius·sin(angle)).",
+      "action": "Call setTime(2), update world matrices, and inspect every light record, marker, and wireframe volume.",
+      "expected": "Each position equals its indexed formula at t=2; marker and volume positions equal the light position, and volume radius equals amplitude. (Tolerance: 1e-5)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "contribution=`intensity * pow(1 - clamp(d/amplitude, 0, 1), concentration)`; return `{contributions:[four numbers], total:sum}` in light-index order.",
+      "action": "At t=0 sample (4,2.5,0), then sample (4,5.5,0).",
+      "expected": "The first result is contributions [1,0,0,0] and total 1; the second has four zero contributions and total 0. (Tolerance: 1e-5)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T05",
+      "requirement": "Set the selected target’s scale to 1.1 and `userData.selected=true`; restore every other target to scale 1 and `userData.selected=false`.",
+      "action": "Project the cube center to NDC, call pickAt there, then call pickAt(0.95,0.95).",
+      "expected": "The first call returns cube and selects/scales only cube; the empty-space call returns null and restores all scales and selection flags. (Tolerance: 1e-5)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "If t is negative or not finite, throw `RangeError` without changing time, transforms, or selection.",
+      "action": "Select a target, call setTime(1.5), snapshot state and matrices, attempt setTime(-1) and setTime(NaN), then call reset().",
+      "expected": "Both invalid calls throw RangeError and preserve the snapshot; reset restores time 0, no selection, unit target scales, initial camera/target, and formula-defined t=0 lights. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

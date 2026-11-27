@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "deterministic-softened-gravity-galaxy-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T03",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Use exactly 17 bodies: body 0 has mass 1000, position (0,0,0), and velocity (0,0,0).",
+      "action": "Load the page and inspect gravityLab.bodies and the live galaxy Points geometry.",
+      "expected": "There are 17 bodies and 17 vertices; body 0 matches the fixture, body 1 is at (8,0,0) with velocity (0,0,11.180339887498949), and body 9 is at (12,0,0) with velocity (0,0,9.128709291752768). (Tolerance: 1e-12 per numeric component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Include every unordered pair exactly once with equal and opposite forces.",
+      "action": "Evaluate the initial accelerations independently and compare them with a one-step integration or exposed force computation.",
+      "expected": "All 136 unordered pairs contribute with the stated softening; total momentum and the net force on body 0 are zero by symmetry, and body 1’s acceleration matches the independent all-pairs calculation. (Tolerance: 1e-10 absolute for force and momentum sums; 1e-9 per acceleration component)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T03",
+      "requirement": "Advance with fixed dt=0.001 using velocity Verlet",
+      "action": "Call reset(), snapshot the initial state, call step(1), and compare every body and geometry vertex with an independent Verlet step.",
+      "expected": "Positions use old acceleration, velocities use the average of old and recomputed acceleration, time is 0.001, and every Points vertex equals its body position. (Tolerance: 1e-10 per position and velocity component; 1e-15 for time)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "`step(n)` performs exactly n fixed steps regardless of playback rate, updates time by n*dt, and accepts only integers from 0 through 10000; otherwise throw `RangeError` without changing state.",
+      "action": "At paused rate call step(250), then test step(-1), step(1.5), and step(10001).",
+      "expected": "The valid call advances time to 0.25 while paused; each invalid call throws RangeError and leaves the complete state unchanged. (Tolerance: 1e-12 for time and 1e-9 for state components)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "In orbit mode, target body 0 and set camera position to `target+(36*cos(0.2*time),16,36*sin(0.2*time))`, then look at target.",
+      "action": "Reset, inspect the camera, call step(1000), and inspect the live camera again.",
+      "expected": "The initial camera is at (36,16,0); at time 1 it is at (36*cos(0.2),16,36*sin(0.2)) and its viewing direction targets body 0. (Tolerance: 1e-9 per position component and 1e-8 for target direction)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "Reset restores the exact initial bodies, time and accumulator to zero, rate index 0, orbit mode, and followed index 1.",
+      "action": "Change rate and follow index, advance bodies, then call reset() and inspect state, camera, readouts, and subsequent paused behavior.",
+      "expected": "All listed state returns to its initial value, the readouts agree, and selecting rate index 2 prevents playback advancement while direct step calls still work. (Tolerance: Exact for modes and indices; 1e-12 for numeric state)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

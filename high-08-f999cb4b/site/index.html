@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Terrain Window Lab</title>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/high-08-f999cb4b/site/assets/index-DS4FTPu-.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/high-08-f999cb4b/site/assets/index-BdRYn4af.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="viewport" aria-label="Interactive terrain window"></canvas>
+      <header class="masthead">
+        <p class="eyebrow">Spatial analysis / 01</p>
+        <h1>Terrain<br /><em>Window Lab</em></h1>
+        <p class="intro">Inspect a procedural surface through an inclusive, axis-aligned window.</p>
+      </header>
+      <aside class="readout" aria-live="polite">
+        <div class="readout-heading">
+          <span>Telemetry</span>
+          <span class="live"><i></i>Live</span>
+        </div>
+        <dl>
+          <div><dt>Window X</dt><dd id="window-x">—</dd></div>
+          <div><dt>Window Z</dt><dd id="window-z">—</dd></div>
+          <div><dt>Time</dt><dd id="time">—</dd></div>
+          <div><dt>Clipped</dt><dd id="counts">—</dd></div>
+          <div><dt>Active probes</dt><dd id="active-probes">—</dd></div>
+          <div><dt>Scanner</dt><dd id="scanner-pos">—</dd></div>
+          <div><dt>Selection</dt><dd id="selection-pos">—</dd></div>
+        </dl>
+      </aside>
+      <section class="controls" aria-label="Lab controls">
+        <div class="control-title"><span>Control panel</span><span>Drag to orbit · Scroll to zoom</span></div>
+        <form id="window-form">
+          <label>X min<input id="x-min" name="xMin" type="number" step="0.1" value="-2" /></label>
+          <label>X max<input id="x-max" name="xMax" type="number" step="0.1" value="2" /></label>
+          <label>Z min<input id="z-min" name="zMin" type="number" step="0.1" value="-1" /></label>
+          <label>Z max<input id="z-max" name="zMax" type="number" step="0.1" value="2" /></label>
+          <button type="submit">Apply window</button>
+        </form>
+        <form id="time-form" class="time-row">
+          <label>Time (s)<input id="time-input" name="time" type="number" step="0.1" min="0" value="0" /></label>
+          <button type="submit">Set time</button>
+          <button type="button" class="secondary" id="reset-button">Reset</button>
+        </form>
+        <p class="message" id="message">Click the clipped surface to inspect a point.</p>
+      </section>
+      <div class="legend">
+        <span><i class="swatch terrain"></i>Terrain</span>
+        <span><i class="swatch probe"></i>Probe</span>
+        <span><i class="swatch scanner"></i>Scanner</span>
+        <span><i class="swatch selection"></i>Selection</span>
+      </div>
+    </div>
+  </body>
+</html>

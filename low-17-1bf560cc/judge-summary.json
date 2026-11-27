@@ -1,0 +1,63 @@
+{
+  "Q_human": null,
+  "Q_vlm": 35.0,
+  "browser_calls": 67,
+  "end_to_end_Q_vlm": 0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-05-50-125Z.jpeg",
+        "evidence/page-2026-11-27T01-06-22-422Z.jpeg",
+        "evidence/page-2026-11-27T01-07-13-791Z.jpeg"
+      ],
+      "reason": "Most explicitly specified API and numeric requirements are implemented, and Step, Play/Pause, Reset, and picking work. The central deliverable, a renderable Three.js scene, is missing because the mesh is detached; a main flow is therefore broken despite correct hidden state.",
+      "score": 2
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-06-09-597Z.jpeg",
+        "evidence/page-2026-11-27T01-07-13-791Z.jpeg",
+        "evidence/page-2026-11-27T01-07-50-353Z.jpeg"
+      ],
+      "reason": "Single operations and repeat/recovery sequences work at the counter and state level, but the primary visual feedback of moving and color-changing instances is entirely absent. Selection updates text even though no red instance can be inspected.",
+      "score": 2
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-05-50-125Z.jpeg",
+        "evidence/page-2026-11-27T01-06-22-422Z.jpeg",
+        "evidence/page-2026-11-27T01-07-58-992Z.jpeg"
+      ],
+      "reason": "The page renders no instance geometry, depth, occlusion, or parallax. Its mesh data is spatially coherent under runtime inspection, but none of that spatial content reaches the scene or canvas.",
+      "score": 0
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-05-50-125Z.jpeg",
+        "evidence/page-2026-11-27T01-07-18-303Z.jpeg",
+        "evidence/page-2026-11-27T01-07-32-941Z.jpeg",
+        "evidence/page-2026-11-27T01-07-58-992Z.jpeg"
+      ],
+      "reason": "The page loads, controls stay readable, desktop and mobile layouts fit, keyboard operation works, invalid inputs are safely rejected, and repeated Play/Pause/Reset flows remain stable. The persistent blank-scene defect is non-crashing but prevents fully reliable visual operation.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-05-50-125Z.jpeg",
+        "evidence/page-2026-11-27T01-07-18-303Z.jpeg",
+        "evidence/page-2026-11-27T01-07-58-992Z.jpeg"
+      ],
+      "reason": "The UI shell is readable and coherent, with clear typography, status labels, and controls. The dominant canvas is an empty panel, leaving the central visual content absent and preventing assessment of geometry materials or lighting.",
+      "score": 2
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": false,
+  "runtime_status": "PASS",
+  "scene_status": "FAIL",
+  "verified_images": 9
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Volume Slice Lab</title>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/low-15-9ff20b16/site/assets/index-hG_pLWxZ.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/low-15-9ff20b16/site/assets/index-PvjZ1qsB.css">
+  </head>
+  <body>
+    <canvas id="scene" aria-label="Volume slice visualization"></canvas>
+    <aside class="panel">
+      <div class="eyebrow">PROCEDURAL VOLUME</div>
+      <h1>Volume<br />Slice Lab</h1>
+      <p class="hint">Scroll over the volume to step slices. Drag to orbit.</p>
+      <div class="controls">
+        <button id="cut" type="button">Cut <span class="key">C</span></button>
+        <button id="play" type="button">Play <span class="key">Space</span></button>
+        <button id="reset" type="button">Reset</button>
+      </div>
+      <dl class="readout" aria-live="polite">
+        <div><dt>Orientation</dt><dd id="r-orientation">Off</dd></div>
+        <div><dt>Index</dt><dd id="r-index">0</dd></div>
+        <div><dt>Reverse</dt><dd id="r-reverse">false</dd></div>
+        <div><dt>Time</dt><dd id="r-time">0.000</dd></div>
+        <div><dt>Playing</dt><dd id="r-playing">false</dd></div>
+      </dl>
+    </aside>
+  </body>
+</html>

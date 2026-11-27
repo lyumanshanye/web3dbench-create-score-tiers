@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A deterministic Three.js geofence patrol simulation with a phase-accurate timeline."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307131f'/%3E%3Cpath d='M7 10h18v12H7z' fill='none' stroke='%233dfcfc' stroke-width='2'/%3E%3Cpath d='M11 16h10' stroke='%23ffbf4a' stroke-width='2'/%3E%3C/svg%3E"
+    />
+    <title>Geofence Patrol Timeline Lab</title>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/middle-24-ddbe592c/site/assets/index-BPxIu7q9.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/middle-24-ddbe592c/site/assets/index-BhA1Z1iW.css">
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="viewport" aria-label="Interactive 3D geofence patrol scene"></canvas>
+      <div class="scene-shade" aria-hidden="true"></div>
+
+      <header class="masthead">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div>
+            <p class="eyebrow">GEOFENCE SYSTEMS / PATROL NODE 04</p>
+            <h1>Patrol Timeline <em>Lab</em></h1>
+          </div>
+        </div>
+
+        <div class="alarm-pill" id="alarmPill" data-state="alarm" role="status">
+          <span class="signal-dot" aria-hidden="true"></span>
+          <span class="alarm-caption">PERIMETER</span>
+          <strong id="alarmState">ALARM</strong>
+        </div>
+      </header>
+
+      <aside class="console" aria-label="Simulation telemetry and controls">
+        <div class="console-header">
+          <span>VEHICLE TELEMETRY</span>
+          <span class="playback-chip" id="playbackChip">PAUSED</span>
+        </div>
+
+        <section class="hero-readout" aria-label="Mission time">
+          <span class="micro-label">MISSION TIME</span>
+          <div class="time-value"><span id="timeValue">0.000</span><span class="unit">s</span></div>
+          <div class="time-meta">
+            <span>LOOP <b>16.000 s</b></span>
+            <span>RATE <b id="actualRate">4.000 m/s</b></span>
+          </div>
+        </section>
+
+        <div class="state-grid">
+          <div class="state-cell span-two">
+            <span class="micro-label">GEOFENCE STATE</span>
+            <strong class="state-value" id="insideValue">ALARM</strong>
+          </div>
+          <div class="state-cell">
+            <span class="micro-label">SPEED</span>
+            <strong class="numeric-value" id="speedValue">1.000<span>×</span></strong>
+          </div>
+          <div class="state-cell">
+            <span class="micro-label">PLAYBACK</span>
+            <strong class="numeric-value text-value" id="playbackValue">PAUSED</strong>
+          </div>
+        </div>
+
+        <section class="coordinate-block" aria-label="Drone position and yaw">
+          <div class="block-label">
+            <span>POSITION / METERS</span>
+            <span class="coordinate-ref">XZ GROUND · Y UP</span>
+          </div>
+          <div class="coordinates">
+            <div><span>X</span><strong id="positionX">-12.000</strong></div>
+            <div><span>Y</span><strong id="positionY">6.000</strong></div>
+            <div><span>Z</span><strong id="positionZ">0.000</strong></div>
+          </div>
+          <div class="aux-readout">
+            <div><span class="micro-label">YAW</span><strong><span id="yawValue">1.571</span> rad</strong></div>
+            <div><span class="micro-label">ROTOR PHASE</span><strong><span id="rotorValue">0.000</span> rad</strong></div>
+          </div>
+        </section>
+
+        <section class="command-panel" aria-label="Playback controls">
+          <div class="block-label"><span>FLIGHT CONTROL</span><span>FIXED STEP 1/120 s</span></div>
+          <div class="transport-row">
+            <button class="button button-primary" id="playButton" type="button">
+              <svg class="button-icon play-icon" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M4.5 2.8v10.4L13 8 4.5 2.8Z" />
+              </svg>
+              <svg class="button-icon pause-icon" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" />
+              </svg>
+              <span id="playButtonLabel">Play</span>
+            </button>
+            <button class="button button-quiet" id="resetButton" type="button">
+              <svg class="button-icon" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M3.2 5.3A6 6 0 1 1 2 8h1.7a4.3 4.3 0 1 0 .7-2.4L7 8H1.5V2.5l1.7 1.7Z" />
+              </svg>
+              Reset
+            </button>
+          </div>
+
+          <div class="control-group">
+            <div class="block-label compact"><span>SIM RATE</span><span id="rateValue">1.000×</span></div>
+            <div class="segmented-control" id="speedChoices" role="group" aria-label="Simulation speed">
+              <button type="button" data-speed="0.5">0.5×</button>
+              <button type="button" data-speed="1" class="is-active">1.0×</button>
+              <button type="button" data-speed="2">2.0×</button>
+            </div>
+          </div>
+
+          <form class="seek-form" id="seekForm">
+            <label class="block-label compact" for="seekInput">
+              <span>SEEK PHASE</span>
+              <span>MODULO 16 s</span>
+            </label>
+            <div class="seek-row">
+              <div class="seek-input-wrap">
+                <input id="seekInput" type="number" step="any" min="0" inputmode="decimal" placeholder="0.000" />
+                <span>s</span>
+              </div>
+              <button class="button button-seek" type="submit">Seek</button>
+            </div>
+          </form>
+
+          <p class="message-line" id="messageLine" aria-live="polite"></p>
+        </section>
+      </aside>
+
+      <section class="timeline-panel" aria-label="Patrol timeline">
+        <div class="timeline-head">
+          <div>
+            <span class="micro-label">PATROL PHASE / 16 SECOND LOOP</span>
+            <strong>Airspace crossing windows</strong>
+          </div>
+          <span class="phase-chip" id="phaseChip">OUTSIDE</span>
+        </div>
+        <div class="timeline-track" id="timelineTrack" aria-hidden="true">
+          <div class="timeline-inner-window window-one"></div>
+          <div class="timeline-inner-window window-two"></div>
+          <div class="timeline-playhead" id="timelinePlayhead"><span></span></div>
+          <div class="timeline-ticks">
+            <i style="left: 0%"></i><i style="left: 3.125%"></i><i style="left: 34.375%"></i>
+            <i style="left: 53.125%"></i><i style="left: 84.375%"></i><i style="left: 100%"></i>
+          </div>
+        </div>
+        <div class="timeline-scale" aria-hidden="true">
+          <span>0.000</span><span>0.500</span><span>5.500</span><span>8.500</span><span>13.500</span><span>16.000</span>
+        </div>
+        <div class="window-legend">
+          <span><i class="legend-swatch cyan"></i>INSIDE [0.500, 5.500)</span>
+          <span><i class="legend-swatch cyan"></i>INSIDE [8.500, 13.500)</span>
+          <span><i class="legend-swatch red"></i>ALARM</span>
+        </div>
+      </section>
+
+      <div class="scene-hint">
+        <span class="orbit-glyph" aria-hidden="true"></span>
+        Drag to orbit · scroll to zoom · right-drag to pan
+      </div>
+    </main>
+  </body>
+</html>

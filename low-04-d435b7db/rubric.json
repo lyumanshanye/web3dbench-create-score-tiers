@@ -1,0 +1,106 @@
+{
+  "version": "3.0",
+  "task": "deterministic-articulated-docking-constraint-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Thus the zero-pose tool world position is (7,1,0).",
+      "action": "Load the page, update the scene matrix world, and inspect hierarchy dimensions and tool position.",
+      "expected": "The specified parent-child chain and mesh dimensions exist, and the tool world position is (7,1,0). (Tolerance: 1e-5 per coordinate and dimension)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "`setPose({yaw,shoulder,elbow})` assigns those degree values respectively to yaw Y, shoulder Z, and elbow Z rotations.",
+      "action": "Call setPose with yaw=90, shoulder=0, elbow=0 and inspect live transforms.",
+      "expected": "The three rotations are pi/2, 0, and 0 radians respectively, and the tool world position is (0,1,-7). (Tolerance: 1e-5 radians and world units)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Success applies the pose and returns `{ok:true}`.",
+      "action": "Reset and call moveToolTo with the initial dock center (6,1.5,0), then inspect state and transforms.",
+      "expected": "The call succeeds, the elbow angle is negative, the tool world center equals (6,1.5,0), and docked is true. (Tolerance: 1e-5 per tool coordinate)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "if d is outside inclusive [1,7] return `\"unreachable\"`",
+      "action": "Save state, call moveToolTo with (10,1,0), and compare the complete state afterward.",
+      "expected": "The result has ok=false and reason=unreachable, and joints, tool position, dock center, and docked are unchanged. (Tolerance: Exact state equality)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T05",
+      "requirement": "if resulting joints violate requirement 3 return `\"joint-limit\"`",
+      "action": "Reset, save state, and call moveToolTo with (0,6,0), which is reachable but requires an out-of-range shoulder.",
+      "expected": "The result has ok=false and reason=joint-limit, with no mutation of any public state. (Tolerance: Exact state equality)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "After every successful pose, IK, target, or reset operation, set `docked` true exactly when tool-center distance to the dock center is at most 0.05.",
+      "action": "Set a valid dock target, move the tool to it, then move the tool to the zero-pose endpoint and inspect docking state.",
+      "expected": "Docking is true at the target and false at (7,1,0), where separation exceeds 0.05. (Tolerance: 1e-5 for distance comparisons)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T07",
+      "requirement": "`reset()` restores the zero pose, dock center (6,1.5,0), and `docked=false`, without recreating the scene or camera.",
+      "action": "Change pose and dock target, retain scene and camera references, call reset, and inspect state and object identity.",
+      "expected": "All joints are zero, tool position is (7,1,0), dock center is (6,1.5,0), docked is false, and scene and camera identities are preserved. (Tolerance: 1e-5 per numeric value; exact object identity)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "Q_human": null,
+  "Q_vlm": 100.0,
+  "browser_calls": 59,
+  "end_to_end_Q_vlm": 100.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-06-20-457Z.jpeg",
+        "evidence/page-2026-11-26T22-09-20-212Z.jpeg",
+        "evidence/page-2026-11-26T22-09-40-390Z.jpeg"
+      ],
+      "reason": "All tested stated requirements are delivered coherently: route fixture and headings, two named vehicles, paused initial state, speed bounds, reset, exposure API, deterministic sampling, and local-only loading. No export flow was requested or advertised.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-09-20-212Z.jpeg",
+        "evidence/page-2026-11-26T22-09-40-390Z.jpeg",
+        "evidence/page-2026-11-26T22-10-35-129Z.jpeg"
+      ],
+      "reason": "The requested controls and exposed operations behaved reliably across repeated playback, speed validation, advance, wrap sampling, reset, keyboard activation, reload, and mobile use. Feedback was immediate and state was consistent.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-06-20-457Z.jpeg",
+        "evidence/page-2026-11-26T22-07-59-905Z.jpeg",
+        "evidence/page-2026-11-26T22-09-56-308Z.jpeg"
+      ],
+      "reason": "The fixed route and two procedural vehicles maintain correct spatial relations, depth, scale, and headings across three camera views. Lighting and solid materials consistently serve the replay task.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-10-19-115Z.jpeg",
+        "evidence/page-2026-11-26T22-10-35-129Z.jpeg",
+        "evidence/page-2026-11-26T22-11-41-311Z.jpeg"
+      ],
+      "reason": "Desktop and narrow layouts remained readable and operable; no overflow occurred. Repeated controls, keyboard focus, reload, and WebGL rendering worked. Console had no errors, and network requests were local page assets only.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-06-20-457Z.jpeg",
+        "evidence/page-2026-11-26T22-10-19-115Z.jpeg"
+      ],
+      "reason": "Composition, condensed monospace labels, serif title, restrained color palette, route markers, and 3D forms create a coherent telemetry-lab presentation. Lead/follower colors remain distinguishable on desktop and mobile.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 8
+}

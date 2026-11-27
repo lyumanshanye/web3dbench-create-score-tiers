@@ -1,0 +1,98 @@
+{
+  "version": "3.0",
+  "task": "deterministic-capsule-corridor-constraint-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Create `player` as a Group whose position is the foot-center (x,0,z), initially (-3,0,0).",
+      "action": "Load the app and inspect the live scene, player transform, floor, and both wall meshes.",
+      "expected": "The player is a Group at (-3,0,0), the floor top is y=0, and wall dimensions and centers match the fixture. (Tolerance: 1e-5 for positions and dimensions)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "`attemptMove` performs a swept X move followed by a swept Z move.",
+      "action": "Call reset(), then attemptMove(4,3), and inspect the returned result and live player position.",
+      "expected": "X clamps to -1 against expanded wall A, then Z reaches 3; the result is accepted, collided is true, and position is [-1,3]. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Finally clamp to the playable region.",
+      "action": "Call reset(), setPose(5,4), then attemptMove(3,3).",
+      "expected": "The player finishes at world-space (5.5,0,4.5), the call reports a collision, and collisions increases by one. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Reject `attemptMove` containing nonfinite values or either magnitude above 10 with `{accepted:false,reason:\"invalid-input\"}` and no state change.",
+      "action": "After a valid move, snapshot getState(), then call attemptMove(NaN,0), attemptMove(11,0), setPose(99,0), and step(-1).",
+      "expected": "The oversized move returns the specified rejection object and every invalid operation leaves the complete state unchanged. (Tolerance: Exact state equality)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T05",
+      "requirement": "`step(n)` advances exactly n fixed steps of dt=1/60 second at speed 3",
+      "action": "Call reset(), setPose(-3,-4), setInput({x:1,z:0}), then step(60).",
+      "expected": "The player moves three meters along X to (0,0,-4), steps equals 60, and no collision occurs. (Tolerance: 1e-5)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "`reset()` restores the initial player pose, zero input, zero steps and collisions, `lastResult:null`, and the initial camera position and orientation without recreating the scene.",
+      "action": "Move the player, change input and camera, retain scene and player references, then call reset().",
+      "expected": "Initial numerical state and camera pose return, lastResult is null, and the original scene and player object identities are preserved. (Tolerance: 1e-5 for numerical values; exact object identity)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

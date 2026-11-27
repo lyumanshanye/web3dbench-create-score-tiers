@@ -1,0 +1,59 @@
+{
+  "Q_human": null,
+  "Q_vlm": 100.0,
+  "browser_calls": 58,
+  "end_to_end_Q_vlm": 100.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-05-25-134Z.jpeg",
+        "evidence/page-2026-11-27T01-06-06-078Z.jpeg"
+      ],
+      "reason": "All stated API, fixture, geometry, animation, projection, picking, reset and resize requirements delivered and verified.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-05-15-696Z.jpeg",
+        "evidence/page-2026-11-27T01-06-36-981Z.jpeg",
+        "evidence/page-2026-11-27T01-07-05-346Z.jpeg"
+      ],
+      "reason": "Selection (canvas and chips, pointer and keyboard), run/pause, orbit, zoom, invalid picks and reset/reload sequences all work reliably with clear HUD feedback.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-05-47-546Z.jpeg",
+        "evidence/page-2026-11-27T01-06-00-231Z.jpeg",
+        "evidence/page-2026-11-27T01-06-17-082Z.jpeg"
+      ],
+      "reason": "Correct mercator conversion signs, proper mast/cap hierarchy and dimensions, coherent depth, occlusion, lighting and shadows across orbit views.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-06-42-441Z.jpeg",
+        "evidence/page-2026-11-27T01-07-19-256Z.jpeg"
+      ],
+      "reason": "No crashes or hangs over repeated operations, mobile layout fits without scroll, resize updates renderer/camera, reload clean; only benign favicon 404.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-04-39-762Z.jpeg",
+        "evidence/page-2026-11-27T01-06-42-441Z.jpeg"
+      ],
+      "reason": "Purposeful survey aesthetic with strong typographic hierarchy, restrained teal palette, selection color state on cap and HUD, and a legible compass and telemetry panel.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 13
+}

@@ -1,0 +1,59 @@
+{
+  "Q_human": null,
+  "Q_vlm": 100.0,
+  "browser_calls": 44,
+  "end_to_end_Q_vlm": 100.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-26T20-31-46-055Z.jpeg",
+        "evidence/page-2026-11-26T20-33-20-568Z.jpeg",
+        "evidence/page-2026-11-26T20-33-30-151Z.jpeg"
+      ],
+      "reason": "All stated requirements delivered: full-window Three.js scene, exact geometry and transforms, feed/mirror/view APIs with correct errors, projection and picking, selection styling, tick animation, buttons plus 1/2/M/R keys, reset and resize handling.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-26T20-32-20-239Z.jpeg",
+        "evidence/page-2026-11-26T20-33-20-568Z.jpeg"
+      ],
+      "reason": "Controls are discoverable with shortcut badges, pressed states and a live text readout; marker picking, clearing, combined state changes, keyboard shortcuts, invalid-input safety and reset all operate reliably.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-26T20-34-13-696Z.jpeg",
+        "evidence/page-2026-11-26T20-31-46-055Z.jpeg",
+        "evidence/page-2026-11-26T20-32-36-226Z.jpeg"
+      ],
+      "reason": "Shapes, coordinates and spatial relations are exact; corner view demonstrates correct perspective, depth layering (markers in front of plane) and full-frame composition; lighting and shading serve the calibration purpose.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-26T20-33-55-382Z.jpeg",
+        "evidence/page-2026-11-26T20-33-30-151Z.jpeg"
+      ],
+      "reason": "No console errors or warnings, only local resource requests, stable reload, correct canvas/aspect resize, no mobile overflow, and repeated toggles/reset remained responsive.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-26T20-31-46-055Z.jpeg",
+        "evidence/page-2026-11-26T20-33-42-014Z.jpeg"
+      ],
+      "reason": "Typography, dark technical palette, grid/starfield atmosphere, blue/green feed colors and orange selection form a consistent, purposeful presentation with clear hierarchy on desktop and mobile.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 8
+}

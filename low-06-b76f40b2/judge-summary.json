@@ -1,0 +1,58 @@
+{
+  "Q_human": null,
+  "Q_vlm": 16.2,
+  "browser_calls": 25,
+  "end_to_end_Q_vlm": 0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-21-54-411Z.jpeg",
+        "evidence/page-2026-11-27T01-22-13-357Z.jpeg"
+      ],
+      "reason": "The correct subject shell exists (panel, slider, play/pause/reset, readouts, exposed API, correct initial state fields and correct interpolation math), but the core requested activity of a visible keyframed oblique-plane scene/intersection never works and every state change errors out.",
+      "score": 1
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-22-04-624Z.jpeg",
+        "evidence/page-2026-11-27T01-22-13-357Z.jpeg",
+        "evidence/page-2026-11-27T01-22-22-896Z.jpeg"
+      ],
+      "reason": "Controls react superficially (Play toggles the flag, slider moves state and pauses) but produce no visual scene feedback, and Reset fails to restore the UI because of the same runtime error.",
+      "score": 1
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-21-54-411Z.jpeg",
+        "evidence/page-2026-11-27T01-22-25-086Z.jpeg"
+      ],
+      "reason": "No effective 3D content is rendered; the box, plane, and arrow are absent from every view, so geometry, depth and occlusion are not present.",
+      "score": 0
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-22-32-100Z.jpeg",
+        "evidence/page-2026-11-27T01-22-25-086Z.jpeg"
+      ],
+      "reason": "The page loads and reloads without crashing the tab, but a repeated ReferenceError breaks every state-changing flow and the 3D view is nonfunctional on both desktop and mobile; only the static shell is usable.",
+      "score": 1
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-21-54-411Z.jpeg",
+        "evidence/page-2026-11-27T01-22-25-086Z.jpeg"
+      ],
+      "reason": "The panel is readable and styled consistently in dark monospace, but the 3D subject is completely missing, leaving a large empty black area and no visual information about the plane, box or intersection.",
+      "score": 1
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": false,
+  "runtime_status": "PASS",
+  "scene_status": "FAIL",
+  "verified_images": 5
+}

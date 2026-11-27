@@ -1,0 +1,96 @@
+{
+  "version": "3.0",
+  "task": "deterministic-diorama-drag-and-picking-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T02",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Create `root` at (0,-0.75,0), initially unrotated.",
+      "action": "Inspect the initial hierarchy and all four prop geometries and local transforms.",
+      "expected": "Root is at the specified offset with zero rotation; platform and exactly four correctly shaped, positioned props exist. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "computes `a=clamp(movement/800,-Math.PI/4,Math.PI/2)`, and sets the target root Y rotation to `1.25*a`",
+      "action": "Begin dragging, call dragBy(1600), then inspect state and step once.",
+      "expected": "Movement is 1600, target is 1.25*PI/2, and root rotation becomes 0.2 times that target. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "`endDrag()` sets dragging false and target rotation to zero.",
+      "action": "After a nonzero drag, end dragging and call step(1).",
+      "expected": "Target is zero and root rotation is multiplied by 0.8 from its prior value. (Tolerance: 1e-5)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "`cube.rotation.y=Math.floor(t/1.5)*Math.PI/2` and `cube.position.y=0.3+0.15*Math.sin(2*Math.PI*t/3)`",
+      "action": "Set time to 3 seconds and inspect the cube.",
+      "expected": "Cube Y rotation is PI and local Y position is 0.3. (Tolerance: 1e-5)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "`pick(ndcX,ndcY)` raycasts only the four props, including their current root and animation transforms, selects the nearest hit or null, and returns that ID.",
+      "action": "Project pyramid, pick at its returned NDC, then pick at NDC (0.99,0.99).",
+      "expected": "The first pick returns pyramid and the empty pick returns null without changing time or root rotation. (Tolerance: NDC 1e-4)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "`focus(id)` moves the camera to the prop's current world center plus (5,3,5), looks at that center, and records the selection",
+      "action": "Set a nonzero root rotation, focus cactus, and compare camera position with its updated world center.",
+      "expected": "Camera offset from the cactus world center is exactly (5,3,5), its view targets that center, and selectedId is cactus. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

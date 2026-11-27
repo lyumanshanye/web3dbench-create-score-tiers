@@ -1,0 +1,60 @@
+{
+  "Q_human": null,
+  "Q_vlm": 100.0,
+  "browser_calls": 53,
+  "end_to_end_Q_vlm": 100.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-26T23-27-39-760Z.jpeg",
+        "evidence/page-2026-11-26T23-28-46-906Z.jpeg",
+        "evidence/page-2026-11-26T23-29-35-261Z.jpeg"
+      ],
+      "reason": "All stated requirements are delivered and verified: API surface, exact geometry/hierarchy/transforms, pose handling, projection/picking with emissive highlight, UI buttons and numeric inputs, validation, and identity-preserving reset, across tested states.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-26T23-28-03-696Z.jpeg",
+        "evidence/page-2026-11-26T23-28-10-891Z.jpeg",
+        "evidence/page-2026-11-26T23-28-59-872Z.jpeg"
+      ],
+      "reason": "Selection via buttons and canvas both work with immediate highlight and state readouts; numeric edits apply instantly; invalid input surfaces a reason; reset recovers fully, and sequences/repeats remained reliable on desktop and mobile.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-26T23-27-39-760Z.jpeg",
+        "evidence/page-2026-11-26T23-28-25-404Z.jpeg",
+        "evidence/page-2026-11-26T23-28-42-008Z.jpeg"
+      ],
+      "reason": "Elliptical torso proportions, panel standoff orientation (local +Z outward) and attachment math are correct; orbit views show consistent depth, occlusion and lighting that make the fit geometry readable.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-26T23-29-35-261Z.jpeg",
+        "evidence/page-2026-11-26T23-28-51-357Z.jpeg"
+      ],
+      "reason": "Reloads cleanly to initial state, no console errors or failed resources, repeat operations and resets stable, desktop and narrow layouts both readable with reachable controls; only benign Three.js deprecation warnings.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-26T23-27-39-760Z.jpeg",
+        "evidence/page-2026-11-26T23-28-51-357Z.jpeg"
+      ],
+      "reason": "Cohesive lab-instrument aesthetic: clear type hierarchy, consistent panel color coding tied to the legend, legible state labels and a purposeful dark 3D viewport that supports understanding of the fit changes.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 8
+}

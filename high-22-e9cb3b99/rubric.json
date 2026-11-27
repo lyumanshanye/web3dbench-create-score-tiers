@@ -1,0 +1,96 @@
+{
+  "version": "3.0",
+  "task": "deterministic-meridian-packet-switchyard",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Create these routes in order: A `(0,-90)` to `(0,0)`; B `(90,0)` to `(0,90)`; C `(0,0)` to `(45,90)`.",
+      "action": "Inspect the initial route records and source-marker world positions.",
+      "expected": "There are three ordered routes; A-src is `(0,0,4.02)`, B-src is `(0,4.02,0)`, and C-src is `(4.02,0,0)`. (Tolerance: 1e-6 per coordinate)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "add a static line containing exactly the 65 points from `curve.getPoints(64)`",
+      "action": "Inspect every route curve and static line, including route A's control-point lengths and line endpoints.",
+      "expected": "Each line has 65 samples matching its curve; route A has H=5+sqrt(2), both controls have length H, and its line runs from `(0,0,4)` to `(4,0,0)`. (Tolerance: 1e-6)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "At integer tick `n`, route index `i` uses `t=((n*0.005+i*0.2)%1)` and its mover position is `curve.getPoint(t)`.",
+      "action": "From the initial state call `step(50)` and compare all mover positions with direct curve samples.",
+      "expected": "Tick is 50, phases are 0.25, 0.45, and 0.65, and each mover equals its curve evaluated at the corresponding phase. (Tolerance: 1e-6 per coordinate and phase)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "Each route also has a 12-vertex trail whose vertex `j=0..11` is `curve.getPoint(Math.max(0,t-j*0.01))`.",
+      "action": "At tick 50 inspect route A's trail vertices and then reset and inspect its initial trail.",
+      "expected": "At tick 50 the vertices sample t=0.25 down to 0.14 in 0.01 decrements; after reset all 12 vertices coincide with A's source endpoint. (Tolerance: 1e-6 per coordinate)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Clicking a route's source marker using Three.js raycasting sets `selectedId` to that route ID and displays its ID and current `t` in a DOM readout.",
+      "action": "Project B-src to screen coordinates, dispatch a canvas click there, and inspect application state and the readout.",
+      "expected": "Selection becomes B and the readout contains B and B's current phase without advancing the tick. (Tolerance: Exact ID; phase within 1e-6)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "`step(count)` accepts only integers from 0 through 10000 inclusive; any other input throws `RangeError` without changing tick, playing, selection, movers, or trails.",
+      "action": "Attempt step calls with -1, 1.5, 10001, and a string, then call reset and inspect state.",
+      "expected": "Every invalid call throws RangeError and preserves scene state; reset produces tick 0, playing false, selectedId null, phases 0, 0.2, and 0.4, and does not move the camera. (Tolerance: Exact state; numeric positions within 1e-6)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

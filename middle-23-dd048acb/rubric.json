@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "deterministic-loop-tunnel-preset-studio",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Create boxes named `particle-i`, with deterministic local positions `x=((i*37)%17)-8`, `y=((i*23)%13)-6`, and `z=(((frame/duration)+(i/count))%1)*100-50`.",
+      "action": "Inspect the initial live scene and objects 0 and 3 at frame 0.",
+      "expected": "There are 12 boxes; object 0 is (-8,-6,-50), object 3 is (1,-2,-25), and each has geometry dimensions 0.2, 0.2, 10. (Tolerance: Positions and dimensions within 1e-9.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "`setFrame(f)` must pause, accept a nonnegative integer, set `frame=f%duration`, update all transforms, and render.",
+      "action": "Enable spin and shake, call setFrame(30), inspect animation state, then call setFrame(120).",
+      "expected": "At frame 30, object 0 z=-25, object 3 z=0, camera=(0,-2,70), roll=PI/2, time=0.25, and playing=false; frame 120 wraps to the initial frame-0 state. (Tolerance: Numeric values within 1e-9.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "Return true on success, preserve frame modulo any new duration, and rebuild/update the scene.",
+      "action": "Set frame 25, then update count to 5, duration to 20, sizeX to 2, and sizeZ to 4.",
+      "expected": "The call returns true, frame becomes 5, exactly five rebuilt objects remain, and every box geometry has width 2 and depth 4. (Tolerance: Exact counts and frame; dimensions within 1e-9.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "`save()` stores and returns JSON with exact top-level shape `{version:1,settings:{...}}` under localStorage key `loopTunnelStudio.preset.v1`; do not persist frame or playing state.",
+      "action": "Change settings and frame, save, inspect the returned and stored JSON, then modify state and load.",
+      "expected": "Returned and stored strings match, version is 1, all settings round-trip, frame and playing are absent from the JSON, and loading pauses at frame 0. (Tolerance: Exact schema, key, and setting values.)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T05",
+      "requirement": "Missing storage, malformed JSON, wrong version, or invalid settings returns false and leaves the entire current scene and state unchanged.",
+      "action": "Capture getState(), then import malformed JSON, version 2, count 3, and an invalid color in separate calls.",
+      "expected": "Every call returns false and the complete state, object geometry/transforms, and camera remain identical to the captured state. (Tolerance: Exact state equality.)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "`reset()` restores all defaults, pauses, sets frame 0, updates the scene and UI, but does not delete the saved preset.",
+      "action": "Save a nondefault preset, alter the live scene, reset, and inspect state, controls, and localStorage.",
+      "expected": "All defaults and 12 initial objects are restored at paused frame 0, UI values agree, and the previously stored preset string remains available. (Tolerance: Exact settings and storage equality; transforms within 1e-9.)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

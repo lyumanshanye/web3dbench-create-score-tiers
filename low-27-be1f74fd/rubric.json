@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "deterministic-ephemeris-orrery-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "selene's group must be a child of aurora's group",
+      "action": "Inspect the live scene graph, mesh names, sphere radii, and orbit line vertex counts after initialization.",
+      "expected": "All four named meshes exist with the specified radii; selene.orbitPosition is nested under aurora.orbitPosition; each of the three orbit LineLoops has 128 positions. (Tolerance: Radius and position tolerance 1e-6; exact names, hierarchy, and counts.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Set the group's local position to `[a*(cos(E)-e),0,a*sqrt(1-e*e)*sin(E)]`",
+      "action": "Read initial local and world transforms, then call setTime(4) and read them again.",
+      "expected": "At t=0 aurora is [6,0,0], boreal is [0,0,13], and selene world position is [6,0,1.6]. At t=4 aurora is [-10,0,0], boreal is [-13,0,0], and selene world position is [-10,0,1.6]. (Tolerance: 1e-5 per coordinate.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "Add a Line named `aurora.trail` with exactly 65 world-space vertices",
+      "action": "Initialize at t=0 and inspect the trail, then setTime(4) and inspect its first and last vertices.",
+      "expected": "The trail always has 65 vertices; initially all equal [6,0,0]. At t=4 its first vertex is [6,0,0] and last is [-10,0,0]. (Tolerance: 1e-5 per coordinate; exactly 65 vertices.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "any other input returns false without changing state",
+      "action": "Call setTime(4), then setTime(33), setTime(NaN), step(5), and step(Infinity); finally setTime(32) and step(0.125).",
+      "expected": "Both invalid setTime calls return false and both invalid steps return null, leaving t=4. The final valid step clamps t to 32 and returns 32. (Tolerance: Exact return values and time tolerance 1e-9.)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T05",
+      "requirement": "`pick(ndcX,ndcY)` raycasts only the four body meshes, selects the nearest hit",
+      "action": "At t=0 call projectBody('aurora'), pass its first two coordinates to pick, then pick at NDC [0.95,0.95].",
+      "expected": "The projected center picks aurora and getState().selected is aurora with white emissive highlight; the distant miss returns null, clears selected, and removes all highlights. (Tolerance: Exact returned names and selection state; projected coordinates finite.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "`reset()` sets t=0, pauses, clears selection and emissive highlights",
+      "action": "Select a body, setTime(7), setPlaying(true), then invoke reset and inspect API state and DOM controls.",
+      "expected": "State is {time:0,playing:false,selected:null}; all emissive colors are black, the slider value is 0, the readout is 0.000, and the trail returns to its initial coincident vertices. (Tolerance: Exact state and readout; transform tolerance 1e-6.)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

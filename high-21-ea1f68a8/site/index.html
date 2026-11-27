@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#071316" />
+    <title>Mercator Beacon Survey</title>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/high-21-ea1f68a8/site/assets/index-BbVYWJ_F.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/high-21-ea1f68a8/site/assets/index-BpuhP-C2.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="survey" aria-label="Interactive Mercator beacon survey"></canvas>
+      <div class="grain" aria-hidden="true"></div>
+
+      <header class="title-block">
+        <p class="eyebrow"><span></span> Geodetic monitoring / sector 13</p>
+        <h1>Mercator<br /><em>Beacon Survey</em></h1>
+        <p class="subtitle">Four fixed stations · live elevation telemetry</p>
+      </header>
+
+      <aside class="telemetry panel">
+        <div class="panel-heading">
+          <span>Survey telemetry</span>
+          <span id="status" class="status">Paused</span>
+        </div>
+        <div class="clock">
+          <span class="clock-label">Mission time</span>
+          <strong id="clock">00:00.00</strong>
+        </div>
+        <div id="beacon-list" class="beacon-list"></div>
+        <div class="readout">
+          <span>Selected target</span>
+          <strong id="selection">None</strong>
+        </div>
+      </aside>
+
+      <div class="controls panel">
+        <button id="play" type="button" aria-pressed="false">
+          <span class="play-icon">▶</span><span id="play-label">Run survey</span>
+        </button>
+        <button id="reset" type="button" class="secondary">Reset</button>
+      </div>
+
+      <div class="hint">Drag to orbit <b>·</b> Scroll to zoom <b>·</b> Click a beacon cap</div>
+      <div class="axis" aria-hidden="true">
+        <span class="north">N</span>
+        <i></i>
+        <span class="east">E</span>
+      </div>
+    </div>
+  </body>
+</html>

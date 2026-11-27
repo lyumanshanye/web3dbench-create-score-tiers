@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Isosurface Brush Bench</title>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/low-23-dfe1bc3c/site/assets/index-CGl--vwa.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/low-23-dfe1bc3c/site/assets/index-B3PFJN3X.css">
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="viewport" aria-label="Interactive isosurface view"></canvas>
+
+      <header class="title-block">
+        <p class="eyebrow">MARCHING TETRAHEDRA / ISO 0</p>
+        <h1>Isosurface<br />Brush Bench</h1>
+      </header>
+
+      <aside class="bench-panel" aria-label="Isosurface controls">
+        <section class="control-section">
+          <div class="section-heading">
+            <span>Field</span>
+            <span class="section-index">01</span>
+          </div>
+          <div class="segmented" role="group" aria-label="Field type">
+            <button type="button" data-mode="plane" class="active" aria-pressed="true">Plane</button>
+            <button type="button" data-mode="sphere" aria-pressed="false">Sphere</button>
+          </div>
+          <p id="field-description" class="formula">f(x, y, z) = x &minus; 0.25</p>
+        </section>
+
+        <section class="control-section">
+          <div class="section-heading">
+            <span>Brush</span>
+            <span class="section-index">02</span>
+          </div>
+          <div class="brush-row" role="group" aria-label="Brush operation">
+            <button type="button" data-brush="-0.5" class="brush-button dig active" aria-pressed="true">
+              <span class="brush-sign">&minus;</span> Dig
+            </button>
+            <button type="button" data-brush="0.5" class="brush-button build" aria-pressed="false">
+              <span class="brush-sign">+</span> Build
+            </button>
+          </div>
+          <dl class="brush-details">
+            <div><dt>Radius</dt><dd>1.01</dd></div>
+            <div><dt>Strength</dt><dd>&plusmn;0.5</dd></div>
+            <div><dt>Clamp</dt><dd>[&minus;4, 4]</dd></div>
+          </dl>
+        </section>
+
+        <section class="control-section stats-section">
+          <div class="section-heading">
+            <span>Readout</span>
+            <span class="section-index">03</span>
+          </div>
+          <dl class="stats">
+            <div><dt>Mode</dt><dd id="stat-mode">plane</dd></div>
+            <div><dt>Triangles</dt><dd id="stat-triangles">96</dd></div>
+            <div><dt>Brush edits</dt><dd id="stat-edits">0</dd></div>
+          </dl>
+        </section>
+
+        <button id="reset-button" class="reset-button" type="button">Reset field</button>
+      </aside>
+
+      <div class="hint">
+        <span class="hint-mark"></span>
+        Click the surface to apply the selected brush
+      </div>
+
+      <div class="axis-key" aria-hidden="true">
+        <span class="axis y">Y</span>
+        <span class="axis x">X</span>
+        <span class="axis z">Z</span>
+      </div>
+    </main>
+  </body>
+</html>

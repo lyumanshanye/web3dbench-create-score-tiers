@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "deterministic-scene-graph-traversal-laboratory",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Build this exact hierarchy and preorder: `root` at identity; its child `carrier` at position (2,0,0), rotation (0,30,0) degrees;",
+      "action": "Inspect the live hierarchy, mesh dimensions, local transforms, and initial render-item order.",
+      "expected": "All named nodes have the specified parents and local transforms, and getRenderItems returns crate, sensor, ghost in that order. (Tolerance: 1e-5 for transforms; exact IDs and geometry dimensions)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "`worldPoint` transforms a local three-component point by the named object's world matrix; `localPoint` applies its inverse.",
+      "action": "Query worldPoint('sensor',[0,0,0]) and transform the result back with localPoint.",
+      "expected": "The world point is approximately [2.612372436,2.707106781,-0.353553391], and localPoint returns [0,0,0]. (Tolerance: 1e-5 per component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "A mesh is renderable only when it and every ancestor are visible; hiding a subtree must not prevent world-matrix queries.",
+      "action": "Hide boom, query render items and sensor world origin, then hide carrier and query again.",
+      "expected": "Hiding boom leaves only crate; hiding carrier leaves no items; sensor worldPoint remains numerically unchanged in both cases. (Tolerance: 1e-5; exact render-item arrays)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Reject the entire patch without changes if any number is non-finite or any scale component is not greater than zero.",
+      "action": "Attempt a patch containing a valid position together with a zero scale component, then inspect carrier and submit a valid partial rotation patch.",
+      "expected": "The invalid patch changes nothing, while the valid patch changes only the requested local rotation and updates descendant world matrices. (Tolerance: 1e-5)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T05",
+      "requirement": "`pick` raycasts only currently renderable meshes and returns the nearest mesh ID or null; it must never return an invisible mesh.",
+      "action": "With the initial visible fixture, project sensor and pick at its NDC; then hide boom and repeat the same pick.",
+      "expected": "The first pick returns sensor and the second does not return sensor or ghost. (Tolerance: NDC projection tolerance 1e-5; exact visibility-sensitive ID behavior)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "`reset()` restores the complete fixture, all visibilities, camera and controls target, and clears the latest picked ID.",
+      "action": "Modify locals, visibility, camera, and selection, then call reset and inspect state and camera.",
+      "expected": "The initial transforms, render-item order, camera pose, target (0,1,0), and empty picked ID are restored. (Tolerance: 1e-5 for numeric state; exact IDs and visibility)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

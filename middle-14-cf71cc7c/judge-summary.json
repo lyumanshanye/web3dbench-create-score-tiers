@@ -1,0 +1,59 @@
+{
+  "Q_human": null,
+  "Q_vlm": 83.8,
+  "browser_calls": 74,
+  "end_to_end_Q_vlm": 83.8,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-53-10-484Z.jpeg",
+        "evidence/page-2026-11-26T22-54-35-113Z.jpeg"
+      ],
+      "reason": "Every stated requirement verified coherently: canvas size, camera/controls/light fixtures, part hierarchy and materials, pick/select/project/focus/setColor/reset/getState contracts, and UI controls wired to them. No autonomous animation observed.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-54-29-915Z.jpeg",
+        "evidence/page-2026-11-26T22-54-35-113Z.jpeg"
+      ],
+      "reason": "Required and repeated flows work reliably (selection, focus, paint, invalid rejection, reset, reload), but focus framing is awkward and Reset leaves a stale color value and error message, minor discoverability/transition issues.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-53-49-803Z.jpeg",
+        "evidence/page-2026-11-26T22-54-01-599Z.jpeg",
+        "evidence/page-2026-11-26T22-54-13-046Z.jpeg"
+      ],
+      "reason": "Initial and orbit views are coherent with correct fixtures, shadows and occlusion, but the required focus offset (center + (0,2,5)) frames so close that the focused rudder and propeller are cut off at the canvas edge, degrading key inspection viewpoints.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-54-50-634Z.jpeg",
+        "evidence/page-2026-11-26T22-55-05-078Z.jpeg",
+        "evidence/page-2026-11-26T22-55-11-732Z.jpeg"
+      ],
+      "reason": "All standard and repeat checks stable: reload, reset, invalid input, desktop and mobile layouts, scrolling to lower controls, keyboard focus; only benign Three.js warning and no failed resources.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-53-10-484Z.jpeg",
+        "evidence/page-2026-11-26T22-55-42-809Z.jpeg"
+      ],
+      "reason": "Composition, typography, color coding and 3D form form a coherent inspection-lab expression; focus views are slightly undersized/cropped, keeping it below top tier.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 13
+}

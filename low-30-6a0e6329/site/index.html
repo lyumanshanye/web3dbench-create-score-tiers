@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Geo Anchor Lab — a deterministic local coordinate playground." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2212%22 fill=%22none%22 stroke=%22%23e3a65b%22/%3E%3Cpath d=%22M16 2v28M2 16h28%22 stroke=%22%23e3a65b%22/%3E%3C/svg%3E" />
+    <title>Geo Anchor Lab</title>
+    <script type="module" crossorigin src="./assets/index-CxES1oOW.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-blbqx-Df.css">
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <h1>Geo Anchor Lab</h1>
+            <p>Local coordinate bench · meters · Y-up</p>
+          </div>
+        </div>
+        <div class="status-cluster">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="fix-status">Origin latched</span>
+          <span class="separator" aria-hidden="true">/</span>
+          <span id="origin-readout">0.000000, 0.000000</span>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="stage-card" aria-label="3D scene">
+          <div class="stage-header">
+            <div>
+              <span class="eyebrow">Scene view</span>
+              <span class="stage-title">Anchor field</span>
+            </div>
+            <div id="rig-readout" class="rig-readout">E 0.0 m · N 0.0 m</div>
+          </div>
+          <div id="canvas-frame">
+            <canvas id="geo-canvas" width="800" height="600" aria-label="Three-dimensional geo anchor scene"></canvas>
+            <div class="compass" aria-hidden="true">
+              <span class="compass-n">N</span>
+              <span class="compass-e">E</span>
+              <span class="compass-s">S</span>
+              <span class="compass-w">W</span>
+              <span class="compass-needle"></span>
+            </div>
+          </div>
+          <div class="stage-footer">
+            <span><kbd>Click</kbd> select a place</span>
+            <span><kbd>Esc</kbd> clear selection</span>
+            <span class="scale-note"><i aria-hidden="true"></i> 10 m grid</span>
+          </div>
+        </section>
+
+        <aside class="controls" aria-label="Lab controls">
+          <section class="panel">
+            <div class="panel-heading">
+              <h2>Ingest fix</h2>
+              <span class="panel-tag">WGS84</span>
+            </div>
+            <form id="fix-form" novalidate>
+              <div class="field-row">
+                <label for="latitude">Latitude</label>
+                <input id="latitude" name="latitude" type="number" step="any" value="0" />
+              </div>
+              <div class="field-row">
+                <label for="longitude">Longitude</label>
+                <input id="longitude" name="longitude" type="number" step="any" value="0" />
+              </div>
+              <div class="field-row">
+                <label for="accuracy">Accuracy <small>m</small></label>
+                <input id="accuracy" name="accuracy" type="number" step="any" min="0" max="100" value="10" />
+              </div>
+              <p id="fix-error" class="form-message error" role="alert"></p>
+              <button type="submit" class="primary-button">Ingest fix</button>
+            </form>
+            <div class="button-row">
+              <button id="nudge-east" type="button" class="quiet-button">East +10 m</button>
+              <button id="nudge-north" type="button" class="quiet-button">North +10 m</button>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <h2>Orientation</h2>
+              <span id="heading-value" class="value-chip">0°</span>
+            </div>
+            <label class="range-label" for="heading">Heading</label>
+            <input id="heading" type="range" min="0" max="359" step="1" value="0" />
+            <div class="range-scale"><span>N 0°</span><span>E 90°</span><span>S 180°</span><span>W 270°</span></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <h2>Proximity filter</h2>
+              <span id="min-distance-value" class="value-chip">40 m</span>
+            </div>
+            <label class="range-label" for="min-distance">Minimum distance</label>
+            <input id="min-distance" type="range" min="0" max="1000" step="1" value="40" />
+            <div class="range-scale"><span>0 m</span><span>1000 m</span></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <h2>Places</h2>
+              <span id="visible-count" class="panel-tag">4 / 4 visible</span>
+            </div>
+            <ul id="place-list" class="place-list"></ul>
+          </section>
+
+          <section class="panel selection-panel">
+            <div class="panel-heading">
+              <h2>Selection</h2>
+              <button id="clear-selection" class="text-button" type="button" disabled>Clear</button>
+            </div>
+            <p id="selection-readout" class="selection-readout">No place selected</p>
+          </section>
+
+          <button id="reset-button" type="button" class="reset-button">Reset lab</button>
+        </aside>
+      </main>
+
+      <footer class="bottom-bar">
+        <span>R = 6,378,160 m</span>
+        <span>+X east</span>
+        <span>−Z north</span>
+        <span class="api-note">API <code>window.geoLab</code></span>
+      </footer>
+    </div>
+  </body>
+</html>

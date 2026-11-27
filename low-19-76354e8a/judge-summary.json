@@ -1,0 +1,62 @@
+{
+  "Q_human": null,
+  "Q_vlm": 35.0,
+  "browser_calls": 58,
+  "end_to_end_Q_vlm": 0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-44-57-667Z.jpeg",
+        "evidence/page-2026-11-27T00-48-09-081Z.jpeg",
+        "evidence/page-2026-11-27T00-55-22-093Z.jpeg"
+      ],
+      "reason": "Core controls and most numeric movement and reset flows work, but the initial target contract and zero-direction behavior are wrong, and the central 3D activity is not visually available. These are substantial requested omissions despite a working HUD.",
+      "score": 2
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-47-43-442Z.jpeg",
+        "evidence/page-2026-11-27T00-50-51-090Z.jpeg",
+        "evidence/page-2026-11-27T00-54-41-072Z.jpeg"
+      ],
+      "reason": "Visible controls perform target setting, stepping, running, and reset, with telemetry feedback and keyboard focus. The advertised pad selection and OrbitControls interaction cannot meaningfully work from the empty-looking scene, and the tether does not visibly reflect motion.",
+      "score": 2
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-44-57-667Z.jpeg",
+        "evidence/page-2026-11-27T00-48-09-081Z.jpeg",
+        "evidence/page-2026-11-27T00-49-24-672Z.jpeg",
+        "evidence/page-2026-11-27T00-55-22-093Z.jpeg"
+      ],
+      "reason": "No task-relevant 3D content is visible in any delivered view. Runtime geometry exists, but geometry, depth, occlusion, and spatial changes cannot be observed, so the key spatial subject is effectively absent from the rendered experience.",
+      "score": 0
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-49-24-672Z.jpeg",
+        "evidence/page-2026-11-27T00-53-34-135Z.jpeg",
+        "evidence/page-2026-11-27T00-55-22-093Z.jpeg"
+      ],
+      "reason": "Load, reload, repeated stepping, invalid-input recovery, reset, and mobile control access remained usable. The favicon 404 and shadow-map warning were nonblocking, but the persistent invisible scene is a major functional presentation defect.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-44-57-667Z.jpeg",
+        "evidence/page-2026-11-27T00-49-24-672Z.jpeg"
+      ],
+      "reason": "The HUD is readable and visually coherent, with restrained colors and clear hierarchy, but most of the viewport is empty and the requested 3D centerpiece is missing. The overall presentation is therefore obviously incomplete.",
+      "score": 2
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": false,
+  "runtime_status": "PASS",
+  "scene_status": "FAIL",
+  "verified_images": 10
+}

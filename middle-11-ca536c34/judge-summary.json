@@ -1,0 +1,59 @@
+{
+  "Q_human": null,
+  "Q_vlm": 83.8,
+  "browser_calls": 60,
+  "end_to_end_Q_vlm": 83.8,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-32-46-202Z.jpeg",
+        "evidence/page-2026-11-27T01-34-26-331Z.jpeg"
+      ],
+      "reason": "Core functionality and nearly every stated contract are delivered coherently. The specific omission is narrow-screen support for the advertised corner-handle dragging flow: all handles are clipped at 390x844, preventing reliable mobile calibration.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-32-29-023Z.jpeg",
+        "evidence/page-2026-11-27T01-34-11-726Z.jpeg",
+        "evidence/page-2026-11-27T01-34-26-331Z.jpeg"
+      ],
+      "reason": "Desktop selection, drag, Play/Pause, Reset, keyboard activation, accepted/rejected feedback, and repeated recovery are reliable. Local discoverability and transition issues remain: there is no persistent handle-drag instruction on narrow screens, and mobile drag targets are not reachable.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-31-54-616Z.jpeg",
+        "evidence/page-2026-11-27T01-32-46-202Z.jpeg"
+      ],
+      "reason": "Across the initial and deformed views, geometry, scale, perspective interpolation, surface depth, handle placement, layered marker position, shading, and grid correspondence consistently serve the homography task. Exact live vertex probes also match the specified coordinates.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-34-50-292Z.jpeg",
+        "evidence/page-2026-11-27T01-35-01-865Z.jpeg",
+        "evidence/page-2026-11-27T01-36-07-346Z.jpeg"
+      ],
+      "reason": "Desktop and reload flows were stable, repeated edits and invalid edits recovered without state leakage, and no runtime errors or network failures occurred. The explained local defect is major narrow-layout clipping, so it does not meet the fully reliable mobile anchor.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-31-35-787Z.jpeg",
+        "evidence/page-2026-11-27T01-34-26-331Z.jpeg"
+      ],
+      "reason": "Typography, dark color system, panel framing, colored handle hierarchy, grid lines, and dominant perspective mesh form a coherent technical-instrument expression. Mobile clipping visibly undermines the otherwise strong composition and hides the essential corner affordances.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 14
+}

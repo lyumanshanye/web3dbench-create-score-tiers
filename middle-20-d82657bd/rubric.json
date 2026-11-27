@@ -1,0 +1,98 @@
+{
+  "version": "3.0",
+  "task": "deterministic-staggered-lift-timeline-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Create four groups named `carrier-0` through `carrier-3`, with fixed x positions `-6+4*i`, z=0, and animated y.",
+      "action": "Inspect the initial scene graph, mesh dimensions, local offsets, and rail placements.",
+      "expected": "Four correctly named hierarchies exist at x=-6,-2,2,6; each has the specified body and nested pivot/arm, and four rails have the specified transforms. (Tolerance: 1e-6 for dimensions and transforms)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Set carrier y to `0.5+3*q` and pivot rotation.z to `-Math.PI*q/2`.",
+      "action": "Call seek(1400), then read getState() and live carrier and pivot transforms.",
+      "expected": "Carrier q values are 7/12, 1/2, 5/12, and 1/3; y values are 2.25, 2, 1.75, and 1.5, with angles -7π/24, -π/4, -5π/24, and -π/6 respectively. (Tolerance: 1e-6)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "Define `q=r/P` when `r<=P`, otherwise `q=2-r/P`; before the delay, q=0.",
+      "action": "Seek to 0, 3000, and 6000 and inspect all carrier states after each seek.",
+      "expected": "At time 0 every q=0; at 3000 q values are 0.75, 5/6, 11/12, and 1; at 6000 q values are 0.5, 5/12, 1/3, and 0.25. (Tolerance: 1e-6)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "`step(ms)` accepts finite nonnegative milliseconds, advances time by `ms*speed`, clamps at 6000, applies poses, and preserves playing state except that reaching 6000 sets playing=false.",
+      "action": "Set speed 2, step 500, attempt speed 3, step -10, then set playing true and step 3000.",
+      "expected": "Time becomes 1000, speed remains 2 after invalid input, negative step is ignored, and the final step clamps time to 6000 and pauses. (Tolerance: Exact state; 1e-6 for time)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "A hit selects that carrier, returns its full group name, and sets only that body's material emissive to 0x336600; a valid miss clears selection and returns null.",
+      "action": "Project body-2's world center to NDC, call pick at those coordinates, then pick a valid empty location.",
+      "expected": "The hit returns carrier-2 and exclusively highlights body-2; the miss returns null, clears selected, and restores all emissive values. (Tolerance: NDC sampling within 0.01 of the projected center)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "`reset()` restores time 0, paused state, speed 1, no selection, all initial poses and emissive values, and the initial camera position and controls target.",
+      "action": "Change time, speed, selection, and camera, invoke reset, and inspect state and scene object identities.",
+      "expected": "All listed state and transforms return to their initial values, while existing scene objects are reused and only one animation loop remains active. (Tolerance: 1e-6 for numeric transforms)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

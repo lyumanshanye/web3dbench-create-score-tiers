@@ -1,0 +1,57 @@
+{
+  "Q_human": null,
+  "Q_vlm": 27.5,
+  "browser_calls": 31,
+  "end_to_end_Q_vlm": 0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-48-17-051Z.jpeg",
+        "evidence/page-2026-11-27T01-48-24-176Z.jpeg"
+      ],
+      "reason": "The correct subject and a complete looking control panel shell are delivered, but every core requested flow (geometry, picking, transform application, rebuild, reset) is unavailable because initialization crashes and window.quadLab is never exposed. A substantial portion of the requested activity is missing.",
+      "score": 2
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-48-24-176Z.jpeg",
+        "evidence/page-2026-11-27T01-48-57-879Z.jpeg"
+      ],
+      "reason": "Controls are present and react superficially (buttons accept clicks, toggle switch flips), but none produce the promised scene/state change.",
+      "score": 1
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-48-17-051Z.jpeg",
+        "evidence/page-2026-11-27T01-48-52-408Z.jpeg"
+      ],
+      "reason": "No relevant 3D content is rendered; the key subject (vertex-colored quads with wireframe overlay) is entirely absent, leaving only a static grid.",
+      "score": 0
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-48-39-532Z.jpeg",
+        "evidence/page-2026-11-27T01-48-44-576Z.jpeg"
+      ],
+      "reason": "The page remains usable and does not freeze, but a startup JavaScript ReferenceError leaves the main view non-functional, and the 390x844 layout overflows horizontally with controls unreachable off-screen; reload reproduces the same failure.",
+      "score": 2
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-48-24-176Z.jpeg",
+        "evidence/page-2026-11-27T01-48-39-532Z.jpeg"
+      ],
+      "reason": "Readable, consistent dark technical styling with clear hierarchy in the panel, but the scene is empty and the layout has no responsive behavior, producing obvious inconsistencies between advertised and actual content.",
+      "score": 2
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": false,
+  "runtime_status": "PASS",
+  "scene_status": "FAIL",
+  "verified_images": 6
+}

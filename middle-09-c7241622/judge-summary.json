@@ -1,0 +1,63 @@
+{
+  "Q_human": null,
+  "Q_vlm": 83.8,
+  "browser_calls": 122,
+  "end_to_end_Q_vlm": 83.8,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-55-10-529Z.jpeg",
+        "evidence/page-2026-11-27T01-56-03-072Z.jpeg",
+        "evidence/page-2026-11-27T02-01-05-803Z.jpeg"
+      ],
+      "reason": "The central requested flows and exact sampling contract work coherently. The main completed page has only the local Reset camera-recovery omission, not a missing primary flow.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-55-41-262Z.jpeg",
+        "evidence/page-2026-11-27T01-56-19-611Z.jpeg",
+        "evidence/page-2026-11-27T02-00-56-187Z.jpeg",
+        "evidence/page-2026-11-27T02-01-05-803Z.jpeg"
+      ],
+      "reason": "All primary controls, node selection, empty-space clearing, mode filtering, stepping, and repeated playback operate reliably. Reset's camera recovery is an identifiable transition defect, while its state reset works.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-55-10-529Z.jpeg",
+        "evidence/page-2026-11-27T01-57-08-699Z.jpeg",
+        "evidence/page-2026-11-27T02-00-56-187Z.jpeg"
+      ],
+      "reason": "The sphere, node coordinates, arc formulas, sample counts, particle sizes and phases are accurate. Orbit views consistently show correct scale, roundness, depth, and occlusion of the flow paths.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-59-09-650Z.jpeg",
+        "evidence/page-2026-11-27T02-00-56-187Z.jpeg",
+        "evidence/page-2026-11-27T02-01-05-803Z.jpeg"
+      ],
+      "reason": "The scene loaded cleanly with no console errors, only two successful local requests, controllable narrow layout, and stable repeated playback. The one notable local reliability issue is Reset's camera drifts toward, but does not reliably reach, the initial camera pose.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-55-10-529Z.jpeg",
+        "evidence/page-2026-11-27T01-57-24-211Z.jpeg",
+        "evidence/page-2026-11-27T01-59-15-245Z.jpeg"
+      ],
+      "reason": "Composition, type, flow differentiation, and scene hierarchy are coherent and readable on both viewports. Minor defects include the legend's cyan node swatch not matching the orange node markers and the status line wrapping at narrow width.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 15
+}

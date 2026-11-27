@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#071014" />
+    <meta
+      name="description"
+      content="Dual Scene Transform Inspector — a procedural Three.js transform laboratory."
+    />
+    <title>Dual Scene Transform Inspector</title>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/middle-18-d4718079/site/assets/index-BzqRgTp1.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/middle-18-d4718079/site/assets/index-C7KPiIj0.css">
+  </head>
+  <body data-scene="A">
+    <canvas
+      id="scene-canvas"
+      aria-label="Interactive 3D viewport. Click a crate to inspect it."
+    ></canvas>
+
+    <div class="atmosphere" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span>
+        </div>
+        <div class="brand-copy">
+          <p class="eyebrow">Procedural geometry lab</p>
+          <h1>Dual Scene <span>Transform Inspector</span></h1>
+        </div>
+      </div>
+
+      <div class="live-badge" aria-live="polite">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span class="live-label">Scene <strong id="header-scene">A</strong></span>
+        <span class="live-divider" aria-hidden="true"></span>
+        <span class="live-status">Active</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="panel scene-panel" aria-labelledby="scene-panel-title">
+        <div class="panel-topline">
+          <span class="kicker">01 / Scene</span>
+          <span class="panel-status"><i></i> Live</span>
+        </div>
+        <div class="panel-title-row">
+          <h2 id="scene-panel-title">Composition</h2>
+          <span class="coordinate-note">Y-up · meters</span>
+        </div>
+
+        <div class="scene-switcher" role="group" aria-label="Active scene">
+          <button class="scene-choice is-active" type="button" data-scene="A">
+            <span class="scene-letter">A</span>
+            <span class="scene-choice-copy">
+              <strong>Scene A</strong>
+              <small>Carrier + Y 90°</small>
+            </span>
+            <span class="scene-check" aria-hidden="true">✓</span>
+          </button>
+          <button class="scene-choice" type="button" data-scene="B">
+            <span class="scene-letter">B</span>
+            <span class="scene-choice-copy">
+              <strong>Scene B</strong>
+              <small>Carrier − Y 90°</small>
+            </span>
+            <span class="scene-check" aria-hidden="true">✓</span>
+          </button>
+        </div>
+
+        <div class="section-heading">
+          <span>Crate registry</span>
+          <span>02 procedural meshes</span>
+        </div>
+
+        <div class="object-list">
+          <button class="object-card is-available" type="button" data-object="crateA">
+            <span class="object-glyph glyph-a" aria-hidden="true"></span>
+            <span class="object-copy">
+              <strong>crateA</strong>
+              <small>Box · 2 × 1 × 1 m</small>
+            </span>
+            <span class="object-scene">A</span>
+            <span class="object-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="object-card is-locked" type="button" data-object="crateB">
+            <span class="object-glyph glyph-b" aria-hidden="true"></span>
+            <span class="object-copy">
+              <strong>crateB</strong>
+              <small>Box · 1 × 2 × 1 m</small>
+            </span>
+            <span class="object-scene">B</span>
+            <span class="object-arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+
+        <div class="panel-footnote">
+          <span class="footnote-icon" aria-hidden="true">◎</span>
+          <p>Click a crate in the viewport or registry to attach the world-space bounds inspector.</p>
+        </div>
+      </section>
+
+      <section class="panel transform-panel" aria-labelledby="transform-panel-title">
+        <div class="panel-topline">
+          <span class="kicker">02 / Transform</span>
+          <span class="panel-status"><i></i> Matrix</span>
+        </div>
+        <div class="panel-title-row">
+          <h2 id="transform-panel-title">Adjust</h2>
+          <span class="coordinate-note">Euler XYZ · degrees</span>
+        </div>
+
+        <div class="selection-card" id="selection-card">
+          <span class="selection-indicator" aria-hidden="true"></span>
+          <div class="selection-copy">
+            <span class="selection-kicker">Selection</span>
+            <strong id="selection-name">No crate attached</strong>
+            <small id="selection-meta">Pick an object to unlock transforms</small>
+          </div>
+          <span class="selection-badge" id="selection-badge">None</span>
+        </div>
+
+        <div class="control-block">
+          <span class="control-label">Operation</span>
+          <div class="kind-switcher" role="group" aria-label="Transform operation">
+            <button class="kind-choice is-active" type="button" data-kind="translate">Move</button>
+            <button class="kind-choice" type="button" data-kind="rotate">Rotate</button>
+            <button class="kind-choice" type="button" data-kind="scale">Scale</button>
+          </div>
+        </div>
+
+        <div class="control-block split-block">
+          <div>
+            <span class="control-label">Reference space</span>
+            <div class="space-switcher" role="group" aria-label="Transform reference space">
+              <button class="space-choice is-active" type="button" data-space="local">Local</button>
+              <button class="space-choice" type="button" data-space="world">World</button>
+            </div>
+          </div>
+          <label class="step-field">
+            <span class="control-label">Step</span>
+            <span class="number-shell">
+              <input id="step-input" type="number" value="0.5" step="0.1" inputmode="decimal" />
+              <span id="step-unit">m</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="axis-stack" id="axis-stack" aria-label="Axis transform controls">
+          <div class="axis-row" data-axis="x">
+            <span class="axis-key axis-x">X</span>
+            <button class="axis-button" type="button" data-axis="x" data-sign="-1" aria-label="Negative X transform">−</button>
+            <span class="axis-value" id="axis-value-x">1.00</span>
+            <button class="axis-button" type="button" data-axis="x" data-sign="1" aria-label="Positive X transform">+</button>
+          </div>
+          <div class="axis-row" data-axis="y">
+            <span class="axis-key axis-y">Y</span>
+            <button class="axis-button" type="button" data-axis="y" data-sign="-1" aria-label="Negative Y transform">−</button>
+            <span class="axis-value" id="axis-value-y">0.50</span>
+            <button class="axis-button" type="button" data-axis="y" data-sign="1" aria-label="Positive Y transform">+</button>
+          </div>
+          <div class="axis-row" data-axis="z">
+            <span class="axis-key axis-z">Z</span>
+            <button class="axis-button" type="button" data-axis="z" data-sign="-1" aria-label="Negative Z transform">−</button>
+            <span class="axis-value" id="axis-value-z">0.00</span>
+            <button class="axis-button" type="button" data-axis="z" data-sign="1" aria-label="Positive Z transform">+</button>
+          </div>
+        </div>
+
+        <div class="readout" id="transform-readout">
+          <div class="readout-row">
+            <span>Position <em>local</em></span>
+            <code id="readout-position">—</code>
+          </div>
+          <div class="readout-row">
+            <span>Rotation <em>XYZ</em></span>
+            <code id="readout-rotation">—</code>
+          </div>
+          <div class="readout-row">
+            <span>Scale</span>
+            <code id="readout-scale">—</code>
+          </div>
+          <div class="readout-row is-world">
+            <span>World center</span>
+            <code id="readout-world">—</code>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="statusbar">
+      <div class="state-readout" aria-live="polite">
+        <span class="state-label">State</span>
+        <span id="state-text">Scene A · No selection · Local space</span>
+      </div>
+
+      <div class="interaction-hints" aria-hidden="true">
+        <span><b>CLICK</b> inspect</span>
+        <span><b>DRAG</b> orbit</span>
+        <span><b>SCROLL</b> zoom</span>
+      </div>
+
+      <button class="reset-button" id="reset-button" type="button">
+        <span class="reset-icon" aria-hidden="true">↺</span>
+        Reset
+      </button>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  </body>
+</html>

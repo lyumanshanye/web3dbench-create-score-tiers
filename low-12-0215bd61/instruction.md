@@ -1,0 +1,13 @@
+Build a standalone Three.js browser app called “Catmull-Rom Track Foundry.” Use only local starter dependencies and procedural geometry/materials; make no runtime network requests and load no models, textures, fonts, or remote data. Use meters, Y-up coordinates, and expose `window.trackLab` with `scene`, `camera`, `renderer`, `curve`, `track`, `traveler`, `points`, `setPoint(index,x,y,z)`, `setProgress(value)`, `step(dt)`, `reset()`, and `getState()`.
+
+1. Initialize `points` in order to `(0,0,0)`, `(2,1,-2)`, `(-2,2,-4)`, and `(0,1,-6)`. Build `curve` as a non-closed `THREE.CatmullRomCurve3` with `tension=0.25`, then set `arcLengthDivisions=Math.ceil(curve.getLength()/0.01)` and call `updateArcLengths()`. Display each control point as a sphere of radius 0.12 and the curve as a line through `curve.getSpacedPoints(200)`.
+
+2. Create `track` as one `THREE.InstancedMesh` using `BoxGeometry(0.18,0.08,0.6)` and a solid-color material. For curve length `L` and spacing `s=0.75`, allocate exactly `N=Math.ceil(L/s)` instances. For every `i` from 0 through `N-1`, set `u=i/N`, position the instance at `curve.getPointAt(u)`, and orient it with a quaternion from `setFromUnitVectors(new THREE.Vector3(0,0,1), curve.getTangentAt(u).normalize())`; use unit scale and mark `instanceMatrix.needsUpdate`.
+
+3. Create `traveler` as a visible procedural mesh. `setProgress(value)` must accept finite numbers, clamp them to `[0,1]`, and ignore non-finite input. Place the traveler at `curve.getPointAt(progress)` and apply the same Z-to-tangent quaternion rule as the track. `step(dt)` must ignore non-finite or negative `dt`; otherwise advance `progress=(progress+0.08*dt)%1` and update the traveler. There must be no autonomous animation.
+
+4. `setPoint` must accept only an integer index in range and three finite coordinates each in `[-6,6]`; invalid calls leave all state unchanged. A valid call updates that control sphere, rebuilds the curve and track using the rules above, preserves progress, and repositions the traveler. Replace the old track mesh rather than retaining stale instances.
+
+5. `reset()` must restore the four original points, progress 0, and the initial curve, track, and traveler. `getState()` must return `{progress,length,count,points,travelerPosition,travelerQuaternion}`, with points as coordinate arrays and the traveler transform as numeric arrays.
+
+6. Provide a progress slider with min 0, max 1000, step 1, Step and Reset buttons, and text readouts for progress, length, and count. Slider input calls `setProgress(Number(slider.value)/1000)`, Step calls `step(0.5)`, and Reset calls `reset()`. Use a perspective camera and render a ground grid so the path is inspectable.

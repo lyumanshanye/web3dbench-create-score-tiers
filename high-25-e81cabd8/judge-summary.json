@@ -1,0 +1,61 @@
+{
+  "Q_human": null,
+  "Q_vlm": 100.0,
+  "browser_calls": 77,
+  "end_to_end_Q_vlm": 100.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-41-12-690Z.jpeg",
+        "evidence/page-2026-11-27T01-42-23-142Z.jpeg",
+        "evidence/page-2026-11-27T01-43-39-027Z.jpeg"
+      ],
+      "reason": "All requested flows are delivered: exact grid/height contract, orbit/zoom, sliders, play/pause/step/reset, picking with marker and 3-decimal readout, and exposed lab API. Only cosmetic time-display rounding and a transient damping overshoot on first-frame camera after reset.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-42-04-830Z.jpeg",
+        "evidence/page-2026-11-27T01-42-15-433Z.jpeg",
+        "evidence/page-2026-11-27T01-43-27-253Z.jpeg"
+      ],
+      "reason": "Controls are discoverable and give immediate, meaningful feedback; sequences of play/pause/step/slider/pick/reset remain reliable, with clamping and wrap verified at boundaries.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-41-12-690Z.jpeg",
+        "evidence/page-2026-11-27T01-44-43-871Z.jpeg"
+      ],
+      "reason": "Terrain shape, grid spacing, row-major layout, heights, normals and lighting behave consistently from multiple viewpoints; lit facets and soft shadows convey depth and occlusion clearly.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-43-53-028Z.jpeg",
+        "evidence/page-2026-11-27T01-44-05-576Z.jpeg",
+        "evidence/page-2026-11-27T01-44-21-700Z.jpeg"
+      ],
+      "reason": "Loads with no console errors, only local same-origin requests, works repeatedly across resets, and layouts at 1440x900 and 390x844 are complete and readable without overflow.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-41-12-690Z.jpeg",
+        "evidence/page-2026-11-27T01-42-15-433Z.jpeg",
+        "evidence/page-2026-11-27T01-43-53-028Z.jpeg"
+      ],
+      "reason": "Coherent presentation: restrained dark palette, acid-green accent, facet-shaded terrain and compact panel; states (Play/Pause label, readout, marker) are clearly communicated.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 11
+}

@@ -1,0 +1,60 @@
+{
+  "Q_human": null,
+  "Q_vlm": 83.8,
+  "browser_calls": 101,
+  "end_to_end_Q_vlm": 83.8,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-26T20-59-51-419Z.jpeg",
+        "evidence/page-2026-11-26T20-56-28-323Z.jpeg"
+      ],
+      "reason": "Core flows and the deterministic contract largely work, with one specific requested omission: invalid UI seeks show native input validation instead of the required 'Invalid seek' message.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-26T20-59-51-419Z.jpeg",
+        "evidence/page-2026-11-26T21-00-41-658Z.jpeg",
+        "evidence/page-2026-11-26T21-01-48-656Z.jpeg"
+      ],
+      "reason": "Required playback, seek, speed, boundary, pause, and reset sequences work reliably, but invalid seek feedback is not presented as specified.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-26T21-03-36-614Z.jpeg",
+        "evidence/page-2026-11-26T21-04-46-989Z.jpeg",
+        "evidence/page-2026-11-26T20-56-14-158Z.jpeg"
+      ],
+      "reason": "Wall enclosure, path geometry, elevated drone, rotors, depth, occlusion, and cyan/red material state consistently serve the patrol task across multiple views.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-26T21-08-59-500Z.jpeg",
+        "evidence/page-2026-11-26T20-59-14-935Z.jpeg",
+        "evidence/page-2026-11-26T21-07-15-653Z.jpeg"
+      ],
+      "reason": "Reload, repeated seeking, pause, speed changes, reset, and local resource loading were stable without console errors. Mobile retains usable controls but has nonblocking overlap and scroll issues.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-26T20-56-28-323Z.jpeg",
+        "evidence/page-2026-11-26T21-05-21-296Z.jpeg"
+      ],
+      "reason": "The desktop composition, numeric hierarchy, cyan/red state color, and technical styling are coherent and legible. Mobile has nonblocking content overlap and a missing PERIMETER qualifier on the state badge.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 21
+}

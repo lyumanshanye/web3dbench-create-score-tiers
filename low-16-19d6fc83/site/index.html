@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Raycast Slice Bench</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <main class="app">
+      <canvas id="viewport" aria-label="Raycast Slice Bench 3D viewport"></canvas>
+      <header class="title-block">
+        <h1>Raycast Slice Bench</h1>
+        <p>Opposing ray parity &middot; 6 &times; 4 &times; 4 cells</p>
+      </header>
+      <aside class="panel">
+        <section class="group">
+          <h2>Occupancy</h2>
+          <div class="mode-buttons" role="group" aria-label="Occupancy mode">
+            <button type="button" data-mode="surface">Surface</button>
+            <button type="button" data-mode="solid">Solid</button>
+          </div>
+        </section>
+        <section class="group">
+          <div class="slider-head">
+            <label for="clip">Clip</label>
+            <output id="clip-value" for="clip">5</output>
+          </div>
+          <input id="clip" type="range" min="0" max="5" step="1" value="5" />
+          <div class="ticks" aria-hidden="true">
+            <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+          </div>
+        </section>
+        <section class="group readout" aria-live="polite">
+          <div><span>Mode</span><strong id="stat-mode">surface</strong></div>
+          <div><span>Clip</span><strong id="stat-clip">5</strong></div>
+          <div><span>Visible</span><strong id="stat-count">80</strong></div>
+        </section>
+        <section class="group selection">
+          <div>
+            <span>Selected</span>
+            <strong id="stat-selected">none</strong>
+          </div>
+          <button id="reset" type="button" class="reset">Reset view</button>
+        </section>
+        <p class="hint">Click a voxel to select it. Drag to orbit, scroll to zoom.</p>
+      </aside>
+    </main>
+    <script type="module" src="/web3dbench-create-score-tiers/low-16-19d6fc83/site/src/main.js"></script>
+  </body>
+</html>

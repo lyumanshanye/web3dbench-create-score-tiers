@@ -1,0 +1,13 @@
+Build a standalone Three.js browser app called “Multi-Marker Tracking Lab.” Use only local starter dependencies and procedural geometry; no webcam, images, models, AR libraries, remote assets, or runtime network access. Use Y-up coordinates, XYZ Euler order, degrees for pose input, and tolerance 1e-5 for numeric comparisons. Expose `window.trackingLab` with `scene`, `camera`, `renderer`, `markerRoot`, `markerPlane`, `beacon`, `applyDetections(list)`, `setActiveId(id)`, `setTime(t)`, `projectBeacon()`, `pick(ndcX,ndcY)`, `getState()`, and `reset()`.
+
+1. Render into an 800×600 canvas. Create a PerspectiveCamera with FOV 40, aspect 4/3, near 0.01, far 1000, position (0,0,0), and identity rotation so it looks along -Z. Add ambient and directional lighting. Create `markerRoot`, containing a 2×2 XY `markerPlane` at local (0,0,0) and a 0.4×0.4×0.4 box `beacon`. Use distinct solid-color materials.
+
+2. A detection is `{id, position:[x,y,z], rotationDeg:[rx,ry,rz], scale}`. Accept it only when id is an integer from 0 through 1023, all vector values are finite, z is in [-50,-1], and scale is in [0.25,4]. `applyDetections(list)` replaces the current detection collection with all valid entries, ignoring invalid entries. If the active ID is present, copy its pose to `markerRoot` and make the root visible; otherwise make it invisible while retaining its last pose. Detections for other IDs must not change the root pose. `setActiveId(id)` accepts only the same ID range, reevaluates the current collection, and leaves state unchanged for invalid IDs.
+
+3. Initialize with active ID 265 and detections `{id:265,position:[0,0,-8],rotationDeg:[0,0,0],scale:1}` and `{id:42,position:[2,0,-8],rotationDeg:[0,0,90],scale:1}`. `getState()` returns `{activeId,visible,detectionCount,lastPose,time,lastPick}`, where `lastPose` is the retained root pose and `lastPick` is initially null.
+
+4. `setTime(t)` clamps finite negative t to 0 and ignores non-finite input. Set beacon local position to `(0.1*sin(πt), 0, 1.4+0.1*cos(πt))`, with t in seconds. Animation changes only the beacon, never the root pose or detection state.
+
+5. `projectBeacon()` updates world matrices and returns the beacon world position projected to `{x,y}` in NDC. `pick(ndcX,ndcY)` raycasts only the visible marker hierarchy, returning and storing `"beacon"` for a beacon hit, `"marker"` for a plane hit, or null otherwise. When the root is invisible, picking always returns null.
+
+6. `reset()` restores the initial time, active ID, detections, root pose, visibility, beacon transform, and null `lastPick`. Render continuously, but API calls must synchronously update all relevant transforms so tests need not wait for animation frames.

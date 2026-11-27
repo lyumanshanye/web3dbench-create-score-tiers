@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Scroll Quarter Clip Lab — a procedural Three.js pose study driven entirely by scroll position."
+    />
+    <link rel="icon" href="data:," />
+    <title>Scroll Quarter Clip Lab</title>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/high-05-fc66148a/site/assets/index-DHtCfoie.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/high-05-fc66148a/site/assets/index-CkHz9QlV.css">
+  </head>
+  <body>
+    <div id="canvasHost" aria-hidden="true"></div>
+
+    <div class="interface">
+      <header class="masthead">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div>
+          <p class="kicker">Procedural motion study / 001</p>
+          <h1>Scroll Quarter Clip Lab</h1>
+        </div>
+      </header>
+
+      <aside class="spec-card" aria-label="Clip information">
+        <p class="spec-label">Inline clip</p>
+        <div class="spec-row">
+          <span>Duration</span>
+          <strong>8.000 s</strong>
+        </div>
+        <div class="spec-row">
+          <span>Keys</span>
+          <strong>0 · 2 · 4 · 6 · 8</strong>
+        </div>
+        <div class="spec-row">
+          <span>Scrub range</span>
+          <strong>0.000–2.000 s</strong>
+        </div>
+        <div class="spec-rule"></div>
+        <p class="spec-note">Linear interpolation. Zero autonomous playback.</p>
+      </aside>
+
+      <section class="transport" aria-label="Clip scrubbing controls">
+        <div class="transport-head">
+          <div>
+            <p class="control-label" id="sliderLabel">Scroll offset</p>
+            <p class="control-hint">Drag the timeline or scroll the page</p>
+          </div>
+          <div class="quarter-badge" aria-hidden="true">Q1</div>
+        </div>
+
+        <div class="slider-wrap">
+          <div class="timeline-ticks" aria-hidden="true">
+            <span>0</span>
+            <span>¼</span>
+            <span>½</span>
+            <span>¾</span>
+            <span>1</span>
+          </div>
+          <input
+            id="scrollSlider"
+            class="scroll-slider"
+            type="range"
+            min="0"
+            max="1000"
+            step="1"
+            value="0"
+            aria-labelledby="sliderLabel"
+          />
+        </div>
+
+        <div class="readouts">
+          <div class="readout">
+            <span class="readout-label">Offset</span>
+            <span class="readout-value" id="offsetValue">0.000</span>
+          </div>
+          <div class="readout-divider" aria-hidden="true"></div>
+          <div class="readout">
+            <span class="readout-label">Clip time</span>
+            <span class="readout-value" id="timeValue">0.000</span>
+            <span class="readout-unit">s</span>
+          </div>
+          <div class="scroll-cue" aria-hidden="true">
+            <span class="scroll-cue-line"></span>
+            <span>SCROLL</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="corner-index" aria-hidden="true">
+        <span>SCROLL</span>
+        <span>QUARTER</span>
+        <span>CLIP / LAB</span>
+      </div>
+    </div>
+
+    <div class="scroll-region" aria-hidden="true"></div>
+
+  </body>
+</html>

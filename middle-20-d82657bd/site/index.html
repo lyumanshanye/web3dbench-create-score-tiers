@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/web3dbench-create-score-tiers/middle-20-d82657bd/site/favicon.svg" />
+    <title>Staggered Lift Lab</title>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/middle-20-d82657bd/site/assets/index-PvkJc0N-.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/middle-20-d82657bd/site/assets/index-CZJvB4gv.css">
+  </head>
+  <body>
+    <div id="app">
+      <header id="hud">
+        <h1>Staggered Lift Lab</h1>
+        <div class="controls">
+          <button id="playPause" type="button" aria-pressed="false">Play</button>
+          <button id="reset" type="button">Reset</button>
+          <label for="speed">Speed</label>
+          <select id="speed">
+            <option value="0.25">0.25&times;</option>
+            <option value="0.5">0.5&times;</option>
+            <option value="1" selected>1&times;</option>
+            <option value="2">2&times;</option>
+          </select>
+        </div>
+        <output id="readout" aria-live="polite"></output>
+      </header>
+      <div id="viewport"></div>
+      <p id="hint">Drag to orbit &middot; Scroll to zoom &middot; Click a carrier to select</p>
+    </div>
+  </body>
+</html>

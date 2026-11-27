@@ -1,0 +1,60 @@
+{
+  "Q_human": null,
+  "Q_vlm": 26.2,
+  "browser_calls": 54,
+  "end_to_end_Q_vlm": 0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-09-07-784Z.jpeg",
+        "evidence/page-2026-11-27T01-09-37-020Z.jpeg"
+      ],
+      "reason": "The app has the correct theme and shell, and exposes the requested API, but its main requested flow—visibly rendering and inspecting tetrahedron facets—is unavailable. Persistence and group-contract defects add substantial omissions.",
+      "score": 1
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-09-42-915Z.jpeg",
+        "evidence/page-2026-11-27T01-10-16-184Z.jpeg",
+        "evidence/page-2026-11-27T01-10-23-634Z.jpeg"
+      ],
+      "reason": "Explode and Reset are discoverable and respond, keyboard slider input works, and recovery resets state. Canvas selection of facets, the central advertised interaction, does not work against visible geometry, and automatic orbit persistence fails.",
+      "score": 2
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-09-07-784Z.jpeg",
+        "evidence/page-2026-11-27T01-09-32-238Z.jpeg",
+        "evidence/page-2026-11-27T01-09-42-915Z.jpeg"
+      ],
+      "reason": "No effective 3D content is visible in any tested viewport or camera view, so depth, occlusion, lighting and materials cannot serve the facet-inspection task. Runtime geometry alone does not establish rendered 3D.",
+      "score": 0
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-09-22-219Z.jpeg",
+        "evidence/page-2026-11-27T01-10-30-391Z.jpeg",
+        "evidence/page-2026-11-27T01-10-47-875Z.jpeg"
+      ],
+      "reason": "The page loads repeatedly, local Three.js resources return 200, mobile reflows cleanly, and reset/invalid-state recovery work. The primary viewport remains unusable across reloads and layouts, while auto-save and camera restoration are major functional failures.",
+      "score": 2
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-09-07-784Z.jpeg",
+        "evidence/page-2026-11-27T01-10-30-391Z.jpeg"
+      ],
+      "reason": "The UI is readable with coherent typography, spacing, dark surfaces and yellow emphasis on both layouts. The empty primary stage leaves the key 3D focal content and selected/gray facet visualization missing, creating an obvious visual inconsistency.",
+      "score": 2
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": false,
+  "runtime_status": "PASS",
+  "scene_status": "FAIL",
+  "verified_images": 7
+}

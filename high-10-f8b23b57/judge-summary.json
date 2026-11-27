@@ -1,0 +1,57 @@
+{
+  "Q_human": null,
+  "Q_vlm": 100.0,
+  "browser_calls": 40,
+  "end_to_end_Q_vlm": 100.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-26T20-35-31-564Z.jpeg",
+        "evidence/page-2026-11-26T20-39-10-653Z.jpeg"
+      ],
+      "reason": "All stated requirements delivered coherently: exact camera, exposed API, ship Group, moon geometry/fixtures, deterministic step semantics, reset, keyboard controls, HUD display.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-26T20-38-42-371Z.jpeg",
+        "evidence/page-2026-11-26T20-39-10-653Z.jpeg"
+      ],
+      "reason": "Primary and repeated flows, opposite-key cancellation, collisions, and reset recovery all work reliably with clear on-screen feedback.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-26T20-37-10-079Z.jpeg",
+        "evidence/page-2026-11-26T20-38-42-371Z.jpeg"
+      ],
+      "reason": "Shapes, depth and spatial relations consistently serve the task: perspective corridor, distinct-depth shaded spheres with occlusion, procedural ship; verified across multiple views.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-26T20-39-30-364Z.jpeg",
+        "evidence/page-2026-11-26T20-40-47-037Z.jpeg"
+      ],
+      "reason": "Stable across desktop/mobile, reload, and repeated operations; only local assets loaded and the sole console error is a benign favicon 404.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-26T20-35-31-564Z.jpeg",
+        "evidence/page-2026-11-26T20-40-47-037Z.jpeg"
+      ],
+      "reason": "Purposeful orbital-lab composition with coherent neon palette, clear hierarchy, and legible telemetry/controls that reinforce understanding of state.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 7
+}

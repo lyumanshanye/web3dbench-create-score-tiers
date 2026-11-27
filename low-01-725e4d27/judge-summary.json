@@ -1,0 +1,55 @@
+{
+  "Q_human": null,
+  "Q_vlm": 7.5,
+  "browser_calls": 37,
+  "end_to_end_Q_vlm": 0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-04-39-882Z.jpeg"
+      ],
+      "reason": "The requested activity is unavailable: the application does not initialize, exposes no caloLab API, and provides no detector or hits.",
+      "score": 0
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-04-44-172Z.jpeg",
+        "evidence/page-2026-11-27T01-04-56-177Z.jpeg"
+      ],
+      "reason": "The required primary operations cannot be performed; visible controls only acquire focus or reload the page without changing application state.",
+      "score": 0
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-04-44-172Z.jpeg",
+        "evidence/page-2026-11-27T01-05-09-547Z.jpeg"
+      ],
+      "reason": "No effective task-relevant 3D content is present in any tested view.",
+      "score": 0
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-05-05-238Z.jpeg",
+        "evidence/page-2026-11-27T01-05-20-723Z.jpeg"
+      ],
+      "reason": "The shell is usable at both tested widths, but every flow depends on missing application state after a startup exception, and the failure repeats after reload.",
+      "score": 1
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-05-20-723Z.jpeg"
+      ],
+      "reason": "The surrounding UI is readable with coherent typography and color, but the blank central canvas and empty hit table leave the primary information and 3D subject absent.",
+      "score": 2
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": false,
+  "runtime_status": "PASS",
+  "scene_status": "FAIL",
+  "verified_images": 6
+}

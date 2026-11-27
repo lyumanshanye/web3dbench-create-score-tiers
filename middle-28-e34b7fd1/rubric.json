@@ -1,0 +1,88 @@
+{
+  "version": "3.0",
+  "task": "procedural-grid-navmesh-with-deterministic-agent-navigation",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Thus there are 29 tiles and 58 triangles. Do not create tiles for blocked cells.",
+      "action": "Inspect the live navMesh group and each named tile geometry after initialization.",
+      "expected": "There are 29 separately named tile-c-r meshes, 58 total triangles, no blocked-cell tiles, and all tile vertices lie at y=0.01 over the specified cell centers. (Tolerance: Vertex coordinates within 1e-4; exact tile and triangle counts.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "The resulting cell sequence is (0,4),(1,4),(2,4),(2,3),(3,3),(3,2),(3,1),(4,1),(4,0),(5,0),(6,0).",
+      "action": "Read window.navDemo.getState() immediately after loading the app.",
+      "expected": "The path equals the specified eleven-cell sequence, start is (0,4), goal is (6,0), and the agent begins at (-3,0.35,2). (Tolerance: Exact cell sequence; agent position within 1e-4.)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T03",
+      "requirement": "At route time 2.25 seconds the agent center must be (0,0.35,0.5); at 5 seconds it must be (3,0.35,-2).",
+      "action": "Call seek(2.25), inspect the live agent transform, then call seek(5) and inspect it again.",
+      "expected": "The agent center is (0,0.35,0.5) at 2.25 seconds and (3,0.35,-2) at 5 seconds, with playback paused by seek. (Tolerance: Each position component and reported time within 1e-4.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "Clicking a blocked cell or outside the grid sets status text to INVALID and leaves the current route, agent position, and playback time unchanged.",
+      "action": "Seek to a nonzero time, record state, dispatch pointer clicks at the projected center of blocked cell (2,0) and outside the grid, then compare state.",
+      "expected": "Both invalid picks produce INVALID status while path, agent position, and time remain unchanged. (Tolerance: Exact path and status; preserved numeric state within 1e-4.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Reset restores start (0,4), goal (6,0), the initial route, time zero, status READY, and playing state.",
+      "action": "Set another valid goal, seek partway along its route, invoke reset, and inspect state and the live agent.",
+      "expected": "All specified initial state is restored and the agent returns to (-3,0.35,2). (Tolerance: Exact discrete state; position and time within 1e-4.)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

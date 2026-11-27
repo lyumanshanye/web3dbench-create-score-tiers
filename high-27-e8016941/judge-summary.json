@@ -1,0 +1,65 @@
+{
+  "Q_human": null,
+  "Q_vlm": 100.0,
+  "browser_calls": 72,
+  "end_to_end_Q_vlm": 100.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-26T23-31-33-430Z.jpeg",
+        "evidence/page-2026-11-26T23-31-58-105Z.jpeg",
+        "evidence/page-2026-11-26T23-32-48-262Z.jpeg",
+        "evidence/page-2026-11-26T23-33-47-229Z.jpeg"
+      ],
+      "reason": "All requested scene, layout formula, deterministic stepping, raycast picking, controls and state API flows were delivered and verified across valid, invalid and reset states.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-26T23-31-44-646Z.jpeg",
+        "evidence/page-2026-11-26T23-31-58-105Z.jpeg",
+        "evidence/page-2026-11-26T23-32-48-262Z.jpeg",
+        "evidence/page-2026-11-26T23-33-37-123Z.jpeg"
+      ],
+      "reason": "Apply, Step, canvas selection, repeated and interrupted transitions, invalid input, idle Step feedback, and Reset recovery all work with meaningful visible state feedback.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-26T23-31-33-430Z.jpeg",
+        "evidence/page-2026-11-26T23-31-58-105Z.jpeg",
+        "evidence/page-2026-11-26T23-32-31-760Z.jpeg"
+      ],
+      "reason": "Panel plane geometry, sizes, horizontal row positioning, depth elevations, and the 12x8 root are numerically correct; oblique viewing shows coherent depth and parallax. Flat unlit materials fit the explicit MeshBasicMaterial requirement.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-26T23-33-47-229Z.jpeg",
+        "evidence/page-2026-11-26T23-33-09-973Z.jpeg",
+        "evidence/page-2026-11-26T23-33-19-793Z.jpeg",
+        "evidence/page-2026-11-26T23-33-37-123Z.jpeg"
+      ],
+      "reason": "Desktop and narrow viewports loaded cleanly, all mobile lower controls remained reachable, reload restored defaults, repeats succeeded, and console/network diagnostics showed no errors or external runtime requests.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-26T23-31-33-430Z.jpeg",
+        "evidence/page-2026-11-26T23-31-44-646Z.jpeg",
+        "evidence/page-2026-11-26T23-32-48-262Z.jpeg"
+      ],
+      "reason": "Composition, typography, colored panel legend, status cards and timeline consistently communicate the panel state; the dark technical presentation reads as a coherent layout lab.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 12
+}

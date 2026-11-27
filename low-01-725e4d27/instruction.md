@@ -1,0 +1,13 @@
+Build a standalone Three.js browser page called “Calorimeter Envelope Lab.” Use only local Three.js code, procedural geometry, and solid-color materials; load no models, textures, fonts, controls libraries, data files, or remote assets and make no runtime network requests. Use meters, Y-up coordinates, the z axis as the beam axis, radians, and numeric tolerance 1e-5. Render into an 800×600 canvas.
+
+1. Expose `window.caloLab` with `scene`, `hits`, `camera`, `addHit`, `setView`, `pickAt`, `projectHit`, `reset`, and `getState`. Create a `detector` group containing an open barrel cylinder of radius 1.24 and length 6 centered at the origin, plus annular endcaps with inner radius 0.4 and outer radius 2 at z=-3 and z=3. Use 64 radial segments and non-opaque wireframe or transparent materials. Create a separate `hits` group for pickable hit meshes.
+
+2. Initialize exactly these hits in order: `{id:"h1",eta:0,phi:0,energy:2}`, `{id:"h2",eta:1,phi:Math.PI/2,energy:0.5}`, `{id:"h3",eta:2,phi:Math.PI,energy:4}`, and `{id:"h4",eta:-2,phi:0,energy:20}`. For every hit compute `theta=2*atan(exp(-eta))` and unit direction `d=(sin(theta)*cos(phi),sin(theta)*sin(phi),cos(theta))`. Its depth is `L=clamp(0.1*energy,0.05,0.8)`. Use a `BoxGeometry(0.2,0.2,L)` whose local z axis is rotated onto `d`.
+
+3. For `abs(eta)<=1.48`, place the box base at `(1.24*cos(phi),1.24*sin(phi),1.24*sinh(eta))`. Otherwise place it at `(r*cos(phi),r*sin(phi),3*sign(eta))`, where `r=3/sinh(abs(eta))`. Set the mesh center to `base+d*(L/2)`. Name each mesh with its id and store `eta`, `phi`, `energy`, `base`, `direction`, and `depth` in `userData`.
+
+4. `addHit(hit)` must normalize phi into `[-Math.PI,Math.PI)`, return the id, and append one mesh. Reject non-finite values, `energy<=0`, `abs(eta)>3`, a missing/duplicate id, or a missing field by returning null without changing the hit count. `getState()` returns `{view,selectedId,hitIds}` in insertion order.
+
+5. Start in view `3D` with a perspective camera at `(6,4,8)`, fov 45, near 0.1, far 100. `setView("RPhi")` and `setView("RhoZ")` use an orthographic camera with left/right -4/4, top/bottom 3/-3, near 0.01, far 100, positioned respectively at `(0,0,10)` and `(-10,0,0)`. All cameras look at the origin with up `(0,1,0)`. Reject other view names without changing state. `projectHit(id)` returns the mesh center’s `{x,y,z}` in normalized device coordinates.
+
+6. `pickAt(ndcX,ndcY)` raycasts only hit meshes, sets `selectedId` to the closest hit id or null, and returns that value; selected hits must be visibly highlighted. `reset()` removes added hits, restores the four initial hits, clears selection, and restores the initial 3D camera. Buttons for the three views and Reset must call the same APIs.

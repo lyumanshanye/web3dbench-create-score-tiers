@@ -1,0 +1,106 @@
+{
+  "version": "3.0",
+  "task": "deterministic-shard-carousel-picking-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "For zero-based index i, set theta=2*Math.PI*i/6 and the mesh’s local position to (4*cos(theta),2.4*sin(theta),0).",
+      "action": "Inspect all six meshes and their parent pivots immediately after initialization.",
+      "expected": "There are six octahedral meshes with the specified names, local elliptical positions, origin-centered pivots, and initial per-mesh palette colors. (Tolerance: 1e-6 per position component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "At time t, every pivot has rotation.x=0.25*t and rotation.y=0.4*t+0.2*i, with rotation.z=0.",
+      "action": "Call setTime(2.5), inspect every pivot, then call setTime(0) and inspect again.",
+      "expected": "At t=2.5, pivot i has x=0.625, y=1+0.2*i, z=0; t=0 yields x=0, y=0.2*i, z=0. (Tolerance: 1e-6 radians)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "Use an OrthographicCamera with left=-8, right=8, top=6, bottom=-6, near=0.1, far=100, positioned at (0,0,20) and looking at (0,0,0).",
+      "action": "Inspect the live camera projection parameters, position, and forward direction.",
+      "expected": "The camera exactly matches the requested orthographic frustum and fixed pose. (Tolerance: 1e-6)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "It selects the nearest hit, sets `selectedId` to that mesh’s name, scales that mesh to 1.25 uniformly and every other mesh to 1, and returns the selected ID.",
+      "action": "At reset state call pick(0.5,0), then pick(0,0), and inspect selection and mesh scales after each call.",
+      "expected": "The first call returns shard-0 and scales only shard-0 to 1.25; the second returns null, clears selection, and restores all scales to 1. (Tolerance: 1e-6 for scales)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "`cycle()` increments it modulo 6 and assigns mesh i the color palette[(paletteIndex+i)%6], preserving selection and transforms.",
+      "action": "Select a shard, set a nonzero time, call cycle seven times, and compare colors, selection, and transforms.",
+      "expected": "paletteIndex is 1 after seven calls, every color follows the modular formula, and selection and transforms remain unchanged. (Tolerance: Exact colors and indices; 1e-6 transforms)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "Non-finite coordinates or coordinates outside [-1,1] return null without changing selection or scales.",
+      "action": "Select shard-0, then call pick with NaN, Infinity, 1.01, and -1.01 and compare complete state after each call.",
+      "expected": "Every invalid call returns null and leaves selection, scales, colors, time, and transforms unchanged. (Tolerance: Exact state preservation)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T07",
+      "requirement": "`reset()` restores time=0, paletteIndex=0, selectedId=null, initial colors, unit mesh scales, and the rotations produced by `setTime(0)`; it also restores the specified camera pose.",
+      "action": "Mutate time, palette, selection, and camera, call reset, and inspect getState plus the live camera.",
+      "expected": "All listed state returns to its initial deterministic value and the camera returns to its original pose. (Tolerance: 1e-6 numeric; exact discrete state)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

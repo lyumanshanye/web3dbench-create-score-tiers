@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "deterministic-isosurface-brush-bench",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "The initial Plane mesh must therefore contain 96 triangles/288 vertices, all with x=0.25, and y,z bounds [-2,2].",
+      "action": "Load the page and inspect isoLab.mesh.geometry without performing any edit.",
+      "expected": "The nonindexed position attribute has 288 vertices; every x is 0.25, y and z each span -2 to 2, and stats.triangles is 96. (Tolerance: 1e-6 for coordinates and bounds; exact counts)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "adds delta, clamps each value to [-4,4], rebuilds once, increments edits once, and returns `{changed}`",
+      "action": "From initial Plane mode, call applyBrush([0,0,0],1.01,-0.5).",
+      "expected": "The return value is {changed:7}; the center becomes -0.75, its six axis neighbors decrease by 0.5, all other samples are unchanged, and edits is 1. (Tolerance: 1e-6 for field values; exact changed count)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Reject non-finite arguments, a center not of length 3, radius <=0, or delta=0 by returning `{changed:0}` without changing field, mesh, or edits.",
+      "action": "Snapshot field, geometry positions, and stats; call applyBrush([0,0],1,1), applyBrush([0,0,0],0,1), and applyBrush([0,0,0],1,NaN).",
+      "expected": "Every call returns {changed:0}, and the field, geometry positions, triangle count, and edits remain identical to the snapshot. (Tolerance: Exact state equality)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T04",
+      "requirement": "`pick` must use Three.js Raycaster with the current camera and surface, returning the first world hit `{point,distance}` or null.",
+      "action": "With the initial camera and undeformed Plane surface, call pick(0,0), then pick outside the canvas-visible surface.",
+      "expected": "The center hit point is (0.25,3/14,2/7) with positive finite distance; a ray missing the finite surface returns null. (Tolerance: 1e-5 for hit coordinates)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Sphere values are `sqrt(x*x+y*y+z*z)-1.25`.",
+      "action": "Call setMode('sphere') and inspect field samples, mesh geometry, and stats.",
+      "expected": "All 125 samples match the analytic formula, the surface is nonempty with triangle count divisible by 3 vertices per triangle, stats.mode is sphere, and edits is 0. (Tolerance: 1e-6 for field values)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "`reset()` regenerates the current mode, rebuilds, and resets edits, but preserves camera and OrbitControls state.",
+      "action": "In Plane mode, move the camera, apply a valid brush, then call reset().",
+      "expected": "The field and 96-triangle plane geometry return to their initial values, edits is 0, and camera position and quaternion remain at their moved values. (Tolerance: 1e-6 for restored field and camera values)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

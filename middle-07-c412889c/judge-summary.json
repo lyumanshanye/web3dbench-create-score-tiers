@@ -1,0 +1,58 @@
+{
+  "Q_human": null,
+  "Q_vlm": 83.8,
+  "browser_calls": 53,
+  "end_to_end_Q_vlm": 83.8,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-46-48-240Z.jpeg",
+        "evidence/page-2026-11-26T22-47-51-714Z.jpeg"
+      ],
+      "reason": "The scene, API, constraints, Reset, Release, and Attach match the contract. The specific omission is that the four rig values are display-only, without visible inputs for adjusting yaw, pitch, length, or cable.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-47-51-714Z.jpeg",
+        "evidence/page-2026-11-26T22-48-31-871Z.jpeg"
+      ],
+      "reason": "Reset, Release, Attach, repeated dock/reattach, invalid-action feedback, and recovery work. Local issues remain: API state changes leave stale status copy, the displayed rig values lack adjustment controls, and secondary buttons share the same amber emphasis as Release.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-47-05-844Z.jpeg",
+        "evidence/page-2026-11-26T22-47-22-461Z.jpeg",
+        "evidence/page-2026-11-26T22-47-51-714Z.jpeg"
+      ],
+      "reason": "Named geometry, rig construction, cable verticality, hook/crate offsets, dock tolerance, and docked crate isolation were consistent in runtime checks and visible across multiple poses. Lighting and shadows convey coherent depth and placement.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-48-19-690Z.jpeg",
+        "evidence/page-2026-11-26T22-48-59-140Z.jpeg"
+      ],
+      "reason": "Loading, reload, resize, repeated API operations, and keyboard activation were stable. Favicon 404 and shadow warning are nonblocking. The narrow layout has a substantial explained composition issue rather than a crash.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-46-48-240Z.jpeg",
+        "evidence/page-2026-11-26T22-48-19-690Z.jpeg"
+      ],
+      "reason": "The dark technical-laboratory styling, amber structural accents, green pad, and clear numeric panel form a coherent desktop expression. Mobile framing is the notable weakness: the panel obscures the docking area while the camera puts the subject near or beyond the right edge.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 7
+}

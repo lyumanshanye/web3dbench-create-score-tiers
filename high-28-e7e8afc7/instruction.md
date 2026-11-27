@@ -1,0 +1,13 @@
+Build a standalone Three.js browser app called “Film Strip Lab.” Use only local starter dependencies and procedural geometry/materials; load no textures, models, fonts, or remote assets. Use Y-up world units and numeric tolerance 1e-5. Expose `window.filmLab` with `scene`, `camera`, `renderer`, `cards`, `setScroll(s)`, `setAmplitude(a)`, `setPlaying(flag)`, `step(n)`, `sampleCard(id,localX)`, `projectCard(id)`, `pick(ndcX,ndcY)`, `getState()`, and `reset()`.
+
+1. Render into an 800×600 canvas. Create a PerspectiveCamera(50, 4/3, 0.1, 100) at (0,0,8), looking at (0,0,0), with no controls. Create five Mesh objects named `card-0` through `card-4`, each using its own PlaneGeometry(1,1,16,1) and a DoubleSide MeshBasicMaterial. Their widths are [1.2,1.6,1.0,1.8,1.4], colors are [0xe63946,0xf1fa8c,0x457b9d,0x2a9d8f,0x9b5de5], and each mesh scale is (width,1,1).
+
+2. Use gap g=0.4 and total strip length L=9.0. Base centers are c=[0,1.8,3.5,5.3,7.3]. For scroll s, set each mesh position to (x,0,0), where `x=((c[i]-s+L/2)%L+L)%L-L/2`; thus every x is in [-4.5,4.5). Initially s=0, producing x=[0,1.8,3.5,-3.7,-1.7]. `setScroll` accepts only a finite number and otherwise leaves state unchanged.
+
+3. Deform every card’s actual geometry on the CPU whenever scroll or amplitude changes. For original local vertex coordinate localX, worldX=x+localX*width, and set local vertex `z=A*cos(2*Math.PI*worldX/10+0.25)`; leave local x and y unchanged, mark positions updated, and recompute vertex normals. A starts at 0.6. `setAmplitude` clamps finite input to [0,2] and ignores non-finite input. `sampleCard(id,localX)` returns the corresponding world point {x,y,z}.
+
+4. Start paused. `setPlaying(true)` permits simulation and `setPlaying(false)` pauses it. `step(n)` advances exactly n fixed frames only while playing, with dt=1/60 and scroll speed 1.2 units/second, so scroll increases by 0.02n; paused steps do nothing. Never advance simulation from requestAnimationFrame. A wheel event adds `event.deltaY*0.002` directly to scroll without damping.
+
+5. `projectCard(id)` returns the NDC {x,y,z} of `sampleCard(id,0)`. `pick(ndcX,ndcY)` raycasts the five deformed meshes, returns the nearest card ID or null, and stores it as `selectedId`; coordinates outside [-1,1] return null and clear selection. Also connect canvas pointer clicks to the same operation. `getState()` returns scroll, amplitude, playing, selectedId, and each card’s ID, x, width, and centerZ.
+
+6. Provide Amplitude, Play/Pause, and Reset HTML controls wired to the API. `reset()` restores scroll=0, amplitude=0.6, playing=false, selectedId=null, the initial layout, and deformed geometry without recreating the scene or camera.

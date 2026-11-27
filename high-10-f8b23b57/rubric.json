@@ -1,0 +1,98 @@
+{
+  "version": "3.0",
+  "task": "deterministic-spaceship-corridor-constraints",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Create three moon Meshes named `m1`, `m2`, and `m3`, using SphereGeometry with 24 width segments and 16 height segments.",
+      "action": "Load the page, call reset, and inspect the live scene graph and each moon's geometry parameters.",
+      "expected": "Three sphere Meshes have the required names, segment counts, fixture radii, positions, and array order; the ship is a Group at (-3,0,0). (Tolerance: 1e-5 for positions and radii; exact names and segment counts)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Move the ship by `3*dt` times that vector, then clamp ship x to [-4,4] and y to [-2.5,2.5].",
+      "action": "Reset and call step(1,{x:1,y:1}), then call step(1,{x:1,y:1}) again.",
+      "expected": "After the first step the ship is approximately (-0.8786796564,2.1213203436,0); after the second it is approximately (1.2426406871,2.5,0), and only y is clamped. (Tolerance: 1e-5 per coordinate)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "if its resulting x is strictly less than -5, set x=5 while preserving y",
+      "action": "Reset and call step(4,{x:0,y:0}), then inspect all live moon transforms.",
+      "expected": "m1 is at x=-4; m2 and m3 have wrapped to x=5; their y coordinates remain 0, 1.5, and -1.5 respectively, and elapsed is 4. (Tolerance: 1e-5)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "A collision occurs when distance is less than or equal to `moon.radius + 0.35`, including an exact tie.",
+      "action": "Reset, place the ship at (0,0,0), call step(0.5,{x:0,y:0}), and inspect m1 and collision count.",
+      "expected": "m1 moves to x=-0.5, collides because 0.5 <= 0.85, respawns at (5,0,0), and collisions becomes 1. (Tolerance: 1e-5; exact collision count)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "For NaN, Infinity, a negative value, or dt greater than 10, ignore the entire call",
+      "action": "Snapshot state, invoke step separately with NaN, Infinity, -1, and 10.1 using nonzero input, and compare after each call.",
+      "expected": "Every object position, collision count, elapsed time, and held input remains exactly as before each invalid call. (Tolerance: Exact state equality)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "`reset()` must place the ship at (-3,0,0), set collision count and elapsed time to zero, clear held input, and restore this exact fixture in array order",
+      "action": "Advance several valid steps, cause a collision, call reset, and then call step(0,{}) and inspect state and HUD text.",
+      "expected": "The complete initial fixture and ship transform are restored, collisions and elapsed are zero, no movement occurs from previously held input, and the display shows zero values. (Tolerance: 1e-5 for numeric transforms; exact counters)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

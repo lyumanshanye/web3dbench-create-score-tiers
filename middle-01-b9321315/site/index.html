@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scene Graph Traversal Lab</title>
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/middle-01-b9321315/site/assets/index-DodXQxYA.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/middle-01-b9321315/site/assets/index-Bdqv7CMV.css">
+  </head>
+  <body>
+    <header class="masthead">
+      <div>
+        <p class="eyebrow">Three.js / Transform Playground</p>
+        <h1>Scene Graph Traversal Lab</h1>
+      </div>
+      <p class="world-note">Y-up world &middot; XYZ Euler &middot; degrees</p>
+    </header>
+
+    <main class="layout">
+      <section class="viewport-panel" aria-label="3D scene viewport">
+        <canvas id="viewport" width="800" height="600"></canvas>
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      </section>
+
+      <aside class="inspector">
+        <section class="panel">
+          <div class="panel-heading">
+            <h2>Hierarchy</h2>
+            <span class="count">6 nodes</span>
+          </div>
+          <div id="tree" class="tree"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <h2>Local Transform</h2>
+            <span id="selected-tag" class="tag">root</span>
+          </div>
+          <label class="toggle-row">
+            <span>Visible</span>
+            <input id="visible" type="checkbox" checked />
+          </label>
+          <div id="transform-editor" class="vector-grid"></div>
+          <p id="edit-message" class="edit-message"></p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <h2>Render Queue</h2>
+            <span id="render-count" class="count">3 meshes</span>
+          </div>
+          <div id="render-items" class="chip-list"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading">
+            <h2>Queries</h2>
+            <button id="reset" class="reset-button" type="button">Reset fixture</button>
+          </div>
+          <div class="query-row">
+            <label for="ndc-x">NDC X</label>
+            <input id="ndc-x" type="number" value="0" step="0.1" />
+            <label for="ndc-y">NDC Y</label>
+            <input id="ndc-y" type="number" value="0" step="0.1" />
+          </div>
+          <button id="pick-button" class="wide-button" type="button">Raycast at NDC</button>
+          <pre id="query-output" class="query-output">Select a node to inspect it.</pre>
+        </section>
+      </aside>
+    </main>
+
+  </body>
+</html>

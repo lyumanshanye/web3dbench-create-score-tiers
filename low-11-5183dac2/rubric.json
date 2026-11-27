@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "deterministic-particle-shell-timeline",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Create one THREE.Points named `points` containing exactly 256 particles",
+      "action": "Initialize the page and inspect the live points geometry after reset.",
+      "expected": "There are 256 position and life entries; particle 0 is at (6 sin(π/32),6 cos(π/32),0) with life 1, and particle 128 uses centerZ=-14. (Tolerance: 1e-6 per coordinate and life value)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "using its pre-update `(x,y,z)`, add `(0.4 sin(0.133y) cos(0.137z), 0.4 sin(0.133z) cos(0.137x), 0.4 sin(0.133x) cos(0.137y))`",
+      "action": "Reset, record particle 0, call step(1), and inspect its updated position and life.",
+      "expected": "Particle 0 receives the specified simultaneous flow displacement from its origin and its life becomes 0.99; time becomes 1/60. (Tolerance: 1e-6 per component)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "if its current life is <=0, restore its origin and set life=1 without advection during that step",
+      "action": "Reset and call step(2), then inspect particle 99, whose initial life is 0.01. Continue with step(98) and inspect it again after 100 total steps.",
+      "expected": "Immediately after step(2), particle 99 is exactly at its origin with life 1 and no flow displacement on that respawn step. After step(100), its life is approximately 0.02 and its position results from 98 post-respawn advections. (Tolerance: 1e-6 per component and life value)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "For 0<=t<10, set dolly position `(0,0,14-0.4t)` and look at `(0,0,0)`.",
+      "action": "Call setTime(5) and inspect the live dolly transform and camera hierarchy.",
+      "expected": "Dolly position is (0,0,12), the camera remains its child, the dolly faces the origin before roll, and dolly.rotation.z is 0.25. (Tolerance: 1e-6 for position and 1e-5 for rotation)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "Exactly caption-0 is visible for 2<=t<4, caption-1 for 6<=t<8, and caption-2 for 20<=t<22",
+      "action": "Seek to times 2, 4, 6, 20, and 22 and inspect all caption visibility flags.",
+      "expected": "The visible IDs are respectively 0, none, 1, 2, and none, with every caption parented to the camera at local z=-2. (Tolerance: Exact visibility and parenting; 1e-6 for local position)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "Invalid arguments to `setTime` or `step` must throw RangeError and leave all state unchanged.",
+      "action": "After setTime(3), snapshot state and attempt setTime(-1), setTime(NaN), and step(1.5).",
+      "expected": "Each call throws RangeError and the serialized time, positions, lives, dolly transform, and caption states remain identical to the snapshot. (Tolerance: Exact state equality)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

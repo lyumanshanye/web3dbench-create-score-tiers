@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ephemeris Orrery Lab</title>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/low-27-be1f74fd/site/assets/index-Dniu3jJN.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/low-27-be1f74fd/site/assets/index-B1gDYIwy.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="orrery-canvas" aria-label="Interactive 3D orrery"></canvas>
+      <header class="title-card">
+        <p class="eyebrow">Orbital mechanics sandbox</p>
+        <h1>Ephemeris<br />Orrery Lab</h1>
+      </header>
+      <aside class="legend" aria-label="Bodies">
+        <div><i class="swatch helios"></i>Helios</div>
+        <div><i class="swatch aurora"></i>Aurora</div>
+        <div><i class="swatch boreal"></i>Boreal</div>
+        <div><i class="swatch selene"></i>Selene</div>
+      </aside>
+      <section class="controls" aria-label="Simulation controls">
+        <div class="readout-row">
+          <span class="readout-label">Elapsed</span>
+          <output data-testid="time-readout" id="time-readout">0.000 s</output>
+        </div>
+        <input id="time-range" aria-label="Simulation time" type="range" min="0" max="32" step="0.125" value="0" />
+        <div class="button-row">
+          <button id="play-button" type="button" aria-pressed="false">Play</button>
+          <button id="step-button" type="button">+0.125 s</button>
+          <button id="reset-button" type="button">Reset</button>
+        </div>
+        <p class="hint">Click a body to select · drag to orbit · scroll to zoom</p>
+      </section>
+    </div>
+  </body>
+</html>

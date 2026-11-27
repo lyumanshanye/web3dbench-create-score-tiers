@@ -1,0 +1,65 @@
+{
+  "Q_human": null,
+  "Q_vlm": 83.8,
+  "browser_calls": 79,
+  "end_to_end_Q_vlm": 83.8,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-01-32-374Z.jpeg",
+        "evidence/page-2026-11-26T22-08-05-715Z.jpeg",
+        "evidence/page-2026-11-26T22-08-30-158Z.jpeg",
+        "evidence/page-2026-11-26T22-08-49-640Z.jpeg"
+      ],
+      "reason": "All requested controls and the core deterministic pose/visibility API are implemented and coherent, but automatic render-loop phase advancement and hidden picking violate explicit contract requirements.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-01-32-374Z.jpeg",
+        "evidence/page-2026-11-26T22-08-05-715Z.jpeg",
+        "evidence/page-2026-11-26T22-08-30-158Z.jpeg",
+        "evidence/page-2026-11-26T22-06-21-668Z.jpeg"
+      ],
+      "reason": "Preset flows, reset, keyboard focus, hysteresis, and visible picking work reliably; hidden-object picking and repeatable deterministic animation have meaningful failures.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-01-20-528Z.jpeg",
+        "evidence/page-2026-11-26T22-08-05-715Z.jpeg",
+        "evidence/page-2026-11-26T22-08-19-403Z.jpeg",
+        "evidence/page-2026-11-26T22-08-49-640Z.jpeg"
+      ],
+      "reason": "The required scene hierarchy, dimensions, local placements, perspective camera, pose transform, scale/distance relationship, Euler order, depth, occlusion, and lighting are correct in the tested views.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-05-05-254Z.jpeg",
+        "evidence/page-2026-11-26T22-05-36-615Z.jpeg",
+        "evidence/page-2026-11-26T22-06-13-816Z.jpeg"
+      ],
+      "reason": "The app loaded, reloaded, and handled repeated controls without crashes; the only console error is a nonblocking favicon 404. The mobile canvas overflow is a local layout defect.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-05-05-254Z.jpeg",
+        "evidence/page-2026-11-26T22-08-05-715Z.jpeg",
+        "evidence/page-2026-11-26T22-05-10-858Z.jpeg"
+      ],
+      "reason": "The desktop composition, typography, data hierarchy, solid-color materials, and lighting form a coherent technical-lab presentation, though the narrow layout clips the scene.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 18
+}

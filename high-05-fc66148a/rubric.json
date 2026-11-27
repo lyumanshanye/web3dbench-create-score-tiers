@@ -1,0 +1,96 @@
+{
+  "version": "3.0",
+  "task": "deterministic-scroll-quarter-clip-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "For each side, create `leftShoulder`/`rightShoulder` pivots at local [±0.85,2.25,0], a 0.3×1.2×0.3 upper-arm box centered at [0,-0.6,0], and `leftElbow`/`rightElbow` pivots at [0,-1.2,0].",
+      "action": "Inspect the live robot hierarchy and upper-arm geometry after initialization.",
+      "expected": "Both shoulder and elbow pivots have the specified local positions and parent-child hierarchy, and both upper-arm boxes have the specified dimensions and centers. (Tolerance: 1e-6)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "On every scroll update, set clip time = duration×offset/4, equivalently 2×offset seconds, and immediately apply the interpolated pose.",
+      "action": "Call setScroll(0.25), then inspect getState() and the live joint transforms.",
+      "expected": "State is offset=0.25, time=0.5, rootX=-0.75, leftShoulderZ=0.125, rightShoulderZ=-0.125, leftElbowZ=-0.1, rightElbowZ=0.1; live transforms match. (Tolerance: 1e-6)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "Interpolate linearly between adjacent keys with no easing, and use exact values at key times.",
+      "action": "Call setScroll(0.75), inspect the pose, then call setScroll(1) and inspect it again.",
+      "expected": "At 0.75: time=1.5, rootX=-0.25, leftShoulderZ=0.375, leftElbowZ=-0.3. At 1: time=2, rootX=0, leftShoulderZ=0.5, leftElbowZ=-0.4. (Tolerance: 1e-6)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Finite inputs outside [0,1] clamp to the nearest endpoint. NaN, Infinity, non-number values, and missing arguments are ignored without changing state.",
+      "action": "Call setScroll(2), setScroll(-1), setScroll(0.4), then attempt NaN, Infinity, a string, and no argument.",
+      "expected": "The first two calls produce offsets 1 and 0. The call at 0.4 produces time 0.8, and every invalid call leaves the complete state unchanged. (Tolerance: 1e-6)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T05",
+      "requirement": "moving it sets offset=value/1000 and synchronizes document scroll",
+      "action": "Set scrollSlider.value to 750 and dispatch its input event, then inspect state, readouts, and scroll position.",
+      "expected": "Offset is 0.75, time is 1.5, readouts show 0.750 and 1.500, and scrollTop equals 0.75×(scrollHeight-clientHeight). (Tolerance: 1e-6 for state; 1 pixel for scrollTop)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "`reset()` sets offset and document scroll to zero and restores the initial pose.",
+      "action": "Set a nonzero scroll offset, call reset(), and inspect state, controls, and live transforms.",
+      "expected": "Offset, time, document scroll, and slider value are zero; rootX=-1 and all four joint z rotations are zero. (Tolerance: 1e-6)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

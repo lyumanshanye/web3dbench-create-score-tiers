@@ -1,0 +1,98 @@
+{
+  "version": "3.0",
+  "task": "persistent-loop-sculpture-studio",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Their respective geometries are BoxGeometry(1.4,1.4,1.4), TetrahedronGeometry(0.95), and OctahedronGeometry(0.95), with distinct solid colors.",
+      "action": "Inspect the initialized scene graph and sculpture meshes.",
+      "expected": "Three named groups occur at x=-3,0,3 and contain the specified procedural geometries, with three pedestals and a floor also present. (Tolerance: 1e-5 for dimensions and positions)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "set `rotation.y=offset+2πp`, leave x/z rotations zero, and set `position.y=1+amplitude*sin(2πp+offset)`",
+      "action": "Pause, reset, set amplitude to 0.25, and call setTime(0.5); inspect all sculpture transforms.",
+      "expected": "At p=0.125, cube rotation.y is π/4 and cube y is 1.176776695; tetra y is approximately 1.0647047613 and octa y is approximately 0.7585185434, with offsets applied to their y rotations. (Tolerance: 1e-5)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "Missing fields retain their values; nonfinite or out-of-range values return false with no changes.",
+      "action": "Set speed 1.5 and amplitude 0.4, then attempt speed 3 and amplitude NaN in separate calls.",
+      "expected": "Valid configuration applies atomically; both invalid calls return false and preserve time, speed, amplitude, playing state, and poses. (Tolerance: exact state equality)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T04",
+      "requirement": "Without mutating state, return `{loopDuration:4,fps:60,frames:[...]}`; frame `i` uses `time=(currentTime+i*speed/60)%4`",
+      "action": "At time 3.99, speed 2, and amplitude 0.25, request captureManifest(3), then request captureManifest(0).",
+      "expected": "The valid manifest has frame times 3.99, 0.0233333333, and 0.0566666667 with matching poses; state is unchanged and count 0 returns null. (Tolerance: 1e-5)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T05",
+      "requirement": "`load()` accepts only that exact version with finite in-range speed/amplitude and finite time, applies wrapped time and configuration, pauses playback, and returns true.",
+      "action": "Save time 4.5, speed 1.75, and amplitude 0.4 while playing; mutate the scene, call load(), then corrupt the stored JSON and call load() again.",
+      "expected": "Valid load restores wrapped time 0.5 and both settings, pauses, updates poses, and returns true; malformed load returns false without mutation. (Tolerance: 1e-5)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "`reset()` removes that key and restores time 0, speed 1, amplitude 0.25, paused playback, and the initial camera.",
+      "action": "Save nondefault state, move the camera, call reset(), and inspect storage, state, camera, and sculpture poses.",
+      "expected": "The storage key is absent, all defaults and the initial camera are restored, and the sculptures match phase zero. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

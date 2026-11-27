@@ -1,0 +1,61 @@
+{
+  "Q_human": null,
+  "Q_vlm": 83.8,
+  "browser_calls": 58,
+  "end_to_end_Q_vlm": 83.8,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-26T21-18-44-658Z.jpeg",
+        "evidence/page-2026-11-26T21-28-32-591Z.jpeg",
+        "evidence/page-2026-11-26T21-47-33-870Z.jpeg"
+      ],
+      "reason": "Core flows (deterministic geometry, camera math, play/pause/reset, settings with validation, setup, invalid rejection, persisted preset, reset) all work; the specific omission is save() returning an object instead of the required JSON string.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-26T21-28-32-591Z.jpeg",
+        "evidence/page-2026-11-26T21-37-21-812Z.jpeg",
+        "evidence/page-2026-11-26T21-47-33-870Z.jpeg"
+      ],
+      "reason": "Play/pause, reset, sliders, toggles, save/load and JSON import behave with clear readouts and toast feedback, and repeated/invalid flows recover cleanly; local discoverability issue is the save() return type discrepancy and the collapsed paste-JSON area.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-26T21-17-17-142Z.jpeg",
+        "evidence/page-2026-11-26T21-27-01-281Z.jpeg",
+        "evidence/page-2026-11-26T21-30-33-537Z.jpeg"
+      ],
+      "reason": "Box tunnel shows consistent perspective, depth ordering and occlusion, and geometry/camera match the exact specified formulas across frame, roll, shake and depth-offset views.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-26T21-40-01-929Z.jpeg",
+        "evidence/page-2026-11-26T21-47-33-870Z.jpeg"
+      ],
+      "reason": "Reload, repeated load/save and reset all remained stable with no crashes or network dependencies; only a benign favicon 404 in console and a cramped mobile layout where the control deck overlays the canvas.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-26T21-17-17-142Z.jpeg",
+        "evidence/page-2026-11-26T21-37-21-812Z.jpeg",
+        "evidence/page-2026-11-26T21-38-32-129Z.jpeg"
+      ],
+      "reason": "Distinctive Swiss-style dark deck with strong type hierarchy and consistent red accent reads clearly; the scene itself is sparse single-color boxes, and mobile layout obscures most of the viewport.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 10
+}

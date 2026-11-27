@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "deterministic-viseme-envelope-and-morph-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "the head must own four morph targets in this order: `jawOpen`, `visemeWide`, `visemeRound`, `smile`",
+      "action": "Inspect the live head geometry, morph attributes, initial influences, and head transform.",
+      "expected": "The head is at [0,1.5,0], has four position morph attributes in the specified order, and starts with four zero influences. (Tolerance: Positions within 1e-6; exact morph names and order.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Each fixed step updates every viseme influence v using v+= (target-v)*(1-exp(-dt/0.08)), dt=1/120.",
+      "action": "Call setTime(0.5) from a neutral reset and read the live morph influences and getState.",
+      "expected": "With r=exp(-(1/120)/0.08), jawOpen=(1-r^48)*r^12, visemeWide=1-r^12, visemeRound=0, time=0.5, and activeCue=B. (Tolerance: Absolute influence and time error <=1e-6.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "A cue is active when start<=t<end; at t=2 no cue is active.",
+      "action": "Seek to 0.4, 0.9, 1.4, and 2.0 and inspect activeCue and viseme values after each seek.",
+      "expected": "Active cues are B, A, C, and null respectively; at 0.4 jawOpen=1-r^48 and visemeWide=0, demonstrating half-open boundary handling. (Tolerance: Absolute numeric error <=1e-6; exact cue labels.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "setExpression supports `neutral` (smile=0) and `happy` (smile=0.8), applies smile immediately, leaves visemes unchanged, and ignores unknown names.",
+      "action": "Seek to 0.5, record visemes, select happy, attempt an unknown expression, then select neutral.",
+      "expected": "Happy immediately sets smile to 0.8 without changing visemes; the unknown name changes nothing; neutral returns smile to zero. (Tolerance: Absolute influence error <=1e-6.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Reset stops playback, sets time zero and all visemes to zero, selects neutral, and restores the initial camera.",
+      "action": "Move the camera, seek into the timeline, select happy, start playback, and then activate Reset.",
+      "expected": "Playing is false, time and all visemes are zero, expression is neutral, smile is zero, and camera position and target return to their initial values. (Tolerance: Numeric state and camera values within 1e-6.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "setTime clamps finite values to [0,2]",
+      "action": "Call setTime(-1), setTime(3), and setTime(NaN), reading state after each call.",
+      "expected": "The calls produce times 0 and 2 respectively; NaN is ignored and leaves the time-2 state unchanged. (Tolerance: Time within 1e-6; unchanged state after NaN.)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

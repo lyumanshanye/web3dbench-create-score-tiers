@@ -1,0 +1,61 @@
+{
+  "Q_human": null,
+  "Q_vlm": 100.0,
+  "browser_calls": 86,
+  "end_to_end_Q_vlm": 100.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-12-49-288Z.jpeg",
+        "evidence/page-2026-11-27T01-14-11-369Z.jpeg",
+        "evidence/page-2026-11-27T01-16-10-038Z.jpeg"
+      ],
+      "reason": "All explicitly requested behaviors (fixture, PBD step semantics observable through deterministic replays and rest invariance, controls, picking, grab API, validation, HUD, local-only assets) are delivered and consistent.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-13-03-226Z.jpeg",
+        "evidence/page-2026-11-27T01-14-11-369Z.jpeg",
+        "evidence/page-2026-11-27T01-15-29-312Z.jpeg"
+      ],
+      "reason": "Primary flows (run/pause, step, reset, slider, drag pin, orbit) are discoverable and reliable, with immediate HUD and highlighting feedback; repeated and recovery sequences worked. Only minor gap is no visible runtime toast for invalid API calls.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-12-49-288Z.jpeg",
+        "evidence/page-2026-11-27T01-13-12-817Z.jpeg",
+        "evidence/page-2026-11-27T01-13-47-915Z.jpeg"
+      ],
+      "reason": "Tetrahedron geometry, scale in meters on 1x1x1 style edges, floor contact, shadows and translucent face occlusion are coherent across multiple viewpoints; grabbed vertices stay attached to the surface.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-15-07-859Z.jpeg",
+        "evidence/page-2026-11-27T01-16-10-038Z.jpeg",
+        "evidence/page-2026-11-27T01-16-38-787Z.jpeg"
+      ],
+      "reason": "No crashes or freezes across reloads, repeated resets, viewport switches and grab cycles; the only diagnostic is a nonblocking favicon 404 and the page degrades gracefully at 390px width.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-12-49-288Z.jpeg",
+        "evidence/page-2026-11-27T01-15-07-859Z.jpeg"
+      ],
+      "reason": "Restrained dark-tech palette, consistent typography, clear HUD strip and docked control card produce a purposeful lab-tool expression that keeps the 3D subject dominant on desktop and mobile.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 12
+}

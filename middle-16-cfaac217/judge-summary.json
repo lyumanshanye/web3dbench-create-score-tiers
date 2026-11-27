@@ -1,0 +1,60 @@
+{
+  "Q_human": null,
+  "Q_vlm": 83.8,
+  "browser_calls": 63,
+  "end_to_end_Q_vlm": 83.8,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-38-49-077Z.jpeg",
+        "evidence/page-2026-11-27T01-36-48-368Z.jpeg"
+      ],
+      "reason": "The core requested flows and API work, but Reset does not deliver the required paused recovery during active playback. Everything else tested was coherent.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-37-25-920Z.jpeg",
+        "evidence/page-2026-11-27T01-38-49-077Z.jpeg"
+      ],
+      "reason": "The required primary operations, repeated slider changes, keyboard play toggling, and paused reset work reliably. Active-reset recovery is broken because playback restarts immediately.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-36-19-977Z.jpeg",
+        "evidence/page-2026-11-27T01-37-54-200Z.jpeg",
+        "evidence/page-2026-11-27T01-38-05-485Z.jpeg"
+      ],
+      "reason": "The curve, loft, equidistant markers, and probe preserve accurate spatial relationships across multiple orbit viewpoints. Geometry counts and specified coordinates were verified numerically.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-38-14-578Z.jpeg",
+        "evidence/page-2026-11-27T01-39-06-658Z.jpeg",
+        "evidence/page-2026-11-27T01-39-53-979Z.jpeg"
+      ],
+      "reason": "Desktop and mobile loaded without blocking errors, controls stayed within the mobile viewport, keyboard activation worked, and reload recovered the initial state. Mobile information loss and the active-reset behavior remain local but meaningful issues.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-36-19-977Z.jpeg",
+        "evidence/page-2026-11-27T01-38-05-485Z.jpeg",
+        "evidence/page-2026-11-27T01-38-14-578Z.jpeg"
+      ],
+      "reason": "Desktop composition, type, color hierarchy, and 3D presentation are coherent. Local defects include grid lines showing through parts of the loft and a crowded mobile title/legend region.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 11
+}

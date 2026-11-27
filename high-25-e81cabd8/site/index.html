@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turbulence Terrain Probe Lab</title>
+  <style>:root{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;--ink:#e7f0e9;--muted:#91a59b;--panel:#0d1715f0;--line:#9abeaa33;--accent:#d6f36e;--accent-ink:#17200f}*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden}body{color:var(--ink);background:#0a1110;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}canvas{outline:none;width:100%;height:100%;display:block}header{pointer-events:none;text-shadow:0 2px 12px #000c;position:fixed;top:22px;left:24px}h1{letter-spacing:-.04em;margin:0;font-size:clamp(19px,2.1vw,28px);font-weight:650}header p{color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin:6px 0 0;font-size:11px}aside{border:1px solid var(--line);background:var(--panel);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:12px;width:min(320px,100vw - 44px);padding:19px;position:fixed;top:22px;right:22px;box-shadow:0 18px 60px #0000004d}.control{margin-bottom:17px}.control-head{justify-content:space-between;align-items:baseline;margin-bottom:8px;display:flex}label{color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-size:12px}output{color:var(--accent);font-size:13px}input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer;margin:0}.buttons{grid-template-columns:1.35fr 1fr 1fr;gap:7px;margin-top:19px;display:grid}button{border:1px solid var(--line);color:var(--ink);font:inherit;cursor:pointer;background:#1a2925;border-radius:7px;padding:9px 7px;font-size:12px}button:hover{background:#263b34}button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button.primary{color:var(--accent-ink);border-color:var(--accent);background:var(--accent);font-weight:700}button.primary:hover{background:#e4fa9c}.readout{border-top:1px solid var(--line);grid-template-columns:48px 1fr;gap:8px;margin-top:18px;padding-top:15px;font-size:12px;display:grid}.readout span:first-child{color:var(--muted)}#hitReadout{overflow-wrap:anywhere;min-height:1.4em}.hint{color:var(--muted);pointer-events:none;text-shadow:0 2px 10px #000;font-size:11px;position:fixed;bottom:21px;left:24px}@media (width<=650px){header{top:16px;left:16px}header p{max-width:170px;line-height:1.45}aside{width:calc(100vw - 24px);padding:15px;top:auto;bottom:12px;right:12px}.control{margin-bottom:11px}.hint{display:none}}</style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/node_modules/three/build/three.module.js",
+        "three/addons/": "/node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" crossorigin src="/web3dbench-create-score-tiers/high-25-e81cabd8/site/assets/index-Bg6xEsAo.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Turbulence Terrain Probe Lab</h1>
+    <p>Procedural field study · grid 33 × 33</p>
+  </header>
+
+  <aside aria-label="Terrain controls">
+    <div class="control">
+      <div class="control-head"><label for="time">Time t</label><output id="timeValue" for="time">0.00</output></div>
+      <input id="time" type="range" min="0" max="4" step="0.01" value="0">
+    </div>
+    <div class="control">
+      <div class="control-head"><label for="amplitude">Amplitude A</label><output id="amplitudeValue" for="amplitude">2.0</output></div>
+      <input id="amplitude" type="range" min="0.5" max="3" step="0.1" value="2">
+    </div>
+    <div class="buttons">
+      <button id="playButton" class="primary" type="button">Play</button>
+      <button id="stepButton" type="button">Step</button>
+      <button id="resetButton" type="button">Reset</button>
+    </div>
+    <div class="readout">
+      <span>Probe</span>
+      <span id="hitReadout" aria-live="polite">No hit</span>
+    </div>
+  </aside>
+
+  <div class="hint">Drag to orbit · scroll to zoom · click terrain to probe</div>
+
+
+</body>
+</html>

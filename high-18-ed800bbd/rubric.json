@@ -1,0 +1,98 @@
+{
+  "version": "3.0",
+  "task": "deterministic-tiled-capture-preset-studio",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Add five BoxGeometry meshes with these IDs, centers, and edge lengths: core (0,0,0), 2; left (-4,1,0), 1; right (4,-1,0), 1; back (0,0,-4), 2; front (0,3,2), 1.",
+      "action": "Inspect the live scene and each named mesh’s geometry parameters and world position.",
+      "expected": "Exactly the five specified box meshes exist at the stated centers with the stated edge lengths. (Tolerance: 1e-6 for positions and dimensions)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "For row r and column c, the entry is {id:\"r\"+r+\"c\"+c,row:r,col:c,x:c*800,y:r*600,width:800,height:600,projectionMatrix:[...]}.",
+      "action": "Call configure(3,2), await capture(), and inspect the returned manifest and tile ordering.",
+      "expected": "The manifest is 2400×1200 with six row-major tiles; tile r1c2 has x=1600, y=600, width=800, and height=600. (Tolerance: Exact integers and ordering)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Render every tile using a cloned perspective camera with the original transform and setViewOffset(width,height,x,y,800,600).",
+      "action": "Independently construct the expected r0c2 camera projection for the 3×2 capture and compare all matrix elements; inspect the original camera afterward.",
+      "expected": "The stored r0c2 matrix matches setViewOffset(2400,1200,1600,0,800,600), and the original camera matrix and transform are unchanged. (Tolerance: 1e-6 per matrix element)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "otherwise it throws RangeError and leaves state unchanged",
+      "action": "After configure(3,2), attempt configure(0,2), configure(2,9), and configure(2.5,2), comparing state after each attempt.",
+      "expected": "Every attempt throws RangeError and the state remains the valid 3×2 configuration. (Tolerance: Exact error type and deep state equality)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T05",
+      "requirement": "Use JSON {version:1,presets:{[name]:state}}; saving an existing name overwrites it.",
+      "action": "Save a 3×2 preset as poster, change to 1×1, save another preset, reload the page, list presets, and load poster.",
+      "expected": "Versioned JSON contains both presets, names are sorted, and loading poster restores the complete 3×2 state and fixed camera. (Tolerance: Deep equality within 1e-6 for numeric values)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "reset restores the initial 2×3 grid and initial camera, cancels no saved data, and returns getState().",
+      "action": "With a saved preset present, alter the grid, call reset(), and then inspect state and localStorage.",
+      "expected": "The returned and current states equal the initial 2×3 state, while the saved preset remains available. (Tolerance: Deep equality within 1e-6 for numeric values)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

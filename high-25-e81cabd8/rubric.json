@@ -1,0 +1,98 @@
+{
+  "version": "3.0",
+  "task": "deterministic-turbulence-terrain-probe-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "exactly 1089 unique grid vertices and 2048 triangles",
+      "action": "Inspect the initial terrain position and index data and compare heights at grid coordinates including (-8,-8), (0,0), and (8,8).",
+      "expected": "The grid has 1089 vertices, 2048 triangles, x/z bounds [-8,8], and heights matching sampleHeight at t=0, A=2. (Tolerance: 1e-6 for positions; exact counts)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "The continuous height is `sampleHeight(x,z,t,A)=A*(T-0.9375)`.",
+      "action": "Call setTime(1.25) and setAmplitude(2.5), then inspect at least six distributed vertices and their normals.",
+      "expected": "Every inspected y equals the independent four-octave formula and all recomputed normals are finite and normalized within floating-point error. (Tolerance: 1e-5 height; 1e-5 normal length)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Step only while paused advances exactly 1/60 second with the same wrap.",
+      "action": "Reset, invoke step once, then setTime(4) and invoke step again.",
+      "expected": "The first step produces t=1/60 and the second wraps to t=0, with terrain heights updated both times. (Tolerance: 1e-9 time; 1e-5 height)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "Expose `pick(ndcX,ndcY)` using this identical path.",
+      "action": "Project the terrain vertex at x=0,z=0 through the initial camera, call pick at that NDC position, and inspect the marker and readout.",
+      "expected": "A terrain intersection is reported, probeMarker is 0.15 above it in world y, and the readout contains the intersection coordinates to three decimals. (Tolerance: 0.002 world units for the hit; 0.0001 for marker offset)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "`setAmplitude` clamps finite values to [0.5,3] and rounds to the nearest 0.1; ignore non-finite input.",
+      "action": "Call setAmplitude(2.26), setAmplitude(99), setAmplitude(-2), then setAmplitude(NaN), and setTime(8).",
+      "expected": "Amplitude becomes 2.3, then 3, then 0.5, remains 0.5 after NaN, and time becomes 4. (Tolerance: 1e-9)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "Reset must pause playback, clear the accumulator, restore t=0 and A=2, rebuild heights, restore the initial camera and orbit target, hide the marker, and set the readout to `No hit`.",
+      "action": "Change camera, controls, time, amplitude, selection, and playback state, then call reset and inspect the complete scene state.",
+      "expected": "All listed state returns to its initial value, the camera is (14,12,14), the target is zero, and initial terrain heights are restored. (Tolerance: 1e-6 transforms; 1e-5 heights)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "Q_human": null,
+  "Q_vlm": 100.0,
+  "browser_calls": 77,
+  "end_to_end_Q_vlm": 100.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-30-10-565Z.jpeg",
+        "evidence/page-2026-11-27T02-30-34-147Z.jpeg"
+      ],
+      "reason": "All tested requested API contracts, wall and cabinet dimensions, opening relocation and clamping, clearance rejection, picking, reset behavior, camera setup, controls, floor, lighting, and local-only loading worked coherently. The desktop canvas rendered slightly smaller than 800x600, which is a minor layout discrepancy rather than a missing flow.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-31-14-572Z.jpeg",
+        "evidence/page-2026-11-27T02-31-43-361Z.jpeg",
+        "evidence/page-2026-11-27T02-32-57-326Z.jpeg"
+      ],
+      "reason": "The opening, cabinet-move, blocked-move, selection, empty-space clearing, orbit, and repeated reset flows all provided clear scene and status feedback and remained reliable through boundary and recovery sequences. Selection persistence after orbit was observed and is not prohibited by the task or app copy.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-30-34-147Z.jpeg",
+        "evidence/page-2026-11-27T02-31-43-361Z.jpeg",
+        "evidence/page-2026-11-27T02-32-57-326Z.jpeg"
+      ],
+      "reason": "Tested wall, lintel, cabinet, floor, clearance-zone, shadow, occlusion, and camera states are geometrically consistent and match the measured contract. Across three distinct orbit views, dimensions, depth, and spatial relationships remained coherent.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-31-59-880Z.jpeg",
+        "evidence/page-2026-11-27T02-32-10-807Z.jpeg",
+        "evidence/page-2026-11-27T02-32-57-326Z.jpeg"
+      ],
+      "reason": "Desktop and narrow layouts both loaded and remained usable, including scrolling to the lower Reset control. Repeated state changes and two resets retained one wall and one cabinet group; reload had zero console warnings/errors and only successful local resource requests.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-30-10-565Z.jpeg",
+        "evidence/page-2026-11-27T02-32-03-825Z.jpeg",
+        "evidence/page-2026-11-27T02-32-40-504Z.jpeg"
+      ],
+      "reason": "Typographic hierarchy, dark-slate palette, warm wall, cyan cabinet, amber clearance marker, lighting, shadows, and selection outline consistently clarify the lab at both widths. Minor size and selection-outline quirks do not materially impair the visual communication.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 12
+}

@@ -1,0 +1,106 @@
+{
+  "version": "3.0",
+  "task": "deterministic-multi-marker-tracking-and-picking-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T02",
+    "T04",
+    "T06"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Create `markerRoot`, containing a 2×2 XY `markerPlane` at local (0,0,0) and a 0.4×0.4×0.4 box `beacon`.",
+      "action": "Inspect the initial hierarchy and geometry parameters.",
+      "expected": "Both objects are children of markerRoot with the specified dimensions and plane local position. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Detections for other IDs must not change the root pose.",
+      "action": "Apply the two initial detections, then switch the active ID to 42 and reevaluate.",
+      "expected": "Initially root position is (0,0,-8); after activation it is (2,0,-8), with Z rotation 90 degrees and scale 1. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "otherwise make it invisible while retaining its last pose",
+      "action": "Activate ID 42, apply an empty list, and inspect state and root transform.",
+      "expected": "Visible is false, detectionCount is 0, and lastPose and the actual root transform remain at the ID 42 pose. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Set beacon local position to `(0.1*sin(πt), 0, 1.4+0.1*cos(πt))`, with t in seconds.",
+      "action": "Set times 0, 0.5, and 1 and inspect beacon local positions.",
+      "expected": "Positions are respectively (0,0,1.5), (0.1,0,1.4), and approximately (0,0,1.3). (Tolerance: 1e-5)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "`projectBeacon()` updates world matrices and returns the beacon world position projected to `{x,y}` in NDC.",
+      "action": "Reset and project the beacon at time 0.",
+      "expected": "The beacon world position is (0,0,-6.5), and its projected NDC coordinates are (0,0). (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "When the root is invisible, picking always returns null.",
+      "action": "At time 0 pick at projectBeacon(), then hide tracking with an empty detection list and repeat the same pick.",
+      "expected": "The visible pick returns beacon; the invisible pick returns null and lastPick becomes null. (Tolerance: exact IDs; NDC tolerance 1e-5)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T07",
+      "requirement": "`reset()` restores the initial time, active ID, detections, root pose, visibility, beacon transform, and null `lastPick`.",
+      "action": "Change time, active ID, detections, and picking state, then call reset.",
+      "expected": "State matches initialization with activeId 265, two detections, visible true, time 0, and lastPick null. (Tolerance: 1e-5)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

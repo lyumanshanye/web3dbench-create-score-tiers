@@ -1,0 +1,13 @@
+Build a standalone Three.js browser app called “Geofence Patrol Timeline Lab.” Use only local Three.js/OrbitControls and procedural geometry/materials; make no runtime network requests and load no models, textures, fonts, or animation libraries. Use meters, Y-up coordinates, XZ as ground, radians internally, and numeric tolerance 1e-4.
+
+1. Create a 40×30 ground plane centered at the origin and a square geofence with x,z in [-10,10]. Build four wall boxes of thickness 0.2 and height 4, centered at y=2. Normal wall color is #3dfcfc and alarm color is #ff0000. Add a visible closed path through A(-12,0), B(-6,0), C(6,0), D(12,0), E(12,8), F(-12,8), then A. Create drone group `drone` from solid-color boxes/cylinders, with its origin at altitude y=6 and four child rotor groups named `rotor0` through `rotor3`.
+
+2. Move the drone at 4 m/s along the closed polyline. Segment lengths are 6,12,6,8,24,8 meters, total length 64, and loop duration 16 seconds. For phase t in [0,16), use distance d=4t, select the segment containing d, and linearly interpolate its XZ endpoints; y remains 6. Set yaw so local +Z points along the segment: yaw=atan2(dx,dz). Seeking must compute directly from absolute phase, not accumulated frame motion.
+
+3. Define inside as -10<=x<=10 and -10<=z<=10, including boundary ties. Set every wall to cyan while inside and red while outside. Consequently, entry/exit phases are 0.5, 5.5, 8.5, and 13.5 seconds: inside intervals are [0.5,5.5) and [8.5,13.5), with all other phases outside. Show `INSIDE` or `ALARM` in the HUD.
+
+4. Start paused at t=0, speed=1. Provide Play/Pause, Reset, speed choices 0.5/1/2, and a numeric Seek button. While playing, use a fixed simulation step of 1/120 second, clamp each real frame delta to 0.1 second, and multiply advancement by speed. Wrap phase at 16. Seek accepts finite numbers >=0 and reduces them modulo 16; invalid seeks are ignored and display `Invalid seek`. Reset pauses, sets t=0 and speed=1, clears messages, and restores the initial pose and alarm.
+
+5. Rotate every rotor about local Y by angle `(2*Math.PI*3*t) % (2*Math.PI)`. Rotor motion, position, yaw, and alarm must all derive from the same phase and freeze while paused. OrbitControls may inspect the scene but must not alter simulation state.
+
+6. Expose `window.patrolLab` with `seek(t)`, `setPlaying(boolean)`, `setSpeed(number)`, `reset()`, and `getState()`. `getState()` returns `{time,position:[x,y,z],yaw,inside,alarm,playing,speed,rotorAngle}`. Reject speeds other than 0.5, 1, or 2 without changing state. Display time, position, yaw, speed, and playback state numerically to at least three decimals.

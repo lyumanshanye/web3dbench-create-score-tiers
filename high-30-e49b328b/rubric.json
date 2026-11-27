@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "deterministic-lanyard-drag-and-projection-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T03",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Create `card`, a BoxGeometry(1.6, 2.25, 0.1) mesh initially centered at (0,-1,0), and `band`, built from a chordal CatmullRomCurve3.",
+      "action": "Load the page and inspect the live card, curve, and band geometry.",
+      "expected": "Card parameters and initial position match; the curve is chordal with four points, and getPoints(32) returns 33 samples ending at (0,0.125,0). (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "The Front camera position is (0,0,12); the Oblique camera position is (6,3,10). Both use up (0,1,0) and look at (0,0,0).",
+      "action": "Call setCamera('oblique'), inspect the camera, then call setCamera('front').",
+      "expected": "Each preset has the exact position, up vector, orientation toward the origin, FOV 50, and aspect 4/3; both calls return true. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Expose `pick(ndcX,ndcY)`, which returns whether the card is hit, and `projectCardCenter()`, which returns `{x,y,z}` from `card.position.clone().project(camera)`.",
+      "action": "In Front view, project the card center and query pick at that NDC and at (0.95,0.95).",
+      "expected": "The projected center is (0,-0.1787089100,z) within depth precision; center picking returns true and the distant corner returns false. (Tolerance: 1e-5 for x and y)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "clamp desired.x to [-3,3] and desired.y to [-2.5,1.5], and set the card position to (desired.x,desired.y,0)",
+      "action": "In Front view, begin dragging at the projected card center and move to NDC (0.5,0.25).",
+      "expected": "Dragging is true, grabOffset is zero, and the card center becomes (3,1.3989229745,0). (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "P1=A.lerp(T,1/3)+(0,-0.35,0), P2=A.lerp(T,2/3)+(0,-0.35,0), and P3=T",
+      "action": "After the preceding drag, inspect all four curve control points and the sampled band.",
+      "expected": "P0=(0,3,0), P1=(1,2.4913076582,0), P2=(2,2.3326153163,0), P3=(3,2.5239229745,0), with 33 samples. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "Reset restores the Front camera, card position (0,-1,0), dragging false, hover false, and the initial band.",
+      "action": "Call setCamera with an invalid name, end the drag, alter state again, and then call reset().",
+      "expected": "The invalid call returns false without changes; reset restores every listed value and the initial curve synchronously. (Tolerance: 1e-5)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

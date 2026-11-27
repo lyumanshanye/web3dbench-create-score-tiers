@@ -1,0 +1,65 @@
+{
+  "Q_human": null,
+  "Q_vlm": 100.0,
+  "browser_calls": 79,
+  "end_to_end_Q_vlm": 100.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-24-25-524Z.jpeg",
+        "evidence/page-2026-11-27T01-26-05-573Z.jpeg",
+        "evidence/page-2026-11-27T01-27-03-612Z.jpeg",
+        "evidence/page-2026-11-27T01-30-27-671Z.jpeg"
+      ],
+      "reason": "All stated functional requirements were delivered across initial, animated, selected, cycled, invalid-input, reset, mobile, and reloaded states. The required public API, readouts, controls, and deterministic transforms were all verified.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-26-05-573Z.jpeg",
+        "evidence/page-2026-11-27T01-26-37-208Z.jpeg",
+        "evidence/page-2026-11-27T01-27-03-612Z.jpeg",
+        "evidence/page-2026-11-27T01-27-22-225Z.jpeg"
+      ],
+      "reason": "Selection, deselection, time adjustment, cycling, keyboard cycling, reset, and reload all worked and gave visible state feedback. Repeated and boundary operations remained reliable across desktop and narrow layouts.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-24-25-524Z.jpeg",
+        "evidence/page-2026-11-27T01-24-54-300Z.jpeg",
+        "evidence/page-2026-11-27T01-25-34-090Z.jpeg"
+      ],
+      "reason": "The six octahedral shards have the requested elliptical arrangement, origin pivots, uniform materials, and correct lighting. Motion across three time states reveals genuine depth, faceting, overlap, and occlusion consistent with the fixed orthographic camera.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-27-03-612Z.jpeg",
+        "evidence/page-2026-11-27T01-27-12-407Z.jpeg",
+        "evidence/page-2026-11-27T01-30-02-818Z.jpeg",
+        "evidence/page-2026-11-27T01-30-27-671Z.jpeg"
+      ],
+      "reason": "The page loaded and reloaded without errors, made no external runtime requests, and handled repeated controls and state recovery reliably. The narrow layout had no overflow or blocked controls; the sole console warning was nonblocking Three.js deprecation guidance.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-24-25-524Z.jpeg",
+        "evidence/page-2026-11-27T01-27-03-612Z.jpeg",
+        "evidence/page-2026-11-27T01-27-12-407Z.jpeg"
+      ],
+      "reason": "The dark, restrained lab aesthetic consistently prioritizes the colorful faceted shards. Typography, hierarchy, state readouts, and responsive composition remain coherent and easy to read at both tested widths.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 10
+}

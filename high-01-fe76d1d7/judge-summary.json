@@ -1,0 +1,58 @@
+{
+  "Q_human": null,
+  "Q_vlm": 100.0,
+  "browser_calls": 63,
+  "end_to_end_Q_vlm": 100.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-26T20-45-26-267Z.jpeg",
+        "evidence/page-2026-11-26T20-48-24-138Z.jpeg"
+      ],
+      "reason": "All specified API fields, default config, geometry/placement formulas, atomic validation, pick/projection, disable, getState, reset, camera and controls requirements were verified working; UI exposes the same capabilities coherently.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-26T20-47-27-667Z.jpeg",
+        "evidence/page-2026-11-26T20-55-05-005Z.jpeg"
+      ],
+      "reason": "Sliders, chips, canvas picking, empty-click deselection, enable toggle, Reset, orbit drag and repeated toggling all gave immediate, reliable scene and panel feedback; recovery from invalid input and reload is clean.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-26T20-45-26-267Z.jpeg",
+        "evidence/page-2026-11-26T20-47-02-406Z.jpeg",
+        "evidence/page-2026-11-26T20-50-18-778Z.jpeg"
+      ],
+      "reason": "Shapes are correctly sized/positioned boxes forming a believable ring, yaw tangents are correct, lighting and shadows convey depth, and occlusion/parallax hold across elevated and low side views and at 2–32 sides.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-26T20-50-29-581Z.jpeg",
+        "evidence/page-2026-11-26T20-51-12-768Z.jpeg"
+      ],
+      "reason": "No console errors, only local resources, reload restores defaults, repeated rebuilds/dispose cycles worked, and both desktop and narrow layouts loaded and remained operable.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-26T20-45-26-267Z.jpeg",
+        "evidence/page-2026-11-26T20-52-06-098Z.jpeg"
+      ],
+      "reason": "Coherent dark studio aesthetic with warm orange geometry, consistent typography, clear status badge and selection card that reflect state changes; mobile stack remains readable.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 10
+}

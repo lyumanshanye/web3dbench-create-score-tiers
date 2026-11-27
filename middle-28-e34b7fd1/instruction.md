@@ -1,0 +1,13 @@
+Create a standalone Three.js browser app that bakes a small grid navmesh and moves an agent along picked routes. Use only local Three.js modules and procedural geometry; no WASM, images, models, or network services.
+
+1. Use a right-handed Y-up scene with a 7-column by 5-row grid. Cell (c,r), for c=0..6 and r=0..4, has center (x,z)=(c-3,r-2), size 1 by 1, and walkable surface y=0. The blocked cells are exactly (2,0),(2,1),(2,2),(4,2),(4,3),(4,4). Render every walkable cell as a box of dimensions 0.96 x 0.2 x 0.96 centered at y=-0.1, and every blocked cell as a box of dimensions 0.9 x 1 x 0.9 centered at y=0.5. Add a PerspectiveCamera at (8,10,12) looking at (0,0,0), OrbitControls, lighting, and a resize handler.
+
+2. Build a navMesh group containing one separate BufferGeometry mesh per walkable cell, named tile-c-r. Each tile has exactly two triangles at y=0.01 covering its 1 by 1 cell and uses a blue wireframe material. Thus there are 29 tiles and 58 triangles. Do not create tiles for blocked cells. Also create an agent named agent as a radius-0.25 sphere whose center is always at y=0.35.
+
+3. Implement four-neighbor A* over walkable cells, with Manhattan heuristic and neighbor order north (r-1), east (c+1), south (r+1), west (c-1). Break equal-f-score ties by insertion order. The initial start is (0,4), initial goal is (6,0), and the initial route must be computed immediately. The resulting cell sequence is (0,4),(1,4),(2,4),(2,3),(3,3),(3,2),(3,1),(4,1),(4,0),(5,0),(6,0). Display the route as a line at y=0.08 and place the agent at the start.
+
+4. Support pointer picking of walkable tile meshes. A valid click sets that cell as the new goal, recomputes a route from the agent's current cell, resets route time to zero, and starts playback. Clicking a blocked cell or outside the grid sets status text to INVALID and leaves the current route, agent position, and playback time unchanged. Provide Reset and Pause/Resume buttons. Reset restores start (0,4), goal (6,0), the initial route, time zero, status READY, and playing state.
+
+5. Move the agent at 2 world units per second along route segments, with no diagonal motion. Each unit segment lasts 0.5 seconds and the initial route lasts 5 seconds. At route time 2.25 seconds the agent center must be (0,0.35,0.5); at 5 seconds it must be (3,0.35,-2). Clamp time to the route duration and stop at the goal.
+
+6. Expose window.navDemo with scene, camera, agent, navMesh, getState(), seek(seconds), setGoal(c,r), and reset(). getState() returns start, goal, path, time, status, playing, and agent position. seek sets a paused, clamped route time and updates the agent deterministically. Use numeric tolerance 1e-4 for positions and times.

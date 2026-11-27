@@ -1,0 +1,60 @@
+{
+  "Q_human": null,
+  "Q_vlm": 83.8,
+  "browser_calls": 81,
+  "end_to_end_Q_vlm": 83.8,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-28-02-234Z.jpeg",
+        "evidence/page-2026-11-27T01-29-28-983Z.jpeg",
+        "evidence/page-2026-11-27T01-33-37-988Z.jpeg"
+      ],
+      "reason": "Core scene, timeline, playback, selection, speed, and Reset flows work. Minor but explicit API omissions remain: a valid body pick returned null in one case, and non-finite seek did not preserve selection; exact graph/loop-identity details were also not verifiable.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-28-02-234Z.jpeg",
+        "evidence/page-2026-11-27T01-32-07-523Z.jpeg",
+        "evidence/page-2026-11-27T01-33-37-988Z.jpeg"
+      ],
+      "reason": "Visible playback, speed, selection, deselection, OrbitControls, and Reset sequences are responsive and provide clear state feedback. Exact API edge cases have localized failures, and mobile selection/views make the outer stages hard to reach.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-25-13-636Z.jpeg",
+        "evidence/page-2026-11-27T01-26-31-337Z.jpeg",
+        "evidence/page-2026-11-27T01-29-17-585Z.jpeg"
+      ],
+      "reason": "The floor, four carrier rigs, rails, nested pivots, and staggered lifting poses have consistent perspective, depth, occlusion, and scale across multiple views. Solid materials and restrained lighting serve the constrained procedural brief.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-32-58-961Z.jpeg",
+        "evidence/page-2026-11-27T01-33-10-241Z.jpeg"
+      ],
+      "reason": "Repeated playback, stepping, selection, orbiting, Reset, viewport changes, and reload completed without crashes or console/resource errors. Mobile clipping is the main nonblocking layout defect.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-25-13-636Z.jpeg",
+        "evidence/page-2026-11-27T01-31-45-530Z.jpeg"
+      ],
+      "reason": "Desktop typography, status hierarchy, palette, and 3D form form a coherent schematic lab presentation. The mobile composition loses two outer carriers and has excess empty vertical space, which is a clear narrow-layout inconsistency.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 11
+}

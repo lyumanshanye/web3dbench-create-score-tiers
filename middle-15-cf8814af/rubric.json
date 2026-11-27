@@ -1,0 +1,108 @@
+{
+  "version": "3.0",
+  "task": "deterministic-solar-array-revision-studio",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T07"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Each pivot contains a panel mesh named `leftPanel` or `rightPanel` with BoxGeometry(3,0.06,1.4), local position (1.5*s,0,0), and userData.pickId equal to its wing name.",
+      "action": "Inspect the initial scene graph, panel geometry parameters, local positions, and pick metadata.",
+      "expected": "Both panels have the specified dimensions and opposite local X positions, are children of their corresponding pivots, and expose left/right pick IDs. (Tolerance: 1e-6 for dimensions and positions)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Set pivot.rotation.z=-s*angle.",
+      "action": "Call setAngle(PI/3), update world matrices, and inspect both pivots and the world positions of panel outer-tip local points (3*s,0,0) relative to each pivot.",
+      "expected": "Left and right pivot Z rotations are +PI/3 and -PI/3; outer-tip world X coordinates are -2.3 and +2.3 and both Y coordinates are 1-3*sin(PI/3). (Tolerance: 1e-6)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "While playing, step(dt) advances angle by exactly 0.5*dt, clamps it at PI/2, and then sets playing=false when the clamp is reached; dt=0 is valid.",
+      "action": "Set angle to 1.4, call play(), step(1), then step(1) again.",
+      "expected": "The first step produces angle PI/2 and playing=false; the second leaves angle unchanged. (Tolerance: 1e-6)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "On startup, restore angle, heading, and selected from valid autosave but always start paused.",
+      "action": "Set angle 0.7, heading -0.4, select the right panel, reload the application, and inspect state and transforms.",
+      "expected": "Angle 0.7, heading -0.4, and selected right are restored, playing is false, and pivot and mast transforms match the restored values. (Tolerance: 1e-6)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T05",
+      "requirement": "reset() restores angle=PI/6, heading=0, playing=false, selected=null, restores panel colors, overwrites autosave with those defaults, and leaves every named slot untouched.",
+      "action": "Save slot A, change all state, call reset(), then load slot A.",
+      "expected": "Reset produces the exact default paused state and autosave while slot A remains available; loading A restores its saved values paused. (Tolerance: 1e-6)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "setAngle and setHeading return true on success; non-finite numbers, wrong types, and out-of-range values return false without changing state or storage.",
+      "action": "Attempt NaN, a numeric string, and an angle above PI/2, comparing state and autosave before and after.",
+      "expected": "Every attempt returns false and neither state nor autosave changes. (Tolerance: Exact serialized equality)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T07",
+      "requirement": "A panel hit selects that wing, returns its name, and changes only that panel’s material color to orange; selecting empty space returns null, clears selection, and restores both panel colors to blue.",
+      "action": "Project a visible left-panel point to NDC and call pick, then pick NDC coordinates aimed at empty space.",
+      "expected": "The first call returns left and selects only the left panel; the empty-space call returns null, selected becomes null, and both panels return to blue. (Tolerance: Exact IDs and material colors)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "Q_human": null,
+  "Q_vlm": 100.0,
+  "browser_calls": 47,
+  "end_to_end_Q_vlm": 100.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-54-02-599Z.jpeg",
+        "evidence/page-2026-11-27T00-54-19-173Z.jpeg",
+        "evidence/page-2026-11-27T00-55-08-137Z.jpeg",
+        "evidence/page-2026-11-27T00-56-39-680Z.jpeg"
+      ],
+      "reason": "All stated API, geometry, tiling, manifest, projection, preset persistence, reset and visible-control requirements were delivered and verified across configure, capture, save, reload, load, reset and repeated capture flows.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-54-29-886Z.jpeg",
+        "evidence/page-2026-11-27T00-54-41-809Z.jpeg",
+        "evidence/page-2026-11-27T00-55-08-137Z.jpeg",
+        "evidence/page-2026-11-27T00-56-04-909Z.jpeg"
+      ],
+      "reason": "Grid controls, Capture, Save, Load, preset selection and reset are discoverable and produce clear state and status feedback. Boundary handling, reload recovery, preset restoration, reset retention and repeated capture were all reliable.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-54-02-599Z.jpeg",
+        "evidence/page-2026-11-27T00-54-19-173Z.jpeg",
+        "evidence/page-2026-11-27T00-56-39-680Z.jpeg"
+      ],
+      "reason": "The five procedural boxes occupy their exact specified world positions and sizes, with coherent perspective, depth, occlusion, lighting and distinct materials. The fixed camera geometry and tile view-offset projections are numerically correct.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-55-16-478Z.jpeg",
+        "evidence/page-2026-11-27T00-55-35-556Z.jpeg",
+        "evidence/page-2026-11-27T00-56-04-909Z.jpeg",
+        "evidence/page-2026-11-27T00-56-39-680Z.jpeg"
+      ],
+      "reason": "All tested desktop and mobile flows, lower-page controls, reloads, boundary attempts, repeat capture and preset recovery remained stable. No console errors or warnings and no failed local resource requests were observed.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-54-02-599Z.jpeg",
+        "evidence/page-2026-11-27T00-54-29-886Z.jpeg",
+        "evidence/page-2026-11-27T00-55-16-478Z.jpeg",
+        "evidence/page-2026-11-27T00-55-35-556Z.jpeg"
+      ],
+      "reason": "Composition, hierarchy, typography, palette, grid preview, status feedback and 3D materials form a coherent purpose-built studio presentation. The scene remains legible on desktop and mobile.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 9
+}

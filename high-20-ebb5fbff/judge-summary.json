@@ -1,0 +1,63 @@
+{
+  "Q_human": null,
+  "Q_vlm": 100.0,
+  "browser_calls": 73,
+  "end_to_end_Q_vlm": 100.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-26T23-42-35-784Z.jpeg",
+        "evidence/page-2026-11-26T23-43-05-863Z.jpeg",
+        "evidence/page-2026-11-26T23-43-16-979Z.jpeg",
+        "evidence/page-2026-11-26T23-45-12-907Z.jpeg"
+      ],
+      "reason": "Every stated requirement was delivered and verified across tested states: exact canvas/camera/ground/geometry/rails, absolute-time arcs, UI transport and numeric controls, clamping and invalid-input rejection, endpoint auto-pause, sphere-only picking with emissive highlighting, and identity-preserving reset.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-26T23-44-54-813Z.jpeg",
+        "evidence/page-2026-11-26T23-45-12-907Z.jpeg",
+        "evidence/page-2026-11-26T23-43-16-979Z.jpeg"
+      ],
+      "reason": "Transport, numeric seek/tempo, picking, reset, endpoint recovery and repeated play/pause cycles stayed reliable on desktop and mobile; state chips, triggered list and selection panel give immediate feedback. Only nit: Play/Pause are disabled at the endpoint until Reset, which is clearly signposted.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-26T23-42-35-784Z.jpeg",
+        "evidence/page-2026-11-26T23-42-59-161Z.jpeg",
+        "evidence/page-2026-11-26T23-43-05-863Z.jpeg"
+      ],
+      "reason": "Note heights, X/Z placement, rail extents and playhead positions match the formulas exactly; perspective depth, ground foreshortening and sphere/rail occlusion read coherently across four timeline views, with correct solid-color materials and lighting.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-26T23-42-35-784Z.jpeg",
+        "evidence/page-2026-11-26T23-45-22-900Z.jpeg",
+        "evidence/page-2026-11-26T23-45-33-164Z.jpeg"
+      ],
+      "reason": "No runtime errors, only local network requests (all 200), clean reload recovery, stable repeated seek/play/pause/reset, and usable desktop and mobile layouts with lower controls reachable and operable.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-26T23-42-35-784Z.jpeg",
+        "evidence/page-2026-11-26T23-43-16-979Z.jpeg",
+        "evidence/page-2026-11-26T23-47-13-911Z.jpeg"
+      ],
+      "reason": "Purposeful dark studio composition, harmonious palette drawn from note colors, clear hierarchy and state-aware styling (Ready/Paused/Ended badges, white selected sphere, highlighted selection card) that consistently improve understanding; minor label crowding between N1/N2.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 12
+}

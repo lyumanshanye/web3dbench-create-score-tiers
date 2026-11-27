@@ -1,0 +1,98 @@
+{
+  "version": "3.0",
+  "task": "deterministic-spatial-tether-dock-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "a sphere named `drone` of radius 0.18 initially at (0,1,-1)",
+      "action": "Load the app and inspect the live scene and initial tether transform.",
+      "expected": "The drone is at (0,1,-1), tether distance and scale.y are 1, and its midpoint is (0,1,-0.5). (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "`setTarget` first clamps the requested point componentwise to those bounds, then constrains its distance from the anchor to [1,2.5].",
+      "action": "Call reset(), then setTarget(4,4,0), and inspect target and drone position.",
+      "expected": "Target is (2.080917728,2.387278485,0), while the drone remains at (0,1,-1). (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Move it straight toward the stored target by `min(2*dt, remainingDistance)`, with dt in seconds.",
+      "action": "Reset, setTarget(0,1,-4), then call step(0.25) three times, inspecting after each call.",
+      "expected": "Target is (0,1,-2.5); successive drone positions are (0,1,-1.5), (0,1,-2), and (0,1,-2.5). (Tolerance: 1e-5)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "For a zero-length direction use (0,0,-1).",
+      "action": "Reset, call setTarget(0,1,0), then attempt setTarget(NaN,0,0) and step(-1).",
+      "expected": "Target becomes (0,1,-1); both invalid operations preserve position and target, with lastRejected set to invalid-target then invalid-step. (Tolerance: exact state except numeric tolerance 1e-5)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T05",
+      "requirement": "Picking a pad must also call `setTarget` at that pad center plus (0,1,0); picking the drone changes no target.",
+      "action": "Reset, project pad2's center into NDC, and call pick at those coordinates.",
+      "expected": "The return value is pad2 and target becomes (1.740776556,1.435194139,-1.740776556); drone position is unchanged. (Tolerance: 1e-5)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "`reset()` restores the initial drone and target positions, clears rejection, updates the tether, and restores the initial camera and controls target without recreating scene objects.",
+      "action": "Move the camera, set a target, step, force an invalid input, then reset and compare object identities and transforms.",
+      "expected": "Initial drone, target, tether, camera, and controls target are restored; lastRejected is null and scene object identities are unchanged. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

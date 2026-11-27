@@ -1,0 +1,98 @@
+{
+  "version": "3.0",
+  "task": "deterministic-highway-trail-picking-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Create exactly four car groups named `c0` through `c3`",
+      "action": "Inspect the initialized scene graph and car geometry.",
+      "expected": "Four keyed car groups exist, each with one named body and two trail boxes at the specified local transforms; the road has the specified dimensions and transform. (Tolerance: 1e-6 for dimensions and transforms)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "set its group position to `(x,0,10-distance)`",
+      "action": "Call setTime(5) and inspect all car world positions.",
+      "expected": "c0=(-3,0,-30), c1=(-1,0,-70), c2=(1,0,10), and c3=(3,0,-30); trail world transforms follow their parents. (Tolerance: 1e-6 per coordinate)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "using a nonnegative modulo",
+      "action": "Call setTime(15), then setTime(-2), setTime(NaN), and reset().",
+      "expected": "At time 15 c0 is (-3,0,10); both invalid calls leave time and positions unchanged; reset restores time 0 and all initial fixture positions. (Tolerance: 1e-6 per coordinate)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "`setBoost(true)` must immediately set camera FOV to 90 and `setBoost(false)` to 60",
+      "action": "Toggle boost through the API and inspect camera position, FOV, projection matrix, and state.",
+      "expected": "FOV changes immediately between 90 and 60, the projection matrix is updated, camera position remains (0,8,12), and simulation time is unchanged. (Tolerance: 1e-6 for FOV and position)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "raycast from the current camera through the supplied NDC coordinates against only the four body meshes",
+      "action": "At time 0, project c0, pick at its returned NDC coordinates, then advance time and inspect selection.",
+      "expected": "The pick returns c0 and selects it; the visible marker is centered at c0's x,z with y=0.03 and follows c0 after setTime. (Tolerance: 1e-5 for marker coordinates)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "Selection must clear on a miss.",
+      "action": "After selecting a car, call pick(2,2), request an unknown projection, and inspect state and marker visibility.",
+      "expected": "The miss returns null, selectedId becomes null, the marker is hidden, and projectCar('unknown') returns null. (Tolerance: Exact state and visibility)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

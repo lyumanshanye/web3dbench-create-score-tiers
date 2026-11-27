@@ -1,0 +1,98 @@
+{
+  "version": "3.0",
+  "task": "deterministic-quad-surface-adapter-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "The initial geometry must therefore contain 12 position vertices, 12 UV vertices, 6 triangles, and a local bounding box from (0,0,0) to (2,3,4).",
+      "action": "Load the page and inspect surface geometry attributes, index count, and computed local bounding box.",
+      "expected": "There are 12 positions and UVs, 18 indices forming 6 triangles, and bounds min=(0,0,0), max=(2,3,4). (Tolerance: 1e-6 per coordinate)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Thus the three initial UV rectangles are 2×1, 3×2, and 4×1.",
+      "action": "Read the initial UV attribute in groups of four vertices.",
+      "expected": "The groups are [(0,0),(2,0),(2,1),(0,1)], [(0,0),(3,0),(3,2),(0,2)], and [(0,0),(4,0),(4,1),(0,1)]. (Tolerance: 1e-6 per UV component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "`setScale` and `setPosition` must update both meshes identically; `setWireVisible` changes only the wire overlay.",
+      "action": "Call setScale(1,2,3), setPosition(4,-1,2), and setWireVisible(false), then inspect both meshes.",
+      "expected": "Both meshes have scale (1,2,3) and position (4,-1,2); surface remains visible and wire is hidden. (Tolerance: 1e-6 per transform component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "On a hit, return and store `{quadIndex,color,point}` where `quadIndex` is the zero-based source face, `color` is its hexadecimal number, and `point` is the world-space intersection `[x,y,z]`.",
+      "action": "Project the world-space center of quad 0 to NDC, call pick, and compare the returned hit with the transformed center.",
+      "expected": "quadIndex=0, color=0xff0000, point equals the surface matrixWorld applied to (1,0,0.5), and getState().lastPick matches. (Tolerance: 1e-5 per world coordinate)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "On invalid input, throw an `Error` and preserve the complete previous geometry, transforms, visibility, and lastPick.",
+      "action": "Attempt rebuild with an out-of-range vertex index after setting nondefault transforms and a pick, then compare all state and attributes.",
+      "expected": "An Error is thrown and geometry, colors, UVs, transforms, visibility, and lastPick are unchanged. (Tolerance: Exact preservation)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "`reset()` must restore the initial fixture, scale (2,2,2), position (0,0,0), both meshes visible, and lastPick=null without recreating the renderer or camera.",
+      "action": "Modify geometry and transforms, hide the wire, call reset, and inspect state plus renderer and camera identities.",
+      "expected": "All initial geometry and state values return, lastPick is null, and renderer and camera object identities are unchanged. (Tolerance: 1e-6 for numeric values; exact object identity)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

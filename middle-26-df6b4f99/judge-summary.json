@@ -1,0 +1,62 @@
+{
+  "Q_human": null,
+  "Q_vlm": 83.8,
+  "browser_calls": 61,
+  "end_to_end_Q_vlm": 83.8,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-03-11-784Z.jpeg",
+        "evidence/page-2026-11-27T00-03-41-123Z.jpeg",
+        "evidence/page-2026-11-27T00-07-00-410Z.jpeg"
+      ],
+      "reason": "All stated requirements were delivered coherently in tested states: 17 bodies, specified physics and integration, controls, cameras, readouts, reset, and deterministic stepping. The Points-buffer precision defect is assessed in T03 but was not visibly consequential in tested views.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-04-08-407Z.jpeg",
+        "evidence/page-2026-11-27T00-06-44-932Z.jpeg",
+        "evidence/page-2026-11-27T00-06-47-900Z.jpeg"
+      ],
+      "reason": "Required keyboard flows, combinations, boundary rejection, reset, repeat wrapping, and recovery are reliable. The displayed keyboard-style controls cannot be clicked due to the full-screen canvas and pointer-transparent overlay, creating a local discoverability/access limitation.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-03-41-123Z.jpeg",
+        "evidence/page-2026-11-27T00-03-50-639Z.jpeg",
+        "evidence/page-2026-11-27T00-06-47-900Z.jpeg"
+      ],
+      "reason": "Key orbit and follow views are spatially coherent and show clear depth and parallax. The Points position buffer has a small synchronization discrepancy beyond tolerance, which is a local spatial-data defect but not visibly disruptive.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-04-08-407Z.jpeg",
+        "evidence/page-2026-11-27T00-06-38-421Z.jpeg",
+        "evidence/page-2026-11-27T00-04-14-826Z.jpeg"
+      ],
+      "reason": "Desktop and mobile layouts fit, reload and repeated keyboard operations remained stable, and diagnostics showed no application errors or external requests. The pointer-inert control presentation is a local nonblocking issue, and the small Points-buffer mismatch is a local precision defect.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-03-11-784Z.jpeg",
+        "evidence/page-2026-11-27T00-03-50-639Z.jpeg",
+        "evidence/page-2026-11-27T00-04-08-407Z.jpeg"
+      ],
+      "reason": "Composition, typography, color coding, telemetry hierarchy, and the sparse 3D display consistently serve the lab brief. Follow views intensify nearby points and preserve readable explanatory chrome.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 10
+}

@@ -1,0 +1,13 @@
+Build a standalone Three.js browser page called “Staggered Morph Sequencer.” Use only local starter Three.js code, procedural geometry, solid-color materials, and ordinary DOM/JavaScript. Make no runtime network requests and load no models, textures, fonts, data files, controls libraries, or animation libraries.
+
+1. Create a Y-up scene with a PerspectiveCamera(45, aspect, 0.1, 80) at (0, 0, 6), looking at the origin. Add one THREE.Points named “cloud” with 600 vertices and an untextured PointsMaterial of size 0.04. The initial position of vertex i is x=((i mod 25)-12)*0.12, y=(floor(i/25)-11.5)*0.12, z=0. Resize the renderer and camera aspect with the window.
+
+2. Generate three Float32Array targets in vertex-index order. “lattice”: x=((i mod 10)-4.5)*0.24, y=((floor(i/10) mod 10)-4.5)*0.24, z=(floor(i/100)-2.5)*0.4. “sphere”: let q=1-2*(i+0.5)/600, r=sqrt(1-q*q), and a=i*2.399963229728653; use x=1.35*r*cos(a), y=1.35*q, z=1.35*r*sin(a). “helix”: let a=4*PI*i/599; use x=1.1*cos(a), y=-1.2+2.4*i/599, z=1.1*sin(a). Expose these arrays without mutating them during playback.
+
+3. Provide Lattice, Sphere, and Helix buttons. Starting a shape snapshots the current positions as the morph source, sets elapsed=0, and plays for exactly 2 seconds. For vertex i, delay d=0.6*((i mod 20)/19), u=clamp((elapsed-d)/1.4,0,1), and eased e=u*u*(3-2*u). Set each coordinate to source+(target-source)*e. Thus vertices remain at their source before their delay and finish at staggered times; at elapsed=2 every vertex equals its target within floating-point error. Mark the position attribute needsUpdate after each evaluated frame.
+
+4. Provide Play/Pause and a range input with min=0, max=2, step=0.01. Seeking pauses playback, sets elapsed to the supplied value clamped to [0,2], and evaluates the same morph from the original source snapshot. Play resumes only when elapsed<2 and is a no-op at elapsed=2. Use elapsed animation time rather than frame count. Set cloud.rotation to (0,0.2*elapsed,0) whenever the morph is evaluated, including while paused; do not add other rotation.
+
+5. Provide Reset, which stops playback, restores the exact initial grid, clears the active target and source snapshot, sets elapsed=0 and cloud.rotation=(0,0,0), and resets the slider. An unrecognized shape name must leave positions, rotation, elapsed, target, and playing state unchanged.
+
+6. Expose window.morphLab with scene, camera, points, targets, startShape(name), seek(seconds), play(), pause(), reset(), and getState(). getState returns {elapsed, playing, target}, where target is null initially and after Reset. Keep the current slider value and Play/Pause label synchronized. All behavior must work without automatic shape cycling.

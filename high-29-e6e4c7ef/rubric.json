@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "deterministic-elliptical-garment-fit-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T02",
+    "T03",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Its child `torso` must be a mesh made from CylinderGeometry(1,1,1.2,32), positioned at local (0,1.4,0) and scaled (0.45,1,0.30)",
+      "action": "Inspect the live scene hierarchy and torso geometry and transform after initialization.",
+      "expected": "Torso is a child of bodyRoot with the specified cylinder parameters, local position, and elliptical scale; three panel groups are direct bodyRoot children. (Tolerance: 1e-5 for transforms; exact geometry parameters and hierarchy)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Set the panel position to p+n(c+0.04), where 0.04 is half the panel depth, and set its Y rotation to atan2(n.x,n.z), with X and Z rotations zero.",
+      "action": "Call setPanel('panel-0',0,0.1), then setPanel('panel-1',90,0.1), and inspect live local transforms.",
+      "expected": "panel-0 is at (0.59,1.4,0) with Y rotation π/2; panel-1 is at (0,1.4,0.44) with Y rotation 0; both have zero X and Z rotation. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "`setBodyPose({x,z,yaw})` sets bodyRoot position (x,0,z) and Y rotation in degrees",
+      "action": "Call setBodyPose({x:1,z:-2,yaw:30}) and inspect bodyRoot and a panel's local and world transforms.",
+      "expected": "bodyRoot is at (1,0,-2) with Y rotation π/6; panel local attachment values remain unchanged while its world matrix reflects the parent pose. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Reject unknown IDs, nonfinite values, missing fields, or out-of-range values by returning `{accepted:false,reason:string}` without changing any state",
+      "action": "Normalize a valid angle with setPanel('panel-0',-90,0.1), then attempt clearance 0.3, NaN angle, unknown ID, and body x=3.",
+      "expected": "The valid angle becomes 270; every invalid call returns accepted false with a reason and leaves the complete prior state unchanged. (Tolerance: Exact state comparison; angle tolerance 1e-5)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T05",
+      "requirement": "`pick(ndcX,ndcY)` raycasts only the three panel meshes, selects the nearest hit, returns its ID, and returns null with selection cleared on a miss.",
+      "action": "Project panel-1, pick at its projected NDC, then pick at NDC (0.99,0.99).",
+      "expected": "The first pick returns panel-1 and only its emissive becomes 0x222200; the miss returns null, clears selection, and resets all panel emissives. (Tolerance: NDC projection tolerance 1e-5; exact IDs and colors)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "`reset()` restores the initial camera and controls target, body pose (0,0,0), all initial panel angles and clearances, and clears selection and highlights without recreating the scene.",
+      "action": "Modify camera, body pose, panels, and selection; retain object references and call reset().",
+      "expected": "All specified initial values and highlights are restored, selection is null, and scene, bodyRoot, torso, and panel object identities are unchanged. (Tolerance: 1e-5 for numeric state; exact object identity)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

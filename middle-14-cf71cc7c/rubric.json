@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "procedural-airboat-picking-and-focus-laboratory",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T03",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Propeller is a Group at (1.8,1.5,0) containing two BoxGeometry(0.12,1.8,0.18) blades, with the second rotated π/2 around local X.",
+      "action": "Inspect the live scene hierarchy, part roots, geometry parameters, positions, and initial material colors.",
+      "expected": "All five part roots exist at their specified positions; propeller has exactly two blade meshes and the second has local X rotation π/2. (Tolerance: Positions and rotations within 1e-6; dimensions exact within 1e-6.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "initially at (0,4,10), looking at (0,1,0). Add OrbitControls targeting (0,1,0)",
+      "action": "Read the initial camera, projection parameters, and controls target, then call project('seat').",
+      "expected": "Camera and target match the fixture, projection parameters are exact, and the returned seat NDC equals an independent projection of (-0.8,1.4,0). (Tolerance: 1e-6 for camera state and 1e-5 for projected coordinates.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "It selects that part and returns its ID; a miss clears selection and returns null.",
+      "action": "Call pick at project('engine'), then pick at NDC (0,0.95), and inspect selection and emissive materials.",
+      "expected": "The first call returns and selects engine with emissive #222222; the second returns null, clears selection, and restores all emissive colors to #000000. (Tolerance: Exact IDs and hexadecimal colors.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "An unknown ID returns false without changing camera or state.",
+      "action": "Call focus('rudder'), record state, then call focus('missing') and select('missing').",
+      "expected": "Rudder focus places the camera at (2,4.2,5) with target (2,2.2,0); both unknown-ID calls return false and leave the recorded state unchanged. (Tolerance: Camera and target components within 1e-6.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "Invalid input returns false without changing any color.",
+      "action": "Set hull to #a1B2c3, then attempt setColor calls with an unknown ID, a three-digit hex string, and a string lacking #.",
+      "expected": "The valid call returns true and hull becomes #a1b2c3 or equivalent numeric color; every invalid call returns false and no material color changes. (Tolerance: Exact RGB channel values.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "`reset()` restores the initial camera and target, all initial colors, propeller blade rotations, and clears selection and focus.",
+      "action": "Change selection, focus, and colors; rotate a propeller blade; call reset and inspect getState and the live scene.",
+      "expected": "Camera is (0,4,10), target is (0,1,0), selectedId and focusedId are null, all five initial colors and blade rotations are restored. (Tolerance: Transforms within 1e-6; IDs and colors exact.)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

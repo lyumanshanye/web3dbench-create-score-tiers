@@ -1,0 +1,60 @@
+{
+  "Q_human": null,
+  "Q_vlm": 100.0,
+  "browser_calls": 56,
+  "end_to_end_Q_vlm": 100.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-32-11-829Z.jpeg",
+        "evidence/page-2026-11-27T01-33-00-811Z.jpeg",
+        "evidence/page-2026-11-27T01-33-34-640Z.jpeg"
+      ],
+      "reason": "All requested routes, geometry, animation semantics, exposure contract, controls, selection, reset, and validation behavior were delivered and worked coherently across the tested states.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-33-00-811Z.jpeg",
+        "evidence/page-2026-11-27T01-33-12-967Z.jpeg",
+        "evidence/page-2026-11-27T01-33-34-640Z.jpeg"
+      ],
+      "reason": "Play/pause, step, reset, marker selection, telemetry updates, recovery, repeated operations, and keyboard activation remained reliable. One minor copy inconsistency says to rotate the sphere although orbit moves the camera, but it did not impede interaction.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-32-11-829Z.jpeg",
+        "evidence/page-2026-11-27T01-33-53-622Z.jpeg",
+        "evidence/page-2026-11-27T01-34-01-512Z.jpeg"
+      ],
+      "reason": "The globe, raised route arcs, endpoint markers, trails, lighting, and camera orbit form a coherent spatial system. Depth and occlusion change appropriately across views, and measured route geometry matches the specification.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-34-34-113Z.jpeg",
+        "evidence/page-2026-11-27T01-35-07-709Z.jpeg"
+      ],
+      "reason": "The app loaded cleanly on desktop and mobile, handled repeated and boundary interactions, and reloaded to the declared initial state. The favicon 404 was nonblocking and no application failures or external runtime data requests were observed.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-33-46-307Z.jpeg",
+        "evidence/page-2026-11-27T01-34-17-180Z.jpeg"
+      ],
+      "reason": "Composition, restrained solid-color materials, spherical shading, route color coding, typography, and telemetry hierarchy form a deliberate coherent presentation. The mobile stack remains readable.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 12
+}

@@ -1,0 +1,62 @@
+{
+  "Q_human": null,
+  "Q_vlm": 100.0,
+  "browser_calls": 62,
+  "end_to_end_Q_vlm": 100.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-43-36-151Z.jpeg",
+        "evidence/page-2026-11-27T01-44-28-180Z.jpeg",
+        "evidence/page-2026-11-27T01-45-20-215Z.jpeg"
+      ],
+      "reason": "All tested requirements were delivered coherently: exact scene setup, animation/state APIs, visible required controls, formatted manifest, persistence and recovery, startup load, and reset. No requested flow was missing in the tested states.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-43-45-834Z.jpeg",
+        "evidence/page-2026-11-27T01-44-28-180Z.jpeg",
+        "evidence/page-2026-11-27T01-45-20-215Z.jpeg"
+      ],
+      "reason": "Playback, Capture, Save, Load, and Reset sequences and repeats worked with clear status feedback and recoverable state. Invalid boundaries were safely rejected and valid persisted state restored after reload on both tested layouts.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-43-36-151Z.jpeg",
+        "evidence/page-2026-11-27T01-43-45-834Z.jpeg",
+        "evidence/page-2026-11-27T01-43-56-263Z.jpeg"
+      ],
+      "reason": "Shapes, scale, group placement, pedestal support, floor depth, shadow occlusion, materials, and camera framing consistently serve the sculpture-loop task. Multiple animation states confirm genuine spatial behavior.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-44-48-337Z.jpeg",
+        "evidence/page-2026-11-27T01-45-12-074Z.jpeg",
+        "evidence/page-2026-11-27T01-45-20-215Z.jpeg"
+      ],
+      "reason": "The app remained usable through repeated playback, capture, save/load/reset, reload, and viewport changes. Desktop and mobile layouts were readable, lower mobile controls and keyboard focus were accessible, and no runtime errors or failed local resources were observed. The captured reload evidence shows the persisted speed/amplitude and wrapped time restored.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-43-36-151Z.jpeg",
+        "evidence/page-2026-11-27T01-44-28-180Z.jpeg",
+        "evidence/page-2026-11-27T01-44-56-914Z.jpeg"
+      ],
+      "reason": "The composition, tonal palette, serif/display typography, distinct sculpture colors, and restrained grid studio establish a purposeful and legible presentation. State indicators and the formatted capture panel support understanding.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 11
+}

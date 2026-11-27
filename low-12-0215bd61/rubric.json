@@ -1,0 +1,98 @@
+{
+  "version": "3.0",
+  "task": "deterministic-catmull-rom-track-foundry",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Build `curve` as a non-closed `THREE.CatmullRomCurve3` with `tension=0.25`, then set `arcLengthDivisions=Math.ceil(curve.getLength()/0.01)` and call `updateArcLengths()`.",
+      "action": "Load the app and inspect the live curve and rendered line geometry.",
+      "expected": "The curve has the four fixture points, closed=false, tension=0.25, the required arcLengthDivisions, and 201 line vertices matching getSpacedPoints(200). (Tolerance: Positions within 1e-5; integer properties exact.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "For curve length `L` and spacing `s=0.75`, allocate exactly `N=Math.ceil(L/s)` instances.",
+      "action": "Inspect the initial InstancedMesh and decompose every instance matrix.",
+      "expected": "Count equals ceil(L/0.75), and each instance i has position getPointAt(i/N), unit scale, and local +Z aligned with getTangentAt(i/N). (Tolerance: Positions and scales within 1e-5; aligned direction dot product at least 0.99999.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "A valid call updates that control sphere, rebuilds the curve and track using the rules above, preserves progress, and repositions the traveler.",
+      "action": "Set progress to 0.37, call setPoint(1,3,1.5,-2), and inspect scene state.",
+      "expected": "Point 1 and its sphere move to the new coordinates, progress remains 0.37, length and count are recomputed, and the traveler lies at getPointAt(0.37) on the rebuilt curve. (Tolerance: Numeric values within 1e-5.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "`step(dt)` must ignore non-finite or negative `dt`; otherwise advance `progress=(progress+0.08*dt)%1` and update the traveler.",
+      "action": "Set progress to 0.95, call step(1), then call step(-1) and step(NaN).",
+      "expected": "Progress becomes 0.03 after the valid step and remains 0.03 after both invalid steps; traveler transform matches the curve at progress 0.03. (Tolerance: Progress and transforms within 1e-6.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "`setPoint` must accept only an integer index in range and three finite coordinates each in `[-6,6]`; invalid calls leave all state unchanged.",
+      "action": "Record getState(), then try an out-of-range index, a fractional index, Infinity, and a coordinate of 7.",
+      "expected": "Every call is rejected and progress, points, length, count, and traveler transform remain unchanged. (Tolerance: Exact state equality.)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "`reset()` must restore the four original points, progress 0, and the initial curve, track, and traveler.",
+      "action": "Modify a point and progress, activate Reset, and compare the restored state and live objects with initial values.",
+      "expected": "The original fixture, progress 0, initial length/count, and traveler transform are restored; the UI readouts and slider agree. (Tolerance: Numeric values within 1e-6; slider value exactly 0.)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

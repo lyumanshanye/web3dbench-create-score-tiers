@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#151713" />
+    <title>Chisel Chain Snapshot Studio</title>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/low-03-104bb6c3/site/assets/index-D1vOs7NK.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/low-03-104bb6c3/site/assets/index-LL2Itn_V.css">
+  </head>
+  <body>
+    <main class="studio">
+      <section class="viewport-panel" aria-label="Chisel chain 3D viewport">
+        <header class="masthead">
+          <div>
+            <p class="eyebrow">Procedural geometry lab</p>
+            <h1>Chisel Chain<br /><em>Snapshot Studio</em></h1>
+          </div>
+          <span class="live-badge"><i></i> Live render</span>
+        </header>
+        <div class="canvas-frame">
+          <canvas id="scene" width="800" height="600" aria-label="Six chisel-like links in 3D"></canvas>
+          <div class="axis-key" aria-hidden="true">
+            <span class="axis-y">Y</span>
+            <span class="axis-x">X</span>
+            <span class="axis-z">Z</span>
+            <b>8 · 7 · 12</b>
+          </div>
+        </div>
+        <footer class="viewport-footer">
+          <span><b>Perspective</b> camera</span>
+          <span><b>6</b> procedural links</span>
+          <span><b id="tick-readout">Tick 0</b></span>
+        </footer>
+      </section>
+
+      <aside class="control-panel" aria-label="Studio controls">
+        <section class="control-section intro">
+          <p class="eyebrow">Controls / v1</p>
+          <h2>Pose the chain.<br />Keep the moment.</h2>
+          <p class="lede">The chain obeys the stored tick, not the clock. Save a pose, return to it later.</p>
+        </section>
+
+        <section class="control-section">
+          <div class="section-heading">
+            <span class="section-number">01</span>
+            <h2>Snapshot</h2>
+          </div>
+          <form id="snapshot-form" class="inline-form">
+            <label class="sr-only" for="snapshot-label">Snapshot label</label>
+            <input id="snapshot-label" name="label" type="text" maxlength="24" placeholder="Name this pose" autocomplete="off" required />
+            <button class="primary" type="submit">Save</button>
+          </form>
+          <p id="save-message" class="form-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="control-section history-section">
+          <div class="section-heading">
+            <span class="section-number">02</span>
+            <h2>Snapshots</h2>
+            <span id="history-count" class="count">0 / 5</span>
+          </div>
+          <ol id="history-list" class="history-list" aria-label="Saved snapshots, oldest first"></ol>
+          <p id="history-empty" class="empty-state">No saved poses. Name a pose above to begin.</p>
+          <p id="history-message" class="form-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="control-section tick-section">
+          <div class="section-heading">
+            <span class="section-number">03</span>
+            <h2>Tick</h2>
+          </div>
+          <p class="hint">Animate the chain by a fixed 60 Hz timeline.</p>
+          <form id="tick-form" class="inline-form">
+            <label class="sr-only" for="tick-input">Tick from 0 to 3600</label>
+            <input id="tick-input" name="tick" type="number" min="0" max="3600" step="1" value="0" required />
+            <button class="primary" type="submit">Apply</button>
+          </form>
+          <p id="tick-message" class="form-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="control-section meta-section">
+          <div class="meta-row"><span>Storage key</span><code>chiselChainStudio:v1</code></div>
+          <div class="meta-row"><span>Current tick</span><strong id="meta-tick">0</strong></div>
+          <button id="reset-button" class="danger" type="button">Reset studio</button>
+        </section>
+      </aside>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lanyard Drag Lab</title>
+  <link rel="stylesheet" href="/web3dbench-create-score-tiers/high-30-e49b328b/site/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">Three.js interaction study</p>
+        <h1>Lanyard Drag Lab</h1>
+      </div>
+      <p class="hint">Hover the card, then drag it around the z=0 plane.</p>
+    </header>
+    <div class="stage">
+      <canvas id="lab-canvas" width="800" height="600" aria-label="Interactive lanyard card scene"></canvas>
+    </div>
+    <section class="panel" aria-label="Lab controls and readouts">
+      <div class="controls">
+        <button id="front" type="button">Front</button>
+        <button id="oblique" type="button">Oblique</button>
+        <button id="reset" type="button">Reset</button>
+      </div>
+      <dl class="readouts">
+        <div><dt>Camera</dt><dd id="readout-camera">front</dd></div>
+        <div><dt>Card</dt><dd id="readout-card">(0, -1, 0)</dd></div>
+        <div><dt>Dragging</dt><dd id="readout-dragging">false</dd></div>
+        <div><dt>Card center NDC</dt><dd id="readout-ndc">(0, 0, 0)</dd></div>
+      </dl>
+    </section>
+  </main>
+  <script type="module" src="/web3dbench-create-score-tiers/high-30-e49b328b/site/src/app.js"></script>
+</body>
+</html>

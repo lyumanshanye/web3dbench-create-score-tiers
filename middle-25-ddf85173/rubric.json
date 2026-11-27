@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "deterministic-cratered-planet-forge",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Create a root group named `planet-system`. Its child `planet` is a SphereGeometry(1, 64, 32) centered at the origin.",
+      "action": "Load the page and inspect the live scene graph and planet geometry parameters.",
+      "expected": "The named root and planet exist with radius 1, 64 width segments, 32 height segments, and local position (0,0,0). (Tolerance: Exact counts and names; position error <= 1e-8.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Generate exactly 12 crater assemblies as children of `planet`, named `crater-00` through `crater-11`.",
+      "action": "Call generate(7), enumerate crater children, and independently reproduce the Mulberry32 draws and spherical formula.",
+      "expected": "Exactly 12 uniquely named assemblies exist; every local position and +Z orientation matches the specified n within tolerance, and each has the required circle and torus.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Its child `ring` uses RingGeometry(1.35, 1.9, 96), rotation.x=-PI/2, and a DoubleSide material.",
+      "action": "Inspect ring-tilt, ring geometry, Euler rotation, and material side.",
+      "expected": "Ring inner radius is 1.35, outer radius 1.9, thetaSegments 96, rotation.x -PI/2, parent tilt rotation.z 0.25, and material DoubleSide. (Tolerance: Numeric error <= 1e-8; exact segment count and material side.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "`planet.rotation.y=0.15*time`, `moon-pivot-1.rotation.y=0.4*time`, and `moon-pivot-2.rotation.y=-0.25*time`",
+      "action": "Call setTime(5) while paused and inspect the three live object rotations and moon positions.",
+      "expected": "The Y rotations are respectively 0.75, 2, and -1.25 radians; moon local positions remain (2.4,0,0) and (3,0,0), with orbit-2 tilt unchanged. (Tolerance: Absolute error <= 1e-8.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Normalize seeds by truncating finite numeric input and clamping to 0…9999; non-numeric or non-finite input becomes 7.",
+      "action": "Call generate(12.9), generate(-4), generate(10001), and generate('bad'), reading state and crater positions after each call.",
+      "expected": "Normalized seeds are 12, 0, 9999, and 7 respectively; each generation leaves exactly 12 craters and preserves time and playing. (Tolerance: Exact normalized integers and child count.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "Reset must set seed 7, time 0, and paused state, regenerate craters, restore the camera to (0,2.2,6) and controls target to the origin, and update every control.",
+      "action": "Change seed and time, move the camera, start playback, then invoke reset and inspect API state, DOM controls, camera, target, and animation transforms.",
+      "expected": "State and visible controls show seed 7, time 0, paused; camera and target are restored; all three time-driven Y rotations are zero and crater layout equals a fresh seed-7 layout. (Tolerance: Numeric error <= 1e-8; exact UI state.)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

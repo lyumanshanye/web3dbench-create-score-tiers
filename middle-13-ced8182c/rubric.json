@@ -1,0 +1,107 @@
+{
+  "version": "3.0",
+  "task": "deterministic-spline-tour-and-beacon-picking-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T06"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Add a visible `TubeGeometry(curve,200,0.08,8,true)` mesh named `tour-path`.",
+      "action": "Inspect the live curve, tube mesh, and all four beacon transforms.",
+      "expected": "The curve is closed with the six ordered control points; the tube uses the specified parameters, and each beacon is at getPointAt(q) plus (0,1.5,0). (Tolerance: 1e-5 for positions and parameters)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "place the camera at `curve.getPointAt(wrap(current))` and aim it at `curve.getPointAt(wrap(current+0.01))`",
+      "action": "Reset the app and inspect camera position, orientation, and up vector.",
+      "expected": "Camera position equals getPointAt(0), its forward direction aims at getPointAt(0.01), and up is (0,1,0). (Tolerance: 1e-5 position; 1e-4 direction dot-product error)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "one wheel followed by advance(100) gives current 0.0078125, and advance(400) completes the move",
+      "action": "Reset, call wheel(120), advance(100), inspect state and camera, then advance(300).",
+      "expected": "Current is 0.0078125 at 100 ms and 0.05 at 400 ms; target remains 0.05 and the camera follows the corresponding wrapped curve points. (Tolerance: 1e-5)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "Define `wrap(p)=((p%1)+1)%1`.",
+      "action": "Reset, call wheel(-500), then advance(400), and inspect state and camera.",
+      "expected": "Current and target are -0.05, progress is 0.95, and the camera is at getPointAt(0.95) looking toward getPointAt(0.96). (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "A new wheel during motion retargets from the current interpolated value.",
+      "action": "Reset, wheel(1), advance(100), wheel(1), then advance(100).",
+      "expected": "The second start is 0.0078125, target is 0.1, elapsed is 100, and current is 0.022216796875. (Tolerance: 1e-5)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "`pick(ndcX,ndcY)` raycasts only the four beacon meshes, selects the nearest hit, returns its ID, and returns null on a miss.",
+      "action": "Project beacon-0, pick at its projected NDC, then pick at an empty NDC location.",
+      "expected": "The first pick returns beacon-0 and applies the selected color; the miss returns null, clears selectedId, and restores all default colors. (Tolerance: NDC sampling within 1e-6; exact IDs and colors)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T07",
+      "requirement": "Ignore zero and nonfinite input.",
+      "action": "Capture state, call wheel(0), wheel(NaN), setProgress(Infinity), and advance(-1), then call reset().",
+      "expected": "None of the invalid calls changes motion state; reset returns every motion value to zero, clears selection, and restores the initial camera. (Tolerance: Exact state equality and 1e-5 camera error)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

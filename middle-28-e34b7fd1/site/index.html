@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grid Navmesh Demo</title>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/middle-28-e34b7fd1/site/assets/index-DvWVCdW1.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/middle-28-e34b7fd1/site/assets/index-xJcUelfr.css">
+  </head>
+  <body>
+    <main id="app">
+      <div id="scene"></div>
+      <section class="hud" aria-label="Navigation controls">
+        <p class="eyebrow">Procedural Grid Navmesh</p>
+        <h1>Agent Route</h1>
+        <div class="status-row">
+          <span class="status-label">Status</span>
+          <strong id="status" data-state="READY">READY</strong>
+        </div>
+        <div class="meter-row">
+          <span>Route time</span>
+          <span id="time">0.00 / 5.00 s</span>
+        </div>
+        <div class="button-row">
+          <button id="toggle" type="button">Resume</button>
+          <button id="reset" type="button" class="secondary">Reset</button>
+        </div>
+        <p class="hint">Click any blue tile to route there. Drag to orbit, scroll to zoom.</p>
+      </section>
+      <div class="legend" aria-hidden="true">
+        <span><i class="swatch walkable"></i>walkable</span>
+        <span><i class="swatch blocked"></i>blocked</span>
+        <span><i class="swatch route"></i>route</span>
+      </div>
+    </main>
+  </body>
+</html>

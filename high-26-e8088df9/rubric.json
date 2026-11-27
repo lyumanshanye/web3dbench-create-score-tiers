@@ -1,0 +1,106 @@
+{
+  "version": "3.0",
+  "task": "deterministic-tetra-step-laboratory",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Create four particles with initial positions p0=(0,1,0), p1=(1,1,0), p2=(0,2,0), p3=(0,1,1), zero velocities, and inverse mass 1.",
+      "action": "Load the page, pause it, and inspect particle state and scene geometry.",
+      "expected": "Four particles match the fixture, six edge lines and four named spheres exist, and surface buffers coincide with particle positions. (Tolerance: 1e-6 per coordinate)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "step(n) must advance exactly n steps even while paused and increment stepCount by n.",
+      "action": "Reset, call step(120), record all positions and velocities, then reset and repeat step(120).",
+      "expected": "stepCount is 120, every position has y>=0, rendered buffers match state, and both runs are numerically identical. (Tolerance: 1e-6 for floor and replay comparisons)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "For each pair, L is its initial distance, d=pj-pi, len=|d|, C=len-L, and n=d/len.",
+      "action": "Reset, setGravity(0), and call step(1) from the motionless rest configuration.",
+      "expected": "All positions remain at their initial values and all velocities remain zero because every initial constraint error is zero. (Tolerance: 1e-7 per component)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "While grabbed, that particle has inverse mass 0, is set to target with zero velocity before every substep, and is excluded from integration, constraints, and floor response; release restores inverse mass 1.",
+      "action": "Reset, call grab(3,[0.5,2.5,0.5]), step(1), inspect particle 3, then call release().",
+      "expected": "Particle 3 remains exactly at the target with zero velocity and inverse mass 0 during the grab, then has inverse mass 1 after release. (Tolerance: 1e-7 per component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "Support pointer picking of the vertex spheres with a raycaster.",
+      "action": "Project particle-1's sphere center to canvas coordinates and dispatch pointerdown at that position.",
+      "expected": "The grabbed index becomes 1 and OrbitControls is disabled until pointer release. (Tolerance: Projected pointer within 2 CSS pixels of the sphere center)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "Reset restores the initial particles, gravity, camera, and geometry, clears grabbing and stepCount, and leaves the simulation paused.",
+      "action": "Change gravity, advance and grab, move the camera, then activate Reset.",
+      "expected": "All listed state returns to its initial value, stepCount is 0, no grab remains, and paused is true. (Tolerance: 1e-6 for numeric state)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T07",
+      "requirement": "Reject invalid gravity, non-integer or out-of-range step counts outside 0…10000, invalid particle indices, and non-finite grab targets with RangeError and no state change.",
+      "action": "Attempt setGravity(1), setGravity(NaN), step(1.5), step(10001), grab(9,[0,0,0]), and grab(0,[NaN,0,0]).",
+      "expected": "Each call throws RangeError and a before/after serialization of simulation state is unchanged. (Tolerance: Exact state equality)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

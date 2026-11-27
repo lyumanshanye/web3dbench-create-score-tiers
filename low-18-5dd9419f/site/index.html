@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Block Constraint Lab</title>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/low-18-5dd9419f/site/assets/index-BmXayRov.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/low-18-5dd9419f/site/assets/index-B8MtcBBY.css">
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>Block Constraint Lab</h1>
+        <p>Scroll the fixture, step the transition, and inspect normalized device projections.</p>
+      </header>
+      <div class="layout">
+        <div class="stage"><canvas id="scene" width="1000" height="800" aria-label="Block Constraint Lab scene"></canvas></div>
+        <aside>
+          <label class="scroll-control">Scroll <output id="scroll-value">0</output>
+            <input id="scroll" type="range" min="0" max="1000" step="1" value="0" />
+          </label>
+          <div class="buttons">
+            <button id="step" type="button">Step 0.25s</button>
+            <button id="reset" type="button">Reset</button>
+          </div>
+          <h2>State</h2>
+          <pre id="state" aria-live="polite"></pre>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>

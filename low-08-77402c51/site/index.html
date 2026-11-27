@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>STL Facet Lab</title>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/low-08-77402c51/site/assets/index-B0t-5EqX.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/low-08-77402c51/site/assets/index-DKpvRzYt.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div>
+          <p class="eyebrow">Geometry inspector</p>
+          <h1>STL Facet Lab</h1>
+        </div>
+        <p class="hint">Click a face to inspect it. Drag to orbit. Scroll to zoom.</p>
+      </header>
+
+      <section class="lab" aria-label="Facet explorer">
+        <div class="stage">
+          <canvas id="viewport" width="800" height="600" aria-label="Interactive tetrahedron"></canvas>
+        </div>
+
+        <aside class="panel">
+          <div class="readout">
+            <span class="readout-label">Selected facet</span>
+            <strong id="facet-value">None</strong>
+            <span id="facet-detail" class="facet-detail">Choose a face in the viewport</span>
+          </div>
+
+          <label class="explode-label" for="explode">
+            <span>Explode</span>
+            <output id="explode-value" for="explode">0.00</output>
+          </label>
+          <input id="explode" type="range" min="0" max="1" step="0.01" value="0" />
+
+          <div class="swatches" aria-label="Facet legend">
+            <span><i class="swatch swatch-gray"></i>Face</span>
+            <span><i class="swatch swatch-yellow"></i>Selected</span>
+          </div>
+
+          <button id="reset" type="button">Reset</button>
+          <p class="persistence">View state saves automatically.</p>
+        </aside>
+      </section>
+    </main>
+  </body>
+</html>

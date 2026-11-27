@@ -1,0 +1,63 @@
+{
+  "Q_human": null,
+  "Q_vlm": 83.8,
+  "browser_calls": 67,
+  "end_to_end_Q_vlm": 83.8,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-25-46-481Z.jpeg",
+        "evidence/page-2026-11-27T00-26-13-923Z.jpeg",
+        "evidence/page-2026-11-27T00-26-51-037Z.jpeg"
+      ],
+      "reason": "Core ray-stack, clip, projection, orbit, reset, and resize requirements are implemented coherently. The specific minor omission is that pointer clicks on empty canvas fail to clear the active selection.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-26-20-017Z.jpeg",
+        "evidence/page-2026-11-27T00-26-51-037Z.jpeg",
+        "evidence/page-2026-11-27T00-26-13-923Z.jpeg"
+      ],
+      "reason": "Selection, repeated picking, orbit, clip recovery, and reset remain reliable. A required local recovery behavior fails: empty-canvas clicks retain the old selection, and there is no keyboard-operable canvas.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-25-40-929Z.jpeg",
+        "evidence/page-2026-11-27T00-26-07-124Z.jpeg",
+        "evidence/page-2026-11-27T00-26-10-992Z.jpeg",
+        "evidence/page-2026-11-27T00-26-46-248Z.jpeg"
+      ],
+      "reason": "Target shapes, dimensions, placements, blocker, depth ordering, grid, highlights, and lighting are consistent across frontal and orbited views. The mobile crop does not invalidate the otherwise coherent 3D spatial system.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-26-23-785Z.jpeg",
+        "evidence/page-2026-11-27T00-26-46-248Z.jpeg",
+        "evidence/page-2026-11-27T00-27-01-199Z.jpeg"
+      ],
+      "reason": "Desktop and mobile loading, orbit, repeated selection, reset, and reload were stable with only a favicon 404. The narrow layout crops a key target, has no keyboard-focusable controls, and empty-click recovery remains broken.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-25-40-929Z.jpeg",
+        "evidence/page-2026-11-27T00-25-46-481Z.jpeg",
+        "evidence/page-2026-11-27T00-26-23-785Z.jpeg"
+      ],
+      "reason": "Composition, typography, color, lighting, and selection feedback form a coherent expression. Narrow-view scene cropping is a local layout inconsistency rather than a breakdown of the visual language.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 8
+}

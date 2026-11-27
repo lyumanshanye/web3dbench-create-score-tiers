@@ -1,0 +1,96 @@
+{
+  "version": "3.0",
+  "task": "deterministic-neo-instance-survey-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Create one `THREE.InstancedMesh` named `surveyBodies` using `SphereGeometry(1,12,8)`, with exactly four instances in this order",
+      "action": "Inspect the initial scene graph, instanced mesh, geometry, and orbit lines.",
+      "expected": "surveyBodies has four instances in A,B,C,D order, the sun is at the origin, and four 128-point XZ-plane LineLoops exist. (Tolerance: Exact counts and names; positions within 1e-6.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "For each body, compute `theta=phase+2*Math.PI*day/period`, world position `(r*cos(theta),0,r*sin(theta))`, and a uniform instance scale of `size`",
+      "action": "Call setDay(1), update matrices, and read the world transforms of instances A and B.",
+      "expected": "A is at (0,0,8) with scale 0.6; B is at (-8.485281374,0,8.485281374) with scale 0.8. (Tolerance: 1e-5 per component.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "`step(seconds)` advances by exactly `seconds*2` days only while playing, then updates matrices; it ignores negative or non-finite seconds.",
+      "action": "From reset, step while paused, then play and step 0.5 seconds; subsequently test invalid steps and advance beyond day 48.",
+      "expected": "Paused stepping leaves day 0; playing step gives day 1; invalid steps cause no change; advancement clamps to 48 and playing becomes false. (Tolerance: 1e-9 for day values.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "On the nearest hit, return that instance’s ID and set `selected`; on a miss return `null` and clear selection.",
+      "action": "At day 0 project A’s center to NDC, call pick there, then pick an empty NDC location.",
+      "expected": "The first pick returns A, selects A, and shows the marker at (8,0,0) with radii 0.9 and 1.08; the miss returns null, clears selection, and hides the marker. (Tolerance: Marker position within 1e-5; radii within 1e-6.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "`focus(id)` instantly places the camera at the body’s current world position plus `(0,6,8)`, points both camera and OrbitControls target at that body, and returns `true`.",
+      "action": "Set day 1, focus B, inspect camera and controls target, then call focus with an unknown ID.",
+      "expected": "Camera is B position plus (0,6,8), target equals B position, and true is returned; unknown focus returns false with no state changes. (Tolerance: 1e-5 per vector component.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "`reset()` sets day 0, pauses, clears selection, hides the marker, restores the initial camera and origin target, and updates all instance matrices.",
+      "action": "Change day, selection, playing state, and camera; capture mesh identities; call reset and inspect state.",
+      "expected": "All listed state returns to its initial value, A returns to (8,0,0), and surveyBodies and its geometry retain object identity. (Tolerance: 1e-6 per numeric component; exact identity and booleans.)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

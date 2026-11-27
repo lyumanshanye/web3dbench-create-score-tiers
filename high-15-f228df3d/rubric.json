@@ -1,0 +1,107 @@
+{
+  "version": "3.0",
+  "task": "deterministic-casework-slot-and-picking-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Initially only `cupboard-0` occupies slot 0, `selectedId` is null, and the price is 1000.",
+      "action": "Load the page and inspect the live scene and getState().",
+      "expected": "One cupboard group exists at (-4.2,0,-3.6); its child mesh is 1.2×2×0.6 at local (0,1,0), and initial state matches the requirement. (Tolerance: 1e-6 for positions and dimensions)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "`addNext()` chooses the lowest-numbered free slot.",
+      "action": "Call addNext() three times, then inspect IDs, slots, world positions, and price.",
+      "expected": " cupboard-1, cupboard-2, and cupboard-3 occupy slots 1, 2, and 3 at X=-2.8, -1.4, and 0; price is 4000 and nextId is 4. (Tolerance: 1e-6)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Failed operations must leave the entire layout, selection, ID counter, and price unchanged.",
+      "action": "Attempt additions at slots -1, 1.5, and an occupied slot, then compare complete state before and after.",
+      "expected": "Reasons are invalid-slot, invalid-slot, and occupied respectively, with no scene or state mutation. (Tolerance: Exact state equality)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "`moveCupboard(id,slot)` validates IDs and slots using the same reasons, rejects moving the base, and returns `occupied` when another cupboard occupies the destination.",
+      "action": "With cupboards in slots 0 and 1, attempt to move the base, move cupboard-1 to slot 0, and then move cupboard-1 to slot 6.",
+      "expected": "The first two operations return base-locked and occupied without movement; the last succeeds at (4.2,0,-3.6), preserving cupboard-1 and price 2000. (Tolerance: 1e-6)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "`pick(ndcX,ndcY)` raycasts only cupboard meshes using the current camera, selects the nearest hit, and returns its ID; a miss clears selection and returns null.",
+      "action": "Project a cupboard mesh’s world center to NDC, call pick at those coordinates, then pick an empty canvas corner.",
+      "expected": "The first call returns that cupboard’s ID and sets only its emissive to 0x3366ff; the second returns null and clears all selection emissives. (Tolerance: NDC projection tolerance 1e-6)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "IDs are not reused after removal.",
+      "action": "Add cupboard-1, remove it, call addNext(), and attempt to remove cupboard-0 and an unknown ID.",
+      "expected": "The replacement is cupboard-2 with nextId 3; base and unknown removals return base-locked and unknown-id, and price remains 2000. (Tolerance: Exact IDs and integers)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T07",
+      "requirement": "Reset removes every extra cupboard, restores the base at slot 0, clears selection, sets nextId to 1 and price to 1000, and leaves the camera and OrbitControls state unchanged.",
+      "action": "Move the camera, create and select extras, call reset(), and compare scene and camera state.",
+      "expected": "Only cupboard-0 remains at slot 0 with cleared selection and initial counters; camera pose and controls target are unchanged. (Tolerance: 1e-6)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

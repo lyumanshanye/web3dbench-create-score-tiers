@@ -1,0 +1,58 @@
+{
+  "Q_human": null,
+  "Q_vlm": 13.8,
+  "browser_calls": 26,
+  "end_to_end_Q_vlm": 0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-19-20-842Z.jpeg",
+        "evidence/page-2026-11-27T02-19-34-366Z.jpeg"
+      ],
+      "reason": "The branding, styling, and requested control shell match the Chisel Chain Snapshot Studio theme, but the central 3D chain, live API, and all functional snapshot flows are missing. All four must-assertions fail or cannot be evaluated.",
+      "score": 1
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-19-20-842Z.jpeg",
+        "evidence/page-2026-11-27T02-19-34-366Z.jpeg"
+      ],
+      "reason": "The required primary operation, changing the chain via tick or preserving/restoring snapshots, cannot be performed. Visible controls react only superficially or not at all and provide no meaningful scene/state change.",
+      "score": 0
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-19-20-842Z.jpeg",
+        "evidence/page-2026-11-27T02-19-39-700Z.jpeg"
+      ],
+      "reason": "The page runs but contains no visible or inspectable task-relevant 3D content, so the six-cube chain and its depth cannot be assessed. Spatial score is fixed at 0 as required.",
+      "score": 0
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-19-20-842Z.jpeg",
+        "evidence/page-2026-11-27T02-19-39-700Z.jpeg",
+        "evidence/page-2026-11-27T02-19-49-813Z.jpeg"
+      ],
+      "reason": "The document opens and local resources return HTTP 200, but each load hits a ReferenceError during control synchronization. Save, Apply, Reset, and persistence do not work, so repeated operations and recovery are not usable despite decent responsive layout.",
+      "score": 1
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-19-20-842Z.jpeg",
+        "evidence/page-2026-11-27T02-19-39-700Z.jpeg"
+      ],
+      "reason": "The shell is readable and visually coherent: intentional typography, clear numbered hierarchy, restrained dark palette, and consistent action styling. The large empty viewport and missing chain remain an obvious scene omission, so it does not meet the higher visual anchors.",
+      "score": 2
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": false,
+  "runtime_status": "PASS",
+  "scene_status": "FAIL",
+  "verified_images": 3
+}

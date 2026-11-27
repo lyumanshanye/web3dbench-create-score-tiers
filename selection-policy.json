@@ -1,0 +1,8 @@
+{
+  "coverage_time": "2026-11-27 09:11:11",
+  "population": {
+    "3d-web-modification": 2098,
+    "3d-web-creation": 2782
+  },
+  "policy": "Only finite historical Q_vlm scores. Ascending score then task ID; low=first 30, high=last 30 in reverse, middle=centered 30. Ties resolved by task ID; no preview-based substitutions. Runtime failures without Q excluded, not relabeled as low-quality scores."
+}

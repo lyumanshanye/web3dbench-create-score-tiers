@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "deterministic-meridian-parallax-picking-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Add six beacon meshes named A through F, each SphereGeometry(1.2,16,12), at radius 12",
+      "action": "Inspect the live shell and all six beacon objects after initialization.",
+      "expected": "The shell has radius 60 and scale (-1,1,1); all beacon names, geometry radii, and fixture-derived positions match. (Tolerance: 1e-5 for positions and dimensions)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Left uses makeFrustum(-outer,inner,bottom,top,0.1,200); right uses makeFrustum(-inner,outer,bottom,top,0.1,200).",
+      "action": "Read getState() and inspect both eye projection matrices at the initial view.",
+      "expected": "Eye world positions are (-0.32,0,0) and (0.32,0,0), and both asymmetric frustums match the stated formulas. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "setView(yaw,pitch) normalizes yaw to [-180,180), clamps pitch to [-80,80]",
+      "action": "Call setView(190,95), then setView(20,NaN), and inspect state and camera orientation.",
+      "expected": "The first call yields yaw -170 and pitch 80 with matching eye transforms; the invalid second call changes nothing. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Convert the coordinate within that 400×600 viewport to NDC, raycast only against the six beacons, and select the nearest hit.",
+      "action": "Set view (0,0), project beacon C through the right eye, convert its NDC to right-viewport canvas pixels, and call pick at that point.",
+      "expected": "pick returns C, the readout shows C, beacon C has scale 1.5 and white color, and all other beacons remain unselected. (Tolerance: Projection and transform values within 1e-5)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "focus(id) selects the named beacon and immediately sets the view to its fixture yaw/pitch; an unknown ID leaves all state unchanged.",
+      "action": "Call focus('D'), snapshot state, then call focus('unknown').",
+      "expected": "D is selected with view yaw 120 and pitch -15; the unknown call leaves the complete state unchanged. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "reset() restores view (0,0), clears selection, restores every beacon’s transform and color, and updates the readout without reloading.",
+      "action": "After a selection and view change, call reset and inspect the live scene and readout.",
+      "expected": "View is (0,0), selectedId and readout are null/empty, and every beacon has its original color and unit scale. (Tolerance: Exact state; numeric tolerance 1e-5)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

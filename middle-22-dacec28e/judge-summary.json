@@ -1,0 +1,63 @@
+{
+  "Q_human": null,
+  "Q_vlm": 83.8,
+  "browser_calls": 69,
+  "end_to_end_Q_vlm": 83.8,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-29-20-472Z.jpeg",
+        "evidence/page-2026-11-27T00-29-56-493Z.jpeg",
+        "evidence/page-2026-11-27T00-30-10-499Z.jpeg"
+      ],
+      "reason": "Core requested flows work, including camera/lighting setup, the 42-segment grid and axes, exact snapping, projection, raycast picking, readout feedback, RangeError safety, and Reset. Minor requested omission: the narrow mobile layout does not keep the primary beacons framed, and its snapped-position readout truncates the value.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-29-56-493Z.jpeg",
+        "evidence/page-2026-11-27T00-30-19-364Z.jpeg",
+        "evidence/page-2026-11-27T00-32-12-017Z.jpeg"
+      ],
+      "reason": "Selection, plane changes, empty-space deselection, repeated interactions, keyboard activation, RangeError safety, and reset recovery work. Narrow-view discoverability is locally compromised because no beacon is initially visible and the grid-position readout is truncated.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-29-20-472Z.jpeg",
+        "evidence/page-2026-11-27T00-29-33-828Z.jpeg",
+        "evidence/page-2026-11-27T00-30-06-291Z.jpeg",
+        "evidence/page-2026-11-27T00-30-28-613Z.jpeg"
+      ],
+      "reason": "Grid scale, Y-up world, snapping, camera, plane rotations, beacon placement, depth, parallax, occlusion, and lighting are coherent across all tested views. The minorGrid contains the required 42 unique segments, and beacons stay fixed while the plane recenters.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-30-19-364Z.jpeg",
+        "evidence/page-2026-11-27T00-30-28-613Z.jpeg",
+        "evidence/page-2026-11-27T00-31-04-513Z.jpeg"
+      ],
+      "reason": "Reload, repeated orbit/plane/reset operations, and keyboard focus were stable without console errors or failed local resources. The narrow layout remains functional but has the nonblocking framing and truncation issues described above.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-29-20-472Z.jpeg",
+        "evidence/page-2026-11-27T00-30-19-364Z.jpeg",
+        "evidence/page-2026-11-27T00-32-12-017Z.jpeg"
+      ],
+      "reason": "Desktop composition, typography, beacon color hierarchy, surface lighting, axis contrast, and telemetry form a coherent lab interface. Mobile is readable for controls but loses the beacons and part of the snapped-position value.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 10
+}

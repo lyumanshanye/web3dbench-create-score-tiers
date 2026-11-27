@@ -1,0 +1,106 @@
+{
+  "version": "3.0",
+  "task": "deterministic-volume-slice-cut-plane-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T03",
+    "T06"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Build 18 slice meshes: eight `slice-x-i`, six `slice-y-j`, and four `slice-z-k`.",
+      "action": "Inspect the live scene and the transforms of slice-x-2, slice-y-3, and slice-z-2.",
+      "expected": "There are 18 named planes; those three centers are (-0.75,0,0), (0,0.375,0), and (0,0,0.5), with the specified rotations and dimensions. (Tolerance: 1e-6 for positions, rotations, and dimensions)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "For c=0…255, R=G=clamp(2*c,0,255), A=c, and B=clamp(255-4*abs(c-32),0,255) when c<64, clamp(2*c-255,0,255) when 64<=c<128, otherwise 255.",
+      "action": "Read LUT entries 0, 32, 64, 128, and 255 and inspect texture filtering and dimensions.",
+      "expected": "RGBA entries are (0,0,127,0), (64,64,255,32), (128,128,0,64), (255,255,1,128), and (255,255,255,255); texture is 256-by-1 with NearestFilter and no mipmaps. (Tolerance: Exact integer bytes and texture settings)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T03",
+      "requirement": "The cut origin is the active slice center and direction is its positive axis, negated when reverse is true.",
+      "action": "Call setCut(0,2), inspect uniforms, then call setCut(1,2,true) and inspect again.",
+      "expected": "First origin=(0,0,0.5), direction=(0,0,1); second origin=(-0.75,0,0), direction=(-1,0,0), with slice-z-2 then slice-x-2 active. (Tolerance: 1e-6 per vector component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "The active slice must be opaque with depthWrite=true; all other slices must be transparent with depthWrite=false.",
+      "action": "Activate Y index 3 and inspect every slice material and the shader source.",
+      "expected": "Only slice-y-3 is opaque and depth-writing; the other 17 are transparent and not depth-writing; GLSL contains the specified -0.0001 signed-dot discard rule. (Tolerance: Exact material flags and numerical threshold)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T05",
+      "requirement": "Invalid input returns false without changing state.",
+      "action": "Set Z index 1, snapshot state, then try orientation 3, fractional index 1.5, and out-of-range index 4.",
+      "expected": "All three calls return false and the complete state and material configuration remain unchanged. (Tolerance: Exact state equality)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "While playing with an active orientation, `step(dt)` accepts only finite dt>=0, adds dt to time, and sets index=floor(2*time)%orientationSliceCount.",
+      "action": "Call setCut(2,0), setPlaying(true), then step(0.5), step(0.5), and step(2); pause and step(1).",
+      "expected": "Successive time/index values are 0.5/1, 1/2, and 3/0; the final paused step leaves time=3 and index=0. (Tolerance: 1e-6 for time; exact indices)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T07",
+      "requirement": "`reset()` restores orientation=-1, index=0, reverse=false, time=0, playing=false, saved positions {0:1,1:2,2:3}, all material states, uniforms, and the readout; it does not move the camera or recreate geometry/textures.",
+      "action": "Change cut, reverse, play state, and camera; record object identities; invoke reset.",
+      "expected": "All listed state and rendering values return to defaults, camera is unchanged, and slice and LUT object identities are preserved. (Tolerance: Exact state and identity; 1e-6 camera comparison)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

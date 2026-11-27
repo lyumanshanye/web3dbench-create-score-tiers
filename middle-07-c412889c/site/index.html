@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Crane Docking Lab — a procedural Three.js crane control exercise." />
+    <title>Crane Docking Lab</title>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/middle-07-c412889c/site/assets/index-VOHgznsU.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/middle-07-c412889c/site/assets/index-BDb_Ga4g.css">
+  </head>
+  <body>
+    <div id="app" aria-label="3D crane docking scene"></div>
+
+    <header class="brand panel">
+      <p class="eyebrow">Three.js field exercise</p>
+      <h1>Crane Docking Lab</h1>
+      <p class="brief">Guide the crane, release onto Pad A, then reattach.</p>
+    </header>
+
+    <aside class="controls panel" aria-label="Docking controls">
+      <div class="status-line">
+        <span class="label">Mode</span>
+        <span id="mode" class="mode-badge">attached</span>
+      </div>
+      <dl class="readouts">
+        <div><dt>Yaw</dt><dd id="readout-yaw">0.0°</dd></div>
+        <div><dt>Pitch</dt><dd id="readout-pitch">30.0°</dd></div>
+        <div><dt>Length</dt><dd id="readout-length">6.00 m</dd></div>
+        <div><dt>Cable</dt><dd id="readout-cable">3.70 m</dd></div>
+      </dl>
+      <div class="actions">
+        <button id="reset" type="button" class="secondary">Reset</button>
+        <button id="release" type="button">Release</button>
+        <button id="attach" type="button">Attach</button>
+      </div>
+      <p id="message" class="message" role="status" aria-live="polite">Attached. Release the crate onto Pad A.</p>
+    </aside>
+
+    <div class="hud panel">
+      <span class="pad-label">PAD A</span>
+      <span class="pad-target">X 4.0 · Z −2.0 · TOP 0.3 m</span>
+    </div>
+
+  </body>
+</html>

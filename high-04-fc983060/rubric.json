@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "deterministic-corner-pose-dock-and-target-picking-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T02",
+    "T03",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Create a perspective camera with fov 60, aspect 4/3, near 0.1, far 100, position (0,0,0), looking down -Z.",
+      "action": "Inspect the live camera, anchor children, and target meshes after initialization.",
+      "expected": "Camera parameters match exactly; anchor has the specified box and offset mast; three targets have the specified IDs, dimensions, and positions. (Tolerance: 1e-6)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Set anchor position to `(-x,-y,-z)` and `rotation.z=Math.atan2(dy,dx)`, then make it visible.",
+      "action": "Load and process fixtures A, B, and C independently with advance(60), inspecting the live anchor after each.",
+      "expected": "A gives (0,0,-0.7916666666666666), angle 0; B gives (0.07125,0.035625,-1.1875), angle 0; C gives (0.0475,0,-0.95), angle PI/2. (Tolerance: 1e-6)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "processes the pending frame once per complete 60 ms, subtracting 60 each time",
+      "action": "Reset, load B, call advance(59), then advance(1), then advance(120).",
+      "expected": "No update occurs at 59 ms; the next 1 ms applies B; the final call adds two updates and two identical history entries, leaving accumulator 0 and updates 3. (Tolerance: exact counts; numeric tolerance 1e-6)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "Processing null hides the anchor but retains its last pose.",
+      "action": "Process B, then load null and advance(60); subsequently submit a zero-length near edge and an invalid advance value.",
+      "expected": "Null processing hides the anchor without moving it; malformed inputs leave pose, selection, history, and accumulator unchanged and set a nonempty lastError. (Tolerance: 1e-6)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T05",
+      "requirement": "`pick` raycasts from the camera using the supplied NDC coordinates against only the three targets",
+      "action": "Call pick(0,0), then pick(2,0), while placing the anchor across the camera center before repeating the center pick.",
+      "expected": "Center picking returns beta and colors only beta yellow; the outside ray returns null; the anchor never occludes or becomes a pick result. (Tolerance: exact IDs and colors)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "retain only the latest four entries",
+      "action": "Process five updates, inspect getState(), then call reset().",
+      "expected": "History contains exactly the latest four entries; reset restores (0,0,-2), angle 0, visible true, zero updates/accumulator, empty history, null selection/error, and original target colors. (Tolerance: 1e-6)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

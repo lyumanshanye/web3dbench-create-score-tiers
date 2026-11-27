@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spatial Docking Lab</title>
+    <link rel="icon" href="/web3dbench-create-score-tiers/middle-21-d835333c/site/assets/favicon-DFJWieO3.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/middle-21-d835333c/site/assets/index-DsSzZ1_C.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/middle-21-d835333c/site/assets/index-D7wAAyxT.css">
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="viewport" aria-label="3D docking workspace"></canvas>
+      <header class="brand">
+        <p class="eyebrow">Spatial systems / exercise 03</p>
+        <h1>Spatial Docking Lab</h1>
+        <p class="instructions">Drag a crate to the matching dock.</p>
+      </header>
+      <aside class="readout" aria-live="polite">
+        <div class="readout-row">
+          <span>Selected</span>
+          <strong id="selected-value">none</strong>
+        </div>
+        <div class="readout-row">
+          <span>Docked</span>
+          <strong id="docked-value">none</strong>
+        </div>
+        <div class="readout-row">
+          <span>Moves</span>
+          <strong id="moves-value">0</strong>
+        </div>
+      </aside>
+      <footer class="hud">
+        <span><kbd>Drag</kbd> move crate</span>
+        <span><kbd>Esc</kbd> cancel drag</span>
+        <button id="reset-button" type="button">Reset lab</button>
+      </footer>
+    </main>
+  </body>
+</html>

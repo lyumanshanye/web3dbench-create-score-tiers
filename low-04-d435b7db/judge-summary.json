@@ -1,0 +1,61 @@
+{
+  "Q_human": null,
+  "Q_vlm": 13.8,
+  "browser_calls": 49,
+  "end_to_end_Q_vlm": 0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-05-41-878Z.jpeg",
+        "evidence/page-2026-11-26T22-07-37-404Z.jpeg",
+        "evidence/page-2026-11-26T22-11-12-000Z.jpeg"
+      ],
+      "reason": "The requested theme and a navigation shell are recognizable, but the central 3D docking flow, public API, coordinate telemetry, and docking status are unavailable after a runtime error.",
+      "score": 1
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-08-33-685Z.jpeg",
+        "evidence/page-2026-11-26T22-09-15-436Z.jpeg",
+        "evidence/page-2026-11-26T22-10-08-220Z.jpeg"
+      ],
+      "reason": "The required primary operation cannot be performed. Visible inputs and buttons reload the page without any valid pose, IK, docking, or reset state change.",
+      "score": 0
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-05-41-878Z.jpeg",
+        "evidence/page-2026-11-26T22-07-37-404Z.jpeg",
+        "evidence/page-2026-11-26T22-08-33-685Z.jpeg"
+      ],
+      "reason": "No task-relevant 3D geometry is visible, so the arm, dock, depth, scale, and spatial relationships are entirely absent.",
+      "score": 0
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-10-53-343Z.jpeg",
+        "evidence/page-2026-11-26T22-09-37-933Z.jpeg",
+        "evidence/page-2026-11-26T22-11-12-000Z.jpeg"
+      ],
+      "reason": "Static assets load, but every meaningful operation leads to a repeated runtime error and reload with empties state. The page remains visibly usable as a control shell but is functionally broken.",
+      "score": 1
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-11-12-000Z.jpeg",
+        "evidence/page-2026-11-26T22-09-37-933Z.jpeg"
+      ],
+      "reason": "The dark cyan control panel is readable and internally consistent at both viewport sizes, but the dominant scene area is empty and provides no subject or scene/UI visual integration.",
+      "score": 2
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": false,
+  "runtime_status": "PASS",
+  "scene_status": "FAIL",
+  "verified_images": 4
+}

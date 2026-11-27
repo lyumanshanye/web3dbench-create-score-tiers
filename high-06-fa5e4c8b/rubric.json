@@ -1,0 +1,98 @@
+{
+  "version": "3.0",
+  "task": "deterministic-convoy-arc-length-replay-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T06"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Create exactly two vehicle groups named lead and follower.",
+      "action": "Load the page and inspect the live scene hierarchy and vehicle geometry.",
+      "expected": "Exactly two vehicle groups exist with the required names, procedural body/cabin meshes, +Z forward convention, and initial y position 0.6. (Tolerance: Positions within 1e-6; exact group names and counts.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "The follower uses phase=(t-2) mod 11, with a nonnegative wrapped result.",
+      "action": "While paused, call setTime(4) and inspect getState and live transforms.",
+      "expected": "Lead is at (30,0.6,10) with yaw 0; follower is at (20,0.6,0) with yaw π/2. (Tolerance: Position and yaw absolute error no greater than 1e-6.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "an exact vertex uses the outgoing segment",
+      "action": "Set times 3, 8, 11, and 13 and inspect positions and headings.",
+      "expected": "At t=3 lead is (30,0.6,0), yaw 0; at t=8 lead is (20,0.6,40), yaw -π/2; at t=11 lead wraps to P0; at t=13 lead is (20,0.6,0). (Tolerance: Absolute error no greater than 1e-6 for every numeric value.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "Reset must set t=0, multiplier=1, and paused state, update both vehicles immediately, and leave the orbit camera unchanged.",
+      "action": "Move the camera, set time 8 and multiplier 2, play, then activate Reset.",
+      "expected": "State becomes paused at t=0 and speed 1; lead is P0 at y=0.6 and follower is (10,0.6,40); camera transform is unchanged. (Tolerance: Numeric error no greater than 1e-6.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "Invalid, empty, nonfinite, zero, negative, or out-of-range input must leave the previous multiplier unchanged.",
+      "action": "Set multiplier 2, submit each invalid input class, then test boundary values 0.25 and 4.",
+      "expected": "Every invalid submission preserves multiplier 2; both inclusive boundary values are accepted. (Tolerance: Exact multiplier values.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "advance accepts only finite positive values and changes t only while playing.",
+      "action": "Call advance while paused, then play with multiplier 2 and call advance(0.75), followed by invalid advance calls.",
+      "expected": "Paused and invalid calls do not change t; the valid playing call increases t by exactly 1.5 seconds and synchronously updates both vehicles. (Tolerance: Time and transform error no greater than 1e-6.)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "Q_human": null,
+  "Q_vlm": 83.8,
+  "browser_calls": 66,
+  "end_to_end_Q_vlm": 83.8,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-48-11-007Z.jpeg",
+        "evidence/page-2026-11-27T00-49-56-969Z.jpeg",
+        "evidence/page-2026-11-27T00-50-16-814Z.jpeg"
+      ],
+      "reason": "All required 3D composition and API behaviors were delivered and tested, but the narrow mobile layout does not coherently present the full controls and invalid edits receive misleading success feedback. These are localized omissions rather than missing core flows.",
+      "score": 3
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-48-31-763Z.jpeg",
+        "evidence/page-2026-11-27T00-49-56-969Z.jpeg",
+        "evidence/page-2026-11-27T00-48-53-006Z.jpeg",
+        "evidence/page-2026-11-27T00-50-16-814Z.jpeg"
+      ],
+      "reason": "Core and repeat interactions, visibility, picking, keyboard-committed transform edits and reset recovery work. Discoverability is undermined slightly by invalid-scale success feedback and the off-screen mobile control column.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-48-11-007Z.jpeg",
+        "evidence/page-2026-11-27T00-49-22-642Z.jpeg",
+        "evidence/page-2026-11-27T00-49-30-867Z.jpeg",
+        "evidence/page-2026-11-27T00-48-35-073Z.jpeg"
+      ],
+      "reason": "Exact procedural geometry, hierarchy, lighting, perspective grid and camera configuration consistently create correct depth and occlusion across multiple viewpoints. Transform and raycast observations match the specified spatial contract.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-48-53-006Z.jpeg",
+        "evidence/page-2026-11-27T00-50-36-985Z.jpeg",
+        "evidence/page-2026-11-27T00-50-16-814Z.jpeg"
+      ],
+      "reason": "Desktop load and reload are clean, local resources all return 200, console has no errors, and repeated visibility/edit/reset flows stay operational. The major 390px horizontal overflow and misleading rejected-edit notice are explained local issues.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-48-11-007Z.jpeg",
+        "evidence/page-2026-11-27T00-49-30-867Z.jpeg",
+        "evidence/page-2026-11-27T00-50-10-361Z.jpeg",
+        "evidence/page-2026-11-27T00-50-16-814Z.jpeg"
+      ],
+      "reason": "Composition, typography, colors and 3D forms form a coherent lab interface; the three meshes remain visually distinguishable. The mobile horizontal overflow is an obvious layout inconsistency, preventing the highest anchor.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 14
+}

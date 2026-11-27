@@ -1,0 +1,61 @@
+{
+  "Q_human": null,
+  "Q_vlm": 100.0,
+  "browser_calls": 50,
+  "end_to_end_Q_vlm": 100.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-27-39-205Z.jpeg",
+        "evidence/page-2026-11-27T01-28-48-882Z.jpeg"
+      ],
+      "reason": "All stated requirements were delivered coherently in tested states: renderer/camera/API setup, exact procedural route geometry, ray-plane picking and tolerance behavior, visible selection/miss, specified fitCamera math, reset recovery, and deterministic rendering. No autonomous animation was visible.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-28-18-667Z.jpeg",
+        "evidence/page-2026-11-27T01-28-40-891Z.jpeg",
+        "evidence/page-2026-11-27T01-29-07-718Z.jpeg"
+      ],
+      "reason": "Clicking correctly selects each route or clears selection, with immediate color and text feedback. Focus and Reset sequences are reliable, repeated operations remain consistent, invalid fit input does not mutate camera, and keyboard Enter activates the focused Reset control.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-27-39-205Z.jpeg",
+        "evidence/page-2026-11-27T01-27-59-766Z.jpeg",
+        "evidence/page-2026-11-27T01-28-34-684Z.jpeg"
+      ],
+      "reason": "The ribbons' shapes, relative scale, placements, and camera framing consistently serve the routing task. Runtime data verified exact segment quad construction and a valid focus transform; visible separation and seam/overlap details are coherent with the required independent-quad design.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-27-39-205Z.jpeg",
+        "evidence/page-2026-11-27T01-29-00-119Z.jpeg",
+        "evidence/page-2026-11-27T01-29-29-203Z.jpeg"
+      ],
+      "reason": "The scene loaded and reloaded reliably at desktop and mobile sizes, preserved its 800x600 buffer, kept controls in view, and survived repeated selection/focus/reset operations. Only a nonblocking favicon 404 appeared; local resources returned successfully.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-27-39-205Z.jpeg",
+        "evidence/page-2026-11-27T01-28-18-667Z.jpeg",
+        "evidence/page-2026-11-27T01-29-00-119Z.jpeg"
+      ],
+      "reason": "The dark framed viewport, restrained typography, saturated route colors, and stark yellow selection state produce a coherent, readable presentation. Focus and selection feedback reinforce understanding without clutter.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 8
+}

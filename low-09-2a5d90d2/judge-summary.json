@@ -1,0 +1,58 @@
+{
+  "Q_human": null,
+  "Q_vlm": 27.5,
+  "browser_calls": 36,
+  "end_to_end_Q_vlm": 0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-27-04-987Z.jpeg",
+        "evidence/page-2026-11-27T01-27-39-187Z.jpeg"
+      ],
+      "reason": "The simulation math, controls, slider, impulse validation and deterministic seeking exist, but the central requested deliverable, a visible full-window Three.js scene with tracers, trails and wire box, is absent, and trails are missing from state.",
+      "score": 2
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-27-16-959Z.jpeg",
+        "evidence/page-2026-11-27T01-27-39-187Z.jpeg"
+      ],
+      "reason": "Buttons, slider and readouts react superficially (tick/time/impulse counts), but the promised scene change, tracer picking and trail feedback never appear, so controls act without the core visual outcome.",
+      "score": 1
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-27-04-987Z.jpeg",
+        "evidence/page-2026-11-27T01-27-16-959Z.jpeg",
+        "evidence/page-2026-11-27T01-27-56-987Z.jpeg"
+      ],
+      "reason": "No relevant effective 3D content is visible in any state; the viewport is uniformly black with no geometry, depth or occlusion.",
+      "score": 0
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-27-47-882Z.jpeg",
+        "evidence/page-2026-11-27T01-27-56-987Z.jpeg"
+      ],
+      "reason": "The app remains usable and reloads cleanly in both viewports, but every simulation action throws a TypeError and the scene never renders, a major persistent failure in the main view.",
+      "score": 2
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-27-04-987Z.jpeg",
+        "evidence/page-2026-11-27T01-27-47-882Z.jpeg"
+      ],
+      "reason": "The UI panel is readable with a coherent dark green/cream palette and clear hierarchy, but the dominant 3D viewport being empty is an obvious inconsistency with the intended composition.",
+      "score": 2
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": false,
+  "runtime_status": "PASS",
+  "scene_status": "FAIL",
+  "verified_images": 4
+}

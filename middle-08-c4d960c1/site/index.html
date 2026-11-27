@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07110f" />
+    <title>Terrain Flight Lab</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c1c19'/%3E%3Cpath d='M5 21l7-9 5 5 4-7 6 11H5z' fill='%236fe7c0'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/middle-08-c4d960c1/site/assets/index-BplMkplw.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/middle-08-c4d960c1/site/assets/index-pHsnBbBo.css">
+  </head>
+  <body>
+    <main id="app">
+      <div id="viewport" aria-label="Interactive 3D terrain and drone"></div>
+
+      <div class="ui-layer">
+        <header class="topbar">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </span>
+            <div>
+              <p class="eyebrow">Procedural flight system</p>
+              <h1>Terrain Flight Lab</h1>
+            </div>
+          </div>
+          <div class="status-pill" id="statusPill">
+            <span class="status-dot"></span>
+            <span id="statusText">Standby</span>
+          </div>
+        </header>
+
+        <section class="telemetry" aria-label="Flight telemetry">
+          <div class="telemetry-heading">
+            <span>Live telemetry</span>
+            <span class="telemetry-index">TFL / 01</span>
+          </div>
+          <div class="readout-grid">
+            <div class="readout">
+              <span class="readout-label">Mission time</span>
+              <strong id="timeReadout">00:00.00</strong>
+            </div>
+            <div class="readout">
+              <span class="readout-label">Clearance</span>
+              <strong><span id="clearanceReadout">2.0</span><small> m</small></strong>
+            </div>
+            <div class="readout wide">
+              <span class="readout-label">Drone position</span>
+              <strong id="positionReadout">6.00 / 2.13 / 0.00</strong>
+            </div>
+          </div>
+          <div class="altitude-track" aria-hidden="true">
+            <span id="altitudeFill"></span>
+          </div>
+        </section>
+
+        <div class="orbit-hint">
+          <span class="mouse-icon" aria-hidden="true"></span>
+          <span>Drag to orbit · Scroll to zoom<br />Click the terrain to mark a point</span>
+        </div>
+
+        <aside class="selection-card" id="selectionCard" hidden>
+          <div class="selection-heading">
+            <span class="selection-crosshair" aria-hidden="true"></span>
+            <span>Surface marker</span>
+            <button id="dismissSelection" type="button" aria-label="Dismiss marker">×</button>
+          </div>
+          <dl>
+            <div><dt>X</dt><dd id="selectionX">0.00</dd></div>
+            <div><dt>Y</dt><dd id="selectionY">0.00</dd></div>
+            <div><dt>Z</dt><dd id="selectionZ">0.00</dd></div>
+          </dl>
+          <p>Normal <span id="selectionNormal">0.00 / 1.00 / 0.00</span></p>
+        </aside>
+
+        <footer class="control-dock">
+          <button class="icon-button primary" id="playButton" type="button" aria-label="Play flight">
+            <span class="play-icon" id="playIcon" aria-hidden="true"></span>
+            <span id="playLabel">Play</span>
+          </button>
+          <button class="icon-button" id="stepButton" type="button" aria-label="Advance one frame">
+            <span class="step-icon" aria-hidden="true"></span>
+            <span>Frame</span>
+          </button>
+          <label class="clearance-control" for="clearanceSlider">
+            <span>Clearance</span>
+            <input id="clearanceSlider" type="range" min="0.5" max="4" step="0.1" value="2" />
+            <output id="clearanceOutput" for="clearanceSlider">2.0 m</output>
+          </label>
+          <button class="icon-button reset-button" id="resetButton" type="button" aria-label="Reset simulation">
+            <span class="reset-icon" aria-hidden="true"></span>
+            <span>Reset</span>
+          </button>
+        </footer>
+      </div>
+    </main>
+  </body>
+</html>

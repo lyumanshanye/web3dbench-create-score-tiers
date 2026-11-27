@@ -1,0 +1,13 @@
+Build a standalone Three.js browser app called “Tiled Capture Studio.” Use only local starter dependencies and procedural geometry/materials; make no runtime network requests and load no textures, models, fonts, or image fixtures. Use Y-up world units and numeric tolerance 1e-6 unless stated otherwise.
+
+1. Render into an 800×600 canvas. Create a perspective camera with fov 50 degrees, aspect 4/3, near 0.1, far 100, position (0,0,20), and look-at target (0,0,0). Add five BoxGeometry meshes with these IDs, centers, and edge lengths: core (0,0,0), 2; left (-4,1,0), 1; right (4,-1,0), 1; back (0,0,-4), 2; front (0,3,2), 1. Give them distinct solid colors. Expose window.captureLab with scene, camera, renderer, objects, getState(), configure(cols,rows), capture(), savePreset(name), loadPreset(name), listPresets(), and reset().
+
+2. The initial grid is 2 columns by 3 rows. configure accepts only integer cols and rows from 1 through 8 inclusive; otherwise it throws RangeError and leaves state unchanged. getState returns {cols,rows,camera:{fov,aspect,near,far,position:[0,0,20],target:[0,0,0]}}. The camera and canvas remain fixed while configuring or capturing.
+
+3. capture returns a Promise resolving to a manifest with width=800*cols, height=600*rows, tileWidth=800, tileHeight=600, and a row-major tiles array. For row r and column c, the entry is {id:"r"+r+"c"+c,row:r,col:c,x:c*800,y:r*600,width:800,height:600,projectionMatrix:[...]}. Render every tile using a cloned perspective camera with the original transform and setViewOffset(width,height,x,y,800,600). Store projectionMatrix as the 16 elements in column-major order. Do not download images or require pixel inspection. After capture, remove temporary cameras, leave the original camera’s projection matrix unchanged, and keep renderer size 800×600.
+
+4. savePreset(name) trims name, rejects an empty result by returning false, and otherwise stores the current grid and complete camera state under localStorage key "tiledCaptureStudio.v1". Use JSON {version:1,presets:{[name]:state}}; saving an existing name overwrites it. Preserve other valid saved presets and return true. listPresets returns sorted names.
+
+5. loadPreset(name) returns false and changes nothing if the name is absent or stored data is malformed. On success it restores the grid and camera state, updates the projection matrix and look-at orientation, and returns true. Storage failures must not prevent rendering or capturing.
+
+6. reset restores the initial 2×3 grid and initial camera, cancels no saved data, and returns getState(). Provide buttons Capture, Save, Load, and Reset plus a preset-name input and grid readout; their behavior must call the same public API.

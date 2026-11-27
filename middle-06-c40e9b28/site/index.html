@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Head-Pose Constraint Lab</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a0f18;
+      --panel: #131c2b;
+      --panel-soft: #192538;
+      --line: #2a3b53;
+      --text: #e8eef7;
+      --muted: #91a4bd;
+      --accent: #8ecae6;
+      --warm: #f0a868;
+      --hidden: #f08080;
+    }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 18% 8%, rgba(60, 105, 150, 0.22), transparent 34rem),
+        var(--bg);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      line-height: 1.45;
+    }
+    main {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      padding: 30px 24px 40px;
+    }
+    header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.4rem, 2.5vw, 2.15rem);
+      font-weight: 600;
+      letter-spacing: -0.04em;
+    }
+    .eyebrow {
+      margin: 0 0 5px;
+      color: var(--accent);
+      font-size: 0.72rem;
+      letter-spacing: 0.19em;
+      text-transform: uppercase;
+    }
+    .subtitle { margin: 6px 0 0; color: var(--muted); font-size: 0.8rem; }
+    .badge {
+      border: 1px solid rgba(240, 128, 128, 0.45);
+      border-radius: 999px;
+      color: var(--hidden);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      padding: 6px 11px;
+    }
+    .badge[data-visible="true"] {
+      border-color: rgba(142, 202, 230, 0.45);
+      color: var(--accent);
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 640px) minmax(270px, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .viewport {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #101725;
+      box-shadow: 0 20px 54px rgba(0, 0, 0, 0.34);
+    }
+    #canvas-host, #canvas-host canvas {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1;
+      height: auto;
+      cursor: crosshair;
+    }
+    aside { display: grid; gap: 14px; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    button {
+      appearance: none;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel-soft);
+      color: var(--text);
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.78rem;
+      padding: 8px 11px;
+      transition: border-color 120ms, background 120ms;
+    }
+    button:hover { border-color: var(--accent); background: #24344a; }
+    button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    #preset-reset { border-color: #40506a; color: var(--muted); }
+    .readout {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(19, 28, 43, 0.9);
+      overflow: hidden;
+    }
+    .readout-title {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    pre {
+      margin: 0;
+      min-height: 300px;
+      overflow: auto;
+      padding: 13px;
+      color: #c9d9eb;
+      font: inherit;
+      font-size: 0.74rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .hint { color: var(--muted); font-size: 0.7rem; }
+    .hint strong { color: var(--warm); font-weight: 500; }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      #canvas-host { max-width: 640px; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">Three.js / deterministic sandbox</p>
+        <h1>Head-Pose Constraint Lab</h1>
+        <p class="subtitle">Clamp detection input, inspect pose math, and raycast procedural geometry.</p>
+      </div>
+      <span class="badge" id="visibility" data-visible="true">VISIBLE</span>
+    </header>
+
+    <div class="layout">
+      <section class="viewport" aria-label="3D viewport">
+        <div id="canvas-host"></div>
+      </section>
+
+      <aside>
+        <div class="controls" aria-label="Pose presets">
+          <button id="preset-center" type="button">Center</button>
+          <button id="preset-clamped" type="button">Clamped</button>
+          <button id="preset-ambiguous" type="button">Ambiguous</button>
+          <button id="preset-hide" type="button">Hide</button>
+          <button id="preset-reset" type="button">Reset</button>
+        </div>
+        <p class="hint">Click the <strong>head</strong> or <strong>nose</strong> to inspect a world-space hit. Visibility hysteresis: show at 0.75, hide at 0.4.</p>
+        <section class="readout">
+          <div class="readout-title"><span>Latest snapshot</span><span>live</span></div>
+          <pre id="snapshot" aria-live="polite"></pre>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+{
+  "Q_human": null,
+  "Q_vlm": 100.0,
+  "browser_calls": 99,
+  "end_to_end_Q_vlm": 100.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-39-31-352Z.jpeg",
+        "evidence/page-2026-11-27T02-40-20-922Z.jpeg",
+        "evidence/page-2026-11-27T02-42-03-960Z.jpeg"
+      ],
+      "reason": "All specified requirements were delivered coherently: exact table construction, responsive labeled controls, all actions, atomic validation, exact localStorage schema and recovery, and the exposed API. Visible Save feedback improved clarity without violating the requested flow.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-40-05-076Z.jpeg",
+        "evidence/page-2026-11-27T02-40-51-714Z.jpeg",
+        "evidence/page-2026-11-27T02-42-43-023Z.jpeg",
+        "evidence/page-2026-11-27T02-42-49-438Z.jpeg"
+      ],
+      "reason": "Primary and repeated sequences remained reliable: live dimensions and colors, boundaries, keyboard editing, Save/Reset/Clear Save recovery, unsaved-edit reload, and atomic rejection all produced clear and correct feedback.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-39-31-352Z.jpeg",
+        "evidence/page-2026-11-27T02-39-48-455Z.jpeg",
+        "evidence/page-2026-11-27T02-40-05-076Z.jpeg",
+        "evidence/page-2026-11-27T02-41-48-976Z.jpeg"
+      ],
+      "reason": "The four-part table is correctly proportioned and connected across all tested dimensions. Orbit views reveal genuine depth and occlusion, while lighting, shadows, and solid-color assignments consistently support inspection of the specified geometry.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-40-36-304Z.jpeg",
+        "evidence/page-2026-11-27T02-42-12-656Z.jpeg",
+        "evidence/page-2026-11-27T02-42-43-023Z.jpeg",
+        "evidence/page-2026-11-27T02-43-38-511Z.jpeg"
+      ],
+      "reason": "Repeated reloads, saves, loads, resets, bounds, malformed-save recovery, and viewport changes remained stable. Both desktop and mobile layouts were readable and operable; console showed only a non-blocking favicon 404, and network logs showed no remote requests.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-39-31-352Z.jpeg",
+        "evidence/page-2026-11-27T02-41-57-948Z.jpeg",
+        "evidence/page-2026-11-27T02-42-12-656Z.jpeg"
+      ],
+      "reason": "The editorial typography, warm grid background, disciplined neutral palette, framed viewport, and restrained states form a coherent furniture-archive presentation. The 3D object remains the dominant focus and all figures are legible.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 21
+}

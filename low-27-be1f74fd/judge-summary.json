@@ -1,0 +1,61 @@
+{
+  "Q_human": null,
+  "Q_vlm": 37.5,
+  "browser_calls": 67,
+  "end_to_end_Q_vlm": 0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-39-09-832Z.jpeg",
+        "evidence/page-2026-11-26T22-39-43-936Z.jpeg",
+        "evidence/page-2026-11-26T22-40-47-583Z.jpeg"
+      ],
+      "reason": "The principal UI flows (Play/Pause, step, slider, Reset, time validation, picking feedback) exist, but a substantial part of the requested activity is broken: body motion, Helios mesh integration, trail sampling, and aurora projection/picking all fail. Several core interface flows work, so this is above the score-1 missing-main-flow anchor but below score 3.",
+      "score": 2
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-39-38-431Z.jpeg",
+        "evidence/page-2026-11-26T22-40-28-719Z.jpeg",
+        "evidence/page-2026-11-26T22-40-47-583Z.jpeg"
+      ],
+      "reason": "Single actions and recovery work reliably: time stepping, playback, slider change, selection/miss clearing, and reset. The essential combination of changing time with a visible orbital response is broken, so operation does not reveal the promised state change.",
+      "score": 2
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-39-09-832Z.jpeg",
+        "evidence/page-2026-11-26T22-39-47-829Z.jpeg"
+      ],
+      "reason": "The scene lacks valid task-relevant 3D: the rendered orbit rings have perspective, but the core orrery bodies are missing from the live scene or coincident and stationary, leaving no usable orbital spatial relationship. Per the rubric, spatial is 0 when valid task-relevant 3D is absent.",
+      "score": 0
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-40-32-234Z.jpeg",
+        "evidence/page-2026-11-26T22-40-58-955Z.jpeg",
+        "evidence/page-2026-11-26T22-41-05-303Z.jpeg"
+      ],
+      "reason": "Desktop, narrow mobile, pointer, keyboard, repeated slider and step actions, and reload all remained stable and readable, with no blocking console or resource failures. The favicon 404 was nonblocking. Reliability is limited by the consistently nonmoving simulation, which is a local functional issue rather than a crash.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-26T22-39-09-832Z.jpeg",
+        "evidence/page-2026-11-26T22-40-32-234Z.jpeg",
+        "evidence/page-2026-11-26T22-41-02-294Z.jpeg"
+      ],
+      "reason": "Typography, hierarchy, color, control styling, and the dark astronomical background form a coherent, legible expression. Lighting and camera views are consistent. The composition is weakened by having only one visible celestial body, but the visual design itself is strong and mostly free of UI inconsistencies.",
+      "score": 3
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": false,
+  "runtime_status": "PASS",
+  "scene_status": "FAIL",
+  "verified_images": 14
+}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#071018" />
+    <link rel="icon" href="data:," />
+    <title>Grid Plane Beacon Lab</title>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/middle-22-dacec28e/site/assets/index-Bx6qvCUz.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/middle-22-dacec28e/site/assets/index-B4wEiiUc.css">
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="viewport" aria-label="Interactive 3D grid and beacon scene"></canvas>
+
+      <div class="hud">
+        <header class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div>
+            <p class="eyebrow">Three.js / Spatial Lab</p>
+            <h1>Grid Plane Beacon Lab</h1>
+            <p class="lede">Orbit the field, move the center, and select a beacon.</p>
+          </div>
+        </header>
+
+        <section class="card plane-card" aria-labelledby="plane-heading">
+          <div class="card-heading">
+            <h2 id="plane-heading">Grid plane</h2>
+            <span class="live-dot">Live</span>
+          </div>
+
+          <div class="segmented" role="group" aria-label="Choose grid plane">
+            <button type="button" data-plane="XZ" aria-pressed="true">XZ</button>
+            <button type="button" data-plane="XY" aria-pressed="false">XY</button>
+            <button type="button" data-plane="ZY" aria-pressed="false">ZY</button>
+          </div>
+
+          <button type="button" id="reset-button" class="reset-button">
+            <span class="reset-icon" aria-hidden="true"></span>
+            Reset lab
+          </button>
+        </section>
+
+        <section class="card readout-card" aria-labelledby="readout-heading">
+          <div class="card-heading">
+            <h2 id="readout-heading">Telemetry</h2>
+            <span class="coordinate-note">Y-up</span>
+          </div>
+
+          <dl class="readouts">
+            <div>
+              <dt>Plane</dt>
+              <dd id="plane-value">XZ</dd>
+            </div>
+            <div>
+              <dt>Grid snap</dt>
+              <dd id="grid-value">X 0.00 / Y 0.00 / Z 0.00</dd>
+            </div>
+            <div>
+              <dt>Selection</dt>
+              <dd id="selection-value" class="selection-value">None</dd>
+            </div>
+          </dl>
+        </section>
+
+        <p class="hint"><span>Drag</span> orbit <i></i> <span>Right-drag</span> pan <i></i> <span>Scroll</span> zoom</p>
+      </div>
+    </main>
+
+  </body>
+</html>

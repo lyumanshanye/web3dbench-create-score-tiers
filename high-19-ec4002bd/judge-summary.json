@@ -1,0 +1,62 @@
+{
+  "Q_human": null,
+  "Q_vlm": 100.0,
+  "browser_calls": 65,
+  "end_to_end_Q_vlm": 100.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-55-10-595Z.jpeg",
+        "evidence/page-2026-11-27T01-56-01-390Z.jpeg",
+        "evidence/page-2026-11-27T01-57-39-345Z.jpeg"
+      ],
+      "reason": "All explicit API, geometry, validation, timing, projection, picking, visibility, initialization, and reset requirements were delivered. Spot probes showed valid boundary IDs 0/1023 were accepted; malformed entries and invalid scale/z/rotation positions were rejected. Full field-by-field validation of every invalid type was not exhaustively exercised.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-56-01-390Z.jpeg",
+        "evidence/page-2026-11-27T01-57-33-367Z.jpeg",
+        "evidence/page-2026-11-27T01-56-29-128Z.jpeg"
+      ],
+      "reason": "Selection, hover picking, pause/resume, reset, reverse selection, invalid-input handling, and recovery worked through UI and API. Telemetry and pick feedback were immediate, including the offscreen state.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-55-10-595Z.jpeg",
+        "evidence/page-2026-11-27T01-57-16-843Z.jpeg",
+        "evidence/page-2026-11-27T01-57-33-367Z.jpeg"
+      ],
+      "reason": "Geometry, hierarchy, scale, pose changes, depth ordering, lighting, and solid materials consistently support the tracking-lab task. The plane and cube are clearly separated in depth, and #42's lateral offset and Z rotation are visible.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-55-24-769Z.jpeg",
+        "evidence/page-2026-11-27T01-56-35-227Z.jpeg",
+        "evidence/page-2026-11-27T01-56-58-085Z.jpeg"
+      ],
+      "reason": "Desktop, mobile, below-the-fold controls, keyboard focus/activation, repeated selections, pause/resume, reset, and reload remained functional. No application resource failures or runtime crashes occurred; the only console error was the missing favicon.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-55-10-595Z.jpeg",
+        "evidence/page-2026-11-27T01-56-12-850Z.jpeg",
+        "evidence/page-2026-11-27T01-56-01-390Z.jpeg"
+      ],
+      "reason": "The visual system is coherent and purposeful: strong title hierarchy, readable technical telemetry, restrained grid, and distinct semantic colors. Selection, visibility, and pick states are clearly reflected without compromising scene visibility.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 16
+}

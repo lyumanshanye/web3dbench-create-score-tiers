@@ -1,0 +1,64 @@
+{
+  "Q_human": null,
+  "Q_vlm": 35.0,
+  "browser_calls": 48,
+  "end_to_end_Q_vlm": 35.0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-32-14-138Z.jpeg",
+        "evidence/page-2026-11-27T01-32-21-445Z.jpeg",
+        "evidence/page-2026-11-27T01-32-31-830Z.jpeg",
+        "evidence/page-2026-11-27T01-34-56-551Z.jpeg"
+      ],
+      "reason": "The correct theme and UI shell are present, but the central occupancy contract and required initial camera are wrong. Surface/solid counts, clip thresholds, export counts, reset semantics, and the specified picking case are not delivered.",
+      "score": 1
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-32-43-232Z.jpeg",
+        "evidence/page-2026-11-27T01-32-51-673Z.jpeg",
+        "evidence/page-2026-11-27T01-33-16-892Z.jpeg",
+        "evidence/page-2026-11-27T01-34-56-551Z.jpeg"
+      ],
+      "reason": "Single actions work, including mode/clip updates, selection feedback, orbit, and empty-space clearing. Required numeric boundaries, initial/reset camera recovery, and the exact [5,3,3] selection fail.",
+      "score": 2
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-32-14-138Z.jpeg",
+        "evidence/page-2026-11-27T01-33-06-603Z.jpeg",
+        "evidence/page-2026-11-27T01-34-56-551Z.jpeg"
+      ],
+      "reason": "Volumes and 0.9-unit cube transforms are recognizable, and orbit shows genuine depth. Severe occupancy omissions create missing boundary cells while black-on-black faces obscure the intended surface, yielding major spatial errors.",
+      "score": 1
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-33-41-283Z.jpeg",
+        "evidence/page-2026-11-27T01-34-03-811Z.jpeg",
+        "evidence/page-2026-11-27T01-34-09-981Z.jpeg"
+      ],
+      "reason": "Desktop repeat operations, invalid-input rejection, and reload are stable with clean local resources. Mobile layout is substantially obstructed, and a mobile reload resulted in a small, blurred default-size rendering buffer.",
+      "score": 2
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-32-14-138Z.jpeg",
+        "evidence/page-2026-11-27T01-33-41-283Z.jpeg",
+        "evidence/page-2026-11-27T01-34-56-551Z.jpeg"
+      ],
+      "reason": "The layout and control typography are readable and coherent, but near-black cubes against the dark background and the large mobile overlay obscure geometry and color.",
+      "score": 2
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 10
+}

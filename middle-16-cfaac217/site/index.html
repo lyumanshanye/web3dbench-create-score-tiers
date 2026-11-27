@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arc-Length Loft Lab</title>
+    <meta name="theme-color" content="#071014" />
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/middle-16-cfaac217/site/assets/index-Dm4nCDd_.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/middle-16-cfaac217/site/assets/index-DPtQmh98.css">
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="viewport" aria-label="Arc-Length Loft Lab 3D visualization"></canvas>
+
+      <header class="masthead">
+        <p class="eyebrow">Procedural Geometry Study 04</p>
+        <h1>Arc-Length<br /><em>Loft Lab</em></h1>
+        <p class="subtitle">Cubic Bézier curve · equidistant stations · swept ribbon</p>
+      </header>
+
+      <aside class="legend" aria-label="Legend">
+        <span><i class="dot dot-control"></i>Control points</span>
+        <span><i class="dot dot-sample"></i>Arc-length samples</span>
+        <span><i class="dot dot-probe"></i>Probe</span>
+      </aside>
+
+      <section class="console" aria-label="Playback controls">
+        <div class="readouts">
+          <div>
+            <span class="label">Progress</span>
+            <span id="progress-readout" class="value">0.000</span>
+          </div>
+          <div>
+            <span class="label">Distance</span>
+            <span id="distance-readout" class="value">0.00</span>
+          </div>
+          <div>
+            <span class="label">Curve length</span>
+            <span id="length-readout" class="value">0.00</span>
+          </div>
+        </div>
+
+        <input
+          id="progress-slider"
+          class="slider"
+          type="range"
+          min="0"
+          max="1000"
+          step="1"
+          value="0"
+          aria-label="Curve progress"
+        />
+
+        <div class="buttons">
+          <button id="play-button" type="button" class="primary">
+            <span class="icon" aria-hidden="true">▶</span>
+            <span class="button-label">Play</span>
+          </button>
+          <button id="reset-button" type="button">
+            <span class="icon" aria-hidden="true">↺</span>
+            Reset
+          </button>
+          <span id="status" class="status">Paused</span>
+        </div>
+      </section>
+
+      <footer class="hint">Drag to orbit · Scroll to zoom · Right-drag to pan</footer>
+    </main>
+  </body>
+</html>

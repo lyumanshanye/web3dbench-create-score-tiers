@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#d9d1c2" />
+    <meta
+      name="description"
+      content="Diorama Drag Lab — a deterministic Three.js interaction study."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310292e'/%3E%3Cpath d='M12 44 32 33l20 11-20 11z' fill='%2341646a'/%3E%3Cpath d='m32 20 10 20H22z' fill='%23e9be45'/%3E%3C/svg%3E"
+    />
+    <title>Diorama Drag Lab</title>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/high-03-fcb5f58a/site/assets/index-D8yjG_08.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/high-03-fcb5f58a/site/assets/index-CgEyN967.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="masthead">
+        <div class="title-lockup">
+          <p class="kicker">Three.js / Interaction Study 004</p>
+          <h1>Diorama <span>Drag Lab</span></h1>
+        </div>
+        <div class="masthead-meta" aria-label="Scene metadata">
+          <span><b>Y-up</b> world</span>
+          <span>800 × 600</span>
+          <span>04 props</span>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="stage-column" aria-label="Interactive 3D diorama">
+          <div class="stage-bar">
+            <div class="live-indicator"><i></i> Live scene</div>
+            <p>Drag to rotate · Click to pick · Double-click to focus</p>
+          </div>
+
+          <div class="canvas-frame">
+            <canvas
+              id="scene"
+              width="800"
+              height="600"
+              aria-label="A colorful four-object diorama on a round platform"
+            ></canvas>
+            <div class="frame-corner frame-corner--tl" aria-hidden="true"></div>
+            <div class="frame-corner frame-corner--br" aria-hidden="true"></div>
+            <div class="canvas-caption" aria-hidden="true">
+              <span>ROOT</span>
+              <span id="root-readout">0.000 rad</span>
+            </div>
+          </div>
+
+          <div class="stage-foot">
+            <p>
+              A fixed-step interaction rig. Every transform is driven by explicit API state,
+              never by clock or chance.
+            </p>
+            <div class="axis-key" aria-hidden="true">
+              <span><i class="axis axis--x"></i>X</span>
+              <span><i class="axis axis--y"></i>Y</span>
+              <span><i class="axis axis--z"></i>Z</span>
+            </div>
+          </div>
+        </section>
+
+        <aside class="instrument-panel" aria-label="Diorama controls and state">
+          <div class="panel-heading">
+            <p class="kicker">Inspector</p>
+            <h2>Scene state</h2>
+          </div>
+
+          <dl class="state-grid">
+            <div>
+              <dt>Time</dt>
+              <dd id="state-time">0.00 s</dd>
+            </div>
+            <div>
+              <dt>Target</dt>
+              <dd id="state-target">0.000 rad</dd>
+            </div>
+            <div>
+              <dt>Rotation</dt>
+              <dd id="state-rotation">0.000 rad</dd>
+            </div>
+            <div>
+              <dt>Drag Δ</dt>
+              <dd id="state-movement">0 px</dd>
+            </div>
+          </dl>
+
+          <div class="selection-block">
+            <div class="selection-label">
+              <span>Selected</span>
+              <span class="selection-status" id="selection-status">None</span>
+            </div>
+            <p class="selection-note" id="selection-note">
+              Pick an object in the scene to inspect its identity.
+            </p>
+          </div>
+
+          <div class="prop-list" id="prop-list" aria-label="Diorama props">
+            <button class="prop-row" type="button" data-focus="cube">
+              <span class="swatch swatch--cube"></span>
+              <span class="prop-name">cube</span>
+              <span class="prop-kind">BOX</span>
+            </button>
+            <button class="prop-row" type="button" data-focus="pyramid">
+              <span class="swatch swatch--pyramid"></span>
+              <span class="prop-name">pyramid</span>
+              <span class="prop-kind">CONE</span>
+            </button>
+            <button class="prop-row" type="button" data-focus="cactus">
+              <span class="swatch swatch--cactus"></span>
+              <span class="prop-name">cactus</span>
+              <span class="prop-kind">CYL</span>
+            </button>
+            <button class="prop-row" type="button" data-focus="cameraProp">
+              <span class="swatch swatch--camera"></span>
+              <span class="prop-name">cameraProp</span>
+              <span class="prop-kind">BOX</span>
+            </button>
+          </div>
+
+          <div class="panel-actions">
+            <button class="action action--primary" id="reset-button" type="button">
+              Reset scene
+              <span aria-hidden="true">↺</span>
+            </button>
+            <button class="action action--quiet" id="default-view-button" type="button">
+              Default view
+            </button>
+          </div>
+
+          <div class="api-note">
+            <span>API</span>
+            <code>window.dioramaLab</code>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="page-foot">
+        <span>Deterministic transforms / procedural materials / no remote assets</span>
+        <span>Fixed-step render study</span>
+      </footer>
+    </div>
+
+  </body>
+</html>

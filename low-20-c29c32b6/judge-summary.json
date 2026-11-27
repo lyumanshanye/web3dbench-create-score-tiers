@@ -1,0 +1,62 @@
+{
+  "Q_human": null,
+  "Q_vlm": 35.0,
+  "browser_calls": 93,
+  "end_to_end_Q_vlm": 0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-27-07-207Z.jpeg",
+        "evidence/page-2026-11-27T01-27-15-313Z.jpeg",
+        "evidence/page-2026-11-27T01-27-35-136Z.jpeg"
+      ],
+      "reason": "The correct theme and control surface are present, along with a valid initial grid, targets, state API, synchronized controls, and reset. However, the primary requested flow, watching points morph into the target shapes, is broken because positions become NaN.",
+      "score": 1
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-27-15-313Z.jpeg",
+        "evidence/page-2026-11-27T01-30-27-793Z.jpeg",
+        "evidence/page-2026-11-27T01-29-35-031Z.jpeg"
+      ],
+      "reason": "Individual controls update state, labels, elapsed values, and rotation. Seeking pauses, the end-boundary Play is a no-op, invalid names preserve state, and Reset/reload recover cleanly. However, the advertised shape change gives no usable geometric result, making the core sequence functionally broken.",
+      "score": 2
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-27-07-207Z.jpeg",
+        "evidence/page-2026-11-27T01-27-15-313Z.jpeg",
+        "evidence/page-2026-11-27T01-28-28-913Z.jpeg"
+      ],
+      "reason": "The initial flat grid is correctly placed and renders in valid 3D, but every transformed target disappears. The sphere and helix shapes, their depth, and their morph spatial relations are therefore absent, leaving only a recognizable initial attempt.",
+      "score": 1
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-29-35-031Z.jpeg",
+        "evidence/page-2026-11-27T01-30-57-543Z.jpeg",
+        "evidence/page-2026-11-27T01-27-39-994Z.jpeg"
+      ],
+      "reason": "The page loads and reloads without core resource failures, fits both viewport widths, and repeat reset/invalid/end-boundary operations are stable. The major nonblocking defect is the complete loss of the cloud after every morph, plus mobile overlay readability issues.",
+      "score": 2
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-27-07-207Z.jpeg",
+        "evidence/page-2026-11-27T01-29-35-031Z.jpeg",
+        "evidence/page-2026-11-27T01-27-15-313Z.jpeg"
+      ],
+      "reason": "The desktop visual design is readable and coherent, with clear hierarchy and a restrained palette. The mobile initial grid visibly overlays the header and controls, and morph states are visually blank, creating obvious composition failures.",
+      "score": 2
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": false,
+  "runtime_status": "PASS",
+  "scene_status": "FAIL",
+  "verified_images": 10
+}

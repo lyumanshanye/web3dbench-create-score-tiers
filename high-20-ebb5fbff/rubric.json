@@ -1,0 +1,106 @@
+{
+  "version": "3.0",
+  "task": "deterministic-staff-ribbon-replay-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T02",
+    "T03",
+    "T06"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Render into an 800×600 canvas with a PerspectiveCamera at `(8,10,18)`, field of view 45 degrees, looking at `(8,2,-2)`.",
+      "action": "Load the app and inspect the renderer, camera, scene children, and public API.",
+      "expected": "The canvas is 800×600, the camera has the specified transform and 45-degree FOV, six note spheres and six rails exist, and all required API methods are available. (Tolerance: Position and target error <= 1e-6; exact object counts.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Define `baseY=2+0.25*(midi-60)`, `x=2*beat`, and `headZ=-2*duration`.",
+      "action": "At initial time, inspect n0, n2, and n3 sphere and rail geometry and transforms.",
+      "expected": "Sphere positions are n0=(0,2,-2), n2=(2,3.75,-1), n3=(5,2.5,-3); n3 rail is 0.08×0.08×3 and centered at (5,2.5,-1.5). (Tolerance: Numeric error <= 1e-6.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "For each note, `age=clamp(time-beat,0,duration)` and sphere Y is `baseY+4*age*(duration-age)/(duration*duration)`; X and Z remain fixed.",
+      "action": "Call seek(0.5), inspect n0, then call seek(3) and inspect n3 and the playhead.",
+      "expected": "At time 0.5, n0 Y=3. At time 3, n3 Y=3.3888888889, its X=5 and Z=-3, and playhead X=6. (Tolerance: Numeric error <= 1e-6.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "Playback advances time by `deltaSeconds*tempo`, pauses automatically at 8, and starts at time 0 with tempo 1.",
+      "action": "Set tempo 2, play while advancing controlled frame deltas, then seek near the end and continue playback.",
+      "expected": "Time advances at twice the elapsed seconds, never exceeds 8, and playing becomes false at the endpoint; triggeredIds remains fixture-ordered by beat<=time. (Tolerance: Time error <= 1e-6 with controlled deltas.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Ignore NaN, Infinity, and nonnumeric input without changing the corresponding value.",
+      "action": "Seek to 3, set tempo 1.5, then submit invalid and out-of-range values to both setters.",
+      "expected": "Invalid values preserve time 3 and tempo 1.5; finite seeks clamp to [0,8] and finite tempos clamp to [0.25,2]. (Tolerance: Exact state comparisons.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "Only note spheres are pickable.",
+      "action": "Project n4’s sphere center to canvas client coordinates and call pick there, then pick an empty canvas location.",
+      "expected": "The first call selects n4 and gives only n4 white emissive; the miss clears selection and emissive colors without changing time or playing. (Tolerance: Exact selectedId and state; emissive color channels exact.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T07",
+      "requirement": "Reset must set time 0, tempo 1, playing false, and selection null, restore all emissive colors, and synchronously recompute geometry and triggered IDs.",
+      "action": "After seeking, playing, changing tempo, and selecting a note, call reset and inspect the live scene and state.",
+      "expected": "All specified state returns to defaults, triggeredIds is empty, every sphere returns to its initial baseY, playhead X=0, and scene object identities are retained. (Tolerance: Numeric error <= 1e-6; exact state and identity checks.)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

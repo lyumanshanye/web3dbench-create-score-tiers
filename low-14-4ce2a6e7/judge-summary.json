@@ -1,0 +1,59 @@
+{
+  "Q_human": null,
+  "Q_vlm": 32.5,
+  "browser_calls": 51,
+  "end_to_end_Q_vlm": 0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-01-35-661Z.jpeg",
+        "evidence/page-2026-11-27T01-02-38-029Z.jpeg"
+      ],
+      "reason": "Several core numeric flows and visible UI controls work, but a substantial required flow is broken: the central 3D scene is never rendered and cone picking fails. Reset camera recovery is also incomplete.",
+      "score": 2
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-01-53-938Z.jpeg",
+        "evidence/page-2026-11-27T01-02-18-709Z.jpeg",
+        "evidence/page-2026-11-27T01-03-12-230Z.jpeg"
+      ],
+      "reason": "Playback, stepping, flattening, tile-button selection, keyboard activation, and declared reset state work individually. Required canvas picking fails for all six tiles, and reset does not recover the camera, so important sequences and recovery behavior are incomplete.",
+      "score": 2
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-01-35-661Z.jpeg",
+        "evidence/page-2026-11-27T01-02-14-929Z.jpeg",
+        "evidence/page-2026-11-27T01-02-38-029Z.jpeg"
+      ],
+      "reason": "No effective rendered 3D content was visible in any inspected view. The underlying geometry probes are correct, but the key planet and tile subjects are absent from the scene output.",
+      "score": 0
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-02-55-460Z.jpeg",
+        "evidence/page-2026-11-27T01-03-12-230Z.jpeg"
+      ],
+      "reason": "Desktop and mobile layouts remain usable, reload succeeds, controls respond repeatedly, and no blocking crash occurs. However, the blank primary viewport and failure to restore the camera after orbit are significant tested-flow problems.",
+      "score": 2
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-01-35-661Z.jpeg",
+        "evidence/page-2026-11-27T01-02-55-460Z.jpeg"
+      ],
+      "reason": "The page has a readable, coherent scientific-survey UI with strong typography and hierarchy, but its large primary viewport is empty, leaving an obvious scene/layout inconsistency and no visible 3D expression.",
+      "score": 2
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": false,
+  "runtime_status": "PASS",
+  "scene_status": "FAIL",
+  "verified_images": 6
+}

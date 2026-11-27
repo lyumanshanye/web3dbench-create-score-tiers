@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Garment Fit Lab — an interactive, procedural garment clearance visualizer."
+    />
+    <link rel="icon" type="image/svg+xml" href="/web3dbench-create-score-tiers/high-29-e6e4c7ef/site/favicon.svg" />
+    <title>Garment Fit Lab</title>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/high-29-e6e4c7ef/site/assets/index-5hqvT_IF.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/high-29-e6e4c7ef/site/assets/index-ChH-W3US.css">
+  </head>
+  <body>
+    <div id="app">
+      <header class="masthead">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <div>
+            <p class="eyebrow">Procedural garment study</p>
+            <h1>Garment Fit Lab</h1>
+          </div>
+        </div>
+        <div class="mode-pill">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Local session
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="stage-card" aria-label="3D garment fit viewport">
+          <div class="stage-topline">
+            <span>Live fit viewport</span>
+            <span class="stage-spec">800 × 600 · meters</span>
+          </div>
+          <div class="canvas-shell">
+            <div id="viewport" class="viewport"></div>
+            <div class="axis-badge" aria-hidden="true">
+              <span class="axis-y">Y</span>
+              <span class="axis-x">X</span>
+              <span class="axis-z">Z</span>
+            </div>
+            <div class="interaction-hint">Drag to orbit · Scroll to zoom · Click a panel to select</div>
+          </div>
+          <div class="stage-footer">
+            <div class="legend">
+              <span><i class="legend-swatch front"></i>Panel 0</span>
+              <span><i class="legend-swatch side"></i>Panel 1</span>
+              <span><i class="legend-swatch back"></i>Panel 2</span>
+            </div>
+            <div id="canvas-status" class="canvas-status" role="status" aria-live="polite">
+              Select a garment panel to edit its fit.
+            </div>
+          </div>
+        </section>
+
+        <aside class="control-card" aria-label="Fit controls">
+          <div class="control-heading">
+            <p class="eyebrow">Fit controls</p>
+            <h2>Panel placement</h2>
+            <p>Set the angular placement and radial clearance for a garment panel.</p>
+          </div>
+
+          <div class="panel-picker" role="group" aria-label="Select garment panel">
+            <button class="panel-button" type="button" data-panel-id="panel-0">
+              <span class="panel-button-index">01</span>
+              <span class="panel-button-copy">
+                <strong>Panel 0</strong>
+                <small>Front</small>
+              </span>
+              <span class="panel-button-angle" data-angle-for="panel-0">0°</span>
+            </button>
+            <button class="panel-button" type="button" data-panel-id="panel-1">
+              <span class="panel-button-index">02</span>
+              <span class="panel-button-copy">
+                <strong>Panel 1</strong>
+                <small>Left side</small>
+              </span>
+              <span class="panel-button-angle" data-angle-for="panel-1">120°</span>
+            </button>
+            <button class="panel-button" type="button" data-panel-id="panel-2">
+              <span class="panel-button-index">03</span>
+              <span class="panel-button-copy">
+                <strong>Panel 2</strong>
+                <small>Right side</small>
+              </span>
+              <span class="panel-button-angle" data-angle-for="panel-2">240°</span>
+            </button>
+          </div>
+
+          <div class="editor" id="panel-editor" aria-disabled="true">
+            <div class="editor-title-row">
+              <div>
+                <p class="eyebrow">Selected panel</p>
+                <h3 id="selected-panel-title">No panel selected</h3>
+              </div>
+              <span id="selected-panel-chip" class="selection-chip">—</span>
+            </div>
+
+            <label class="field" for="angle-input">
+              <span>Angle</span>
+              <span class="number-wrap">
+                <input
+                  id="angle-input"
+                  type="number"
+                  inputmode="decimal"
+                  step="1"
+                  value="0"
+                  disabled
+                />
+                <span class="unit">deg</span>
+              </span>
+            </label>
+
+            <label class="field" for="clearance-input">
+              <span>Clearance</span>
+              <span class="number-wrap">
+                <input
+                  id="clearance-input"
+                  type="number"
+                  inputmode="decimal"
+                  min="0"
+                  max="0.25"
+                  step="0.01"
+                  value="0.05"
+                  disabled
+                />
+                <span class="unit">m</span>
+              </span>
+            </label>
+
+            <div class="range-readout">
+              <span>0.00 m</span>
+              <span>allowed clearance</span>
+              <span>0.25 m</span>
+            </div>
+            <div class="editor-status" id="editor-status" aria-live="polite">
+              Panel edits apply immediately.
+            </div>
+          </div>
+
+          <div class="body-summary">
+            <div class="body-summary-heading">
+              <span>Body root</span>
+              <span class="body-summary-tag">Y-up</span>
+            </div>
+            <dl>
+              <div><dt>X</dt><dd id="body-x">0.00 m</dd></div>
+              <div><dt>Z</dt><dd id="body-z">0.00 m</dd></div>
+              <div><dt>Yaw</dt><dd id="body-yaw">0°</dd></div>
+            </dl>
+          </div>
+
+          <button id="reset-button" class="reset-button" type="button">
+            <span aria-hidden="true">↺</span>
+            Reset fit lab
+          </button>
+        </aside>
+      </main>
+
+      <footer class="page-footer">
+        <span>Garment Fit Lab / procedural geometry only</span>
+        <span>RX 0.45 · RZ 0.30 · panel depth 0.08</span>
+      </footer>
+    </div>
+  </body>
+</html>

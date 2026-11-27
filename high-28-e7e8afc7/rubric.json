@@ -1,0 +1,98 @@
+{
+  "version": "3.0",
+  "task": "deterministic-film-strip-swiper-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Initially s=0, producing x=[0,1.8,3.5,-3.7,-1.7].",
+      "action": "Load the app and inspect the five live card meshes, their scales, materials, and positions.",
+      "expected": "There are five correctly colored cards with the specified widths and initial x positions [0,1.8,3.5,-3.7,-1.7], all at y=z=0. (Tolerance: 1e-5 for transforms; exact IDs, counts, scales, and colors)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "set local vertex `z=A*cos(2*Math.PI*worldX/10+0.25)`",
+      "action": "At reset, inspect card-0 geometry and call sampleCard('card-0',0), then setAmplitude(0) and inspect it again.",
+      "expected": "Initially the center world point is (0,0,0.581347453) and actual center vertices have that z; at amplitude zero all card-0 vertex z values are zero. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "`x=((c[i]-s+L/2)%L+L)%L-L/2`; thus every x is in [-4.5,4.5).",
+      "action": "Call setScroll(1.8) and inspect all live mesh positions and center samples.",
+      "expected": "The card x positions in ID order are [-1.8,0,1.7,3.5,-3.5], and geometry deformation is recomputed at those positions. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "scroll increases by 0.02n; paused steps do nothing",
+      "action": "Reset, call step(30), setPlaying(true), step(30), setPlaying(false), and step(10), reading state after each operation.",
+      "expected": "Scroll remains 0 after the paused step, becomes 0.6 after 30 playing frames, and remains 0.6 after the final paused step. (Tolerance: 1e-5)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "`pick(ndcX,ndcY)` raycasts the five deformed meshes, returns the nearest card ID or null",
+      "action": "Reset, project card-0, pick at the returned NDC coordinates, then call pick(2,0).",
+      "expected": "The projected-center pick returns card-0 and sets selectedId accordingly; the out-of-range pick returns null and clears selectedId. (Tolerance: NDC projection tolerance 1e-5; exact returned IDs)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "`reset()` restores scroll=0, amplitude=0.6, playing=false, selectedId=null, the initial layout, and deformed geometry without recreating the scene or camera.",
+      "action": "Change scroll and amplitude, play, select a card, retain scene and camera references, then reset and inspect state and object identity.",
+      "expected": "All listed defaults and initial geometry return, while the scene and camera objects are identical to their pre-reset references. (Tolerance: 1e-5 for numeric state; exact booleans, null selection, and object identity)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

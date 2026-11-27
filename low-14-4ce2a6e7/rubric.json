@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "deterministic-oblate-planet-tile-foundry",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T03",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "vertex index j*49+i uses theta=2πi/48, phi=πj/24, and position `(10 sin(phi) cos(theta), 10q cos(phi), 10 sin(phi) sin(theta))`, with default q=0.35",
+      "action": "Inspect the initial planet geometry and call sample(0,12), sample(12,12), and sample(0,0).",
+      "expected": "The geometry has 1225 vertices and 6912 indices; samples are (10,0,0), (0,0,10), and (0,3.5,0), respectively. (Tolerance: 1e-5 per coordinate and exact counts)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Accept only finite q in [0.2,0.8]; otherwise ignore the call without changing state.",
+      "action": "Call setFlattening(0.5), inspect sample(0,0), then call setFlattening(0.9) and inspect state again.",
+      "expected": "At q=0.5 the north-pole sample is position (0,5,0) with normal (0,1,0); q=0.9 is rejected and q remains 0.5. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Place each at its sampled surface position and rotate local +Y onto the sampled normal with `Quaternion.setFromUnitVectors`.",
+      "action": "After reset, inspect tile-0 and tile-1 world transforms and their cone centers.",
+      "expected": "tile-0 is at (10,0,0), maps local +Y to world +X, and its cone center is (10.6,0,0); tile-1 is at (0,0,10) with normal +Z. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "tile k has scale `(1,1+0.25*sin(πt+kπ/3),1)`",
+      "action": "Call setTime(0.5) and inspect tile-0 and tile-1 scales; then call step(30).",
+      "expected": "At t=0.5 the Y scales are 1.25 and 1.125; step(30) advances time to 1.0 and reapplies the formula. (Tolerance: 1e-5)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "`pick(ndcX,ndcY)` raycasts only the six cone meshes, selects the nearest hit by tile ID, and returns that ID or null; selection is null on a miss.",
+      "action": "Project tile-0, pick at its returned NDC coordinates, and then pick at NDC (0,0).",
+      "expected": "The first pick returns tile-0 and selects it; the center pick misses the tiles and clears selectedId to null. (Tolerance: NDC projection tolerance 1e-5)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "`reset()` restores q=0.35, time=0, paused playback, null selection, the initial camera and controls target, and all initial geometry and tile transforms.",
+      "action": "Change q, time, playing, selection, and camera pose, then call reset and inspect getState and the camera.",
+      "expected": "State is q=0.35, time=0, playing=false, selectedId=null, tileCount=6, vertexCount=1225, indexCount=6912, with camera at (24,18,28). (Tolerance: 1e-5 for numeric values)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

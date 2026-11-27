@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#071117" />
+    <meta
+      name="description"
+      content="A local, procedural Three.js laboratory for exploring a two-cell indoor graph fixture."
+    />
+    <title>Indoor Cell Graph Lab</title>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/high-23-e8fe8fce/site/assets/index-DdMFRPae.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/high-23-e8fe8fce/site/assets/index-B_AzEPN7.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div>
+            <p class="eyebrow">GML fixture · local procedural scene</p>
+            <h1>Indoor Cell Graph Lab</h1>
+          </div>
+        </div>
+        <div class="topbar-meta" aria-label="Scene metadata">
+          <div class="meta-item">
+            <span class="meta-label">Scale</span>
+            <strong id="scale-readout">2.500</strong>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Cells</span>
+            <strong>02</strong>
+          </div>
+          <div class="meta-item live">
+            <span class="live-dot"></span>
+            <span>LOCAL</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="viewport-card" aria-label="Interactive 3D viewport">
+          <div id="scene-container" class="scene-container"></div>
+          <div class="viewport-corner viewport-corner--tl" aria-hidden="true"></div>
+          <div class="viewport-corner viewport-corner--tr" aria-hidden="true"></div>
+          <div class="viewport-corner viewport-corner--bl" aria-hidden="true"></div>
+          <div class="viewport-corner viewport-corner--br" aria-hidden="true"></div>
+
+          <div class="viewport-topline">
+            <span>SCENE / INDOOR_FEATURES</span>
+            <span id="camera-readout">CAM 18.0 · 14.0 · 18.0</span>
+          </div>
+
+          <div class="axis-key" aria-label="World axis colors">
+            <span><i class="axis-x"></i>X</span>
+            <span><i class="axis-y"></i>Y</span>
+            <span><i class="axis-z"></i>Z</span>
+            <span class="axis-note">Y-up</span>
+          </div>
+
+          <div class="pick-readout" id="pick-status" aria-live="polite">
+            <span class="pick-pulse"></span>
+            Select a cell or state to inspect
+          </div>
+
+          <div class="viewport-footer">
+            <span>Drag to orbit · scroll to zoom</span>
+            <span>TAB → SA / SB</span>
+          </div>
+        </section>
+
+        <aside class="control-panel" aria-label="Laboratory controls">
+          <section class="panel-section panel-intro">
+            <p class="section-kicker">Control surface</p>
+            <h2>Graph inspector</h2>
+            <p class="panel-copy">
+              A fully local view of two GML-style cell volumes and their connected
+              state nodes.
+            </p>
+          </section>
+
+          <section class="panel-section">
+            <div class="section-heading">
+              <h3>Camera</h3>
+              <span>VIEW</span>
+            </div>
+            <button class="action-button action-button--primary" id="reset-button" type="button">
+              <span class="button-icon" aria-hidden="true">↺</span>
+              Reset scene
+            </button>
+            <div class="focus-grid" role="group" aria-label="Focus on an object">
+              <button class="mini-button" type="button" data-focus="A">Focus A</button>
+              <button class="mini-button" type="button" data-focus="B">Focus B</button>
+              <button class="mini-button" type="button" data-focus="SA">Focus SA</button>
+              <button class="mini-button" type="button" data-focus="SB">Focus SB</button>
+            </div>
+          </section>
+
+          <section class="panel-section">
+            <div class="section-heading">
+              <h3>State radius</h3>
+              <output id="radius-readout" for="radius-options">0.30</output>
+            </div>
+            <div class="segmented-control" id="radius-options" role="group" aria-label="State radius">
+              <button type="button" data-radius="0.1">0.1</button>
+              <button type="button" data-radius="0.3" class="is-active">0.3</button>
+              <button type="button" data-radius="0.8">0.8</button>
+            </div>
+            <p class="hint">Clamped to 0.1 – 0.8 · 16 × 8 segments</p>
+          </section>
+
+          <section class="panel-section">
+            <div class="section-heading">
+              <h3>Objects</h3>
+              <span>VISIBILITY</span>
+            </div>
+            <div class="object-list" id="object-list">
+              <button class="object-row" type="button" data-visibility="A" role="switch" aria-checked="true">
+                <span class="object-swatch swatch-a"></span>
+                <span class="object-name">Cell A</span>
+                <span class="object-type">CELL</span>
+                <span class="visibility-toggle" aria-hidden="true"></span>
+              </button>
+              <button class="object-row" type="button" data-visibility="B" role="switch" aria-checked="true">
+                <span class="object-swatch swatch-b"></span>
+                <span class="object-name">Cell B</span>
+                <span class="object-type">CELL</span>
+                <span class="visibility-toggle" aria-hidden="true"></span>
+              </button>
+              <button class="object-row" type="button" data-visibility="SA" role="switch" aria-checked="true">
+                <span class="object-swatch swatch-state"></span>
+                <span class="object-name">State A</span>
+                <span class="object-type">STATE</span>
+                <span class="visibility-toggle" aria-hidden="true"></span>
+              </button>
+              <button class="object-row" type="button" data-visibility="SB" role="switch" aria-checked="true">
+                <span class="object-swatch swatch-state"></span>
+                <span class="object-name">State B</span>
+                <span class="object-type">STATE</span>
+                <span class="visibility-toggle" aria-hidden="true"></span>
+              </button>
+              <button class="object-row" type="button" data-visibility="TAB" role="switch" aria-checked="true">
+                <span class="object-swatch swatch-line"></span>
+                <span class="object-name">Transition AB</span>
+                <span class="object-type">EDGE</span>
+                <span class="visibility-toggle" aria-hidden="true"></span>
+              </button>
+            </div>
+          </section>
+
+          <section class="panel-section panel-specs">
+            <div class="spec-row"><span>Triangles / cell</span><strong>12</strong></div>
+            <div class="spec-row"><span>State height</span><strong>3.750</strong></div>
+            <div class="spec-row"><span>Fixture span</span><strong>20.000</strong></div>
+            <div class="spec-row"><span>Renderer</span><strong>LOCAL</strong></div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+  </body>
+</html>

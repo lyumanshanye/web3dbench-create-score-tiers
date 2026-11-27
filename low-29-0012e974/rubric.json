@@ -1,0 +1,98 @@
+{
+  "version": "3.0",
+  "task": "deterministic-facet-unroll-and-weld-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Display source, unrolled, and welded meshes at x=`-3`, `0`, and `3`, respectively.",
+      "action": "Inspect the live scene meshes, their transforms, and the source geometry attributes.",
+      "expected": "All three meshes exist at the specified x positions; source geometry has five positions, six triangles, and outward flat normals. (Tolerance: 1e-6 for coordinates and normals)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "The pyramid result must contain 18 vertices and six triangles in the original order.",
+      "action": "Call unrollGeometry on the source geometry and inspect its index and attributes.",
+      "expected": "Output is non-indexed with 18 positions, normals, and UVs; its first three positions are fixture vertices 0, 1, and 2, all with normal (0,-1,0), and input arrays remain unchanged. (Tolerance: 1e-6 per component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Welding the unrolled pyramid must produce 16 vertices and 18 indices.",
+      "action": "Weld the unrolled pyramid and inspect vertex order, indices, and attribute counts.",
+      "expected": "There are 16 unique vertices and 18 indices in original corner order; equal full attribute keys are shared while differing normals or UVs remain distinct. (Tolerance: Exact counts and indices; 1e-6 per component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "displace every corner from its original position `p` to `p + 0.35*e*n`",
+      "action": "Call setExplode(0.5) and inspect the first unrolled triangle and the other two meshes.",
+      "expected": "The first corner becomes (-1,-0.175,-1), all corners follow their own face normals, and source and welded geometry remain unchanged. (Tolerance: 1e-6 per component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "A non-number or non-finite argument must throw `TypeError` without changing geometry.",
+      "action": "Snapshot unrolled positions, call setExplode(NaN) and setExplode('1'), then compare attributes.",
+      "expected": "Both calls throw TypeError and every unrolled position remains unchanged. (Tolerance: Exact unchanged array values)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "`reset()` must set explosion to zero, restore all unrolled coordinates, and leave the three mesh transforms unchanged.",
+      "action": "Explode and clamp a value above one, inspect getStats, then reset and inspect geometry and transforms.",
+      "expected": "Before reset explode is 1; afterward it is 0, original coordinates are restored, mesh positions remain -3, 0, and 3, and statistics report 5, 6, 18, 16, and 18 in field order. (Tolerance: 1e-6 for numeric state and coordinates)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "deterministic-stereo-reticle-docking-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Add four BoxGeometry(2,2,2) targets with IDs/positions A=(0,0,0), B=(6,2,-4), C=(-6,-2,-8), D=(0,5,-14).",
+      "action": "Inspect the live scene graph and target geometry parameters after initialization.",
+      "expected": "Exactly four named box targets exist at the specified positions with dimensions 2×2×2; the HUD contains the specified ring. (Tolerance: Positions and dimensions within 1e-6.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "The left frustum is (-outer,inner,bottom,top,near,far), and the right is (-inner,outer,bottom,top,near,far).",
+      "action": "Call getEyeCameras() at 1000×600 and inspect both projection matrices and world positions.",
+      "expected": "Frusta equal the candidate-visible formulas with s=2 and f=20; eye positions are (-1,0,18) and (1,0,18), with matching source orientation. (Tolerance: Matrix elements and positions within 1e-5.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Set reticle scale uniformly to 1+0.5*min(dwell/12,1).",
+      "action": "From reset, call step() eleven times and inspect state, target materials, and reticle transform.",
+      "expected": "State is dwelling, dwell=11, A alone is yellow, and every reticle scale component is 1+0.5*(11/12). (Tolerance: Scale within 1e-6; exact state and dwell.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "At each docking tick increment dockTick and set camera.position=start+(destination-start)*(dockTick/24), then lookAt the selected target.",
+      "action": "Reset, step 12 times to begin docking A, then step 12 more and finally 12 more.",
+      "expected": "At dockTick=12 the camera is (0,0,12); at dockTick=24 it is (0,0,6), state=docked, dwell=0, and reticle scale=1.5. (Tolerance: Camera components within 1e-6.)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "aimAt(id) makes the main camera lookAt that target and clears prior dwell; invalid IDs are ignored without changing state, and aimAt during docking is ignored.",
+      "action": "Dwell on A, aimAt B, test an invalid ID, begin docking, attempt aimAt C, then reset.",
+      "expected": "Valid aiming clears dwell and points at B; invalid and in-docking calls leave state unchanged; reset restores every initial value. (Tolerance: Direction dot product with expected forward within 1e-6.)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "In each viewport render the world, call clearDepth(), then render the HUD with its corresponding eye camera.",
+      "action": "Instrument renderer render, viewport, scissor, and clearDepth calls for one frame.",
+      "expected": "Four renders occur in left-world,left-HUD,right-world,right-HUD order, with depth cleared before each HUD and 500×600 viewports. (Tolerance: Exact call order and integer viewport bounds.)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

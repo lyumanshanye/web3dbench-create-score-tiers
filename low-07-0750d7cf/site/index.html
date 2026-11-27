@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Viseme Envelope Lab</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+        background: #0b1118;
+        color: #e8f1f8;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background:
+          radial-gradient(circle at 50% 0%, #1b3346 0, transparent 46%),
+          #0b1118;
+      }
+
+      .lab {
+        width: 800px;
+        display: grid;
+        grid-template-columns: 800px;
+        gap: 14px;
+      }
+
+      .screen {
+        position: relative;
+        width: 800px;
+        height: 600px;
+        overflow: hidden;
+        border: 1px solid #335264;
+        border-radius: 8px;
+        box-shadow: 0 20px 60px rgb(0 0 0 / 45%);
+        background: #0f1d28;
+      }
+
+      canvas {
+        display: block;
+        width: 800px;
+        height: 600px;
+      }
+
+      .badge {
+        position: absolute;
+        top: 16px;
+        left: 18px;
+        pointer-events: none;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 19px;
+        letter-spacing: 0.08em;
+        color: #f2f8fc;
+      }
+
+      .subtitle {
+        margin-top: 5px;
+        font-size: 10px;
+        letter-spacing: 0.13em;
+        color: #83a5b8;
+        text-transform: uppercase;
+      }
+
+      .readout {
+        position: absolute;
+        right: 16px;
+        bottom: 16px;
+        width: 278px;
+        padding: 12px 14px;
+        border: 1px solid rgb(110 164 190 / 45%);
+        border-radius: 6px;
+        background: rgb(7 17 25 / 88%);
+        font-size: 11px;
+        line-height: 1.7;
+        white-space: pre-wrap;
+        pointer-events: none;
+      }
+
+      .controls {
+        display: grid;
+        gap: 10px;
+        padding: 14px 16px;
+        border: 1px solid #243d4c;
+        border-radius: 8px;
+        background: #111d27;
+      }
+
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .label {
+        width: 78px;
+        flex: 0 0 78px;
+        font-size: 10px;
+        color: #7e9caf;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+
+      button {
+        min-width: 84px;
+        padding: 7px 12px;
+        border: 1px solid #385c70;
+        border-radius: 4px;
+        background: #182c3a;
+        color: #dcecf5;
+        font: inherit;
+        font-size: 11px;
+        cursor: pointer;
+      }
+
+      button:hover,
+      button:focus-visible {
+        border-color: #74c4df;
+        background: #214052;
+        outline: none;
+      }
+
+      button.selected {
+        border-color: #7bd6ce;
+        background: #1c4a4b;
+        color: #d9fffa;
+      }
+
+      input[type="range"] {
+        width: 100%;
+        margin: 0;
+        accent-color: #7bd6ce;
+      }
+
+      @media (max-width: 860px) {
+        body {
+          padding: 12px;
+          place-items: start center;
+        }
+
+        .lab,
+        .screen {
+          max-width: 100%;
+        }
+
+        canvas {
+          max-width: 100%;
+        }
+      }
+    </style>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/low-07-0750d7cf/site/assets/index-BP2ZsvCX.js"></script>
+  </head>
+  <body>
+    <main class="lab">
+      <div class="screen">
+        <canvas id="stage" width="800" height="600" aria-label="Viseme Envelope Lab 3D canvas"></canvas>
+        <div class="badge">
+          <h1>VISEME ENVELOPE LAB</h1>
+          <div class="subtitle">Procedural morph target study</div>
+        </div>
+        <div class="readout" id="readout" aria-live="polite"></div>
+      </div>
+
+      <section class="controls" aria-label="Playback controls">
+        <div class="row">
+          <span class="label">Playback</span>
+          <button id="playButton" type="button">Play</button>
+          <button id="resetButton" type="button">Reset</button>
+        </div>
+        <div class="row">
+          <span class="label">Expression</span>
+          <button id="neutralButton" class="selected" type="button">Neutral</button>
+          <button id="happyButton" type="button">Happy</button>
+        </div>
+        <div class="row">
+          <span class="label">Timeline</span>
+          <input id="timeline" type="range" min="0" max="2" step="0.008333333333333333" value="0" aria-label="Timeline" />
+        </div>
+      </section>
+    </main>
+
+  </body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Corner-Pose Dock</title>
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/high-04-fc983060/site/assets/index-XeSTvCtL.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/high-04-fc983060/site/assets/index-9cxuQrHI.css">
+  </head>
+  <body>
+    <main class="app">
+      <header class="masthead">
+        <div class="title-block">
+          <p class="eyebrow">Synthetic vision rig</p>
+          <h1>Corner-<span>Pose</span> Dock</h1>
+        </div>
+        <p class="blurb">Queue a corner fixture, step the 60&nbsp;ms pipeline, and watch the dock settle on the pose.</p>
+      </header>
+
+      <section class="stage">
+        <canvas id="view" width="800" height="600" aria-label="Three.js viewport"></canvas>
+        <div class="stage-badge" id="statusBadge">IDLE</div>
+      </section>
+
+      <aside class="panel">
+        <div class="group">
+          <h2>Fixtures</h2>
+          <p class="hint">Synthetic 400×300 corners</p>
+          <div class="fixture-row">
+            <button type="button" data-fixture="A"><b>A</b><span>front-on</span></button>
+            <button type="button" data-fixture="B"><b>B</b><span>close-up</span></button>
+            <button type="button" data-fixture="C"><b>C</b><span>90° roll</span></button>
+          </div>
+          <button type="button" class="wide ghost" id="nullFrame">Queue null frame</button>
+        </div>
+
+        <div class="group">
+          <h2>Timeline</h2>
+          <div class="timeline-actions">
+            <button type="button" id="step60">Advance 60 ms</button>
+            <button type="button" class="ghost" id="step30">+30 ms</button>
+          </div>
+          <dl class="readout">
+            <div><dt>Accumulator</dt><dd id="accValue">0 ms</dd></div>
+            <div><dt>Updates</dt><dd id="updatesValue">0</dd></div>
+            <div><dt>Position</dt><dd id="posValue">0.000, 0.000, -2.000</dd></div>
+            <div><dt>Rotation Z</dt><dd id="rotValue">0.000 rad</dd></div>
+            <div><dt>Visible</dt><dd id="visValue">yes</dd></div>
+            <div><dt>Selected</dt><dd id="selValue">none</dd></div>
+          </dl>
+          <p class="error" id="errorValue" role="status"></p>
+        </div>
+
+        <div class="group">
+          <h2>History</h2>
+          <ol class="history" id="historyList"><li class="empty">No updates yet</li></ol>
+        </div>
+
+        <div class="group">
+          <button type="button" class="wide ghost" id="resetBtn">Reset dock</button>
+          <p class="hint">Click a target to select it. Only the nearest target counts.</p>
+        </div>
+      </aside>
+    </main>
+    <div class="selection-toast" id="toast" aria-live="polite"></div>
+  </body>
+</html>

@@ -1,0 +1,57 @@
+{
+  "Q_human": null,
+  "Q_vlm": 40.0,
+  "browser_calls": 39,
+  "end_to_end_Q_vlm": 40.0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-54-18-793Z.jpeg",
+        "evidence/page-2026-11-27T00-55-08-273Z.jpeg"
+      ],
+      "reason": "The loaded app has the right subject, API surface, three meshes, explosion, and reset, but key requested flows are broken: no visible controls, incorrect unroll and weld outputs, incorrect source statistics, and a camera not aimed at (0,1,0).",
+      "score": 2
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-54-18-793Z.jpeg"
+      ],
+      "reason": "No primary operation is available through the visible page. There are no controls, labels, keyboard affordances, or state feedback; all functional operations require direct JavaScript calls.",
+      "score": 0
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-54-18-793Z.jpeg",
+        "evidence/page-2026-11-27T00-54-47-177Z.jpeg",
+        "evidence/page-2026-11-27T00-55-08-273Z.jpeg"
+      ],
+      "reason": "The live meshes show genuine depth and perspective, but the central subject is a folded diamond rather than the specified planar unroll, welding yields the wrong topology, and the camera forward direction differs from the required target. Its aim is also vertically tilted, leaving a large empty area above the scene.",
+      "score": 2
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-55-10-658Z.jpeg",
+        "evidence/page-2026-11-27T00-55-17-825Z.jpeg"
+      ],
+      "reason": "The page reloads and renders without crash, and invalid explosion values fail safely. Nonetheless, mobile composition crops the third mesh, and there is no UI recovery path or lower-controls area to test.",
+      "score": 2
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T00-54-18-793Z.jpeg",
+        "evidence/page-2026-11-27T00-55-10-658Z.jpeg"
+      ],
+      "reason": "Solid colors, lighting, and contrast are legible, but the unframed canvas has no hierarchy, title, or labels. Huge unused space and a small subject make the demo difficult to understand, and mobile crops the third mesh.",
+      "score": 2
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 5
+}

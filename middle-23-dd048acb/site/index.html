@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070708" />
+    <meta
+      name="description"
+      content="Loop Tunnel Studio — a deterministic, procedural Three.js tunnel sequencer."
+    />
+    <title>Loop Tunnel Studio</title>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/middle-23-dd048acb/site/assets/index-DqhO0wzG.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/middle-23-dd048acb/site/assets/index-DKPj2A2t.css">
+  </head>
+  <body>
+    <main id="app">
+      <div id="canvas-host" aria-label="Procedural loop tunnel viewport"></div>
+      <div class="viewport-shade" aria-hidden="true"></div>
+
+      <header class="brand">
+        <div class="brand-kicker"><span></span> Procedural motion lab</div>
+        <h1>Loop Tunnel<br /><em>Studio</em></h1>
+        <p>A deterministic box tunnel for impossible loops.</p>
+      </header>
+
+      <div class="edition-mark" aria-hidden="true">LTS / 01</div>
+
+      <aside class="control-deck" aria-label="Tunnel controls">
+        <div class="deck-head">
+          <div>
+            <span class="eyebrow">Session</span>
+            <h2>Control deck</h2>
+          </div>
+          <span id="playback-status" class="status-pill">Paused</span>
+        </div>
+
+        <section class="transport" aria-label="Transport">
+          <button id="play-pause" class="primary-button" type="button">
+            <span class="transport-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" id="transport-icon">
+                <path d="M6 4.5 15 10l-9 5.5z" />
+              </svg>
+            </span>
+            <span id="play-pause-label">Play</span>
+          </button>
+          <button id="reset" class="icon-button" type="button" title="Reset all settings">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M4.2 6.2A7 7 0 1 1 3 10M4.2 6.2V2.8m0 3.4h3.4" />
+            </svg>
+            <span>Reset</span>
+          </button>
+        </section>
+
+        <section class="timeline-panel" aria-label="Timeline">
+          <div class="section-label">
+            <span>Timeline</span>
+            <output id="frame-readout" for="frame-range">0000 / 0120</output>
+          </div>
+          <input id="frame-range" class="range range-wide" type="range" min="0" max="119" step="1" value="0" />
+          <div class="timeline-meta">
+            <span id="time-readout">t = 0.000</span>
+            <span id="progress-readout">0%</span>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <div class="section-heading">
+            <span class="section-index">01</span>
+            <h3>Geometry</h3>
+          </div>
+          <div class="field-grid">
+            <label class="field">
+              <span>Count</span>
+              <input id="count" type="number" min="4" max="24" step="1" value="12" />
+            </label>
+            <label class="field">
+              <span>Duration</span>
+              <input id="duration" type="number" min="10" max="600" step="1" value="120" />
+            </label>
+            <label class="field">
+              <span>Size X</span>
+              <input id="sizeX" type="number" min="0.1" max="20" step="0.1" value="0.2" />
+            </label>
+            <label class="field">
+              <span>Size Y</span>
+              <input id="sizeY" type="number" min="0.1" max="20" step="0.1" value="0.2" />
+            </label>
+            <label class="field field-full">
+              <span>Size Z</span>
+              <input id="sizeZ" type="number" min="0.1" max="20" step="0.1" value="10" />
+            </label>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <div class="section-heading">
+            <span class="section-index">02</span>
+            <h3>Palette</h3>
+          </div>
+          <div class="palette-grid">
+            <label class="color-field" for="color1">
+              <span class="swatch" id="color1-swatch"></span>
+              <span class="color-copy">
+                <span>Even boxes</span>
+                <input id="color1" type="color" value="#ffffff" />
+              </span>
+              <output id="color1-value" for="color1">#ffffff</output>
+            </label>
+            <label class="color-field" for="color2">
+              <span class="swatch" id="color2-swatch"></span>
+              <span class="color-copy">
+                <span>Odd boxes</span>
+                <input id="color2" type="color" value="#ff0000" />
+              </span>
+              <output id="color2-value" for="color2">#ff0000</output>
+            </label>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <div class="section-heading">
+            <span class="section-index">03</span>
+            <h3>Camera</h3>
+          </div>
+          <div class="toggle-list">
+            <label class="toggle-row">
+              <span>
+                <strong>Orbital roll</strong>
+                <small>One full turn per loop</small>
+              </span>
+              <input id="cameraSpin" type="checkbox" />
+              <span class="toggle" aria-hidden="true"></span>
+            </label>
+            <label class="toggle-row">
+              <span>
+                <strong>Camera shake</strong>
+                <small>Sine-driven, frame locked</small>
+              </span>
+              <input id="cameraShake" type="checkbox" />
+              <span class="toggle" aria-hidden="true"></span>
+            </label>
+          </div>
+          <label class="slider-field" for="cameraPosition">
+            <span class="section-label"><span>Depth offset</span><output id="cameraPosition-value">0</output></span>
+            <input
+              id="cameraPosition"
+              class="range"
+              type="range"
+              min="-100"
+              max="100"
+              step="0.1"
+              value="0"
+            />
+            <span class="range-limits"><span>-100</span><span>+100</span></span>
+          </label>
+        </section>
+
+        <section class="settings-section preset-section">
+          <div class="section-heading">
+            <span class="section-index">04</span>
+            <h3>Preset</h3>
+          </div>
+          <div class="preset-actions">
+            <button id="save-preset" class="secondary-button" type="button">Save local</button>
+            <button id="load-preset" class="secondary-button" type="button">Load local</button>
+          </div>
+          <details class="import-drawer">
+            <summary>Paste preset JSON</summary>
+            <textarea
+              id="import-text"
+              spellcheck="false"
+              placeholder='{"version":1,"settings":{...}}'
+              aria-label="Preset JSON"
+            ></textarea>
+            <button id="import-preset" class="text-button" type="button">Import preset</button>
+          </details>
+        </section>
+      </aside>
+
+      <div class="scene-hud" aria-hidden="true">
+        <div class="hud-item"><span>Objects</span><strong id="hud-objects">12</strong></div>
+        <div class="hud-item"><span>Loop</span><strong id="hud-loop">120f</strong></div>
+        <div class="hud-item"><span>Camera Z</span><strong id="hud-camera">70.0</strong></div>
+      </div>
+
+      <footer class="footer-note">
+        <span>Y-UP / 60° FOV</span>
+        <span class="footer-rule"></span>
+        <span>FRAME-LOCKED / NO RANDOM</span>
+      </footer>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <noscript>Loop Tunnel Studio needs JavaScript and WebGL enabled.</noscript>
+    </main>
+  </body>
+</html>

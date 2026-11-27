@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multi-Marker Tracking Lab</title>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/high-19-ec4002bd/site/assets/index-BM_sL-s7.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/high-19-ec4002bd/site/assets/index-Df_9llva.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">Spatial systems / bench 04</p>
+          <h1>Multi-Marker<br /><span>Tracking Lab</span></h1>
+        </div>
+        <p class="lede">
+          A local, procedural test chamber for marker detections, pose
+          retention, and raycast picking.
+        </p>
+      </header>
+
+      <section class="workspace">
+        <div class="viewport-panel">
+          <div class="viewport-bar">
+            <span class="live-dot"></span>
+            <span>Camera feed / synthetic</span>
+            <span class="camera-meta">FOV 40° · -Z axis · Y-up</span>
+          </div>
+          <div class="canvas-host">
+            <canvas
+              id="lab-canvas"
+              width="800"
+              height="600"
+              aria-label="Three-dimensional marker tracking viewport"
+            ></canvas>
+            <div class="pick-readout" aria-live="polite">
+              <span>Pick</span>
+              <strong id="pick-value">—</strong>
+              <small id="pick-ndc">move over the viewport</small>
+            </div>
+          </div>
+        </div>
+
+        <aside class="telemetry">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Live telemetry</p>
+              <h2>Tracking state</h2>
+            </div>
+            <span id="visible-pill" class="status-pill">VISIBLE</span>
+          </div>
+
+          <dl class="stat-grid">
+            <div>
+              <dt>Active marker</dt>
+              <dd id="stat-active">265</dd>
+            </div>
+            <div>
+              <dt>Detections</dt>
+              <dd id="stat-count">2</dd>
+            </div>
+            <div>
+              <dt>Time</dt>
+              <dd id="stat-time">0.00 s</dd>
+            </div>
+            <div>
+              <dt>Last pick</dt>
+              <dd id="stat-pick">null</dd>
+            </div>
+          </dl>
+
+          <div class="pose-block">
+            <p class="eyebrow">Retained root pose</p>
+            <div class="pose-row">
+              <span>Position</span>
+              <code id="pose-position">0.00, 0.00, -8.00</code>
+            </div>
+            <div class="pose-row">
+              <span>Rotation</span>
+              <code id="pose-rotation">0.0°, 0.0°, 0.0°</code>
+            </div>
+            <div class="pose-row">
+              <span>Scale</span>
+              <code id="pose-scale">1.00</code>
+            </div>
+          </div>
+
+          <div class="detection-block">
+            <div class="subheading">
+              <p class="eyebrow">Detection set</p>
+              <span>click to activate</span>
+            </div>
+            <div id="detection-list" class="detection-list"></div>
+          </div>
+
+          <div class="actions">
+            <button id="reset-button" type="button">Reset lab</button>
+            <button id="pause-button" type="button">Pause time</button>
+          </div>
+        </aside>
+      </section>
+
+      <footer>
+        <span>Procedural geometry only</span>
+        <span>Y-up · XYZ Euler · degrees</span>
+        <span>Console API: <code>window.trackingLab</code></span>
+      </footer>
+    </main>
+
+  </body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Convoy Arc-Length Replay Lab</title>
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/high-06-fa5e4c8b/site/assets/index-CaJ7gvlV.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/high-06-fa5e4c8b/site/assets/index-DpeZmlA2.css">
+  </head>
+  <body>
+    <canvas id="scene" aria-label="Three-dimensional convoy route"></canvas>
+
+    <header class="title-card">
+      <p class="eyebrow">Route telemetry</p>
+      <h1>Convoy Arc-Length<br />Replay Lab</h1>
+      <p class="route-summary">3 segments &middot; L = 110 &middot; 11.0 s loop</p>
+    </header>
+
+    <aside class="legend" aria-label="Vehicle legend">
+      <span><i class="swatch lead-swatch"></i>Lead</span>
+      <span><i class="swatch follower-swatch"></i>Follower</span>
+      <span class="legend-note">2 s separation</span>
+    </aside>
+
+    <section class="controls" aria-label="Replay controls">
+      <div class="control-row">
+        <button id="play-pause" type="button">Play</button>
+        <button id="reset" type="button" class="secondary">Reset</button>
+        <label class="speed-field" for="speed">
+          <span>Speed</span>
+          <input
+            id="speed"
+            type="number"
+            min="0.25"
+            max="4"
+            step="0.25"
+            value="1"
+            inputmode="decimal"
+          />
+          <span aria-hidden="true">&times;</span>
+        </label>
+      </div>
+      <div id="readout" class="readout" aria-live="polite"></div>
+    </section>
+
+  </body>
+</html>

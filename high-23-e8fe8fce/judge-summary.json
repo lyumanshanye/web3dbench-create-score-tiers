@@ -1,0 +1,66 @@
+{
+  "Q_human": null,
+  "Q_vlm": 100.0,
+  "browser_calls": 62,
+  "end_to_end_Q_vlm": 100.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-26T23-17-52-892Z.jpeg",
+        "evidence/page-2026-11-26T23-18-19-220Z.jpeg",
+        "evidence/page-2026-11-26T23-18-50-768Z.jpeg",
+        "evidence/page-2026-11-26T23-18-54-983Z.jpeg",
+        "evidence/page-2026-11-26T23-19-11-650Z.jpeg"
+      ],
+      "reason": "All specified API functions, hierarchy, 12-triangle procedural geometry, radius and visibility controls, focus/reset behaviors, camera setup, and local-asset rendering were delivered and worked in tested UI and API flows.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-26T23-18-19-220Z.jpeg",
+        "evidence/page-2026-11-26T23-19-11-650Z.jpeg",
+        "evidence/page-2026-11-26T23-19-42-662Z.jpeg",
+        "evidence/page-2026-11-26T23-19-53-661Z.jpeg"
+      ],
+      "reason": "Focus, reset, radius, and visibility controls are discoverable and provide clear scene/state feedback. Repeated and boundary operations worked, including keyboard activation and mobile access to below-the-fold controls; reset reliably recovered from mutations.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-26T23-17-52-892Z.jpeg",
+        "evidence/page-2026-11-26T23-18-19-220Z.jpeg",
+        "evidence/page-2026-11-26T23-18-41-193Z.jpeg"
+      ],
+      "reason": "Geometry, scale, camera framing, lighting, transparency, state placement, and spatial relations are coherent across the initial, focused, and orbited views. Scales and centers match the fixture, and all required geometric counts are exact.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-26T23-20-30-631Z.jpeg",
+        "evidence/page-2026-11-26T23-19-34-936Z.jpeg",
+        "evidence/page-2026-11-26T23-19-42-662Z.jpeg",
+        "evidence/page-2026-11-26T23-19-53-661Z.jpeg"
+      ],
+      "reason": "Desktop and narrow layouts remained usable; the mobile page scroll exposes all lower controls. Repeated radius/visibility/reset operations and full reload succeeded without a crash or missing key app resource. The only console error is a nonblocking favicon 404.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-26T23-17-52-892Z.jpeg",
+        "evidence/page-2026-11-26T23-19-25-809Z.jpeg",
+        "evidence/page-2026-11-26T23-19-34-936Z.jpeg"
+      ],
+      "reason": "The control-surface lab aesthetic is purposeful and consistent: clear title/metadata, distinct teal and violet cell volumes, warm state nodes, readable typography, and coherent scene framing on desktop and mobile.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 13
+}

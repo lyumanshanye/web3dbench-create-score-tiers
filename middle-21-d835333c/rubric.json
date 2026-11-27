@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "deterministic-spatial-docking-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Their initial center positions are respectively (-2,0.35,2), (0,0.35,2), and (2,0.35,2).",
+      "action": "Load the page and inspect crate geometry parameters, world positions, camera parameters, and initial state.",
+      "expected": "All three crates have dimensions 0.6 by 0.7 by 0.6, the specified centers, no docked IDs, zero moves, and the specified camera. (Tolerance: 1e-5 per numeric value)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Snap only to its same-letter dock when that distance is <=0.45; set its center exactly to the dock x,z with y=0.35 and mark it docked.",
+      "action": "Call beginDrag('crateA',-1.4,0.1), then endDrag(), and inspect the live scene and state.",
+      "expected": "crateA is exactly (-1.5,0.35,0), dockedIds is ['crateA'], moves is 1, and dragging is false. (Tolerance: 1e-5 per coordinate)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "A wrong-letter dock never snaps. If no snap occurs, retain the clamped release position and mark the crate not docked.",
+      "action": "Reset, call beginDrag('crateB',-1.5,0), endDrag(), then beginDrag('crateB',9,-8) and endDrag().",
+      "expected": "The first release remains (-1.5,0.35,0) without docking; the second ends at (3,0.35,-3), with zero moves and no docked IDs. (Tolerance: 1e-5 per coordinate)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "Pointer down on a crate selects the nearest raycast crate hit and starts dragging on the horizontal plane y=0.35.",
+      "action": "Reset, use project('crateC') for pointer down, move the pointer to the projected dockC location, release, and inspect state.",
+      "expected": "The pointer interaction selects crateC and snaps it to (1.5,0.35,0), with crateC docked and moves equal to 1. (Tolerance: 1e-5 for the final transform)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "`cancelDrag()` restores the exact position and docked status from drag start.",
+      "action": "Dock crateA, begin dragging it to (2,2), call cancelDrag(), and inspect its transform and state.",
+      "expected": "crateA returns to (-1.5,0.35,0), remains docked, moves remains 1, and dragging becomes false. (Tolerance: 1e-5 per coordinate)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "Unknown IDs, non-finite coordinates, or drag calls with no active crate must be ignored without throwing or creating NaN transforms.",
+      "action": "Call dragTo(1,1) without dragging, beginDrag with an unknown ID, and beginDrag('crateA',NaN,Infinity), then reset twice.",
+      "expected": "No operation throws or introduces non-finite transforms; resets is 2, moves is 0, all initial positions are restored, and selection and docking are clear. (Tolerance: Exact state; 1e-5 per coordinate)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

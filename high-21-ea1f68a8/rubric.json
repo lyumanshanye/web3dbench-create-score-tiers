@@ -1,0 +1,98 @@
+{
+  "version": "3.0",
+  "task": "deterministic-mercator-beacon-survey",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Convert [lng,lat,alt] to local world position x=(X(lng)-X(O.lng))*S, z=(Y(lat)-Y(O.lat))*S, and y=alt*S/(2*Math.PI*6378137*Math.cos(lat*Math.PI/180)).",
+      "action": "Inspect all four beacon groups after initialization and independently evaluate the supplied formulas.",
+      "expected": "Each group position matches its fixture conversion; beacon-a is at [0,0,0], and east/north offsets have the specified signs. (Tolerance: 1e-7 per world coordinate)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Add a CylinderGeometry(3,3,h,24) named `mast-ID` at local [0,h/2,0], and a SphereGeometry(4,24,16) named `cap-ID` at local [0,h+4,0].",
+      "action": "Inspect mesh names, geometry parameters, hierarchy, and local transforms at time zero.",
+      "expected": "Every beacon has exactly the specified mast and cap geometry, parent group, dimensions, and initial local positions. (Tolerance: 1e-8 for transforms; exact geometry parameters)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "At time t, each cap's local y must be h+4+3*Math.sin(2*Math.PI*t/8), with no x/z movement.",
+      "action": "Call setTime(2), then step(60), and inspect cap transforms and getState().positions.",
+      "expected": "At t=2 every cap is h+7 locally; after one step t=3 and local y is h+4+3*sin(3*Math.PI/4), with x/z unchanged. (Tolerance: 1e-8)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "`projectBeacon(id)` returns the current cap world position projected to normalized device coordinates as `{x,y,z}`.",
+      "action": "Reset, project beacon-b, and compare against an independent Vector3 projection using the live camera.",
+      "expected": "The returned NDC components equal the independently projected current cap world position. (Tolerance: 1e-7 per component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "`pick(ndcX,ndcY)` raycasts only the four cap meshes, selects the nearest hit, and returns its ID or null.",
+      "action": "Project beacon-c, pick those NDC coordinates, then pick a valid empty corner and an out-of-range coordinate.",
+      "expected": "The first pick returns c and selects it; the empty valid pick returns null and clears selection; out-of-range input returns null without changing selection. (Tolerance: Exact IDs and selection transitions)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "`reset()` restores time=0, playing=false, selectedId=null, all cap positions, and the initial camera and controls target.",
+      "action": "Change time, playing, selection, and camera pose, then call reset and inspect getState and camera state.",
+      "expected": "All listed state returns to its initial value, caps return to h+4, camera position is [250,300,400], and target is [0,20,0]. (Tolerance: 1e-8 for numeric state)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

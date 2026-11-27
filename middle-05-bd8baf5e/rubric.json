@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "deterministic-ray-stack-and-clip-plane-laboratory",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "“alpha” is SphereGeometry(1,24,16) at (0,0,4); “beta” is BoxGeometry(2,2,2) at (0,0,0); “gamma” is SphereGeometry(1.5,24,16) at (0,0,-4); and “delta” is SphereGeometry(1,24,16) at (4,0,0).",
+      "action": "Inspect the live target meshes, their geometry parameters, positions, and pick IDs.",
+      "expected": "Four targets match every fixture dimension, position, and ID, and veil is separate in blockers. (Tolerance: 1e-5 for positions and dimensions)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "By default intersect only targets, recursively, and return null or an ordered array of {id,distance,point} entries from nearest to farthest.",
+      "action": "With the initial camera, call pickAt at the canvas center and inspect the returned stack and selection.",
+      "expected": "IDs are alpha, beta, gamma with distances 15, 19, and 22.5; selectedId is alpha and only alpha is highlighted. (Tolerance: 1e-5 for distances and points)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "With options {includeBlockers:true}, include veil using id “veil.”",
+      "action": "Repeat the center pick with includeBlockers true.",
+      "expected": "veil is first at distance 11.9, followed by alpha, beta, and gamma; selectedId remains alpha. (Tolerance: 1e-5)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "setClip(near,far) accepts only finite numbers satisfying 0.05 <= near < far <= 80.",
+      "action": "Call setClip(16,60), repeat the default center pick, then attempt setClip(20,10) and setClip(NaN,60).",
+      "expected": "The valid call returns true and beta becomes the nearest hit at distance 19; both invalid calls return false and leave camera and state clipping unchanged. (Tolerance: 1e-5)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "x=rect.left+(ndc.x+1)*rect.width/2 and y=rect.top+(1-ndc.y)*rect.height/2",
+      "action": "After reset, call projectTarget for alpha, delta, and an unknown ID.",
+      "expected": "alpha is visible at the rectangle center, delta follows the stated projection formulas, and the unknown ID returns null. (Tolerance: 1e-5 pixels and NDC-derived coordinates)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T06",
+      "requirement": "reset() restores the initial camera position and orientation, controls target, clipping, state, and all target materials, and returns true.",
+      "action": "Orbit the camera, change clipping and selection, then call reset and inspect live transforms and state.",
+      "expected": "Camera is again at (0,0,20) looking at the origin, controls target is zero, near/far are 0.1/60, selection is null, and highlights are cleared. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

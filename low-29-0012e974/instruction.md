@@ -1,0 +1,13 @@
+Build a standalone Three.js browser app called “Facet Unroll Lab.” Use only local starter dependencies, procedural geometry, and solid-color materials; make no runtime network requests and load no models, textures, fonts, data files, or source-repository files. Use Y-up world units and numeric tolerance 1e-6. Expose `window.facetLab` with `scene`, `camera`, `renderer`, `sourceMesh`, `unrolledMesh`, `weldedMesh`, `unrollGeometry`, `weldGeometry`, `setExplode`, `getStats`, and `reset`.
+
+1. Create an indexed `BufferGeometry` pyramid with positions, in order, `(-1,0,-1)`, `(1,0,-1)`, `(1,0,1)`, `(-1,0,1)`, `(0,2,0)` and triangle indices `[0,1,2, 0,2,3, 0,4,1, 1,4,2, 2,4,3, 3,4,0]`. Supply outward flat normals by repeating each triangle’s normalized cross product `(pb-pa) × (pc-pa)` at its three corners. Base UVs are `u=(x+1)/2`, `v=(z+1)/2`; every side triangle uses corner UVs `(0,0)`, `(1,0)`, `(0.5,1)`. Display source, unrolled, and welded meshes at x=`-3`, `0`, and `3`, respectively.
+
+2. `unrollGeometry(geometry)` must return a new non-indexed `BufferGeometry`, expanding position, normal, and uv attributes in index order without sharing or mutating input arrays. The pyramid result must contain 18 vertices and six triangles in the original order. Calling it with a non-indexed geometry or one lacking position, normal, or uv must throw `TypeError`.
+
+3. `weldGeometry(geometry)` must return an indexed geometry containing position, normal, and uv. Quantize every attribute component with `round(component / 0.000001) * 0.000001`; two corners share a vertex only when all eight quantized components match. Emit unique vertices in first-occurrence order and preserve corner order in the indices. Welding the unrolled pyramid must produce 16 vertices and 18 indices.
+
+4. `setExplode(e)` accepts a finite number, clamps it to `[0,1]`, and updates only the unrolled mesh. For each triangle, displace every corner from its original position `p` to `p + 0.35*e*n`, where `n` is that triangle’s flat normal. At `e=0`, restore exact original coordinates. A non-number or non-finite argument must throw `TypeError` without changing geometry.
+
+5. `getStats()` must return `{sourceVertices, sourceTriangles, unrolledVertices, weldedVertices, weldedIndices, explode}` with current numeric values. `reset()` must set explosion to zero, restore all unrolled coordinates, and leave the three mesh transforms unchanged.
+
+6. Use a perspective camera with fov 45, near 0.1, far 100, position `(8,6,10)`, looking at `(0,1,0)`. Add lighting and `DoubleSide` solid materials so all three pyramids are visible. Render continuously, but do not add autonomous motion.

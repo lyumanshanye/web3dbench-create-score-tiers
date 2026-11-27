@@ -1,0 +1,64 @@
+{
+  "Q_human": null,
+  "Q_vlm": 35.0,
+  "browser_calls": 88,
+  "end_to_end_Q_vlm": 0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "FAIL",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-40-23-234Z.jpeg",
+        "evidence/page-2026-11-27T01-41-07-788Z.jpeg",
+        "evidence/page-2026-11-27T01-41-39-748Z.jpeg",
+        "evidence/page-2026-11-27T01-43-10-690Z.jpeg"
+      ],
+      "reason": "The main replay flow and most numeric contracts are present, but required transition completion, exact reset progress, and the pointer radius are broken. The core wave also has no visible 3D presentation.",
+      "score": 2
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-39-43-719Z.jpeg",
+        "evidence/page-2026-11-27T01-41-34-425Z.jpeg",
+        "evidence/page-2026-11-27T01-41-39-748Z.jpeg",
+        "evidence/page-2026-11-27T01-43-10-690Z.jpeg"
+      ],
+      "reason": "Single Next, Previous, Reset, and pointer actions respond. But transition completion and unlock fail under seek, reset state is incorrect, and the pointer bump exceeds its advertised radius. The visual feedback that would validate the spatial interaction is also absent.",
+      "score": 2
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-39-52-430Z.jpeg",
+        "evidence/page-2026-11-27T01-40-23-234Z.jpeg",
+        "evidence/page-2026-11-27T01-41-07-788Z.jpeg"
+      ],
+      "reason": "Although the required plane and camera values exist and their vertices update, no valid effective 3D content is visible. The scene appears as a flat, static rectangle with no observable wave geometry, depth, occlusion, or spatial response.",
+      "score": 0
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-41-45-347Z.jpeg",
+        "evidence/page-2026-11-27T01-42-07-652Z.jpeg",
+        "evidence/page-2026-11-27T01-42-40-036Z.jpeg"
+      ],
+      "reason": "The page remains usable after repeated navigation, pointer interaction, resizing, and reload. Desktop and mobile layouts did not overflow, and the final console had no errors. Local issues remain: a mobile readout context issue, the initial favicon 404, and no visible 3D response. These are nonblocking.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-39-33-301Z.jpeg",
+        "evidence/page-2026-11-27T01-39-52-430Z.jpeg",
+        "evidence/page-2026-11-27T01-41-26-127Z.jpeg"
+      ],
+      "reason": "The page is readable and has a coherent editorial identity and typography. The spatial centerpiece is visually inconsistent: an oversized dark void contains only a tiny flat rectangle. Mobile also loses the primary title when scrolled to the controls.",
+      "score": 2
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": false,
+  "runtime_status": "PASS",
+  "scene_status": "FAIL",
+  "verified_images": 16
+}

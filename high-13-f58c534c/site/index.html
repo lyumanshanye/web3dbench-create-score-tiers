@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10151c" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22%2310151c%22 stroke=%22%233b4c5e%22/%3E%3Ccircle cx=%2216%22 cy=%229%22 r=%222%22 fill=%22%23ef735b%22/%3E%3Ccircle cx=%229%22 cy=%2221%22 r=%222%22 fill=%22%23f2c14e%22/%3E%3Ccircle cx=%2223%22 cy=%2221%22 r=%222%22 fill=%22%235ac8c0%22/%3E%3C/svg%3E" />
+    <title>Loop Sculpture Studio</title>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/high-13-f58c534c/site/assets/index-B0iDSaaV.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/high-13-f58c534c/site/assets/index-CRzO7N7R.css">
+  </head>
+  <body>
+    <div id="app">
+      <header class="masthead">
+        <a class="brand" href="/" aria-label="Loop Sculpture Studio home">
+          <span class="brand-mark" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
+          <span>
+            <strong>Loop Sculpture</strong>
+            <em>Studio</em>
+          </span>
+        </a>
+        <div class="loop-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>4.00 s seamless loop</span>
+          <span class="status-separator" aria-hidden="true"></span>
+          <span id="clock" class="mono">00.00 s</span>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="stage-panel" aria-label="Sculpture preview">
+          <div class="stage-frame">
+            <canvas id="stage" width="800" height="600">
+              A WebGL canvas showing three geometric sculptures.
+            </canvas>
+            <div class="stage-label"><span>Live preview</span><span>Y-up · procedural</span></div>
+          </div>
+          <div class="transport" aria-label="Playback controls">
+            <button id="play" class="button primary" type="button" disabled>
+              <span class="transport-icon" aria-hidden="true">▶</span>
+              <span class="button-label">Play</span>
+            </button>
+            <div class="scrubber-group">
+              <label for="time">Timeline</label>
+              <input id="time" class="scrubber" type="range" min="0" max="4" step="0.001" value="0" />
+            </div>
+            <output id="state-summary" class="readout mono">PAUSED · 1.00×</output>
+          </div>
+        </section>
+
+        <aside class="controls" aria-label="Studio controls">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Composition</p>
+              <h1>Three forms,<br /><span>one rhythm.</span></h1>
+            </div>
+            <span class="edition mono">No. 001</span>
+          </div>
+          <p class="intro">A study in orbit and lift. Adjust the current, then capture the full four-second cycle frame by frame.</p>
+
+          <div class="control-section">
+            <label class="control-label" for="speed">
+              <span>Playback speed</span>
+              <output id="speed-value" class="mono">1.00×</output>
+            </label>
+            <input id="speed" type="range" min="0.25" max="2" step="0.05" value="1" />
+          </div>
+
+          <div class="control-section">
+            <label class="control-label" for="amplitude">
+              <span>Float amplitude</span>
+              <output id="amplitude-value" class="mono">0.25</output>
+            </label>
+            <input id="amplitude" type="range" min="0" max="0.5" step="0.01" value="0.25" />
+          </div>
+
+          <div class="control-section capture-section">
+            <div class="control-label">
+              <span>Capture manifest</span>
+              <span class="hint">1–120 frames</span>
+            </div>
+            <div class="capture-row">
+              <label class="frame-input" for="frame-count">
+                <span>Frames</span>
+                <input id="frame-count" type="number" min="1" max="120" step="1" value="60" />
+              </label>
+              <button id="capture" class="button secondary" type="button">Capture</button>
+            </div>
+          </div>
+
+          <div class="action-grid">
+            <button id="save" class="button quiet" type="button">
+              <span class="action-symbol" aria-hidden="true">↓</span> Save
+            </button>
+            <button id="load" class="button quiet" type="button">
+              <span class="action-symbol" aria-hidden="true">↑</span> Load
+            </button>
+            <button id="reset" class="button quiet wide" type="button">
+              <span class="action-symbol" aria-hidden="true">↺</span> Reset studio
+            </button>
+          </div>
+
+          <p id="notice" class="notice" role="status" aria-live="polite"></p>
+        </aside>
+      </main>
+
+      <section id="manifest-panel" class="manifest-panel" hidden>
+        <div class="manifest-heading">
+          <div>
+            <p class="eyebrow">Frame data</p>
+            <h2>Capture manifest</h2>
+          </div>
+          <div class="manifest-meta mono" id="manifest-meta"></div>
+          <button id="copy-manifest" class="button quiet" type="button">Copy JSON</button>
+        </div>
+        <pre id="manifest-json" tabindex="0"></pre>
+      </section>
+
+      <footer>
+        <span>Procedural geometry only</span>
+        <span class="mono">Y-up / radians / tolerance 1e-5</span>
+      </footer>
+    </div>
+  </body>
+</html>

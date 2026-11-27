@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "deterministic-oblique-plane-keyframe-laboratory",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T02",
+    "T03",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Start paused at t=0.",
+      "action": "Load the page and inspect window.obliqueLab and its initial state.",
+      "expected": "The required scene objects and methods exist; time is 0, playing is false, normal is (0,0,1), origin is (0,0,-1.5), and vertexCount is 4. (Tolerance: 1e-6 for numeric state)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T02",
+      "requirement": "Between adjacent keys, linearly interpolate origins and interpolate orientations with shortest-path quaternion slerp.",
+      "action": "Call setTime(1) and inspect the live normalArrow and getState().",
+      "expected": "Time is 1, origin is (0.5,0,-0.75), normal is (sqrt(0.5),0,sqrt(0.5)), and the arrow uses that same origin and direction. (Tolerance: 1e-6 per component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Recompute the actual plane/box intersection after every time change.",
+      "action": "Call setTime(4), then inspect getState().points, intersectionLine, and planeMesh.",
+      "expected": "The ordered hull has 6 unique points; every point lies within the box bounds and satisfies dot(normal, point-origin)=0, and both displayed geometries use the same hull. (Tolerance: 1e-6 for bounds and plane residuals)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "setTime must clamp finite input to [0,6], update the scene, and return true",
+      "action": "Call setTime(99), inspect state, then call setTime(-2).",
+      "expected": "The first call returns true and produces t=6, origin (0,0,1.5), normal (0,0,1), and 4 points; the second returns true and restores the t=0 state. (Tolerance: 1e-6 per component)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "while playing, add delta and wrap with time=(time+delta)%6",
+      "action": "Reset, call play(), advance(6.25), advance(0.5), then pause() and advance(1).",
+      "expected": "The times after the calls are 0.25 and 0.75; the final paused advance leaves time at 0.75 and all geometry remains synchronized. (Tolerance: 1e-6 seconds)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "NaN, Infinity, nonnumeric input, or a missing argument must return false without changing state.",
+      "action": "Set t=2, snapshot state, try invalid setTime inputs, move the slider to 4000, and activate reset.",
+      "expected": "Every invalid call returns false and preserves the snapshot; the slider pauses at t=4 with 6 vertices; reset pauses at t=0 and restores slider, readouts, arrow, and intersection geometry. (Tolerance: Exact state transitions; numeric tolerance 1e-6)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

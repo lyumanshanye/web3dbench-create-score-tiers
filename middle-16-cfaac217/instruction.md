@@ -1,0 +1,13 @@
+Build a standalone Three.js browser app called “Arc-Length Loft Lab.” Use only locally available Three.js/OrbitControls and procedural geometry and solid-color materials; make no runtime network requests. Use Y-up world units and numeric tolerance 1e-5. Expose `window.loftLab` with `scene`, `camera`, `renderer`, `curveLine`, `surface`, `probe`, `samples`, `controlGroup`, `sampleAtDistance(s)`, `getSpacedPoints(n)`, `setProgress(u)`, `setPlaying(flag)`, `stepFrames(n)`, `reset()`, and `getState()`.
+
+1. Use control points P0=(-6,0,-2), P1=(-2,6,4), P2=(2,-2,-4), P3=(6,2,2). Define B(t)=(1-t)^3P0+3t(1-t)^2P1+3t^2(1-t)P2+t^3P3. Build the dense polyline with 1001 vertices at t=i/1000 for i=0…1000, and make `curveLine` a `THREE.Line` using those positions. Put four radius-0.18 spheres in `controlGroup` at the control points.
+
+2. Compute cumulative chord lengths over that polyline and call their total L. `sampleAtDistance(s)` must clamp finite s to [0,L], locate the containing dense segment by cumulative length, and linearly interpolate using its local fraction; return P0 when L is zero. `getSpacedPoints(n)` must return exactly n points at distances iL/(n-1), i=0…n-1, for integer n>=2, and return [] otherwise. Create `samples` as a group of 21 radius-0.08 spheres at `getSpacedPoints(21)`.
+
+3. Create `surface` as an indexed `BufferGeometry` loft with 33 rows and 5 columns, row-major vertex order. Row i uses t=i/32; column j position is B(t)+(0,0,j), j=0…4. Each of the 32×4 cells contributes two triangles with consistent winding, giving 165 vertices and 768 indices. Compute vertex normals and use a double-sided material.
+
+4. Make `probe` a radius-0.30 sphere. `setProgress(u)` clamps finite u to [0,1], ignores non-finite input, pauses playback, sets distance=uL, and places the probe at `sampleAtDistance(distance)`. `getState()` returns `{distance,progress,playing,totalLength,sampleCount}`, where progress=distance/L and sampleCount=21.
+
+5. Playback uses fixed frames of dt=1/60 second and speed L/4 units/second. While playing, each frame adds L/240 to distance and wraps with modulo L, then updates the probe. `stepFrames(n)` synchronously performs exactly n updates for nonnegative integer n and otherwise does nothing. `reset()` sets distance=0, playing=false, updates the probe, and restores the UI without rebuilding geometry.
+
+6. Provide Play/Pause and Reset buttons plus a progress slider with min=0, max=1000, step=1. Moving the slider calls `setProgress(value/1000)`; the readout shows progress to three decimals. Initially reset and paused. Place the camera at (12,10,18), looking at (0,1,0), and render the complete scene.

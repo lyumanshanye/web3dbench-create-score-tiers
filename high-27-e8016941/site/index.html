@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090d15" />
+    <title>Spatial Panel Layout Lab</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090d15'/%3E%3Crect x='10' y='18' width='12' height='28' rx='2' fill='%235eead4'/%3E%3Crect x='26' y='12' width='12' height='40' rx='2' fill='%23fb923c'/%3E%3Crect x='42' y='18' width='12' height='28' rx='2' fill='%23a78bfa'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/high-27-e8016941/site/assets/index-BrHdAbeI.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/high-27-e8016941/site/assets/index-DnvUagbq.css">
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="title-block">
+          <p class="eyebrow">Three.js spatial systems</p>
+          <h1>Spatial Panel Layout Lab</h1>
+          <p class="subtitle">A deterministic playground for weighted panel geometry, stepped transitions, and raycast selection.</p>
+        </div>
+        <div class="mode-pill">
+          <span class="mode-dot"></span>
+          Manual clock
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="stage-column" aria-labelledby="stage-heading">
+          <h2 id="stage-heading" class="sr-only">Interactive 3D scene</h2>
+          <div class="stage-frame">
+            <div class="stage-topline">
+              <span class="stage-label">Scene / Y-up</span>
+              <span class="stage-coordinate">camera 0, 0, 20</span>
+            </div>
+            <div id="scene-mount" class="scene-mount" aria-label="Spatial panel scene"></div>
+            <div class="stage-footer">
+              <span><i class="legend-dot legend-a"></i> panel-a</span>
+              <span><i class="legend-dot legend-b"></i> panel-b</span>
+              <span><i class="legend-dot legend-c"></i> panel-c</span>
+              <span class="stage-hint">Drag to orbit · Scroll to zoom</span>
+            </div>
+          </div>
+          <div class="stage-notes" aria-label="Scene specifications">
+            <div class="note"><span>Root</span><strong>12 × 8</strong></div>
+            <div class="note"><span>Front axis</span><strong>+Z</strong></div>
+            <div class="note"><span>Transition</span><strong>1000 ms</strong></div>
+            <div class="note"><span>Interpolation</span><strong>Linear</strong></div>
+          </div>
+        </section>
+
+        <aside class="control-column" aria-label="Layout controls">
+          <section class="control-card">
+            <div class="card-heading">
+              <div>
+                <p class="eyebrow">Layout inputs</p>
+                <h2>Compose the row</h2>
+              </div>
+              <span class="unit-tag">units</span>
+            </div>
+
+            <form id="layout-form" novalidate>
+              <div class="field-row two-up">
+                <label class="field" for="padding-input">
+                  <span class="field-label">Padding <code>P</code></span>
+                  <input id="padding-input" name="padding" type="number" min="0" max="2" step="0.1" value="1" inputmode="decimal" />
+                </label>
+                <label class="field" for="gap-input">
+                  <span class="field-label">Gap <code>G</code></span>
+                  <input id="gap-input" name="gap" type="number" min="0" max="2" step="0.1" value="1" inputmode="decimal" />
+                </label>
+              </div>
+
+              <fieldset class="weights-fieldset">
+                <legend>Weights</legend>
+                <div class="field-row three-up">
+                  <label class="field" for="weight-0-input">
+                    <span class="field-label"><i class="swatch swatch-a"></i>panel-a</span>
+                    <input id="weight-0-input" name="weight-0" type="number" min="0.25" max="4" step="0.25" value="1" inputmode="decimal" />
+                  </label>
+                  <label class="field" for="weight-1-input">
+                    <span class="field-label"><i class="swatch swatch-b"></i>panel-b</span>
+                    <input id="weight-1-input" name="weight-1" type="number" min="0.25" max="4" step="0.25" value="2" inputmode="decimal" />
+                  </label>
+                  <label class="field" for="weight-2-input">
+                    <span class="field-label"><i class="swatch swatch-c"></i>panel-c</span>
+                    <input id="weight-2-input" name="weight-2" type="number" min="0.25" max="4" step="0.25" value="1" inputmode="decimal" />
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="button-row">
+                <button id="apply-button" class="button button-primary" type="submit">Apply layout</button>
+                <button id="step-button" class="button button-secondary" type="button">Step +250 ms</button>
+              </div>
+              <button id="reset-button" class="button button-quiet" type="button">Reset to defaults</button>
+            </form>
+
+            <p id="status-message" class="status-message" role="status" aria-live="polite">Default layout loaded.</p>
+          </section>
+
+          <section class="control-card selection-card">
+            <div class="card-heading compact">
+              <div>
+                <p class="eyebrow">Raycast selection</p>
+                <h2>Picked panel</h2>
+              </div>
+              <span class="selection-indicator" aria-hidden="true"></span>
+            </div>
+            <p id="selection-value" class="selection-value" aria-live="polite">None</p>
+            <p class="card-copy">Select a colored plane in the scene. The root plane is excluded from picking.</p>
+          </section>
+
+          <section class="control-card timeline-card">
+            <div class="timeline-row">
+              <span>Transition clock</span>
+              <strong id="elapsed-value">0 / 1000 ms</strong>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <dl class="state-grid">
+              <div><dt>Padding</dt><dd id="state-padding">1</dd></div>
+              <div><dt>Gap</dt><dd id="state-gap">1</dd></div>
+              <div><dt>Weights</dt><dd id="state-weights">1 / 2 / 1</dd></div>
+            </dl>
+          </section>
+        </aside>
+      </main>
+
+      <footer class="site-footer">
+        <span>Window API: <code>panelLab</code></span>
+        <span>Geometry and time are fully deterministic.</span>
+      </footer>
+    </div>
+
+  </body>
+</html>

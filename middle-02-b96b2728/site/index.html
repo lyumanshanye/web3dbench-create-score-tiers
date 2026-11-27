@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NEO Instance Survey Lab</title>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/middle-02-b96b2728/site/assets/index-D5kn-D7j.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/middle-02-b96b2728/site/assets/index-CGLvZjoW.css">
+  </head>
+  <body>
+    <main class="lab">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">Orbital survey / sector 04</p>
+          <h1>NEO Instance Survey Lab</h1>
+        </div>
+        <div class="instrument" aria-label="Current simulation day">
+          <span class="instrument-label">SURVEY CLOCK</span>
+          <span id="day-readout">DAY 00.0</span>
+        </div>
+      </header>
+
+      <section class="stage" aria-label="Near-Earth object survey">
+        <canvas id="lab-canvas" width="800" height="600">
+          Interactive orbital survey. JavaScript is required.
+        </canvas>
+        <div class="stage-corner stage-corner--top">XZ PLANE / Y-UP</div>
+        <div class="stage-corner stage-corner--bottom">CLICK A BODY TO TRACK</div>
+        <div class="legend" aria-hidden="true">
+          <span><i class="swatch swatch--sun"></i>Sun</span>
+          <span><i class="swatch swatch--body"></i>Survey body</span>
+          <span><i class="swatch swatch--focus"></i>Selection</span>
+        </div>
+      </section>
+
+      <section class="console">
+        <div class="controls">
+          <button id="play-button" type="button" aria-pressed="false">
+            <span class="control-icon" aria-hidden="true">▶</span>
+            <span id="play-label">Play</span>
+          </button>
+          <button id="reset-button" type="button">
+            <span class="control-icon" aria-hidden="true">↺</span>
+            Reset
+          </button>
+        </div>
+        <div class="selection" aria-live="polite">
+          <span class="selection-label">TRACKING</span>
+          <span id="selection-readout">No body selected</span>
+        </div>
+        <div class="key-hint">Drag to orbit · Scroll to zoom</div>
+      </section>
+
+      <footer>
+        <span>INSTANCE MANIFEST</span>
+        <span>A · B · C · D</span>
+        <span>RANGE 0—48 DAYS</span>
+      </footer>
+    </main>
+  </body>
+</html>

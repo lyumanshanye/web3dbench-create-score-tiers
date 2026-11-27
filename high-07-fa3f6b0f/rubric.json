@@ -1,0 +1,106 @@
+{
+  "version": "3.0",
+  "task": "persistent-table-design-archive",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "The top has dimensions (W,0.08,D) and center (0,H,0).",
+      "action": "Inspect the default live scene and measure the named table meshes.",
+      "expected": "Top is 1.2 by 0.08 by 0.7 at (0,0.65,0); sides and back also satisfy their default formulas. (Tolerance: 0.0001 per dimension and coordinate)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "W=1.8, D=1.0, H=0.9 gives 404.",
+      "action": "Apply that complete state with default colors and inspect geometry, transforms, and total.",
+      "expected": "Total is 404; side height is 0.86, side centers are y=0.43 and x=±0.87, and back is 1.68 wide at (0,0.76,0.48). (Tolerance: 0.0001; total exact)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "On startup, a valid save restores both controls and scene.",
+      "action": "Apply a nondefault valid state, Save, reload the page, and compare state and live geometry.",
+      "expected": "All five saved values, the corresponding price, and all table dimensions and positions are restored. (Tolerance: 0.0001)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T04",
+      "requirement": "after Save, unsaved edits must disappear on reload and the last saved state must return",
+      "action": "Save state A, apply different valid state B without saving, then reload.",
+      "expected": "State A is restored and storage still contains exactly state A. (Tolerance: Exact state fields)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T05",
+      "requirement": "ignore the entire state, remove the key, and use defaults",
+      "action": "Seed malformed JSON, then separately seed an out-of-range or extra-field state, and invoke startup loading.",
+      "expected": "Each case produces defaults, removes tableArchive.v1, and leaves no partially applied values. (Tolerance: Exact default state)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "Reset restores all five defaults in the scene and controls but leaves storage untouched.",
+      "action": "Save a nondefault state, make unsaved edits, click Reset, then reload.",
+      "expected": "Reset shows defaults without changing the stored JSON; reload restores the nondefault saved state. (Tolerance: Exact JSON and 0.0001 geometry)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T07",
+      "requirement": "return false without changing scene, controls, price, or storage for an invalid state",
+      "action": "Capture valid state and storage, then call applySettings with an invalid complete object.",
+      "expected": "Return value is false and every captured state, display, scene, and storage value remains unchanged. (Tolerance: Exact except geometry 0.0001)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "T07"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

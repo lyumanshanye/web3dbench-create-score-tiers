@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Film Strip Lab — a procedural Three.js study of a scrolling, undulating film strip."
+    />
+    <title>Film Strip Lab</title>
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/high-28-e7e8afc7/site/assets/index-CZNXX8Su.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/high-28-e7e8afc7/site/assets/index-BNWgZDro.css">
+  </head>
+  <body>
+    <main class="lab-shell">
+      <header class="masthead">
+        <div>
+          <p class="kicker">Procedural motion study / 01</p>
+          <h1>Film Strip <span>Lab</span></h1>
+        </div>
+        <p class="intro">
+          Five frames, one travelling wave. Scroll the strip, shape the ripple,
+          and inspect a frame by selecting it.
+        </p>
+      </header>
+
+      <section class="workbench" aria-label="Film strip experiment">
+        <div class="stage-column">
+          <div class="stage-frame">
+            <div class="stage-screen">
+              <canvas
+                id="film-canvas"
+                width="800"
+                height="600"
+                aria-label="Interactive film strip canvas"
+              ></canvas>
+              <div class="screen-meta" aria-hidden="true">
+                <span>35 MM / PROCEDURAL</span>
+                <span id="scroll-readout">SCROLL 0.000</span>
+              </div>
+              <div class="selection-badge" id="selection-badge" aria-live="polite">
+                <span class="selection-dot"></span>
+                <span id="selection-label">No frame selected</span>
+              </div>
+            </div>
+          </div>
+          <p class="stage-caption">
+            Click a frame to raycast. Scroll over the canvas to shuttle the strip.
+          </p>
+        </div>
+
+        <aside class="control-panel" aria-label="Film strip controls">
+          <div class="panel-heading">
+            <span class="panel-index">Control desk</span>
+            <span class="status-pill" id="play-state">
+              <span class="status-dot"></span>
+              Paused
+            </span>
+          </div>
+
+          <div class="control-block amplitude-block">
+            <div class="control-label-row">
+              <label for="amplitude">Amplitude</label>
+              <output id="amplitude-output" for="amplitude">0.60</output>
+            </div>
+            <input
+              id="amplitude"
+              class="amplitude-slider"
+              type="range"
+              min="0"
+              max="2"
+              step="0.01"
+              value="0.6"
+              aria-valuetext="0.60"
+            />
+            <div class="slider-scale" aria-hidden="true">
+              <span>flat</span>
+              <span>2.00</span>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button id="play-toggle" class="button button-primary" type="button" aria-label="Play/Pause">
+              <span class="button-glyph" id="play-glyph">▶</span>
+              <span id="play-label">Play</span>
+            </button>
+            <button id="reset-button" class="button button-secondary" type="button">
+              <span class="button-glyph">↺</span>
+              Reset
+            </button>
+          </div>
+
+          <div class="readout-grid">
+            <div class="readout">
+              <span class="readout-label">Scroll</span>
+              <strong id="scroll-value">0.000</strong>
+            </div>
+            <div class="readout">
+              <span class="readout-label">Frames</span>
+              <strong>05</strong>
+            </div>
+          </div>
+
+          <div class="frame-list-heading">
+            <span>Frames</span>
+            <span>Center Z</span>
+          </div>
+          <ol class="frame-list" id="frame-list"></ol>
+
+          <p class="keyboard-note">
+            The simulation is deterministic. Use the exposed
+            <code>filmLab.step(n)</code> API to advance while playing.
+          </p>
+        </aside>
+      </section>
+    </main>
+
+  </body>
+</html>

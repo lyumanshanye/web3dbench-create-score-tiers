@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shard Carousel Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath fill=%22%237dd3fc%22 d=%22M16 2l11 14-11 14L5 16z%22/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f5f7fb;
+      --muted: #9da8bb;
+      --panel: #151c2a;
+      --accent: #7dd3fc;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      padding: 32px 20px;
+      background: radial-gradient(circle at 50% 15%, #24314a 0, #0b1019 58%, #070a10 100%);
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    main { width: min(900px, 100%); }
+    header { margin: 0 0 18px; }
+    h1 { margin: 0; font-size: clamp(24px, 4vw, 36px); letter-spacing: -0.04em; }
+    header p { margin: 7px 0 0; color: var(--muted); font-size: 13px; }
+    #stage {
+      position: relative;
+      width: min(800px, 100%);
+      margin: 0 auto;
+      border: 1px solid #26324a;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #101724;
+      box-shadow: 0 24px 80px #0008;
+    }
+    canvas { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; cursor: crosshair; }
+    .panel {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      width: min(800px, 100%);
+      margin: 14px auto 0;
+      padding: 12px;
+      border: 1px solid #26324a;
+      border-radius: 10px;
+      background: var(--panel);
+    }
+    button {
+      min-height: 36px;
+      padding: 7px 15px;
+      border: 1px solid #3d4d69;
+      border-radius: 6px;
+      background: #222d40;
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--accent); }
+    button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    button.primary { background: #174664; border-color: #2d7fae; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+    .readouts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-left: auto; font-size: 13px; }
+    .readouts span { color: var(--muted); }
+    .readouts output { color: var(--ink); }
+    #time-readout { display: inline-block; min-width: 9ch; text-align: right; }
+    #time-slider { flex: 1 1 220px; accent-color: var(--accent); }
+    .hint { width: min(800px, 100%); margin: 10px auto 0; color: var(--muted); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Shard Carousel Lab</h1>
+      <p>Deterministic orthographic study in six flat-shaded shards.</p>
+    </header>
+    <section id="stage" aria-label="Three-dimensional shard carousel">
+      <canvas id="lab-canvas" width="800" height="600" aria-label="Shard carousel canvas"></canvas>
+    </section>
+    <section class="panel" aria-label="Carousel controls">
+      <button id="cycle-button" class="primary" type="button">Cycle colors</button>
+      <button id="reset-button" type="button">Reset</button>
+      <label><span class="sr-only">Simulation time</span>
+        <input id="time-slider" type="range" min="0" max="20" step="0.01" value="0" aria-label="Simulation time">
+      </label>
+      <div class="readouts" aria-live="polite">
+        <div>time <output id="time-readout">0.000</output></div>
+        <div>paletteIndex <output id="palette-readout">0</output></div>
+        <div>selectedId <output id="selected-readout">none</output></div>
+      </div>
+    </section>
+    <p class="hint">Click a shard to select it. Press Space to cycle colors.</p>
+  </main>
+  <script src="vendor/three.min.js"></script>
+  <script>
+    (() => {
+      'use strict';
+
+      const canvas = document.getElementById('lab-canvas');
+      const timeReadout = document.getElementById('time-readout');
+      const paletteReadout = document.getElementById('palette-readout');
+      const selectedReadout = document.getElementById('selected-readout');
+      const timeSlider = document.getElementById('time-slider');
+      const cycleButton = document.getElementById('cycle-button');
+      const resetButton = document.getElementById('reset-button');
+
+      const palette = [0xff5555, 0x55ff77, 0x5588ff, 0xffdd44, 0xcc66ff, 0x44dddd];
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x0d131f);
+
+      const camera = new THREE.OrthographicCamera(-8, 8, 6, -6, 0.1, 100);
+      camera.position.set(0, 0, 20);
+      camera.lookAt(0, 0, 0);
+
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+      renderer.setSize(800, 600, false);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+      scene.add(new THREE.AmbientLight(0xffffff, 1.55));
+      const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
+      keyLight.position.set(4, 7, 12);
+      scene.add(keyLight);
+      const fillLight = new THREE.DirectionalLight(0xa8c8ff, 1);
+      fillLight.position.set(-6, -4, 8);
+      scene.add(fillLight);
+
+      const raycaster = new THREE.Raycaster();
+      const pivots = [];
+      const meshes = [];
+      const geometry = new THREE.OctahedronGeometry(0.65, 0);
+      let time = 0;
+      let paletteIndex = 0;
+      let selectedId = null;
+
+      for (let i = 0; i < 6; i++) {
+        const pivot = new THREE.Object3D();
+        pivot.name = `pivot-${i}`;
+        const material = new THREE.MeshStandardMaterial({
+          color: palette[i],
+          flatShading: true,
+          roughness: 0.48,
+          metalness: 0.08
+        });
+        const mesh = new THREE.Mesh(geometry, material);
+        mesh.name = `shard-${i}`;
+        mesh.userData.index = i;
+        const theta = 2 * Math.PI * i / 6;
+        mesh.position.set(4 * Math.cos(theta), 2.4 * Math.sin(theta), 0);
+        pivot.add(mesh);
+        scene.add(pivot);
+        pivots.push(pivot);
+        meshes.push(mesh);
+      }
+
+      function updateReadouts() {
+        timeReadout.textContent = time.toFixed(3);
+        paletteReadout.textContent = String(paletteIndex);
+        selectedReadout.textContent = selectedId === null ? 'none' : selectedId;
+      }
+
+      function applyPose() {
+        for (let i = 0; i < pivots.length; i++) {
+          pivots[i].rotation.x = 0.25 * time;
+          pivots[i].rotation.y = 0.4 * time + 0.2 * i;
+          pivots[i].rotation.z = 0;
+        }
+      }
+
+      function applyScales() {
+        for (let i = 0; i < meshes.length; i++) {
+          meshes[i].scale.setScalar(meshes[i].name === selectedId ? 1.25 : 1);
+        }
+      }
+
+      function setTime(value) {
+        if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) return false;
+        time = value;
+        applyPose();
+        updateReadouts();
+        renderer.render(scene, camera);
+        return true;
+      }
+
+      function clearSelection() {
+        selectedId = null;
+        applyScales();
+        updateReadouts();
+      }
+
+      function pick(ndcX, ndcY) {
+        if (!Number.isFinite(ndcX) || !Number.isFinite(ndcY) ||
+            ndcX < -1 || ndcX > 1 || ndcY < -1 || ndcY > 1) {
+          return null;
+        }
+        raycaster.setFromCamera(new THREE.Vector2(ndcX, ndcY), camera);
+        const hits = raycaster.intersectObjects(meshes, false);
+        if (hits.length === 0) {
+          clearSelection();
+          renderer.render(scene, camera);
+          return null;
+        }
+        selectedId = hits[0].object.name;
+        applyScales();
+        updateReadouts();
+        renderer.render(scene, camera);
+        return selectedId;
+      }
+
+      function cycle() {
+        paletteIndex = (paletteIndex + 1) % 6;
+        for (let i = 0; i < meshes.length; i++) {
+          meshes[i].material.color.setHex(palette[(paletteIndex + i) % 6]);
+        }
+        updateReadouts();
+        renderer.render(scene, camera);
+      }
+
+      function reset() {
+        time = 0;
+        paletteIndex = 0;
+        selectedId = null;
+        for (let i = 0; i < meshes.length; i++) {
+          meshes[i].material.color.setHex(palette[i]);
+          meshes[i].scale.setScalar(1);
+        }
+        camera.position.set(0, 0, 20);
+        camera.lookAt(0, 0, 0);
+        camera.updateMatrixWorld();
+        timeSlider.value = '0';
+        applyPose();
+        updateReadouts();
+        renderer.render(scene, camera);
+      }
+
+      function getState() {
+        scene.updateMatrixWorld(true);
+        return {
+          time,
+          paletteIndex,
+          selectedId,
+          shards: meshes.map((mesh) => {
+            const pivot = mesh.parent;
+            const worldPosition = mesh.getWorldPosition(new THREE.Vector3());
+            const localPosition = mesh.position;
+            const rotation = pivot.rotation;
+            return {
+              id: mesh.name,
+              localPosition: { x: localPosition.x, y: localPosition.y, z: localPosition.z },
+              worldPosition: { x: worldPosition.x, y: worldPosition.y, z: worldPosition.z },
+              pivotRotation: { x: rotation.x, y: rotation.y, z: rotation.z },
+              scale: mesh.scale.x,
+              color: '#' + mesh.material.color.getHexString().toLowerCase()
+            };
+          })
+        };
+      }
+
+      function setTimeFromSlider() {
+        const value = Number(timeSlider.value);
+        if (setTime(value)) timeSlider.value = String(value);
+      }
+
+      timeSlider.addEventListener('input', setTimeFromSlider);
+      cycleButton.addEventListener('click', cycle);
+      resetButton.addEventListener('click', reset);
+
+      canvas.addEventListener('click', (event) => {
+        const bounds = canvas.getBoundingClientRect();
+        const ndcX = ((event.clientX - bounds.left) / bounds.width) * 2 - 1;
+        const ndcY = -((event.clientY - bounds.top) / bounds.height) * 2 + 1;
+        pick(ndcX, ndcY);
+      });
+
+      window.addEventListener('keydown', (event) => {
+        if (event.code === 'Space' || event.key === ' ') {
+          event.preventDefault();
+          if (!event.repeat) cycle();
+        }
+      });
+
+      window.shardLab = {
+        scene,
+        camera,
+        renderer,
+        raycaster,
+        pivots,
+        meshes,
+        setTime,
+        pick,
+        cycle,
+        reset,
+        getState
+      };
+
+      applyPose();
+      updateReadouts();
+      renderer.render(scene, camera);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+{
+  "version": "3.0",
+  "task": "deterministic-chisel-chain-snapshot-studio",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Create six unit cubes named `link-0` through `link-5`.",
+      "action": "Load the app with empty storage and inspect the live scene graph and mesh geometry.",
+      "expected": "There are six unit-box meshes in ID order; link-0 is at local (0,1,0), and each subsequent node is parented to its predecessor at local (0,0,-2), producing initial world positions (0,1,-2*i). (Tolerance: 1e-5 per coordinate and dimension)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "`setNode` accepts optional `position`, `rotation`, and `scale` arrays in local coordinates.",
+      "action": "At tick 0, call setNode('link-2',{position:[1,0,-2],scale:[2,1,1]}) and inspect local and world transforms.",
+      "expected": "The call returns true; link-2 has local position (1,0,-2) and scale (2,1,1), and its world position is (1,1,-4) because all ancestor rotations are zero. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "For valid input, set the tick and every node’s local rotation to `rx=sin(0.2*time)*0.1`, `ry=sin(0.3*time)*0.1`, `rz=sin(0.7*time)*0.2`, where `time=tick/60` seconds.",
+      "action": "Call setTick(60), wait for a rendered frame, and read all six mesh rotations.",
+      "expected": "Every node has rotation (0.1*sin(0.2),0.1*sin(0.3),0.2*sin(0.7)); getState().tick is 60, and repeated reads without another setTick do not change the values. (Tolerance: 1e-5 per rotation component)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "Keep at most five snapshots; saving a sixth removes the oldest.",
+      "action": "From reset, save six valid snapshots labeled one through six, changing tick before each save, then inspect getHistory().",
+      "expected": "Exactly snap-2 through snap-6 remain in oldest-first order; snap-1 is absent, each snapshot preserves its own tick and deep-copied node transforms, and the next saved ID is snap-7. (Tolerance: Exact IDs, ordering, counts, and state values)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T05",
+      "requirement": "Persist current state, retained snapshots, and the next numeric ID under localStorage key `chiselChainStudio:v1` immediately after every successful mutation.",
+      "action": "Set link-1 position to [0.5,0,-2], set tick 120, save a snapshot named kept, and reload the page.",
+      "expected": "The live hierarchy and getState() restore the edited position and tick 120, getHistory() contains kept, and the next snapshot receives the following unused numeric ID. (Tolerance: 1e-5 for numeric transforms; exact persistence key and IDs)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "Unknown IDs, malformed arrays, or out-of-range values return false without changing anything; valid calls return true.",
+      "action": "Capture getState(), attempt an unknown ID, a two-component position, scale 0, and tick 60.5, then call reset().",
+      "expected": "Every invalid call returns false and leaves state byte-for-byte equivalent; reset restores default transforms and tick 0, empties history, resets numbering, and writes the clean state to storage. (Tolerance: Exact state equality and reset counts)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

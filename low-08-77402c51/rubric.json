@@ -1,0 +1,98 @@
+{
+  "version": "3.0",
+  "task": "deterministic-stl-facet-inspection-persistence-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T03",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "The mesh must have 12 unindexed vertices, four three-vertex groups, normalized geometric normals, and a base bounding box of min (0,0,0), max (2,2,2).",
+      "action": "Load the page and inspect mesh attributes, groups, normals, and baseBox.",
+      "expected": "There are 12 position vertices and four groups; all four normals are unit length and outward according to the fixture winding; baseBox is exactly the stated box. (Tolerance: 1e-5 per component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "For facet i, displace all three of its vertices by normal[i] multiplied by explode; do not move the mesh object itself.",
+      "action": "Call setExplode(0.5), update matrices, and inspect object transform and facet vertices.",
+      "expected": "Mesh position remains (0,0,0); facet 0 starts at (0,0,-0.5), and facet 3 starts at (2+0.5/sqrt(3),0.5/sqrt(3),0.5/sqrt(3)). (Tolerance: 1e-5 per component)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "A canvas click whose ray hits the mesh must select its faceIndex; clicking empty space sets selected to -1.",
+      "action": "Raycast or click a point known to lie on facet 2, then click a ray that misses the mesh.",
+      "expected": "Facet 2 becomes selected and yellow while its vertices stay fixed; the miss changes selected to -1 and restores all gray materials. (Tolerance: Exact facet index; 1e-5 for unchanged positions)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "Persist state automatically after selection, explosion, and orbit-control changes in localStorage key “stlFacetLab.v1”.",
+      "action": "Select facet 1, set explode to 0.25, move the camera and target, then reload and inspect state and scene.",
+      "expected": "The storage JSON has the required version and vectors, and reload restores the same selection, explosion, camera position, and target. (Tolerance: 1e-5 for numeric state)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T05",
+      "requirement": "If parsing or any validation fails, ignore the entire saved state and use every default; do not partially restore it.",
+      "action": "Before startup, store version 1 JSON with selected 2, explode 0.8, valid cameraPosition, and a target containing a non-finite or nonnumeric component; reload.",
+      "expected": "No field is restored: selected=-1, explode=0, camera=(7,5,7), target=(1,1,1), and geometry is unexploded. (Tolerance: 1e-5 per component)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "reset must remove the storage key and restore selected=-1, explode=0, camera position (7,5,7), target (1,1,1), original vertex positions, and gray materials, then save those defaults.",
+      "action": "Change every persisted field, retain object references, invoke reset, and inspect storage, geometry, materials, and object identity.",
+      "expected": "All defaults and original vertices are restored, default JSON is saved, and mesh, camera, controls, and baseBox references are unchanged. (Tolerance: 1e-5 per component; exact object identity)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

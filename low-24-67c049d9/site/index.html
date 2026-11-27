@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Meridian Parallax Lab, a procedural off-axis stereo scene built with Three.js."
+    />
+    <title>Meridian Parallax Lab</title>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/low-24-67c049d9/site/assets/index-Be_10jpb.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/low-24-67c049d9/site/assets/index-TP_4driX.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">Optical survey / dual eye</p>
+          <h1>Meridian Parallax Lab</h1>
+        </div>
+        <div class="view-telemetry" aria-live="polite">
+          <span id="yaw-readout">Yaw 0.00°</span>
+          <span id="pitch-readout">Pitch 0.00°</span>
+        </div>
+      </header>
+
+      <section class="viewport-frame" aria-label="Stereo beacon viewport">
+        <canvas
+          id="meridian-canvas"
+          width="800"
+          height="600"
+          aria-label="An off-axis stereo view of six colored beacons inside a dark meridian shell"
+        ></canvas>
+        <div class="stereo-divider" aria-hidden="true"></div>
+        <div class="canvas-hud">
+          <span class="hud-label">Selected</span>
+          <output id="selection-readout" aria-live="polite">null</output>
+        </div>
+        <div class="eye-label eye-label-left" aria-hidden="true">L</div>
+        <div class="eye-label eye-label-right" aria-hidden="true">R</div>
+      </section>
+
+      <footer class="status-bar">
+        <span>Click a beacon to inspect it.</span>
+        <span class="api-note">API: <code>window.meridianLab</code></span>
+      </footer>
+    </main>
+
+  </body>
+</html>

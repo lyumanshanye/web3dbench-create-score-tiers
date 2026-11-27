@@ -1,0 +1,60 @@
+{
+  "Q_human": null,
+  "Q_vlm": 100.0,
+  "browser_calls": 38,
+  "end_to_end_Q_vlm": 100.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-26T19-46-25-106Z.jpeg",
+        "evidence/page-2026-11-26T19-48-51-552Z.jpeg"
+      ],
+      "reason": "Every stated requirement was delivered and verified: scene graph, API surface, drag/target formulas, deterministic time, picking, focus, and reset, exposed through window.dioramaLab.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-26T19-47-06-477Z.jpeg",
+        "evidence/page-2026-11-26T19-47-57-135Z.jpeg",
+        "evidence/page-2026-11-26T19-48-51-552Z.jpeg"
+      ],
+      "reason": "Drag, release easing, click-pick, list-focus, Default view and Reset all give immediate visible and numeric feedback with reliable recovery.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-26T19-46-25-106Z.jpeg",
+        "evidence/page-2026-11-26T19-47-06-477Z.jpeg",
+        "evidence/page-2026-11-26T19-48-03-330Z.jpeg"
+      ],
+      "reason": "Shapes, scale, platform relation, lighting and occlusion are coherent in initial, rotated, and focused views.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-26T19-48-15-090Z.jpeg",
+        "evidence/page-2026-11-26T19-48-20-051Z.jpeg",
+        "evidence/page-2026-11-26T19-48-51-552Z.jpeg"
+      ],
+      "reason": "Reload, resizing, repeated drags, focus and reset all worked without errors; console is clean and all resources are local.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-26T19-46-25-106Z.jpeg",
+        "evidence/page-2026-11-26T19-48-20-051Z.jpeg"
+      ],
+      "reason": "Composition, typography, color palette, hierarchy and selection highlighting form a coherent expression; state zones are visually distinct.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 7
+}

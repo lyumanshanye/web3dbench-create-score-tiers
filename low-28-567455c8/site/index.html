@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ground-Station Pass Lab</title>
+    <script type="module" crossorigin src="./assets/index-loDOvKAc.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DWV0MoiN.css">
+  </head>
+  <body>
+    <main id="app">
+      <header>
+        <div>
+          <p class="eyebrow">ORBITAL OPERATIONS / VISIBILITY LAB</p>
+          <h1>Ground-Station Pass Lab</h1>
+        </div>
+        <div class="clock">
+          <span class="label">MISSION TIME</span>
+          <output id="time-output">T+ 000.0 s</output>
+        </div>
+      </header>
+
+      <div class="layout">
+        <section class="viewport" aria-label="Three-dimensional satellite and ground station view">
+          <canvas id="scene" width="800" height="600"></canvas>
+          <div class="hint">Drag to orbit &middot; scroll to zoom &middot; click a satellite to select</div>
+        </section>
+
+        <aside class="panel">
+          <section>
+            <div class="section-title">
+              <h2>Time Control</h2>
+              <span id="time-value">0.0 s</span>
+            </div>
+            <label class="slider-label" for="time-slider">Elapsed time / seconds</label>
+            <input id="time-slider" type="range" min="0" max="120" step="0.1" value="0" />
+            <div class="scale"><span>0</span><span>60</span><span>120</span></div>
+            <button id="step-button" class="wide" type="button">Step +1.0 s</button>
+          </section>
+
+          <section>
+            <div class="section-title">
+              <h2>Satellite Fleet</h2>
+              <span id="visible-count">0 visible</span>
+            </div>
+            <div class="sat-buttons" role="group" aria-label="Select satellite">
+              <button type="button" data-select="sat-A"><i class="swatch a"></i>A</button>
+              <button type="button" data-select="sat-B"><i class="swatch b"></i>B</button>
+              <button type="button" data-select="sat-C"><i class="swatch c"></i>C</button>
+            </div>
+            <div class="actions">
+              <button id="focus-button" type="button" disabled>Focus selected</button>
+              <button id="clear-button" type="button">Clear selection</button>
+            </div>
+          </section>
+
+          <section class="telemetry">
+            <div class="section-title">
+              <h2>Visibility Readout</h2>
+              <span class="rule">s<sub>y</sub> &gt; 0</span>
+            </div>
+            <dl class="summary">
+              <div><dt>Selected</dt><dd id="selected-value">&mdash;</dd></div>
+              <div><dt>Visible IDs</dt><dd id="visible-value">&mdash;</dd></div>
+            </dl>
+            <div id="satellite-readout" class="readout"></div>
+            <p class="note">Elevation = asin(s<sub>y</sub> / 8). Satellites exactly on the horizon are not visible.</p>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>

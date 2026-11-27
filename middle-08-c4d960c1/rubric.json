@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "deterministic-procedural-terrain-flight-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Build an indexed `THREE.BufferGeometry` terrain with 33×33 vertices.",
+      "action": "Inspect terrain geometry attributes and indices, then sample vertices at grid coordinates (0,0), (2,0), and (-3,4).",
+      "expected": "There are 1089 vertices, 6144 indices forming 2048 triangles, XZ bounds [-8,8], the specified winding, and every sampled Y equals heightAt within tolerance.",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "For time t seconds, use angle `a=2*Math.PI*t/12`, `x=6*cos(a)`, `z=6*sin(a)`, and drone position `(x,heightAt(x,z)+clearance,z)`.",
+      "action": "Call setTime(0), then setTime(3), and inspect drone world positions and getState after each call.",
+      "expected": "At t=0 the drone is (6,heightAt(6,0)+2,0); at t=3 it is (0,heightAt(0,6)+2,6), with matching reported times and positions. (Tolerance: 1e-5)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T03",
+      "requirement": "`setClearance(v)` accepts only finite values, clamps them to [0.5,4], and immediately repositions the drone.",
+      "action": "At a fixed time, call setClearance(9), setClearance(-2), and setClearance(NaN), inspecting state after each call.",
+      "expected": "Clearance becomes 4, then 0.5, then remains 0.5 after NaN; drone height equals terrain height plus the active clearance each time. (Tolerance: 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T04",
+      "requirement": "`step(frames)` advances exactly `frames/60` seconds only while playing; invalid negative or noninteger frames are ignored.",
+      "action": "While paused call step(60), then setPlaying(true), call step(30), and finally call step(-1) and step(1.5).",
+      "expected": "Paused stepping leaves time unchanged; valid playing stepping adds 0.5 seconds; both invalid calls leave that time unchanged. (Tolerance: 1e-5)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "On a hit, show the beacon at `hit.point + 0.05*hit.face.normal transformed to world space`, normalized, and record selection `{point:[x,y,z],normal:[x,y,z]}` using the world hit point and normalized world normal.",
+      "action": "Project a known terrain vertex with projectPoint, call pick at the returned NDC, then pick at NDC (2,2).",
+      "expected": "The hit selection point and unit world normal match the terrain intersection, beacon offset is 0.05 along that normal, and the out-of-range miss hides it and clears selection. (Tolerance: 1e-4 for projected-ray intersection; 1e-5 for offset and normal)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "`reset()` restores time 0, clearance 2, paused playback, null selection, a hidden beacon, the initial camera position and controls target, and the corresponding initial drone pose without rebuilding terrain.",
+      "action": "Change time, clearance, playback, selection, and camera; retain the terrain reference; call reset and inspect all state.",
+      "expected": "Every listed value returns to its initial value, the terrain object identity is unchanged, and the drone returns to its t=0 clearance-2 pose. (Tolerance: 1e-5)",
+      "dimension": "stability"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

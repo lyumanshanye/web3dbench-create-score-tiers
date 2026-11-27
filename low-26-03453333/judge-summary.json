@@ -1,0 +1,61 @@
+{
+  "Q_human": null,
+  "Q_vlm": 37.5,
+  "browser_calls": 48,
+  "end_to_end_Q_vlm": 0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-27-02-720Z.jpeg",
+        "evidence/page-2026-11-27T01-27-57-620Z.jpeg",
+        "evidence/page-2026-11-27T01-28-18-200Z.jpeg"
+      ],
+      "reason": "Most specified API and state contracts work, including deterministic timing, projections, snapshots, and reset, but the primary requested projector-array visualization is absent and a substantial required flow fails in the UI.",
+      "score": 2
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-27-57-620Z.jpeg",
+        "evidence/page-2026-11-27T01-28-05-476Z.jpeg",
+        "evidence/page-2026-11-27T01-28-18-200Z.jpeg"
+      ],
+      "reason": "Required controls and repeat/reset flows work and expose state, including keyboard slider adjustment and deterministic API changes. This is limited by the missing visual feedback from the main subject and off-screen mobile controls; those are treated separately in spatial and stability.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-27-02-720Z.jpeg",
+        "evidence/page-2026-11-27T01-27-39-886Z.jpeg",
+        "evidence/page-2026-11-27T01-27-45-472Z.jpeg"
+      ],
+      "reason": "The page contains live 3D grid/helper geometry, but the key subject, the three box instances, does not render in any inspected view. The required projected texture, depth, and occlusion on the boxes cannot be observed.",
+      "score": 0
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-29-00-123Z.jpeg",
+        "evidence/page-2026-11-27T01-28-30-449Z.jpeg",
+        "evidence/page-2026-11-27T01-28-41-468Z.jpeg"
+      ],
+      "reason": "Desktop reload and repeated controls are stable without crashing, but the main canvas never renders properly due to shader compilation failure and the narrow layout overflows, hiding controls.",
+      "score": 2
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-27-02-720Z.jpeg",
+        "evidence/page-2026-11-27T01-28-05-476Z.jpeg"
+      ],
+      "reason": "The interface has a readable dark technical aesthetic and clear hierarchy, but the empty main scene and missing colored boxes are an obvious visual inconsistency with the stated purpose.",
+      "score": 2
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": false,
+  "runtime_status": "PASS",
+  "scene_status": "FAIL",
+  "verified_images": 10
+}

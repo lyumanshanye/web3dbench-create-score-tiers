@@ -1,0 +1,57 @@
+{
+  "Q_human": null,
+  "Q_vlm": 83.8,
+  "browser_calls": 54,
+  "end_to_end_Q_vlm": 83.8,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-03-14-048Z.jpeg",
+        "evidence/page-2026-11-27T01-05-01-260Z.jpeg"
+      ],
+      "reason": "All stated requirements delivered: API surface, fixture geometry, swept collision with playable clamp, validation, fixed steps, projection, reset, telemetry. Caveat: the live-key auto simulation conflicts with 'simulation advances only through step/attemptMove' but the required flows themselves work; iOS hidden mobile readout is a layout caveat.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-04-07-491Z.jpeg",
+        "evidence/page-2026-11-27T01-04-29-506Z.jpeg"
+      ],
+      "reason": "Primary controls and keyboard work with meaningful feedback, repeat and reset flows recover reliably; drawback is the auto-running simulation while keys are held and mobile telemetry being hidden, which reduces discoverability of state.",
+      "score": 3
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-04-10-596Z.jpeg",
+        "evidence/page-2026-11-27T01-04-13-310Z.jpeg"
+      ],
+      "reason": "Shapes, scale, lighting and multi-view depth are coherent; minor collision edge cases (boundary contact not counted as collision; multi-wall path can land inside Wall B's expanded rect) are local spatial-contract defects.",
+      "score": 3
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-04-16-975Z.jpeg",
+        "evidence/page-2026-11-27T01-05-01-260Z.jpeg"
+      ],
+      "reason": "Reliable across reload, resize, repeated steps and reset with no console errors and only local resources; local issue is mobile hide of the numeric telemetry readout.",
+      "score": 3
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-03-14-048Z.jpeg",
+        "evidence/page-2026-11-27T01-05-01-260Z.jpeg"
+      ],
+      "reason": "Purposeful palette, typographic hierarchy, legend, telemetry and 3D scene form a coherent expression; details like the capsule direction marker and boundary outline improve understanding.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 8
+}

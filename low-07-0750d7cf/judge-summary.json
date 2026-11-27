@@ -1,0 +1,65 @@
+{
+  "Q_human": null,
+  "Q_vlm": 26.2,
+  "browser_calls": 83,
+  "end_to_end_Q_vlm": 0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-24-36-574Z.jpeg",
+        "evidence/page-2026-11-27T02-25-27-034Z.jpeg",
+        "evidence/page-2026-11-27T02-25-53-336Z.jpeg",
+        "evidence/page-2026-11-27T02-27-01-574Z.jpeg"
+      ],
+      "reason": "The requested lab state, API, playback, expressions, reset, and cue contract exist, but the central requested flow is not delivered visually: visemes do not deform a visible head, and the head disappears instead. The visible timeline also does not respond. These are substantial failures of the core viseme interaction, beyond a minor omission.",
+      "score": 1
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-25-18-155Z.jpeg",
+        "evidence/page-2026-11-27T02-25-46-842Z.jpeg",
+        "evidence/page-2026-11-27T02-27-01-574Z.jpeg"
+      ],
+      "reason": "Play/Pause, expressions, Reset, repeat playback, clamps, and keyboard button activation work reliably, but the advertised timeline does not accept direct or keyboard changes. Seeking via the API changes numeric state without producing visible viseme deformation.",
+      "score": 2
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-24-36-574Z.jpeg",
+        "evidence/page-2026-11-27T02-25-27-034Z.jpeg",
+        "evidence/page-2026-11-27T02-25-18-155Z.jpeg",
+        "evidence/page-2026-11-27T02-25-53-336Z.jpeg"
+      ],
+      "reason": "Although the initial head and floor show genuine 3D, the essential task-relevant geometry across viseme states is absent: nonzero jaw, wide, round, and smile influences cause the head skin to disappear rather than deform in depth. The core viseme presentation therefore has no relevant effective subject when operated.",
+      "score": 0
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-26-06-111Z.jpeg",
+        "evidence/page-2026-11-27T02-26-54-655Z.jpeg",
+        "evidence/page-2026-11-27T02-27-40-005Z.jpeg"
+      ],
+      "reason": "Desktop runtime and repeated operations remain stable, and reload completes. The narrow layout has a major problem: the fixed-width canvas and controls overflow horizontally and crop the main scene. Console contains only a nonblocking favicon 404.",
+      "score": 2
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-24-36-574Z.jpeg",
+        "evidence/page-2026-11-27T02-25-27-034Z.jpeg",
+        "evidence/page-2026-11-27T02-26-06-111Z.jpeg",
+        "evidence/page-2026-11-27T02-27-40-005Z.jpeg"
+      ],
+      "reason": "The initial layout, typography, telemetry, and teal/orange palette are coherent and readable. Scene presentation breaks in active states as the head vanishes; on mobile, fixed 800 px content overflows the 390 px viewport and clips the face and timeline.",
+      "score": 2
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": false,
+  "runtime_status": "PASS",
+  "scene_status": "FAIL",
+  "verified_images": 10
+}

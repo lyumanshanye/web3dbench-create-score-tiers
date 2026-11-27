@@ -1,0 +1,61 @@
+{
+  "Q_human": null,
+  "Q_vlm": 100.0,
+  "browser_calls": 68,
+  "end_to_end_Q_vlm": 100.0,
+  "full_task_pass": true,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-04-41-024Z.jpeg",
+        "evidence/page-2026-11-27T02-05-22-827Z.jpeg",
+        "evidence/page-2026-11-27T02-05-49-585Z.jpeg"
+      ],
+      "reason": "All explicitly requested geometry, API semantics, visible controls, pricing, selection, slot limits, deterministic IDs, movement, reset, and local-only dependency behavior were delivered and verified across tested states.",
+      "score": 4
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-05-03-534Z.jpeg",
+        "evidence/page-2026-11-27T02-05-40-502Z.jpeg",
+        "evidence/page-2026-11-27T02-06-30-415Z.jpeg"
+      ],
+      "reason": "Primary actions, repeated additions, selection, removal, invalid attempts, boundary handling, reset recovery, mobile controls, and keyboard activation all produced reliable and meaningful feedback.",
+      "score": 4
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-04-51-034Z.jpeg",
+        "evidence/page-2026-11-27T02-05-35-297Z.jpeg",
+        "evidence/page-2026-11-27T02-05-40-502Z.jpeg"
+      ],
+      "reason": "Dimensions, positions, depth, wall contact, occlusion, lighting, and camera controls are consistently coherent across multiple views. All seven cupboards line up correctly and remain readable from orbit and zoom views.",
+      "score": 4
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-06-30-415Z.jpeg",
+        "evidence/page-2026-11-27T02-06-35-513Z.jpeg"
+      ],
+      "reason": "Repeated and boundary operations, reload, both viewports, lower controls, and keyboard focus remained stable. Required assets loaded locally; the minor favicon 404 did not affect rendering or interaction.",
+      "score": 4
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-04-41-024Z.jpeg",
+        "evidence/page-2026-11-27T02-05-03-534Z.jpeg",
+        "evidence/page-2026-11-27T02-06-12-855Z.jpeg"
+      ],
+      "reason": "The restrained workshop palette, clear header/price hierarchy, uncluttered scene, and distinct blue selection treatment form a coherent presentation. Controls and instruction captions remain legible on desktop and mobile.",
+      "score": 4
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": true,
+  "runtime_status": "PASS",
+  "scene_status": "PASS",
+  "verified_images": 14
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10191b" />
+    <title>Mountain Arena Foundry</title>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/high-17-ee034021/site/assets/index-4O5WuSnw.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/high-17-ee034021/site/assets/index-Co9o0cWh.css">
+  </head>
+  <body>
+    <canvas id="arena-canvas" aria-label="Interactive mountain arena"></canvas>
+    <header class="brand">
+      <p class="eyebrow">PROCEDURAL STUDY No. 07</p>
+      <h1>Mountain<br /><em>Arena</em> Foundry</h1>
+      <p class="subtitle">Fifty-two stone markers, cast in two counter-rotating rings.</p>
+    </header>
+    <aside class="panel" aria-label="Arena controls">
+      <div class="panel-heading">
+        <span>Foundry controls</span>
+        <span id="status-dot" class="status-dot" aria-hidden="true"></span>
+      </div>
+      <label class="seed-field" for="seed">
+        <span>Seed</span>
+        <input id="seed" type="number" min="0" max="4294967295" step="1" value="7" />
+      </label>
+      <div class="button-grid">
+        <button id="regenerate" class="wide">Regenerate</button>
+        <button id="play">Play</button>
+        <button id="reset" class="quiet">Reset</button>
+      </div>
+      <div class="readout">
+        <div><span>Time</span><strong id="time">0.000</strong></div>
+        <div><span>Cones</span><strong id="cone-count">52</strong></div>
+        <div><span>Selected</span><strong id="selected">—</strong></div>
+      </div>
+      <p class="hint">Drag to orbit · Scroll to zoom · Click a cone to inspect</p>
+    </aside>
+    <div id="error" class="error" role="alert" hidden></div>
+  </body>
+</html>

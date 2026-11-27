@@ -1,0 +1,98 @@
+{
+  "version": "3.0",
+  "task": "deterministic-voxel-arch-stability-workshop",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04",
+    "T05"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Initialize exactly these 12 cells: [-2,0,0],[-1,0,0],[0,0,0],[1,0,0],[2,0,0],[-2,1,0],[-2,2,0],[2,1,0],[2,2,0],[-1,2,0],[0,2,0],[1,2,0].",
+      "action": "Load the page and inspect the live cell map and generated mesh attributes.",
+      "expected": "There are 12 cells, 48 exposed quads, 96 triangles, and 288 non-indexed position vertices; no internal face is emitted. (Tolerance: Exact counts; vertex coordinates within 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Thus N cells with E face-adjacent pairs produce 6N−2E quads.",
+      "action": "Call attemptPlace([0,1,0]) and inspect the returned value, state, and rebuilt geometry.",
+      "expected": "The call returns true; the new cube is centered at (0,1.5,0), exposedFaces is 50, and the geometry has 300 vertices. (Tolerance: Exact counts; center within 1e-5)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Rejections are atomic, change no geometry, and set `lastRejected` to one of `bounds`, `occupied`, `missing`, `disconnected`, or `unsupported`; use `disconnected` when no ground path exists and `unsupported` when the shortest ground path exceeds four edges.",
+      "action": "From reset, attempt [3,0,0], [0,1,1], and [0,3,0] in sequence, comparing state and geometry after each call.",
+      "expected": "All calls return false with reasons bounds, disconnected, and unsupported respectively; the original 12 cells and 288 vertices remain unchanged. (Tolerance: Exact state and counts)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T04",
+      "requirement": "`removeCell` rejects a missing cell or any result violating that same connectivity rule.",
+      "action": "From reset, call removeCell([0,2,0]), then separately reset and call removeCell([0,0,0]).",
+      "expected": "The first call returns false with disconnected and preserves the arch; the second returns true and leaves 11 cells, 46 exposed quads, and 276 vertices. (Tolerance: Exact counts)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T05",
+      "requirement": "`pickCell` raycasts the generated mesh and returns `{cell,normal}` for the hit cube and its axis-aligned world face normal, or null on a miss.",
+      "action": "Project cell [0,2,0], pick at the returned NDC coordinates, and then pick at NDC (-0.99,-0.99).",
+      "expected": "The center corresponds to world (0,2.5,0); the first hit identifies [0,2,0] with a unit axis-aligned normal, and the corner miss returns null. (Tolerance: Projection and normal components within 1e-5)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T06",
+      "requirement": "`reset()` restores the exact initial cells, clears rejection state, rebuilds the mesh, and restores the initial camera and controls target.",
+      "action": "Make accepted and rejected edits, move the camera, call reset, and inspect state, geometry, camera, and controls.",
+      "expected": "The exact initial 12-cell set and 48 quads return, lastRejected is null, camera position is (7,6,9), and controls target is (0,1,0). (Tolerance: Coordinates within 1e-5; exact cell and face counts)",
+      "dimension": "spatial"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}

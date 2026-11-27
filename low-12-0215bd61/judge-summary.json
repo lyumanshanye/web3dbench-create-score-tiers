@@ -1,0 +1,63 @@
+{
+  "Q_human": null,
+  "Q_vlm": 32.5,
+  "browser_calls": 84,
+  "end_to_end_Q_vlm": 0,
+  "full_task_pass": false,
+  "infra_status": "NORMAL",
+  "must_status": "PASS",
+  "note": "Uncalibrated VLM preview; human scoring remains pending. Image delivery does not establish grading accuracy.",
+  "quality": {
+    "instruction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-56-57-048Z.jpeg",
+        "evidence/page-2026-11-27T01-58-21-536Z.jpeg",
+        "evidence/page-2026-11-27T02-00-02-688Z.jpeg"
+      ],
+      "reason": "The API, curve/instance math, coordinate editing, slider, Step, and grid are implemented, but the requested visible curve and track flow is broken, leaving a substantial core requirement unmet.",
+      "score": 2
+    },
+    "interaction": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-59-06-277Z.jpeg",
+        "evidence/page-2026-11-27T01-59-51-209Z.jpeg",
+        "evidence/page-2026-11-27T02-00-02-688Z.jpeg"
+      ],
+      "reason": "Slider, keyboard range control, Step, coordinate editing, and invalid-input rejection work numerically. Requested curve/track visual feedback is absent, and Reset restores state but initially detaches the rebuilt track, so core feedback and recovery are only partly reliable.",
+      "score": 2
+    },
+    "spatial": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-56-57-048Z.jpeg",
+        "evidence/page-2026-11-27T01-58-15-325Z.jpeg",
+        "evidence/page-2026-11-27T01-58-21-536Z.jpeg"
+      ],
+      "reason": "The effective 3D scene lacks the key subject: the track bars and curve line are invisible in initial views, leaving only control spheres, traveler, grid, and shadows. Numeric instance data is correct in probes, but the relevant spatial subject is not delivered visibly.",
+      "score": 0
+    },
+    "stability": {
+      "evidence": [
+        "evidence/page-2026-11-27T02-00-32-502Z.jpeg",
+        "evidence/page-2026-11-27T02-00-45-268Z.jpeg",
+        "evidence/page-2026-11-27T02-00-54-714Z.jpeg",
+        "evidence/page-2026-11-27T01-59-39-870Z.jpeg"
+      ],
+      "reason": "The app loads, reloads, and remains interactive across both viewport sizes without exceptions. Track/curve presentation is inconsistent across load and interaction, first Reset detaches the rebuilt track, and mobile controls require panel scrolling; these are major functional/layout issues.",
+      "score": 2
+    },
+    "visual": {
+      "evidence": [
+        "evidence/page-2026-11-27T01-56-57-048Z.jpeg",
+        "evidence/page-2026-11-27T01-59-21-334Z.jpeg",
+        "evidence/page-2026-11-27T02-00-11-178Z.jpeg"
+      ],
+      "reason": "The title, compact metric hierarchy, restrained palette, and procedural-lab presentation cohere and remain legible. Missing curve/track geometry and disconnected halo shadows are major scene-visual defects; mobile panel cropping is a local layout issue.",
+      "score": 2
+    }
+  },
+  "quality_status": "PENDING",
+  "runtime_and_3d_valid": false,
+  "runtime_status": "PASS",
+  "scene_status": "FAIL",
+  "verified_images": 15
+}

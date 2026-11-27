@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0c1220" />
+    <title>Capsule Corridor Lab</title>
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/middle-30-e4d33f6f/site/assets/index-6B3Xyb20.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/middle-30-e4d33f6f/site/assets/index-CZbu9Lk1.css">
+  </head>
+  <body>
+    <div id="app">
+      <div id="viewport"></div>
+      <header class="masthead">
+        <p class="eyebrow">Spatial systems · 01</p>
+        <h1>Capsule<br />Corridor Lab</h1>
+        <p class="subtitle">
+          A swept-axis collision study. Guide the capsule through the colored corridor and
+          test the edge of every rectangle.
+        </p>
+      </header>
+      <aside class="telemetry" aria-label="Live simulation readout">
+        <div class="telemetry-title">
+          <span>Telemetry</span>
+          <span class="live-dot">Live</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Position</span>
+          <span class="stat-value" id="stat-position">-3.000, 0.000 m</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Steps</span>
+          <span class="stat-value" id="stat-steps">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Collisions</span>
+          <span class="stat-value" id="stat-collisions">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Last move</span>
+          <span class="stat-value" id="stat-result">idle</span>
+        </div>
+      </aside>
+      <section class="controls" aria-label="Simulation controls">
+        <p class="controls-heading">Fixed-step controls</p>
+        <div class="step-row">
+          <button type="button" data-steps="1">+1 step</button>
+          <button type="button" data-steps="30">+30</button>
+          <button type="button" data-steps="120">+120</button>
+        </div>
+        <div class="action-row">
+          <button type="button" id="simulate">Run input</button>
+          <button type="button" id="reset">Reset lab</button>
+        </div>
+        <p id="step-output" aria-live="polite"></p>
+        <p class="key-hint">
+          <kbd>WASD</kbd> / arrows steer · <kbd>R</kbd> resets · simulation runs at
+          60 Hz, 3 m/s
+        </p>
+      </section>
+      <div class="legend" aria-hidden="true">
+        <span><i class="swatch-player"></i>Capsule</span>
+        <span><i class="swatch-wall-a"></i>Wall A</span>
+        <span><i class="swatch-wall-b"></i>Wall B</span>
+      </div>
+    </div>
+  </body>
+</html>

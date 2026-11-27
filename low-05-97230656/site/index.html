@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0c151d" />
+    <title>Voxel Arch Stability Workshop</title>
+    <link rel="icon" href="/web3dbench-create-score-tiers/low-05-97230656/site/arch.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="/web3dbench-create-score-tiers/low-05-97230656/site/assets/index-D383O_j7.js"></script>
+    <link rel="stylesheet" crossorigin href="/web3dbench-create-score-tiers/low-05-97230656/site/assets/index-DmNl0IUD.css">
+  </head>
+  <body>
+    <main class="workspace">
+      <header class="masthead">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div>
+            <p class="eyebrow">Structural study · 01</p>
+            <h1>Voxel Arch<br /><em>Stability Workshop</em></h1>
+          </div>
+        </div>
+        <div class="live-badge"><i></i> Live model</div>
+      </header>
+
+      <section class="stage-panel">
+        <div class="stage">
+          <canvas id="scene" width="800" height="600" aria-label="Interactive voxel arch model"></canvas>
+          <div class="stage-label">Perspective view <span>/ Y-up</span></div>
+          <div class="axis-gizmo" aria-hidden="true"><b>Y</b><i>X</i><span>Z</span></div>
+        </div>
+
+        <aside class="inspector">
+          <div class="inspector-head">
+            <p class="eyebrow">Live inspection</p>
+            <h2>Build report</h2>
+          </div>
+          <div class="metrics">
+            <div class="metric"><span>Blocks</span><strong id="cell-count">12</strong></div>
+            <div class="metric"><span>Exposed quads</span><strong id="quad-count">—</strong></div>
+          </div>
+          <div id="status" class="status" data-rejected="false">Structure stable</div>
+
+          <section class="rule">
+            <span class="rule-number">01</span>
+            <div><h3>Place</h3><p>Hover a face, then click the empty cell beside it.</p></div>
+          </section>
+          <section class="rule">
+            <span class="rule-number">02</span>
+            <div><h3>Remove</h3><p><kbd>Shift</kbd> + click or <kbd>Alt</kbd> + click an existing block.</p></div>
+          </section>
+          <section class="rule">
+            <span class="rule-number">03</span>
+            <div><h3>Ground rule</h3><p>Every block needs a face-connected route to <b>y = 0</b> within four edges.</p></div>
+          </section>
+
+          <div class="legend">
+            <span><i class="solid"></i> Stacked stone</span>
+            <span><i class="ghost"></i> Placement preview</span>
+          </div>
+          <button id="reset" type="button">Reset workshop <span>↺</span></button>
+          <p class="bounds-note">Build volume <b>5 × 4 × 5</b> · Y up · units 1.0</p>
+        </aside>
+      </section>
+
+      <footer>
+        <span>ARCH / STABILITY LAB</span>
+        <span>Drag to orbit · Scroll to zoom</span>
+        <span>Model is procedural</span>
+      </footer>
+    </main>
+  </body>
+</html>

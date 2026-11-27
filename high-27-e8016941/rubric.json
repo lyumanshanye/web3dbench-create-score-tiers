@@ -1,0 +1,97 @@
+{
+  "version": "3.0",
+  "task": "deterministic-spatial-panel-layout-lab",
+  "task_type": "constrained",
+  "must_assertions": [
+    "T01",
+    "T02",
+    "T04"
+  ],
+  "criteria": [
+    {
+      "id": "T01",
+      "requirement": "Defaults are P=1, G=1, weights=[1,2,1], producing widths [2,4,2], height 6, and positions [-4,0,0.1], [0,0,0.2], [4,0,0.3].",
+      "action": "Load the app and inspect the three live panel meshes and their local transforms.",
+      "expected": "Panel geometry widths are [2,4,2], all heights are 6, and positions exactly match the three listed vectors in panel order. (Tolerance: 1e-6 per dimension and coordinate)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T02",
+      "requirement": "Set each local position to x=(width_i−12)/2+left_i, y=(8−innerH)/2−P, z=its fixed elevation, and rebuild its PlaneGeometry to width_i×innerH.",
+      "action": "Call setLayout with padding 0.5, gap 0.5, and weights [1,1,1], then advance 1000 ms.",
+      "expected": "Each panel is 10/3×7; X positions are [-23/6,0,23/6], Y positions are 0, and Z remains [0.1,0.2,0.3]. (Tolerance: 1e-6)",
+      "dimension": "spatial"
+    },
+    {
+      "id": "T03",
+      "requirement": "Transitions last exactly 1000 ms and use linear interpolation: displayed=start+(target−start)×min(elapsed/1000,1).",
+      "action": "From defaults, set padding 1, gap 1, weights [1,1,1]; inspect after advance(500), then after advance(500).",
+      "expected": "At 500 ms widths are [7/3,10/3,7/3] and elapsed is 500; at 1000 ms widths are [8/3,8/3,8/3] and elapsed is 1000. (Tolerance: 1e-6)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T04",
+      "requirement": "`pickPanel(ndcX,ndcY)` uses a THREE.Raycaster from the camera, tests only the three panels, and returns the nearest panel name or null; the root is excluded.",
+      "action": "At the default layout and initial camera, call pickPanel(0,0), then pickPanel(0.95,0.95).",
+      "expected": "The first call returns panel-b and the second returns null, with no layout changes. (Tolerance: Exact string or null)",
+      "dimension": "interaction"
+    },
+    {
+      "id": "T05",
+      "requirement": "Invalid input returns `{ok:false,error:\"invalid-layout\"}` without changing state, geometry, transforms, selection, or animation.",
+      "action": "Record state and panel matrices, then call setLayout with weights [0,2,1], padding 1, and gap 1.",
+      "expected": "The specified error object is returned and all recorded state, geometry, matrices, selection, and elapsed time remain unchanged. (Tolerance: Exact state equality; 1e-6 for matrices)",
+      "dimension": "stability"
+    },
+    {
+      "id": "T06",
+      "requirement": "`reset()` cancels animation and immediately restores the default layout, elapsed=0, and selection=null; camera and canvas size are not reset.",
+      "action": "Start a nondefault transition, select a panel, move the camera, and call reset before completion.",
+      "expected": "Default geometry and transforms return immediately, elapsed is 0, selection is null, and the moved camera and canvas dimensions remain unchanged. (Tolerance: 1e-6 for numeric values)",
+      "dimension": "interaction"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "S01",
+      "instruction": "Inspect the initial rendered 3D scene and its declared state. Inspect task-relevant depth and geometry across at least three views where appropriate, and inspect composition, materials, lighting, color, and legibility.",
+      "criteria": [
+        "G01",
+        "G02",
+        "T01",
+        "T02",
+        "T03"
+      ]
+    },
+    {
+      "id": "S02",
+      "instruction": "Exercise the central interaction and numeric or geometry contract through the visible UI. Verify meaningful scene/state feedback without inventing unrequested controls.",
+      "criteria": [
+        "G03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S03",
+      "instruction": "Repeat the boundary, invalid-input, recovery, and reset sequence while inspecting live scene state.",
+      "criteria": [
+        "G04",
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06"
+      ]
+    },
+    {
+      "id": "S04",
+      "instruction": "Inspect 1440x900 and 390x844 layouts, including lower controls and keyboard focus. Reload and inspect console/resource diagnostics.",
+      "criteria": [
+        "G05"
+      ]
+    }
+  ]
+}
