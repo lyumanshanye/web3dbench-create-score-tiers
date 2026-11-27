@@ -1,6 +1,6 @@
 # Vortex Loom Tracer Playback
 
-仅通过生成器 JSON Schema 与字面引用检查；尚未完成全套静态语义复审、独立数学验证、离线启动与正式入库验收。
+本页为生成草稿，通过生成器 JSON Schema 与字面引用检查。静态复审与自动修订由同一模型执行，状态逐题列示；未经独立数学验证、离线启动或正式入库验收。
 
 ID: 530e7d9a-8e89-58a5-8b20-e3b25592edfd
 类型: creation | 变体: specific | 能力: animation_data
@@ -92,3 +92,6 @@ Build a single-page Three.js app called **Vortex Loom** that plays back a determ
   }
 ]
 ```
+
+静态复审: minor_revision
+自动修订: no_record

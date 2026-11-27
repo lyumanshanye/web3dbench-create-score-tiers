@@ -78,5 +78,8 @@
     "repository": "takumifukasawa/threejsSoftParticleDemo",
     "commit": "b9b1565de7c77c12425a9caeee9bdc2cacb9e2d0",
     "url": "https://github.com/takumifukasawa/threejsSoftParticleDemo/tree/b9b1565de7c77c12425a9caeee9bdc2cacb9e2d0"
-  }
+  },
+  "static_review_decision": "perfect",
+  "review_status": "completed",
+  "auto_correction_status": "no_record"
 }

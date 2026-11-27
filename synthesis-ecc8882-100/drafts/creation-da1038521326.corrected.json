@@ -1,0 +1,72 @@
+{
+  "title": "Snap Placement Studio",
+  "family": "cameras_picking",
+  "variation": "specific",
+  "requires_vision": false,
+  "candidate_instruction": "Build a self-contained Three.js browser app called “Snap Placement Studio” that recreates the PolySnap idea — pick a spot in a live 3D view and drop a procedural asset there — without any network, model files, or AR hardware. Use the clean starter (a single HTML page plus a module script with Three.js and OrbitControls available locally). Y is up, one unit is one meter, and all geometry is procedural.\n\n1. World and camera. Add a ground plane mesh named `ground` that is 10 m × 10 m, lies at y = 0, and covers x, z ∈ [-5, 5]. Add a 1 m grid helper. Use a PerspectiveCamera with fov 55, near 0.01, far 100, initial position (0, 2.2, 4.5), looking at (0, 0.6, 0). Enable OrbitControls for this default “Orbit” mode.\n\n2. Asset catalog. Define this inline catalog and build each asset as a Group whose main box is named `asset-<id>` and whose box is centered at local y = height/2 so the group origin sits on the ground:\n   - turkey: footprint 0.6 × 0.6, height 0.75, color 0xd98b3a\n   - robot: footprint 0.5 × 0.5, height 1.0, color 0x4a90d9\n   - crate: footprint 0.8 × 0.8, height 0.8, color 0x8a6d3b\n   - beacon: footprint 0.3 × 0.3, height 1.4, color 0x3ad9a0\n   A row of four buttons selects the active asset; “turkey” is active initially.\n\n3. Placement by picking. On pointerdown, raycast from the camera through the pointer. If the first hit is `ground` and the hit point satisfies |x| ≤ 4.5 and |z| ≤ 4.5 and fewer than 8 assets are placed, snap x and z to the nearest 0.25 m and add the active asset at (x, 0, z). If the point is outside the bounds or 8 assets already exist, place nothing and write “out of bounds” or “limit reached” to a status line. Each placement gets a monotonically increasing integer id starting at 1.\n\n4. Selection. Raycast placed assets before the ground. Clicking a placed asset selects it, tints its main box with emissive 0x333333, and shows `id`, `assetId`, and rounded x/z in a side panel; clicking empty ground clears the selection. Selecting an existing asset must never create a new placement.\n\n5. Camera modes. A “Device” button sets the camera to position (0, 1.6, 3.0), lookAt (0, 0.8, 0), fov 60, and disables OrbitControls; an “Orbit” button restores the initial pose and re-enables controls. A “Frame All” button sets the camera to look at the center of the placements' bounding box from 2× its radius away along the (0.6, 0.5, 1) direction; with no placements it restores the initial pose.\n\n6. State logging. Expose `window.log_state()` returning a JSON string with double-quoted keys, e.g. {\"mode\": \"Orbit\", \"selectedId\": null, \"placements\": [{\"id\": 1, \"assetId\": \"turkey\", \"x\": 0.0, \"z\": 0.0}]}, with placements in id order and x/z rounded to 2 decimals. Expose `window.reset_scene()` that removes all placements, clears selection, and restores the initial Orbit camera pose.",
+  "acceptance_checks": [
+    {
+      "id": "T01",
+      "requirement_quote": "Add a ground plane mesh named `ground` that is 10 m × 10 m, lies at y = 0, and covers x, z ∈ [-5, 5].",
+      "action": "Inspect the scene graph after load and read the ground mesh geometry and transform.",
+      "expected": "A mesh named 'ground' with a 10 × 10 plane rotated to lie in the XZ plane at y = 0, plus a GridHelper with 1 m spacing.",
+      "observation": "geometry",
+      "tolerance": "±0.001 m on dimensions and y",
+      "critical": true
+    },
+    {
+      "id": "T02",
+      "requirement_quote": "snap x and z to the nearest 0.25 m and add the active asset at (x, 0, z)",
+      "action": "Project world point (1.10, 0, -0.60) to screen with the initial camera, dispatch pointerdown there with 'turkey' active, then read the new placement.",
+      "expected": "A placement with assetId 'turkey' at x = 1.00, z = -0.50, y = 0, id = 1. An unsnapped implementation that stores the raw hit (x = 1.10, z = -0.60) must fail.",
+      "observation": "transforms",
+      "tolerance": "±0.02 m on x and z; ±0.01 m on y",
+      "critical": true
+    },
+    {
+      "id": "T03",
+      "requirement_quote": "If the point is outside the bounds or 8 assets already exist, place nothing",
+      "action": "With fewer than 8 placements, project world point (4.80, 0, 0) to screen and dispatch pointerdown; then place assets until 8 exist and dispatch pointerdown at the projected (0, 0, 0).",
+      "expected": "The first click adds no placement and the status line reads 'out of bounds'; the ninth click adds no placement and the status line reads 'limit reached'; the placement count is 8.",
+      "observation": "picking",
+      "tolerance": "exact string match for status; exact count",
+      "critical": false
+    },
+    {
+      "id": "T04",
+      "requirement_quote": "clicking empty ground clears the selection. Selecting an existing asset must never create a new placement.",
+      "action": "Place one asset at a snapped in-bounds point, click its projected center, then click a projected empty ground point away from every asset.",
+      "expected": "After the first click selectedId equals that placement's id, the placements array length is unchanged, and the main box emissive is 0x333333; after the second click selectedId is null and the placement count is still 1.",
+      "observation": "picking",
+      "tolerance": "exact id; exact emissive hex; exact count",
+      "critical": true
+    },
+    {
+      "id": "T05",
+      "requirement_quote": "A “Device” button sets the camera to position (0, 1.6, 3.0), lookAt (0, 0.8, 0), fov 60, and disables OrbitControls; an “Orbit” button restores the initial pose and re-enables controls.",
+      "action": "Click the 'Device' button and read camera.position, camera.fov, controls.enabled, and the camera look direction; then click the 'Orbit' button and read the same values again.",
+      "expected": "After Device: camera.position = (0, 1.6, 3.0), fov = 60, controls.enabled = false, looking at (0, 0.8, 0). After Orbit: camera.position = (0, 2.2, 4.5), fov = 55, controls.enabled = true, looking at (0, 0.6, 0).",
+      "observation": "camera",
+      "tolerance": "±0.01 on position and fov; look direction within 0.5°",
+      "critical": true
+    },
+    {
+      "id": "T06",
+      "requirement_quote": "A “Frame All” button sets the camera to look at the center of the placements' bounding box from 2× its radius away along the (0.6, 0.5, 1) direction",
+      "action": "Place two assets at known snapped points, click 'Frame All', and read camera.position and the camera look direction; then call window.reset_scene() and click 'Frame All' again.",
+      "expected": "The camera looks at the center of the placements' bounding box and sits 2× the bounding-box radius away along the normalized (0.6, 0.5, 1) direction; with no placements the camera returns to position (0, 2.2, 4.5) looking at (0, 0.6, 0).",
+      "observation": "camera",
+      "tolerance": "±0.05 m on camera position; look direction within 1°",
+      "critical": false
+    },
+    {
+      "id": "T07",
+      "requirement_quote": "Expose `window.log_state()` returning a JSON string",
+      "action": "Place two assets, call window.log_state(), JSON.parse the returned string, then call window.reset_scene() and call log_state() again.",
+      "expected": "The first string parses as JSON with double-quoted keys, placements in id order with x/z rounded to 2 decimals; after reset placements is empty, selectedId is null, and mode is 'Orbit'.",
+      "observation": "serialization",
+      "tolerance": "exact JSON structure; numeric values exact to 2 decimals",
+      "critical": false
+    }
+  ]
+}

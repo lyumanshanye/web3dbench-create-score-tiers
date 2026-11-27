@@ -60,5 +60,8 @@
     "repository": "okode/ionic-threejs",
     "commit": "8f2553689e6834cbc95508aa13a4931fcc65d102",
     "url": "https://github.com/okode/ionic-threejs/tree/8f2553689e6834cbc95508aa13a4931fcc65d102"
-  }
+  },
+  "static_review_decision": "perfect",
+  "review_status": "completed",
+  "auto_correction_status": "no_record"
 }

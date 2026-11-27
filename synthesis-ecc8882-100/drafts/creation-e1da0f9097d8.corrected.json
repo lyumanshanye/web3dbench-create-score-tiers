@@ -1,0 +1,54 @@
+{
+  "title": "Pocket Planet Picker",
+  "family": "cameras_picking",
+  "variation": "casual",
+  "requires_vision": false,
+  "candidate_instruction": "I'd like a little interactive solar system I can explore in the browser with Three.js. Put a glowing Sun at the origin and five planets — Mercury, Venus, Earth, Mars, and Jupiter — as simple colored spheres on a flat orbital plane, with clearly different sizes and spacing. Start the camera at (0, 30, 90) looking at the origin. Let me drag to orbit and scroll to zoom around the whole scene. Dragging should orbit without changing the distance to the target, while scrolling should change that distance. When I click a planet, select it, show its exact name in a status line, and give it an obvious highlight so I can tell which one is active. The camera should ease toward that planet so I can inspect it, with the orbit target following the selected planet, but I should still be able to orbit around it. Clicking empty space should clear the selection and bring the camera back to the overview: return within 10% of that starting position and set the orbit target back to the origin. Please keep everything procedural — no image textures or remote assets — and make the scene work from a clean starter page.",
+  "acceptance_checks": [
+    {
+      "id": "T01",
+      "requirement_quote": "Put a glowing Sun at the origin and five planets",
+      "action": "Inspect the scene graph for a Sun mesh at the origin and five planet meshes named Mercury, Venus, Earth, Mars, and Jupiter; inspect the Sun material and scene lights.",
+      "expected": "The Sun is at the origin with an emissive/basic material or point light producing a visible glow; all five named planets exist as sphere meshes with distinct sizes and spacing; no texture maps are used.",
+      "observation": "geometry",
+      "tolerance": "qualitative: Sun glows; distinct sizes and spacing; no image textures",
+      "critical": true
+    },
+    {
+      "id": "T02",
+      "requirement_quote": "Dragging should orbit without changing the distance to the target, while scrolling should change that distance.",
+      "action": "Simulate a pointer drag across the canvas and compare camera position and distance to controls.target before and after; then simulate a wheel event and compare distance to controls.target.",
+      "expected": "Dragging changes the camera position while keeping the distance to the target the same; scrolling changes the distance to the target.",
+      "observation": "camera",
+      "tolerance": "qualitative: drag preserves distance to target; wheel changes distance to target",
+      "critical": true
+    },
+    {
+      "id": "T03",
+      "requirement_quote": "When I click a planet, select it, show its exact name in a status line, and give it an obvious highlight so I can tell which one is active.",
+      "action": "Use a raycast from the canvas point at the projected center of the Earth mesh and dispatch a click; inspect the status line, selected object, and Earth material/scale/outline.",
+      "expected": "The status line contains 'Earth' and the selected object is the Earth mesh; Earth has a visible highlight such as an emissive color, outline, or scale bump that unselected planets lack.",
+      "observation": "picking",
+      "tolerance": "exact name match; single selection; highlight visually distinct",
+      "critical": true
+    },
+    {
+      "id": "T04",
+      "requirement_quote": "The camera should ease toward that planet so I can inspect it, with the orbit target following the selected planet, but I should still be able to orbit around it.",
+      "action": "Select Earth, wait for the camera easing to finish, and inspect the camera position and controls.target; then drag and verify the camera orbits around Earth while the target remains on Earth.",
+      "expected": "The camera eases toward Earth and controls.target follows Earth; dragging changes the camera position while the target stays on Earth.",
+      "observation": "camera",
+      "tolerance": "qualitative: camera and target move to the selected planet; drag orbits around it",
+      "critical": true
+    },
+    {
+      "id": "T05",
+      "requirement_quote": "Clicking empty space should clear the selection and bring the camera back to the overview: return within 10% of that starting position and set the orbit target back to the origin.",
+      "action": "After selecting Earth, click a canvas point that does not hit any planet; wait for the camera easing to finish and compare the camera position to the initial (0, 30, 90) and controls.target to the origin.",
+      "expected": "Selection clears, the status line shows no planet, the camera returns within 10% of the initial (0, 30, 90) position, and controls.target is back at the origin.",
+      "observation": "camera",
+      "tolerance": "camera position within 10% of initial (0, 30, 90); controls.target equals origin; selection null",
+      "critical": true
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "title": "Pocket Orbit Diorama",
+  "family": "parametric_geometry",
+  "variation": "casual",
+  "requires_vision": false,
+  "candidate_instruction": "Build me a little “Space Window” scene with Three.js in the clean starter. I want a round planet at the center with a flat ring around it, a small moon that slowly circles the planet, and a tiny astronaut floating nearby made only from simple shapes like spheres, boxes, and cylinders. No downloaded models or textures—just procedural geometry and a dark starry background. I should be able to drag to orbit the camera around the scene. Clicking the moon should pause and resume its orbit, and a Reset button should put the moon back at its starting spot and clear the pause. Keep it all in one page and make the 3D objects clearly visible.",
+  "acceptance_checks": [
+    {
+      "id": "T01",
+      "requirement_quote": "a round planet at the center with a flat ring around it, a small moon that slowly circles the planet, and a tiny astronaut floating nearby made only from simple shapes like spheres, boxes, and cylinders. No downloaded models or textures—just procedural geometry and a dark starry background.",
+      "action": "Traverse the live scene graph and inspect mesh geometry and world positions for a sphere-like planet, a flat ring or annulus, a moon mesh, and an astronaut group assembled from multiple primitive meshes. Also inspect the scene background or renderer clear color for a dark starry backdrop and confirm no mesh materials reference image textures or loaded model assets.",
+      "expected": "A planet mesh is centered near the origin, a flat ring surrounds it, a separate moon mesh exists, and an astronaut group contains several primitive meshes such as spheres, boxes, or cylinders floating nearby. The background is dark with star-like points, and no external texture maps or model assets are present.",
+      "observation": "geometry",
+      "tolerance": "qualitative",
+      "critical": true
+    },
+    {
+      "id": "T02",
+      "requirement_quote": "a small moon that slowly circles the planet",
+      "action": "Sample the moon's world position at two different animation times and compare its distance and angle relative to the planet center.",
+      "expected": "The moon's position changes over time, its distance from the planet stays approximately constant, and it travels around the planet rather than remaining static.",
+      "observation": "animation",
+      "tolerance": "qualitative",
+      "critical": true
+    },
+    {
+      "id": "T03",
+      "requirement_quote": "Clicking the moon should pause and resume its orbit",
+      "action": "Project the moon to screen space, dispatch a pointer click on it, sample its position over time, then click it again and sample again.",
+      "expected": "The first click stops the moon's orbital motion; the second click restarts it, with the moon continuing from its paused position.",
+      "observation": "picking",
+      "tolerance": "qualitative",
+      "critical": true
+    },
+    {
+      "id": "T04",
+      "requirement_quote": "a Reset button should put the moon back at its starting spot and clear the pause",
+      "action": "Record the moon's starting world position before pausing, then pause the moon, click the Reset button, and compare the moon's new position and motion state.",
+      "expected": "The moon returns to the recorded starting position and its orbit resumes automatically after reset.",
+      "observation": "transforms",
+      "tolerance": "qualitative",
+      "critical": false
+    },
+    {
+      "id": "T05",
+      "requirement_quote": "I should be able to drag to orbit the camera around the scene",
+      "action": "Simulate a pointer drag across the canvas and compare the camera position and orientation before and after the drag.",
+      "expected": "The camera moves around the scene target in response to the drag while the scene remains visible and orbitable.",
+      "observation": "camera",
+      "tolerance": "qualitative",
+      "critical": false
+    }
+  ]
+}

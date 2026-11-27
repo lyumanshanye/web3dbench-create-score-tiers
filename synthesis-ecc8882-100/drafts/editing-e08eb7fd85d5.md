@@ -1,6 +1,6 @@
 # Add deterministic raycast picking and selection to the Spark R3F scene
 
-仅通过生成器 JSON Schema 与字面引用检查；尚未完成全套静态语义复审、独立数学验证、离线启动与正式入库验收。
+本页为生成草稿，通过生成器 JSON Schema 与字面引用检查。静态复审与自动修订由同一模型执行，状态逐题列示；未经独立数学验证、离线启动或正式入库验收。
 
 ID: e08eb7fd-85d5-5812-b25c-72f3bdb58ad7
 类型: editing | 变体: technical | 能力: cameras_picking
@@ -83,3 +83,6 @@ Extend the existing React Three Fiber + Spark demo in `src/App.tsx` with a deter
   }
 ]
 ```
+
+静态复审: perfect
+自动修订: no_record

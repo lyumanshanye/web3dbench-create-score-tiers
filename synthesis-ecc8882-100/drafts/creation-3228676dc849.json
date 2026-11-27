@@ -51,5 +51,8 @@
     "repository": "Konsept-Design/three-iges-loader",
     "commit": "8b08837134f5167d3459d733f790a0da84a89418",
     "url": "https://github.com/Konsept-Design/three-iges-loader/tree/8b08837134f5167d3459d733f790a0da84a89418"
-  }
+  },
+  "static_review_decision": "minor_revision",
+  "review_status": "completed",
+  "auto_correction_status": "corrected"
 }

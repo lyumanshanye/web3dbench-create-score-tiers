@@ -60,5 +60,8 @@
     "repository": "simondevyoutube/ThreeJS_Tutorial_PostProcessing",
     "commit": "0c9f62e14636b8cfa29dfbca0f40a814b6000130",
     "url": "https://github.com/simondevyoutube/ThreeJS_Tutorial_PostProcessing/tree/0c9f62e14636b8cfa29dfbca0f40a814b6000130"
-  }
+  },
+  "static_review_decision": "minor_revision",
+  "review_status": "completed",
+  "auto_correction_status": "corrected"
 }

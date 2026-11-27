@@ -78,5 +78,8 @@
     "repository": "muonlineph/webgl-jsonloader",
     "commit": "9d488070aa067180494100a36a3c4f224cad30c7",
     "url": "https://github.com/muonlineph/webgl-jsonloader/tree/9d488070aa067180494100a36a3c4f224cad30c7"
-  }
+  },
+  "static_review_decision": "minor_revision",
+  "review_status": "completed",
+  "auto_correction_status": "corrected"
 }

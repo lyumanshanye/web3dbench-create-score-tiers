@@ -1,6 +1,6 @@
 # Depth Luma Reprojection Bench
 
-仅通过生成器 JSON Schema 与字面引用检查；尚未完成全套静态语义复审、独立数学验证、离线启动与正式入库验收。
+本页为生成草稿，通过生成器 JSON Schema 与字面引用检查。静态复审与自动修订由同一模型执行，状态逐题列示；未经独立数学验证、离线启动或正式入库验收。
 
 ID: 4743b51a-9d83-540a-8bcd-7e241ef73f7f
 类型: creation | 变体: technical | 能力: cameras_picking
@@ -71,3 +71,6 @@ Build a single-page Three.js application called "Depth Luma Reprojection Bench" 
   }
 ]
 ```
+
+静态复审: perfect
+自动修订: no_record

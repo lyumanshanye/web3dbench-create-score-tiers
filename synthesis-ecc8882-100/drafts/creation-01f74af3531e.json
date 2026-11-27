@@ -60,5 +60,8 @@
     "repository": "Claeb101/procedural-mesh-animation",
     "commit": "b2032d4e4aead0d78140db2c01dba4bbcf7e5868",
     "url": "https://github.com/Claeb101/procedural-mesh-animation/tree/b2032d4e4aead0d78140db2c01dba4bbcf7e5868"
-  }
+  },
+  "static_review_decision": "perfect",
+  "review_status": "completed",
+  "auto_correction_status": "no_record"
 }

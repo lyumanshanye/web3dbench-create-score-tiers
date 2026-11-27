@@ -69,5 +69,8 @@
     "repository": "brunosimon/experiment-holographic-terrain",
     "commit": "5463a8d14a9eab92c6442e9c16689f35ccac9c0a",
     "url": "https://github.com/brunosimon/experiment-holographic-terrain/tree/5463a8d14a9eab92c6442e9c16689f35ccac9c0a"
-  }
+  },
+  "static_review_decision": "minor_revision",
+  "review_status": "completed",
+  "auto_correction_status": "corrected"
 }

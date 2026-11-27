@@ -51,5 +51,8 @@
     "repository": "liemhy-dev/looping_city",
     "commit": "f7ba2b2e28fc07596d3517db15f5b2c1786fc3f8",
     "url": "https://github.com/liemhy-dev/looping_city/tree/f7ba2b2e28fc07596d3517db15f5b2c1786fc3f8"
-  }
+  },
+  "static_review_decision": "minor_revision",
+  "review_status": "completed",
+  "auto_correction_status": "corrected"
 }

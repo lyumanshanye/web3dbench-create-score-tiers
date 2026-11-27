@@ -60,5 +60,8 @@
     "repository": "dumitrux/solar-system-threejs",
     "commit": "9663e5e409c85017f851f773554566c196459e06",
     "url": "https://github.com/dumitrux/solar-system-threejs/tree/9663e5e409c85017f851f773554566c196459e06"
-  }
+  },
+  "static_review_decision": "minor_revision",
+  "review_status": "completed",
+  "auto_correction_status": "corrected"
 }

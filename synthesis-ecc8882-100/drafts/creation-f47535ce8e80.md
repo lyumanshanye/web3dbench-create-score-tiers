@@ -1,6 +1,6 @@
 # TF Frame Replay
 
-仅通过生成器 JSON Schema 与字面引用检查；尚未完成全套静态语义复审、独立数学验证、离线启动与正式入库验收。
+本页为生成草稿，通过生成器 JSON Schema 与字面引用检查。静态复审与自动修订由同一模型执行，状态逐题列示；未经独立数学验证、离线启动或正式入库验收。
 
 ID: f47535ce-8e80-5c31-8779-5a113c1c1364
 类型: creation | 变体: casual | 能力: animation_data
@@ -68,3 +68,6 @@ For checking, expose `window.getReplayState()` returning `{time, playing, select
   }
 ]
 ```
+
+静态复审: perfect
+自动修订: no_record

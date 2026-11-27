@@ -1,6 +1,6 @@
 # Normalize and frame loaded IGES models with live stats
 
-仅通过生成器 JSON Schema 与字面引用检查；尚未完成全套静态语义复审、独立数学验证、离线启动与正式入库验收。
+本页为生成草稿，通过生成器 JSON Schema 与字面引用检查。静态复审与自动修订由同一模型执行，状态逐题列示；未经独立数学验证、离线启动或正式入库验收。
 
 ID: 7343f7cc-a22a-5ec1-b4d1-af1e706c6c2d
 类型: editing | 变体: technical | 能力: scene_transforms
@@ -72,3 +72,6 @@ Modify the frozen `three-iges-loader` demo so every successful IGES load is norm
   }
 ]
 ```
+
+静态复审: minor_revision
+自动修订: no_record

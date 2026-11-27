@@ -69,5 +69,8 @@
     "repository": "karimbeyrouti/ThreeJSTSGlobe",
     "commit": "9252d6ae3f8e907506d332f4fc366eddb6b88176",
     "url": "https://github.com/karimbeyrouti/ThreeJSTSGlobe/tree/9252d6ae3f8e907506d332f4fc366eddb6b88176"
-  }
+  },
+  "static_review_decision": "perfect",
+  "review_status": "completed",
+  "auto_correction_status": "no_record"
 }

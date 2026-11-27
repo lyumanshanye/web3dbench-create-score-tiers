@@ -87,7 +87,41 @@
       }
     }
   ],
-  "validation_limits": "仅通过生成器 JSON Schema 与字面引用检查；尚未完成全套静态语义复审、独立数学验证、离线启动与正式入库验收。",
+  "static_review_summary": {
+    "selected_100": {
+      "draft_count": 100,
+      "review_errors": 14,
+      "review_decisions": {
+        "perfect": 18,
+        "minor_revision": 68,
+        "major_revision": 0,
+        "unusable": 0,
+        "pending": 0
+      },
+      "auto_correction_statuses": {
+        "corrected": 49,
+        "correction_failed": 3,
+        "no_record": 48
+      }
+    },
+    "all_drafts": {
+      "draft_count": 108,
+      "review_errors": 15,
+      "review_decisions": {
+        "perfect": 22,
+        "minor_revision": 71,
+        "major_revision": 0,
+        "unusable": 0,
+        "pending": 0
+      },
+      "auto_correction_statuses": {
+        "corrected": 52,
+        "correction_failed": 3,
+        "no_record": 53
+      }
+    }
+  },
+  "validation_limits": "本页为生成草稿，通过生成器 JSON Schema 与字面引用检查。静态复审与自动修订由同一模型执行，状态逐题列示；未经独立数学验证、离线启动或正式入库验收。",
   "drafts": [
     {
       "sample_id": "creation-01f74af3531e",
@@ -103,7 +137,10 @@
         "repository": "Claeb101/procedural-mesh-animation",
         "commit": "b2032d4e4aead0d78140db2c01dba4bbcf7e5868",
         "url": "https://github.com/Claeb101/procedural-mesh-animation/tree/b2032d4e4aead0d78140db2c01dba4bbcf7e5868"
-      }
+      },
+      "static_review_decision": "perfect",
+      "review_status": "completed",
+      "auto_correction_status": "no_record"
     },
     {
       "sample_id": "creation-02090673a10f",
@@ -119,7 +156,10 @@
         "repository": "okode/ionic-threejs",
         "commit": "8f2553689e6834cbc95508aa13a4931fcc65d102",
         "url": "https://github.com/okode/ionic-threejs/tree/8f2553689e6834cbc95508aa13a4931fcc65d102"
-      }
+      },
+      "static_review_decision": "perfect",
+      "review_status": "completed",
+      "auto_correction_status": "no_record"
     },
     {
       "sample_id": "creation-0863d3fb236c",
@@ -135,7 +175,10 @@
         "repository": "equinor/videx-3d",
         "commit": "f85a6251367b5b953d01210fa9d530864ab1d548",
         "url": "https://github.com/equinor/videx-3d/tree/f85a6251367b5b953d01210fa9d530864ab1d548"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "no_record"
     },
     {
       "sample_id": "creation-0c752d1c5257",
@@ -151,7 +194,10 @@
         "repository": "J0SUKE/astronaut-envMap",
         "commit": "0788702e743c359fe2035087b65715181d7e87f5",
         "url": "https://github.com/J0SUKE/astronaut-envMap/tree/0788702e743c359fe2035087b65715181d7e87f5"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "editing-0f25f84d4214",
@@ -167,7 +213,11 @@
         "repository": "okode/ionic-threejs",
         "commit": "8f2553689e6834cbc95508aa13a4931fcc65d102",
         "url": "https://github.com/okode/ionic-threejs/tree/8f2553689e6834cbc95508aa13a4931fcc65d102"
-      }
+      },
+      "static_review_decision": null,
+      "review_status": "error",
+      "auto_correction_status": "no_record",
+      "review_error_category": "empty_response"
     },
     {
       "sample_id": "editing-120dca95ca3d",
@@ -183,7 +233,10 @@
         "repository": "J0SUKE/astronaut-envMap",
         "commit": "0788702e743c359fe2035087b65715181d7e87f5",
         "url": "https://github.com/J0SUKE/astronaut-envMap/tree/0788702e743c359fe2035087b65715181d7e87f5"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "no_record"
     },
     {
       "sample_id": "creation-17ba9dbcf7be",
@@ -199,7 +252,10 @@
         "repository": "ladybug-tools/spider-covid-19-viz-3d",
         "commit": "6195f1346a36855980a563b1ddec9e2a6c435053",
         "url": "https://github.com/ladybug-tools/spider-covid-19-viz-3d/tree/6195f1346a36855980a563b1ddec9e2a6c435053"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "editing-1bad30260882",
@@ -215,7 +271,10 @@
         "repository": "remojansen/remojansen.github.io",
         "commit": "0b4960204c593f3bfae362e12da63295b3c0ae6d",
         "url": "https://github.com/remojansen/remojansen.github.io/tree/0b4960204c593f3bfae362e12da63295b3c0ae6d"
-      }
+      },
+      "static_review_decision": "perfect",
+      "review_status": "completed",
+      "auto_correction_status": "no_record"
     },
     {
       "sample_id": "creation-214115343723",
@@ -231,7 +290,11 @@
         "repository": "petrbroz/forge-potree-demo",
         "commit": "e7c9e4865ed2e7692d1c7ac2562090fdcf802a30",
         "url": "https://github.com/petrbroz/forge-potree-demo/tree/e7c9e4865ed2e7692d1c7ac2562090fdcf802a30"
-      }
+      },
+      "static_review_decision": null,
+      "review_status": "error",
+      "auto_correction_status": "no_record",
+      "review_error_category": "empty_response"
     },
     {
       "sample_id": "editing-25c7e7224306",
@@ -247,7 +310,10 @@
         "repository": "arnaudrocca/three-js-starter-kit",
         "commit": "71f7b2370a113cc239f0947a1e593f4dffff50a3",
         "url": "https://github.com/arnaudrocca/three-js-starter-kit/tree/71f7b2370a113cc239f0947a1e593f4dffff50a3"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "creation-2c87a5cc2053",
@@ -263,7 +329,10 @@
         "repository": "tonyb486/stlviewer",
         "commit": "1abc568f3f0b211c57188a0f2aa66161543ce5ad",
         "url": "https://github.com/tonyb486/stlviewer/tree/1abc568f3f0b211c57188a0f2aa66161543ce5ad"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "no_record"
     },
     {
       "sample_id": "creation-30262a9ecb8e",
@@ -279,7 +348,10 @@
         "repository": "Rototu/procedural-sckyscraper-city-generator-and-shader",
         "commit": "c1ac28c2819f80005e194e6adbbcdaed65dada50",
         "url": "https://github.com/Rototu/procedural-sckyscraper-city-generator-and-shader/tree/c1ac28c2819f80005e194e6adbbcdaed65dada50"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "correction_failed"
     },
     {
       "sample_id": "creation-3228676dc849",
@@ -295,7 +367,10 @@
         "repository": "Konsept-Design/three-iges-loader",
         "commit": "8b08837134f5167d3459d733f790a0da84a89418",
         "url": "https://github.com/Konsept-Design/three-iges-loader/tree/8b08837134f5167d3459d733f790a0da84a89418"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "creation-333108a476ea",
@@ -311,7 +386,11 @@
         "repository": "halvves/three-quickvr",
         "commit": "16154f91eeafcb92779b8a98f1dc1d4624645054",
         "url": "https://github.com/halvves/three-quickvr/tree/16154f91eeafcb92779b8a98f1dc1d4624645054"
-      }
+      },
+      "static_review_decision": null,
+      "review_status": "error",
+      "auto_correction_status": "no_record",
+      "review_error_category": "empty_response"
     },
     {
       "sample_id": "creation-3c8f8feb206e",
@@ -327,7 +406,10 @@
         "repository": "simondevyoutube/ThreeJS_Tutorial_PostProcessing",
         "commit": "0c9f62e14636b8cfa29dfbca0f40a814b6000130",
         "url": "https://github.com/simondevyoutube/ThreeJS_Tutorial_PostProcessing/tree/0c9f62e14636b8cfa29dfbca0f40a814b6000130"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "editing-40c57b64ce25",
@@ -343,7 +425,10 @@
         "repository": "WoodNeck/Fast-Fluid-Dynamics-Simulation-on-the-GPU",
         "commit": "f73b2e457262b756792fce001524bb2237b21c9c",
         "url": "https://github.com/WoodNeck/Fast-Fluid-Dynamics-Simulation-on-the-GPU/tree/f73b2e457262b756792fce001524bb2237b21c9c"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "editing-4135edbff684",
@@ -359,7 +444,10 @@
         "repository": "mathiasbno/three-starmap",
         "commit": "abc802c139ffb3cb017c3a04c78bb73075ea1d5f",
         "url": "https://github.com/mathiasbno/three-starmap/tree/abc802c139ffb3cb017c3a04c78bb73075ea1d5f"
-      }
+      },
+      "static_review_decision": "perfect",
+      "review_status": "completed",
+      "auto_correction_status": "no_record"
     },
     {
       "sample_id": "creation-4c306914da81",
@@ -375,7 +463,11 @@
         "repository": "gjmolter/web-3dmodel-threejs",
         "commit": "6132de3128a041f3c4ac3aa49f03cb9f137ab61a",
         "url": "https://github.com/gjmolter/web-3dmodel-threejs/tree/6132de3128a041f3c4ac3aa49f03cb9f137ab61a"
-      }
+      },
+      "static_review_decision": null,
+      "review_status": "error",
+      "auto_correction_status": "no_record",
+      "review_error_category": "empty_response"
     },
     {
       "sample_id": "editing-501e0329adc2",
@@ -391,7 +483,10 @@
         "repository": "brunosimon/experiment-holographic-terrain",
         "commit": "5463a8d14a9eab92c6442e9c16689f35ccac9c0a",
         "url": "https://github.com/brunosimon/experiment-holographic-terrain/tree/5463a8d14a9eab92c6442e9c16689f35ccac9c0a"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "creation-530e7d9a8e89",
@@ -407,7 +502,10 @@
         "repository": "WoodNeck/Fast-Fluid-Dynamics-Simulation-on-the-GPU",
         "commit": "f73b2e457262b756792fce001524bb2237b21c9c",
         "url": "https://github.com/WoodNeck/Fast-Fluid-Dynamics-Simulation-on-the-GPU/tree/f73b2e457262b756792fce001524bb2237b21c9c"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "no_record"
     },
     {
       "sample_id": "creation-56d00cb987e0",
@@ -423,7 +521,10 @@
         "repository": "frenski/threegraphs-lib",
         "commit": "b366c41e8004956044b0411202d3d38a59246ff8",
         "url": "https://github.com/frenski/threegraphs-lib/tree/b366c41e8004956044b0411202d3d38a59246ff8"
-      }
+      },
+      "static_review_decision": "perfect",
+      "review_status": "completed",
+      "auto_correction_status": "no_record"
     },
     {
       "sample_id": "creation-5a9e9ded9418",
@@ -439,7 +540,10 @@
         "repository": "juniorxsound/Metaball_Simulation",
         "commit": "7649821f4b59bb2a49327a4b3b83e9dc656c1724",
         "url": "https://github.com/juniorxsound/Metaball_Simulation/tree/7649821f4b59bb2a49327a4b3b83e9dc656c1724"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "editing-5efbf0b5cc95",
@@ -455,7 +559,11 @@
         "repository": "rock-biter/vertigo-effect-01",
         "commit": "05ed4388e9cdd8b03ec2cd2db1714813dd73e900",
         "url": "https://github.com/rock-biter/vertigo-effect-01/tree/05ed4388e9cdd8b03ec2cd2db1714813dd73e900"
-      }
+      },
+      "static_review_decision": null,
+      "review_status": "error",
+      "auto_correction_status": "no_record",
+      "review_error_category": "empty_response"
     },
     {
       "sample_id": "creation-62291e288e05",
@@ -471,7 +579,11 @@
         "repository": "lbelfield/augmented-reality",
         "commit": "82ac158de23d30234d89f2169a0f07ab827dcef4",
         "url": "https://github.com/lbelfield/augmented-reality/tree/82ac158de23d30234d89f2169a0f07ab827dcef4"
-      }
+      },
+      "static_review_decision": null,
+      "review_status": "error",
+      "auto_correction_status": "no_record",
+      "review_error_category": "empty_response"
     },
     {
       "sample_id": "creation-6dcb309dc19d",
@@ -487,7 +599,10 @@
         "repository": "wass08/r3f-3rd-person-controller-final",
         "commit": "98e2489ee1aa3064e0c8c5ab65be64a2919f59d4",
         "url": "https://github.com/wass08/r3f-3rd-person-controller-final/tree/98e2489ee1aa3064e0c8c5ab65be64a2919f59d4"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "creation-6ed39b5104cb",
@@ -503,7 +618,11 @@
         "repository": "tmpvar/gcode-simulator",
         "commit": "bc053d5a7b9e9c4ffb8d86904d47fcd3a09111e4",
         "url": "https://github.com/tmpvar/gcode-simulator/tree/bc053d5a7b9e9c4ffb8d86904d47fcd3a09111e4"
-      }
+      },
+      "static_review_decision": null,
+      "review_status": "error",
+      "auto_correction_status": "no_record",
+      "review_error_category": "empty_response"
     },
     {
       "sample_id": "creation-704dbc61c336",
@@ -519,7 +638,10 @@
         "repository": "codedalex/Fizzi-3D-Website",
         "commit": "4a5045064f39648811072159e862af6b7de792dd",
         "url": "https://github.com/codedalex/Fizzi-3D-Website/tree/4a5045064f39648811072159e862af6b7de792dd"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "editing-7343f7cca22a",
@@ -535,7 +657,10 @@
         "repository": "Konsept-Design/three-iges-loader",
         "commit": "8b08837134f5167d3459d733f790a0da84a89418",
         "url": "https://github.com/Konsept-Design/three-iges-loader/tree/8b08837134f5167d3459d733f790a0da84a89418"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "no_record"
     },
     {
       "sample_id": "editing-79ae4359ef67",
@@ -551,7 +676,11 @@
         "repository": "juniorxsound/Metaball_Simulation",
         "commit": "7649821f4b59bb2a49327a4b3b83e9dc656c1724",
         "url": "https://github.com/juniorxsound/Metaball_Simulation/tree/7649821f4b59bb2a49327a4b3b83e9dc656c1724"
-      }
+      },
+      "static_review_decision": null,
+      "review_status": "error",
+      "auto_correction_status": "no_record",
+      "review_error_category": "empty_response"
     },
     {
       "sample_id": "editing-7ab9ce0f3c36",
@@ -567,7 +696,10 @@
         "repository": "sean-kintone/3D-Kintone-Gallery",
         "commit": "6f17a6bdd8956039a5121c111f288ca8dce6a8a6",
         "url": "https://github.com/sean-kintone/3D-Kintone-Gallery/tree/6f17a6bdd8956039a5121c111f288ca8dce6a8a6"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "creation-878fd8327ed6",
@@ -583,7 +715,10 @@
         "repository": "takuma-hmng8/frozen",
         "commit": "15a98a5104951a0bd734eb23ab21b7f79741ab09",
         "url": "https://github.com/takuma-hmng8/frozen/tree/15a98a5104951a0bd734eb23ab21b7f79741ab09"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "creation-8ae370aa2fc7",
@@ -599,7 +734,10 @@
         "repository": "rock-biter/vertigo-effect-01",
         "commit": "05ed4388e9cdd8b03ec2cd2db1714813dd73e900",
         "url": "https://github.com/rock-biter/vertigo-effect-01/tree/05ed4388e9cdd8b03ec2cd2db1714813dd73e900"
-      }
+      },
+      "static_review_decision": "perfect",
+      "review_status": "completed",
+      "auto_correction_status": "no_record"
     },
     {
       "sample_id": "creation-94809247d326",
@@ -615,7 +753,10 @@
         "repository": "sean-kintone/3D-Kintone-Gallery",
         "commit": "6f17a6bdd8956039a5121c111f288ca8dce6a8a6",
         "url": "https://github.com/sean-kintone/3D-Kintone-Gallery/tree/6f17a6bdd8956039a5121c111f288ca8dce6a8a6"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "correction_failed"
     },
     {
       "sample_id": "editing-9775f9cec0d4",
@@ -631,7 +772,10 @@
         "repository": "frenski/threegraphs-lib",
         "commit": "b366c41e8004956044b0411202d3d38a59246ff8",
         "url": "https://github.com/frenski/threegraphs-lib/tree/b366c41e8004956044b0411202d3d38a59246ff8"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "creation-a533cc7d9cb7",
@@ -647,7 +791,10 @@
         "repository": "inannan423/csspano",
         "commit": "3e01bf06e2d048a8856ef84e9018bb6e69af9f97",
         "url": "https://github.com/inannan423/csspano/tree/3e01bf06e2d048a8856ef84e9018bb6e69af9f97"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "creation-af6a3922ea7a",
@@ -663,7 +810,10 @@
         "repository": "morandd/aframe-heatmap3d",
         "commit": "f8739de89241b395a6187f1545b82b5329646162",
         "url": "https://github.com/morandd/aframe-heatmap3d/tree/f8739de89241b395a6187f1545b82b5329646162"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "creation-b794d500ab5e",
@@ -679,7 +829,10 @@
         "repository": "zalomea/aframe-ar-camera-component",
         "commit": "7520ea79609abb5f82809ec7743745a25637bf9c",
         "url": "https://github.com/zalomea/aframe-ar-camera-component/tree/7520ea79609abb5f82809ec7743745a25637bf9c"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "creation-bbe209220d73",
@@ -695,7 +848,10 @@
         "repository": "arscan/encom-globe",
         "commit": "8e49c01da28f8699fa78c42958db2f64697c501e",
         "url": "https://github.com/arscan/encom-globe/tree/8e49c01da28f8699fa78c42958db2f64697c501e"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "editing-c3e3ec6edc8f",
@@ -711,7 +867,10 @@
         "repository": "ASouthernCat/simple-muscle-car",
         "commit": "194709f75fae97fb50983179c4c6620a34676e2c",
         "url": "https://github.com/ASouthernCat/simple-muscle-car/tree/194709f75fae97fb50983179c4c6620a34676e2c"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "editing-c78a99557f16",
@@ -727,7 +886,10 @@
         "repository": "Rototu/procedural-sckyscraper-city-generator-and-shader",
         "commit": "c1ac28c2819f80005e194e6adbbcdaed65dada50",
         "url": "https://github.com/Rototu/procedural-sckyscraper-city-generator-and-shader/tree/c1ac28c2819f80005e194e6adbbcdaed65dada50"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "creation-d1799722ff34",
@@ -743,7 +905,10 @@
         "repository": "vinhhien112/Three.js-Object-Sculptor-Codex-Plugin",
         "commit": "659718b9d27e5aabfa870b4111a87b56d7faa36a",
         "url": "https://github.com/vinhhien112/Three.js-Object-Sculptor-Codex-Plugin/tree/659718b9d27e5aabfa870b4111a87b56d7faa36a"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "creation-da1038521326",
@@ -759,7 +924,10 @@
         "repository": "ProProgramming101/PolySnap",
         "commit": "07769c15e17d9a9c68c6be51d029d48fe7fa2a93",
         "url": "https://github.com/ProProgramming101/PolySnap/tree/07769c15e17d9a9c68c6be51d029d48fe7fa2a93"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "creation-da2b9cbeabcd",
@@ -775,7 +943,10 @@
         "repository": "arnaudrocca/three-js-starter-kit",
         "commit": "71f7b2370a113cc239f0947a1e593f4dffff50a3",
         "url": "https://github.com/arnaudrocca/three-js-starter-kit/tree/71f7b2370a113cc239f0947a1e593f4dffff50a3"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "editing-dbcb0e84bf16",
@@ -791,7 +962,10 @@
         "repository": "nicoptere/FluffyPredator",
         "commit": "a857d75cab12ef3e5bdca0bf74e3d1b089e74932",
         "url": "https://github.com/nicoptere/FluffyPredator/tree/a857d75cab12ef3e5bdca0bf74e3d1b089e74932"
-      }
+      },
+      "static_review_decision": "perfect",
+      "review_status": "completed",
+      "auto_correction_status": "no_record"
     },
     {
       "sample_id": "creation-dd8cb7cd3814",
@@ -807,7 +981,10 @@
         "repository": "chenzlabs/stats-in-vr",
         "commit": "9e96e07bed9a86a638d950845398490a366d1457",
         "url": "https://github.com/chenzlabs/stats-in-vr/tree/9e96e07bed9a86a638d950845398490a366d1457"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "creation-dea9f7dcca8d",
@@ -823,7 +1000,10 @@
         "repository": "mathiasbno/three-starmap",
         "commit": "abc802c139ffb3cb017c3a04c78bb73075ea1d5f",
         "url": "https://github.com/mathiasbno/three-starmap/tree/abc802c139ffb3cb017c3a04c78bb73075ea1d5f"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "editing-e60b7401795e",
@@ -839,7 +1019,11 @@
         "repository": "marcteys/okyp",
         "commit": "21b1fcce0ce6e2f7b66fb34108c9c62fecf63246",
         "url": "https://github.com/marcteys/okyp/tree/21b1fcce0ce6e2f7b66fb34108c9c62fecf63246"
-      }
+      },
+      "static_review_decision": null,
+      "review_status": "error",
+      "auto_correction_status": "no_record",
+      "review_error_category": "empty_response"
     },
     {
       "sample_id": "creation-eb02e9de42fe",
@@ -855,7 +1039,10 @@
         "repository": "nicoptere/FluffyPredator",
         "commit": "a857d75cab12ef3e5bdca0bf74e3d1b089e74932",
         "url": "https://github.com/nicoptere/FluffyPredator/tree/a857d75cab12ef3e5bdca0bf74e3d1b089e74932"
-      }
+      },
+      "static_review_decision": "perfect",
+      "review_status": "completed",
+      "auto_correction_status": "no_record"
     },
     {
       "sample_id": "creation-ee9132fdeff3",
@@ -871,7 +1058,11 @@
         "repository": "remojansen/remojansen.github.io",
         "commit": "0b4960204c593f3bfae362e12da63295b3c0ae6d",
         "url": "https://github.com/remojansen/remojansen.github.io/tree/0b4960204c593f3bfae362e12da63295b3c0ae6d"
-      }
+      },
+      "static_review_decision": null,
+      "review_status": "error",
+      "auto_correction_status": "no_record",
+      "review_error_category": "empty_response"
     },
     {
       "sample_id": "editing-f1fdebc6787a",
@@ -887,7 +1078,10 @@
         "repository": "wadetb/subd",
         "commit": "833c5066af9b55b070cc2cfd0a924c3808e94ae3",
         "url": "https://github.com/wadetb/subd/tree/833c5066af9b55b070cc2cfd0a924c3808e94ae3"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "no_record"
     },
     {
       "sample_id": "creation-f47535ce8e80",
@@ -903,7 +1097,10 @@
         "repository": "rapyuta-robotics/amphion",
         "commit": "28c213a4471472a027b64ebe1280f367d3f9d647",
         "url": "https://github.com/rapyuta-robotics/amphion/tree/28c213a4471472a027b64ebe1280f367d3f9d647"
-      }
+      },
+      "static_review_decision": "perfect",
+      "review_status": "completed",
+      "auto_correction_status": "no_record"
     },
     {
       "sample_id": "creation-f9a5c51242f4",
@@ -919,7 +1116,10 @@
         "repository": "brunosimon/experiment-holographic-terrain",
         "commit": "5463a8d14a9eab92c6442e9c16689f35ccac9c0a",
         "url": "https://github.com/brunosimon/experiment-holographic-terrain/tree/5463a8d14a9eab92c6442e9c16689f35ccac9c0a"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "creation-fdc3457a3a91",
@@ -935,7 +1135,10 @@
         "repository": "wadetb/subd",
         "commit": "833c5066af9b55b070cc2cfd0a924c3808e94ae3",
         "url": "https://github.com/wadetb/subd/tree/833c5066af9b55b070cc2cfd0a924c3808e94ae3"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "editing-fe53a0e8696c",
@@ -951,7 +1154,10 @@
         "repository": "inannan423/csspano",
         "commit": "3e01bf06e2d048a8856ef84e9018bb6e69af9f97",
         "url": "https://github.com/inannan423/csspano/tree/3e01bf06e2d048a8856ef84e9018bb6e69af9f97"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "no_record"
     },
     {
       "sample_id": "editing-05a5d4675bf2",
@@ -967,7 +1173,10 @@
         "repository": "ANONYMOUS-U7P4L/BEST",
         "commit": "6bc3bf40fc89464d9cd5527a9ceb5e3dfd124cdc",
         "url": "https://github.com/ANONYMOUS-U7P4L/BEST/tree/6bc3bf40fc89464d9cd5527a9ceb5e3dfd124cdc"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "no_record"
     },
     {
       "sample_id": "editing-063f64e4965b",
@@ -983,7 +1192,10 @@
         "repository": "dumitrux/solar-system-threejs",
         "commit": "9663e5e409c85017f851f773554566c196459e06",
         "url": "https://github.com/dumitrux/solar-system-threejs/tree/9663e5e409c85017f851f773554566c196459e06"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "editing-0641915e9e37",
@@ -999,7 +1211,10 @@
         "repository": "bjr3ady/3d-viewer",
         "commit": "697c67b866cb38362c205adb69c80492768d55a5",
         "url": "https://github.com/bjr3ady/3d-viewer/tree/697c67b866cb38362c205adb69c80492768d55a5"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "editing-076aadd34027",
@@ -1015,7 +1230,10 @@
         "repository": "pinelix74/globe_hotspot",
         "commit": "73e24736abb379a800bf58e517600a71350bbf94",
         "url": "https://github.com/pinelix74/globe_hotspot/tree/73e24736abb379a800bf58e517600a71350bbf94"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "creation-13f8d6f77c4f",
@@ -1031,7 +1249,10 @@
         "repository": "yomotsu/stable-fluids-in-threejs",
         "commit": "01ec7d568b52a93ca9e5728932c397affe06eb9e",
         "url": "https://github.com/yomotsu/stable-fluids-in-threejs/tree/01ec7d568b52a93ca9e5728932c397affe06eb9e"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "editing-14eb6632904c",
@@ -1047,7 +1268,10 @@
         "repository": "liemhy-dev/looping_city",
         "commit": "f7ba2b2e28fc07596d3517db15f5b2c1786fc3f8",
         "url": "https://github.com/liemhy-dev/looping_city/tree/f7ba2b2e28fc07596d3517db15f5b2c1786fc3f8"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "creation-2422e68d6316",
@@ -1063,7 +1287,10 @@
         "repository": "pschatzmann/jupyterlab-viewer-3d",
         "commit": "7485160635fc455834e520becc1d796d3c4054a5",
         "url": "https://github.com/pschatzmann/jupyterlab-viewer-3d/tree/7485160635fc455834e520becc1d796d3c4054a5"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "creation-2f71ecaed15d",
@@ -1079,7 +1306,10 @@
         "repository": "liemhy-dev/looping_city",
         "commit": "f7ba2b2e28fc07596d3517db15f5b2c1786fc3f8",
         "url": "https://github.com/liemhy-dev/looping_city/tree/f7ba2b2e28fc07596d3517db15f5b2c1786fc3f8"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "creation-35ea2d1165b5",
@@ -1095,7 +1325,10 @@
         "repository": "kwb020312/ChobbyRoom",
         "commit": "0d1b2ed36135ffe461e92b55c3a5df13f48c8df9",
         "url": "https://github.com/kwb020312/ChobbyRoom/tree/0d1b2ed36135ffe461e92b55c3a5df13f48c8df9"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "no_record"
     },
     {
       "sample_id": "editing-366798c45833",
@@ -1111,7 +1344,10 @@
         "repository": "dgreenheck/threejs-vibecode-rpg",
         "commit": "fd2f5488149a6d65d0a08a2c38b53ed68b78239c",
         "url": "https://github.com/dgreenheck/threejs-vibecode-rpg/tree/fd2f5488149a6d65d0a08a2c38b53ed68b78239c"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "no_record"
     },
     {
       "sample_id": "creation-39bf4fd6927b",
@@ -1127,7 +1363,10 @@
         "repository": "sdf963963a/pano",
         "commit": "7d2546906e903697bc9349cee212eed602ebc707",
         "url": "https://github.com/sdf963963a/pano/tree/7d2546906e903697bc9349cee212eed602ebc707"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "editing-3f70545fcbdf",
@@ -1143,7 +1382,10 @@
         "repository": "umangbhalodiya/ThreeJs-3d-Globe",
         "commit": "768c7371db1bb844bc99bc21232709e8eb502002",
         "url": "https://github.com/umangbhalodiya/ThreeJs-3d-Globe/tree/768c7371db1bb844bc99bc21232709e8eb502002"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "creation-41730ba6a06a",
@@ -1159,7 +1401,10 @@
         "repository": "yomotsu/threejs-examples",
         "commit": "99d5ef2d9948d2f36707124e544e6db51abd2942",
         "url": "https://github.com/yomotsu/threejs-examples/tree/99d5ef2d9948d2f36707124e544e6db51abd2942"
-      }
+      },
+      "static_review_decision": "perfect",
+      "review_status": "completed",
+      "auto_correction_status": "no_record"
     },
     {
       "sample_id": "editing-421dbb4b9e7c",
@@ -1175,7 +1420,10 @@
         "repository": "yasmeen2001234/r3f-Third-person-joysticks",
         "commit": "8dbcc54f1de8c0f6eb8cd61f3a76a9ef8415bfa1",
         "url": "https://github.com/yasmeen2001234/r3f-Third-person-joysticks/tree/8dbcc54f1de8c0f6eb8cd61f3a76a9ef8415bfa1"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "no_record"
     },
     {
       "sample_id": "editing-433df876adb3",
@@ -1191,7 +1439,10 @@
         "repository": "Robpayot/threejs-boilerplate",
         "commit": "2064c5f8c531aed900b1357fca7e1ffa7156751c",
         "url": "https://github.com/Robpayot/threejs-boilerplate/tree/2064c5f8c531aed900b1357fca7e1ffa7156751c"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "no_record"
     },
     {
       "sample_id": "creation-4743b51a9d83",
@@ -1207,7 +1458,10 @@
         "repository": "huningxin/depthcam_three.js",
         "commit": "64de4c9e42a9a83697ecfc85eca9633fc1412384",
         "url": "https://github.com/huningxin/depthcam_three.js/tree/64de4c9e42a9a83697ecfc85eca9633fc1412384"
-      }
+      },
+      "static_review_decision": "perfect",
+      "review_status": "completed",
+      "auto_correction_status": "no_record"
     },
     {
       "sample_id": "editing-4a5ff98d6bfc",
@@ -1223,7 +1477,10 @@
         "repository": "neungkl/fire-simulation",
         "commit": "52b75e8685694a9cb320be7d827ba2b1b546002f",
         "url": "https://github.com/neungkl/fire-simulation/tree/52b75e8685694a9cb320be7d827ba2b1b546002f"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "creation-4d278337486c",
@@ -1239,7 +1496,11 @@
         "repository": "avansel/viewer",
         "commit": "bf6c95167b43a8dced502d5e967163eea3242ef6",
         "url": "https://github.com/avansel/viewer/tree/bf6c95167b43a8dced502d5e967163eea3242ef6"
-      }
+      },
+      "static_review_decision": null,
+      "review_status": "error",
+      "auto_correction_status": "no_record",
+      "review_error_category": "empty_response"
     },
     {
       "sample_id": "editing-5b1b58f67c3b",
@@ -1255,7 +1516,10 @@
         "repository": "wildy13/three.js",
         "commit": "972f4bd4f590b29692ea19a5bc9c7a37e6aeeeb3",
         "url": "https://github.com/wildy13/three.js/tree/972f4bd4f590b29692ea19a5bc9c7a37e6aeeeb3"
-      }
+      },
+      "static_review_decision": "perfect",
+      "review_status": "completed",
+      "auto_correction_status": "no_record"
     },
     {
       "sample_id": "editing-61385bc26626",
@@ -1271,7 +1535,10 @@
         "repository": "takumifukasawa/threejsSoftParticleDemo",
         "commit": "b9b1565de7c77c12425a9caeee9bdc2cacb9e2d0",
         "url": "https://github.com/takumifukasawa/threejsSoftParticleDemo/tree/b9b1565de7c77c12425a9caeee9bdc2cacb9e2d0"
-      }
+      },
+      "static_review_decision": "perfect",
+      "review_status": "completed",
+      "auto_correction_status": "no_record"
     },
     {
       "sample_id": "editing-6a95d16cb234",
@@ -1287,7 +1554,10 @@
         "repository": "yomotsu/threejs-examples",
         "commit": "99d5ef2d9948d2f36707124e544e6db51abd2942",
         "url": "https://github.com/yomotsu/threejs-examples/tree/99d5ef2d9948d2f36707124e544e6db51abd2942"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "no_record"
     },
     {
       "sample_id": "editing-74b1fd0718ca",
@@ -1303,7 +1573,10 @@
         "repository": "DomonJi/panoVR",
         "commit": "63f32a9cf8445f88e15335b7fad9f0a2417af881",
         "url": "https://github.com/DomonJi/panoVR/tree/63f32a9cf8445f88e15335b7fad9f0a2417af881"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "creation-7af49c13f4d1",
@@ -1319,7 +1592,11 @@
         "repository": "Jossyboydgenius/Fizziy",
         "commit": "871d72d197af55b381c7416bb43626575ed5454f",
         "url": "https://github.com/Jossyboydgenius/Fizziy/tree/871d72d197af55b381c7416bb43626575ed5454f"
-      }
+      },
+      "static_review_decision": null,
+      "review_status": "error",
+      "auto_correction_status": "no_record",
+      "review_error_category": "empty_response"
     },
     {
       "sample_id": "editing-7d897f4e2cae",
@@ -1335,7 +1612,10 @@
         "repository": "ankitjha2603/solar-system3D",
         "commit": "5c16a1132032515a9881fe9a3fbd5c07314fae68",
         "url": "https://github.com/ankitjha2603/solar-system3D/tree/5c16a1132032515a9881fe9a3fbd5c07314fae68"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "creation-7dc6ce0e3b63",
@@ -1351,7 +1631,10 @@
         "repository": "dumitrux/solar-system-threejs",
         "commit": "9663e5e409c85017f851f773554566c196459e06",
         "url": "https://github.com/dumitrux/solar-system-threejs/tree/9663e5e409c85017f851f773554566c196459e06"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "correction_failed"
     },
     {
       "sample_id": "creation-86c53bbd6efb",
@@ -1367,7 +1650,10 @@
         "repository": "muonlineph/webgl-jsonloader",
         "commit": "9d488070aa067180494100a36a3c4f224cad30c7",
         "url": "https://github.com/muonlineph/webgl-jsonloader/tree/9d488070aa067180494100a36a3c4f224cad30c7"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "creation-8b08bff23691",
@@ -1383,7 +1669,10 @@
         "repository": "yasmeen2001234/r3f-Third-person-joysticks",
         "commit": "8dbcc54f1de8c0f6eb8cd61f3a76a9ef8415bfa1",
         "url": "https://github.com/yasmeen2001234/r3f-Third-person-joysticks/tree/8dbcc54f1de8c0f6eb8cd61f3a76a9ef8415bfa1"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "creation-8d5a1c9021e4",
@@ -1399,7 +1688,10 @@
         "repository": "DomonJi/panoVR",
         "commit": "63f32a9cf8445f88e15335b7fad9f0a2417af881",
         "url": "https://github.com/DomonJi/panoVR/tree/63f32a9cf8445f88e15335b7fad9f0a2417af881"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "no_record"
     },
     {
       "sample_id": "creation-9301dc1ed531",
@@ -1415,7 +1707,10 @@
         "repository": "extraymond/aframe-mouse-dragndrop",
         "commit": "cc7eefe515fd5720e8a4f6574dfccca6c04a939d",
         "url": "https://github.com/extraymond/aframe-mouse-dragndrop/tree/cc7eefe515fd5720e8a4f6574dfccca6c04a939d"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "creation-9421eef44a94",
@@ -1431,7 +1726,10 @@
         "repository": "pchen66/pchen66.github.io",
         "commit": "ea0d4d06d64f9d2cf7c43e64b28ea29ae2bbc5be",
         "url": "https://github.com/pchen66/pchen66.github.io/tree/ea0d4d06d64f9d2cf7c43e64b28ea29ae2bbc5be"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "editing-94b19c610e8f",
@@ -1447,7 +1745,10 @@
         "repository": "kwb020312/ChobbyRoom",
         "commit": "0d1b2ed36135ffe461e92b55c3a5df13f48c8df9",
         "url": "https://github.com/kwb020312/ChobbyRoom/tree/0d1b2ed36135ffe461e92b55c3a5df13f48c8df9"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "editing-987fa7318b8a",
@@ -1463,7 +1764,11 @@
         "repository": "johnhckuo/Island_Generator",
         "commit": "73aab094244d4ef5f4717f3766c3da4846a0c5be",
         "url": "https://github.com/johnhckuo/Island_Generator/tree/73aab094244d4ef5f4717f3766c3da4846a0c5be"
-      }
+      },
+      "static_review_decision": null,
+      "review_status": "error",
+      "auto_correction_status": "no_record",
+      "review_error_category": "empty_response"
     },
     {
       "sample_id": "editing-a9ec117f3524",
@@ -1479,7 +1784,10 @@
         "repository": "huningxin/depthcam_three.js",
         "commit": "64de4c9e42a9a83697ecfc85eca9633fc1412384",
         "url": "https://github.com/huningxin/depthcam_three.js/tree/64de4c9e42a9a83697ecfc85eca9633fc1412384"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "no_record"
     },
     {
       "sample_id": "creation-aa9b09d9a569",
@@ -1495,7 +1803,10 @@
         "repository": "pinelix74/globe_hotspot",
         "commit": "73e24736abb379a800bf58e517600a71350bbf94",
         "url": "https://github.com/pinelix74/globe_hotspot/tree/73e24736abb379a800bf58e517600a71350bbf94"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "creation-ab695fcc9d28",
@@ -1511,7 +1822,10 @@
         "repository": "ankitjha2603/solar-system3D",
         "commit": "5c16a1132032515a9881fe9a3fbd5c07314fae68",
         "url": "https://github.com/ankitjha2603/solar-system3D/tree/5c16a1132032515a9881fe9a3fbd5c07314fae68"
-      }
+      },
+      "static_review_decision": "perfect",
+      "review_status": "completed",
+      "auto_correction_status": "no_record"
     },
     {
       "sample_id": "creation-aee8a3488ccf",
@@ -1527,7 +1841,10 @@
         "repository": "mattrei/aframe-tangram-terrain-component",
         "commit": "b9abeccca5db4b371718a9bda4060ab43ad4cc4c",
         "url": "https://github.com/mattrei/aframe-tangram-terrain-component/tree/b9abeccca5db4b371718a9bda4060ab43ad4cc4c"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "editing-b1c563b5c8c6",
@@ -1543,7 +1860,10 @@
         "repository": "wass08/r3f-sims-online-part-4",
         "commit": "1539ce28d59de186e967767e690bb57d5fbb11dd",
         "url": "https://github.com/wass08/r3f-sims-online-part-4/tree/1539ce28d59de186e967767e690bb57d5fbb11dd"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "no_record"
     },
     {
       "sample_id": "creation-b77da6300213",
@@ -1559,7 +1879,10 @@
         "repository": "neungkl/fire-simulation",
         "commit": "52b75e8685694a9cb320be7d827ba2b1b546002f",
         "url": "https://github.com/neungkl/fire-simulation/tree/52b75e8685694a9cb320be7d827ba2b1b546002f"
-      }
+      },
+      "static_review_decision": "perfect",
+      "review_status": "completed",
+      "auto_correction_status": "no_record"
     },
     {
       "sample_id": "editing-c119be66629c",
@@ -1575,7 +1898,11 @@
         "repository": "Teddy55Codes/BlochSphere",
         "commit": "731a7ce2f33cd7f7ae8de2f732348195e15673cc",
         "url": "https://github.com/Teddy55Codes/BlochSphere/tree/731a7ce2f33cd7f7ae8de2f732348195e15673cc"
-      }
+      },
+      "static_review_decision": null,
+      "review_status": "error",
+      "auto_correction_status": "no_record",
+      "review_error_category": "empty_response"
     },
     {
       "sample_id": "editing-c5183ae1bc83",
@@ -1591,7 +1918,10 @@
         "repository": "brunosimon/webgl-black-hole",
         "commit": "7dcca99dae1346472d77a76f7f4f12b0f68c6512",
         "url": "https://github.com/brunosimon/webgl-black-hole/tree/7dcca99dae1346472d77a76f7f4f12b0f68c6512"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "creation-c7faab044f89",
@@ -1607,7 +1937,10 @@
         "repository": "karimbeyrouti/ThreeJSTSGlobe",
         "commit": "9252d6ae3f8e907506d332f4fc366eddb6b88176",
         "url": "https://github.com/karimbeyrouti/ThreeJSTSGlobe/tree/9252d6ae3f8e907506d332f4fc366eddb6b88176"
-      }
+      },
+      "static_review_decision": "perfect",
+      "review_status": "completed",
+      "auto_correction_status": "no_record"
     },
     {
       "sample_id": "creation-d118de08948a",
@@ -1623,7 +1956,10 @@
         "repository": "Teddy55Codes/BlochSphere",
         "commit": "731a7ce2f33cd7f7ae8de2f732348195e15673cc",
         "url": "https://github.com/Teddy55Codes/BlochSphere/tree/731a7ce2f33cd7f7ae8de2f732348195e15673cc"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "creation-d573f37470f5",
@@ -1639,7 +1975,10 @@
         "repository": "ZentiNext/GameProject",
         "commit": "b287c1bb253b60a1a55a7a9a02407273bbbb1486",
         "url": "https://github.com/ZentiNext/GameProject/tree/b287c1bb253b60a1a55a7a9a02407273bbbb1486"
-      }
+      },
+      "static_review_decision": "perfect",
+      "review_status": "completed",
+      "auto_correction_status": "no_record"
     },
     {
       "sample_id": "creation-db3445b1749d",
@@ -1655,7 +1994,10 @@
         "repository": "wass08/r3f-sims-online-part-4",
         "commit": "1539ce28d59de186e967767e690bb57d5fbb11dd",
         "url": "https://github.com/wass08/r3f-sims-online-part-4/tree/1539ce28d59de186e967767e690bb57d5fbb11dd"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "editing-e08eb7fd85d5",
@@ -1671,7 +2013,10 @@
         "repository": "forge-gfx/forge-react-r3f",
         "commit": "7d70c3239a63f218153cd8e265ce97142d2ee7d3",
         "url": "https://github.com/forge-gfx/forge-react-r3f/tree/7d70c3239a63f218153cd8e265ce97142d2ee7d3"
-      }
+      },
+      "static_review_decision": "perfect",
+      "review_status": "completed",
+      "auto_correction_status": "no_record"
     },
     {
       "sample_id": "creation-e1da0f9097d8",
@@ -1687,7 +2032,10 @@
         "repository": "ANONYMOUS-U7P4L/BEST",
         "commit": "6bc3bf40fc89464d9cd5527a9ceb5e3dfd124cdc",
         "url": "https://github.com/ANONYMOUS-U7P4L/BEST/tree/6bc3bf40fc89464d9cd5527a9ceb5e3dfd124cdc"
-      }
+      },
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     }
   ]
 }

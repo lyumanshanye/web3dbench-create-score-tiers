@@ -51,5 +51,8 @@
     "repository": "chenzlabs/stats-in-vr",
     "commit": "9e96e07bed9a86a638d950845398490a366d1457",
     "url": "https://github.com/chenzlabs/stats-in-vr/tree/9e96e07bed9a86a638d950845398490a366d1457"
-  }
+  },
+  "static_review_decision": "minor_revision",
+  "review_status": "completed",
+  "auto_correction_status": "corrected"
 }

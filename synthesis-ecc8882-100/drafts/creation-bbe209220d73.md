@@ -1,6 +1,6 @@
 # Spin-and-Pin Globe
 
-仅通过生成器 JSON Schema 与字面引用检查；尚未完成全套静态语义复审、独立数学验证、离线启动与正式入库验收。
+本页为生成草稿，通过生成器 JSON Schema 与字面引用检查。静态复审与自动修订由同一模型执行，状态逐题列示；未经独立数学验证、离线启动或正式入库验收。
 
 ID: bbe20922-0d73-5dea-91e9-2935c302cbfc
 类型: creation | 变体: casual | 能力: cameras_picking
@@ -62,3 +62,6 @@ I'd love a little interactive 3D globe I can spin around and poke at. Please bui
   }
 ]
 ```
+
+静态复审: minor_revision
+自动修订: corrected

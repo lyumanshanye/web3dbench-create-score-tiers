@@ -60,5 +60,8 @@
     "repository": "ladybug-tools/spider-covid-19-viz-3d",
     "commit": "6195f1346a36855980a563b1ddec9e2a6c435053",
     "url": "https://github.com/ladybug-tools/spider-covid-19-viz-3d/tree/6195f1346a36855980a563b1ddec9e2a6c435053"
-  }
+  },
+  "static_review_decision": "minor_revision",
+  "review_status": "completed",
+  "auto_correction_status": "corrected"
 }

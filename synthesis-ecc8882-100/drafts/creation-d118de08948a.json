@@ -60,5 +60,8 @@
     "repository": "Teddy55Codes/BlochSphere",
     "commit": "731a7ce2f33cd7f7ae8de2f732348195e15673cc",
     "url": "https://github.com/Teddy55Codes/BlochSphere/tree/731a7ce2f33cd7f7ae8de2f732348195e15673cc"
-  }
+  },
+  "static_review_decision": "minor_revision",
+  "review_status": "completed",
+  "auto_correction_status": "corrected"
 }

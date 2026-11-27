@@ -60,5 +60,8 @@
     "repository": "J0SUKE/astronaut-envMap",
     "commit": "0788702e743c359fe2035087b65715181d7e87f5",
     "url": "https://github.com/J0SUKE/astronaut-envMap/tree/0788702e743c359fe2035087b65715181d7e87f5"
-  }
+  },
+  "static_review_decision": "minor_revision",
+  "review_status": "completed",
+  "auto_correction_status": "no_record"
 }

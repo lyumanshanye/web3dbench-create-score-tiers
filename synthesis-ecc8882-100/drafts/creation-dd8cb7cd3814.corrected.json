@@ -1,0 +1,54 @@
+{
+  "title": "VR Stats Board",
+  "family": "parametric_geometry",
+  "variation": "casual",
+  "requires_vision": false,
+  "candidate_instruction": "Build me a little Three.js \"VR stats board\" I can look at in the browser. I want a floating 3D panel that sits in front of a simple camera rig, with four vertical bars for fps, draw calls, triangles, and entities, plus a small title plate above them. Make the bars real 3D boxes using BoxGeometry, not planes or sprites, and make their heights come from a local fixture: fps 60, calls 45, triangles 72, entities 30. The tallest bar should be 1.5 units tall and the others should scale in proportion; all bars should rise from the same base line. Build everything procedurally—no images or models. Name the board stats-board, the rig camera-rig, the bars bar-fps, bar-calls, bar-triangles, bar-entities, and the title plate title-plate. Start in camera mode, where the board is parented to camera-rig and sits in front of it; press M to switch to world mode, where it is parented to the scene and stays put, and press M again to switch back. When you switch to world mode, keep the board's world position unchanged; when you switch back to camera mode, it should follow camera-rig again. Press H to hide/show the board. Put the scene, camera, and renderer on window so I can poke at it.",
+  "acceptance_checks": [
+    {
+      "id": "T01",
+      "requirement_quote": "four vertical bars for fps, draw calls, triangles, and entities, plus a small title plate above them",
+      "action": "Inspect window.scene for a group named stats-board; verify it contains four mesh children named bar-fps, bar-calls, bar-triangles, bar-entities and a mesh named title-plate; verify each bar mesh's geometry is BoxGeometry; verify title-plate is above the bars; verify stats-board is in front of camera-rig along the camera's forward direction.",
+      "expected": "stats-board exists with exactly four named bar meshes and one title-plate mesh; each bar mesh uses BoxGeometry; title-plate is above the bars; stats-board is in front of camera-rig.",
+      "observation": "geometry",
+      "tolerance": "exact object names; BoxGeometry type; positive forward placement",
+      "critical": true
+    },
+    {
+      "id": "T02",
+      "requirement_quote": "The tallest bar should be 1.5 units tall and the others should scale in proportion; all bars should rise from the same base line.",
+      "action": "Read each bar mesh's world-space bounding-box Y extent and minimum Y; compare to fixture values 60, 45, 72, 30.",
+      "expected": "bar-triangles height is 1.5 ±0.02; bar-fps ≈1.25, bar-calls ≈0.9375, bar-entities ≈0.625; all four bottom Y values match within 0.02.",
+      "observation": "geometry",
+      "tolerance": "±0.02 units",
+      "critical": true
+    },
+    {
+      "id": "T03",
+      "requirement_quote": "Start in camera mode, where the board is parented to camera-rig and sits in front of it; press M to switch to world mode, where it is parented to the scene and stays put, and press M again to switch back. When you switch to world mode, keep the board's world position unchanged; when you switch back to camera mode, it should follow camera-rig again.",
+      "action": "Check stats-board.parent is camera-rig initially; record stats-board world position; dispatch a keydown event with key 'm' or 'M' on window; check parent is scene and world position is unchanged within 0.02; move camera-rig and verify stats-board world position stays fixed; dispatch M again; check parent is camera-rig and, after moving camera-rig, stats-board world position follows camera-rig.",
+      "expected": "Initial parent camera-rig; after first M parent scene with unchanged world position and fixed world placement when camera-rig moves; after second M parent camera-rig and board follows camera-rig movement.",
+      "observation": "transforms",
+      "tolerance": "±0.02 units for world-position preservation",
+      "critical": true
+    },
+    {
+      "id": "T04",
+      "requirement_quote": "Press H to hide/show the board.",
+      "action": "Record stats-board.visible; dispatch a keydown event with key 'h' or 'H'; check visible flips; dispatch again; check it flips back.",
+      "expected": "H toggles stats-board.visible between true and false on each press.",
+      "observation": "ui_state",
+      "tolerance": "boolean visibility",
+      "critical": false
+    },
+    {
+      "id": "T05",
+      "requirement_quote": "Put the scene, camera, and renderer on window so I can poke at it.",
+      "action": "Check window.scene, window.camera, and window.renderer are defined and are Three.js Scene, Camera, and WebGLRenderer instances.",
+      "expected": "window.scene, window.camera, and window.renderer all exist with the expected Three.js object types.",
+      "observation": "runtime",
+      "tolerance": "exact existence and type",
+      "critical": false
+    }
+  ]
+}

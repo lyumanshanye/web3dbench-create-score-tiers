@@ -60,5 +60,8 @@
     "repository": "arscan/encom-globe",
     "commit": "8e49c01da28f8699fa78c42958db2f64697c501e",
     "url": "https://github.com/arscan/encom-globe/tree/8e49c01da28f8699fa78c42958db2f64697c501e"
-  }
+  },
+  "static_review_decision": "minor_revision",
+  "review_status": "completed",
+  "auto_correction_status": "corrected"
 }

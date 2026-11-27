@@ -60,5 +60,8 @@
     "repository": "yasmeen2001234/r3f-Third-person-joysticks",
     "commit": "8dbcc54f1de8c0f6eb8cd61f3a76a9ef8415bfa1",
     "url": "https://github.com/yasmeen2001234/r3f-Third-person-joysticks/tree/8dbcc54f1de8c0f6eb8cd61f3a76a9ef8415bfa1"
-  }
+  },
+  "static_review_decision": "minor_revision",
+  "review_status": "completed",
+  "auto_correction_status": "corrected"
 }

@@ -1,0 +1,72 @@
+{
+  "title": "Terrain Probe: analytic height field, click picking, and marker",
+  "family": "parametric_geometry",
+  "variation": "specific",
+  "requires_vision": false,
+  "candidate_instruction": "The demo displaces its terrain entirely in the vertex shader, so nothing on the CPU knows how high the surface is at a given point. Add a small, deterministic probe layer on top of the existing scene. Do not modify the GLSL shaders, the terrain geometry, the uniforms, the post-processing chain, the camera presets, or the Guify panel.\n\n**1. Analytic height field.** Add `window.terrainHeightAt(x, z)`, a pure function returning a Number: the elevation in world units at world-space horizontal position `(x, z)`. The terrain mesh is `PlaneGeometry(1, 1, 1000, 1000)` scaled by 10, so the surface spans `x, z ∈ [-5, 5]`; clamp both arguments into that range before evaluating. Use exactly:\n\n```\nvalley  = 0.5 + 0.5 * Math.cos(z * 1.5 + Math.PI)\ngeneral = 0.2 * Math.sin(x * 0.2 * Math.PI) * Math.cos(z * 0.2 * Math.PI)\ndetails = 0.2 * Math.sin(x * 2.012 * Math.PI) * Math.cos(z * 2.012 * Math.PI)\nh = 2 * (0.4 * valley + general + details)\n```\n\nThe constants are the current terrain uniform values reused as a fixed analytic model; the shaders stay untouched. The function must not read the scene and must return identical results for identical inputs.\n\n**2. Programmatic probe.** Add `window.probeAt(x, z)`. It evaluates `terrainHeightAt(x, z)`, moves the probe marker and stem (below) to that point, and returns the same object as `log_stat()`.\n\n**3. Pointer probe.** On `pointerdown` on `canvas.webgl`, raycast only against `terrain.mesh`; the full-screen overlay plane must not intercept the ray. On a hit, take the hit point's world `x` and `z` and call `probeAt(x, z)`. On a miss, do nothing.\n\n**4. Marker and stem.** Maintain exactly one `THREE.Mesh` named `probe-marker` (`SphereGeometry(0.08, 16, 12)`, `MeshBasicMaterial` color `0x00ffff`) and exactly one `THREE.Line` named `probe-stem` running from `(x, 0, z)` to `(x, h, z)`. The marker's world position must be exactly `(x, h, z)`. Repeated probes move the existing objects; they never accumulate. Neither object exists before the first probe.\n\n**5. State log.** Add `window.log_stat()` returning a plain object `{ hasProbe, x, z, height, band }`. `band` is the contour-texture row for the probed height: `band = Math.floor((((h * 10 + 0.585) % 1) + 1) % 1 * 128)`, using `uTextureFrequency` 10, `uTextureOffset` 0.585 and the 1×128 contour texture. Before any probe, return `{ hasProbe: false, x: 0, z: 0, height: 0, band: 0 }`.\n\n**6. Scene access.** Expose the live scene as `window.scene`.",
+  "acceptance_checks": [
+    {
+      "id": "T01",
+      "requirement_quote": "Add `window.terrainHeightAt(x, z)`, a pure function returning a Number",
+      "action": "In the running page, call window.terrainHeightAt(0, 0) and read the returned value.",
+      "expected": "Returns 0 (valley, general and details terms all vanish at the origin).",
+      "observation": "geometry",
+      "tolerance": "abs <= 1e-6",
+      "critical": true
+    },
+    {
+      "id": "T02",
+      "requirement_quote": "h = 2 * (0.4 * valley + general + details)",
+      "action": "Call window.terrainHeightAt(1, 0) and compare against the value derived from the stated formula.",
+      "expected": "Returns approximately 0.25019018 (general 0.11755705 + details 0.00753804, doubled).",
+      "observation": "geometry",
+      "tolerance": "abs <= 1e-6",
+      "critical": true
+    },
+    {
+      "id": "T03",
+      "requirement_quote": "clamp both arguments into that range before evaluating",
+      "action": "Call window.terrainHeightAt(9, 0) and window.terrainHeightAt(5, 0) and compare the two results.",
+      "expected": "Both calls return the same value, because x = 9 is clamped to x = 5 before evaluation.",
+      "observation": "geometry",
+      "tolerance": "abs <= 1e-9",
+      "critical": false
+    },
+    {
+      "id": "T04",
+      "requirement_quote": "Repeated probes move the existing objects; they never accumulate.",
+      "action": "Call window.probeAt(1, 0), traverse window.scene for objects named 'probe-marker' and 'probe-stem', read the marker world position and the stem's world-space endpoints (apply the line's matrixWorld to its geometry positions), then call window.probeAt(0, 0) and re-count both objects and read the marker world position again.",
+      "expected": "After the first probe exactly one 'probe-marker' (SphereGeometry radius 0.08) and one 'probe-stem' exist; the marker world position is (1, 0.25019018, 0) and the stem's world-space endpoints are (1, 0, 0) and (1, 0.25019018, 0). After the second probe the counts are still exactly one each and the marker world position is (0, 0, 0).",
+      "observation": "transforms",
+      "tolerance": "counts exact; positions abs <= 1e-6 per axis",
+      "critical": true
+    },
+    {
+      "id": "T05",
+      "requirement_quote": "Before any probe, return `{ hasProbe: false, x: 0, z: 0, height: 0, band: 0 }`.",
+      "action": "Reload the page, before any probe traverse window.scene for 'probe-marker' and 'probe-stem' and call window.log_stat(); then call const r = window.probeAt(0, 0) and compare r with window.log_stat().",
+      "expected": "Before probing, no 'probe-marker' or 'probe-stem' exists and log_stat() returns { hasProbe: false, x: 0, z: 0, height: 0, band: 0 }. After probeAt(0, 0), the returned object deep-equals log_stat(), which reports hasProbe true, x 0, z 0, height 0, band 74 (floor(0.585 * 128)).",
+      "observation": "serialization",
+      "tolerance": "band exact; height abs <= 1e-6; object fields exact",
+      "critical": false
+    },
+    {
+      "id": "T06",
+      "requirement_quote": "On `pointerdown` on `canvas.webgl`, raycast only against `terrain.mesh`; the full-screen overlay plane must not intercept the ray.",
+      "action": "Project the world point (1, 0, 0) through the live camera to screen coordinates, dispatch a pointerdown event at that position on canvas.webgl, then read window.log_stat().",
+      "expected": "log_stat() reports hasProbe true with x approximately 1 and z approximately 0, matching the terrain hit; a whole-scene raycast would instead hit the full-screen overlay plane and report different x,z, and exactly one 'probe-marker' exists.",
+      "observation": "picking",
+      "tolerance": "x,z abs <= 1e-3; counts exact",
+      "critical": true
+    },
+    {
+      "id": "T07",
+      "requirement_quote": "Do not modify the GLSL shaders, the terrain geometry, the uniforms, the post-processing chain, the camera presets, or the Guify panel.",
+      "action": "Inspect terrain.mesh geometry parameters, terrain.mesh.scale, the terrain uniform values and the camera fov after the change.",
+      "expected": "terrain.mesh still uses a PlaneGeometry with 1000x1000 segments, scale is (10, 10, 10), uElevation is 2 and uTextureFrequency is 10, and the camera fov is still 75.",
+      "observation": "geometry",
+      "tolerance": "exact",
+      "critical": false
+    }
+  ]
+}

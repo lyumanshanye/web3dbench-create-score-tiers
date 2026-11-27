@@ -60,5 +60,8 @@
     "repository": "pinelix74/globe_hotspot",
     "commit": "73e24736abb379a800bf58e517600a71350bbf94",
     "url": "https://github.com/pinelix74/globe_hotspot/tree/73e24736abb379a800bf58e517600a71350bbf94"
-  }
+  },
+  "static_review_decision": "minor_revision",
+  "review_status": "completed",
+  "auto_correction_status": "corrected"
 }

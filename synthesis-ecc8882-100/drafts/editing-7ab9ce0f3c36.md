@@ -1,6 +1,6 @@
 # Fix the 3D Kintone gallery: real shapes and a steady, repeatable spin
 
-仅通过生成器 JSON Schema 与字面引用检查；尚未完成全套静态语义复审、独立数学验证、离线启动与正式入库验收。
+本页为生成草稿，通过生成器 JSON Schema 与字面引用检查。静态复审与自动修订由同一模型执行，状态逐题列示；未经独立数学验证、离线启动或正式入库验收。
 
 ID: 7ab9ce0f-3c36-5e9c-851d-39d6c3f477a7
 类型: editing | 变体: casual | 能力: animation_data
@@ -62,3 +62,6 @@ Hey — our little 3D gallery is a mess right now. When I open it, the shapes ei
   }
 ]
 ```
+
+静态复审: minor_revision
+自动修订: corrected

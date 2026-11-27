@@ -1,6 +1,6 @@
 # Heightmap terrain grid replacing the single triangle in basic_triangle
 
-仅通过生成器 JSON Schema 与字面引用检查；尚未完成全套静态语义复审、独立数学验证、离线启动与正式入库验收。
+本页为生成草稿，通过生成器 JSON Schema 与字面引用检查。静态复审与自动修订由同一模型执行，状态逐题列示；未经独立数学验证、离线启动或正式入库验收。
 
 ID: 6a95d16c-b234-52a5-bd87-d39fc27d661b
 类型: editing | 变体: specific | 能力: parametric_geometry
@@ -97,3 +97,6 @@ The total face count must be 32, and every face normal produced by `computeFaceN
   }
 ]
 ```
+
+静态复审: minor_revision
+自动修订: no_record

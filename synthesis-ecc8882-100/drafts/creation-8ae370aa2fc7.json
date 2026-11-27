@@ -69,5 +69,8 @@
     "repository": "rock-biter/vertigo-effect-01",
     "commit": "05ed4388e9cdd8b03ec2cd2db1714813dd73e900",
     "url": "https://github.com/rock-biter/vertigo-effect-01/tree/05ed4388e9cdd8b03ec2cd2db1714813dd73e900"
-  }
+  },
+  "static_review_decision": "perfect",
+  "review_status": "completed",
+  "auto_correction_status": "no_record"
 }

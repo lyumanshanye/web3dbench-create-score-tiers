@@ -1,6 +1,6 @@
 # Add a deterministic sky time-lapse play/pause to the star map demo
 
-仅通过生成器 JSON Schema 与字面引用检查；尚未完成全套静态语义复审、独立数学验证、离线启动与正式入库验收。
+本页为生成草稿，通过生成器 JSON Schema 与字面引用检查。静态复审与自动修订由同一模型执行，状态逐题列示；未经独立数学验证、离线启动或正式入库验收。
 
 ID: 4135edbf-f684-5bad-b11a-5155c1cfc006
 类型: editing | 变体: casual | 能力: animation_data
@@ -62,3 +62,6 @@ Hey — I've been playing with the star map demo and I'd really like to just sit
   }
 ]
 ```
+
+静态复审: perfect
+自动修订: no_record

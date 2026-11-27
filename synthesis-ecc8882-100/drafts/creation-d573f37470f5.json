@@ -51,5 +51,8 @@
     "repository": "ZentiNext/GameProject",
     "commit": "b287c1bb253b60a1a55a7a9a02407273bbbb1486",
     "url": "https://github.com/ZentiNext/GameProject/tree/b287c1bb253b60a1a55a7a9a02407273bbbb1486"
-  }
+  },
+  "static_review_decision": "perfect",
+  "review_status": "completed",
+  "auto_correction_status": "no_record"
 }

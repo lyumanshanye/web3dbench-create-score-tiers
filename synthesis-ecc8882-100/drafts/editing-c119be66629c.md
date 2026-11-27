@@ -1,6 +1,6 @@
 # Deterministic Bloch State-Transition Animation and Trail
 
-仅通过生成器 JSON Schema 与字面引用检查；尚未完成全套静态语义复审、独立数学验证、离线启动与正式入库验收。
+本页为生成草稿，通过生成器 JSON Schema 与字面引用检查。静态复审与自动修订由同一模型执行，状态逐题列示；未经独立数学验证、离线启动或正式入库验收。
 
 ID: c119be66-629c-5af2-8644-a5039e5cd001
 类型: editing | 变体: technical | 能力: animation_data
@@ -81,3 +81,6 @@ Extend the existing Interactive Bloch Sphere demo so every qubit state change is
   }
 ]
 ```
+
+静态复审: ERROR / 复核异常（不代表题目不可用）
+自动修订: no_record

@@ -78,5 +78,8 @@
     "repository": "ANONYMOUS-U7P4L/BEST",
     "commit": "6bc3bf40fc89464d9cd5527a9ceb5e3dfd124cdc",
     "url": "https://github.com/ANONYMOUS-U7P4L/BEST/tree/6bc3bf40fc89464d9cd5527a9ceb5e3dfd124cdc"
-  }
+  },
+  "static_review_decision": "minor_revision",
+  "review_status": "completed",
+  "auto_correction_status": "no_record"
 }

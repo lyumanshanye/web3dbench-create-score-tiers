@@ -60,5 +60,8 @@
     "repository": "DomonJi/panoVR",
     "commit": "63f32a9cf8445f88e15335b7fad9f0a2417af881",
     "url": "https://github.com/DomonJi/panoVR/tree/63f32a9cf8445f88e15335b7fad9f0a2417af881"
-  }
+  },
+  "static_review_decision": "minor_revision",
+  "review_status": "completed",
+  "auto_correction_status": "corrected"
 }

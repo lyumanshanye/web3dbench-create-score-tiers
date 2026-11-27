@@ -1,6 +1,6 @@
 # Record, replay, and 3D auto-stir for the fluid demo
 
-仅通过生成器 JSON Schema 与字面引用检查；尚未完成全套静态语义复审、独立数学验证、离线启动与正式入库验收。
+本页为生成草稿，通过生成器 JSON Schema 与字面引用检查。静态复审与自动修订由同一模型执行，状态逐题列示；未经独立数学验证、离线启动或正式入库验收。
 
 ID: 40c57b64-ce25-5200-aed6-683fd371e339
 类型: editing | 变体: casual | 能力: animation_data
@@ -62,3 +62,6 @@ I like this fluid toy, but I can never get the same swirl twice — every mouse 
   }
 ]
 ```
+
+静态复审: minor_revision
+自动修订: corrected

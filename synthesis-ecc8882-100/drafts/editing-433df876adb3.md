@@ -1,6 +1,6 @@
 # Click-to-pick cube with hit marker and readout
 
-仅通过生成器 JSON Schema 与字面引用检查；尚未完成全套静态语义复审、独立数学验证、离线启动与正式入库验收。
+本页为生成草稿，通过生成器 JSON Schema 与字面引用检查。静态复审与自动修订由同一模型执行，状态逐题列示；未经独立数学验证、离线启动或正式入库验收。
 
 ID: 433df876-adb3-56ee-96ad-6b0b54090d4a
 类型: editing | 变体: casual | 能力: cameras_picking
@@ -62,3 +62,6 @@ Hey, I'm using this little three.js boilerplate and I'd like to make the cube cl
   }
 ]
 ```
+
+静态复审: minor_revision
+自动修订: no_record

@@ -69,5 +69,9 @@
     "repository": "tmpvar/gcode-simulator",
     "commit": "bc053d5a7b9e9c4ffb8d86904d47fcd3a09111e4",
     "url": "https://github.com/tmpvar/gcode-simulator/tree/bc053d5a7b9e9c4ffb8d86904d47fcd3a09111e4"
-  }
+  },
+  "static_review_decision": null,
+  "review_status": "error",
+  "auto_correction_status": "no_record",
+  "review_error_category": "empty_response"
 }

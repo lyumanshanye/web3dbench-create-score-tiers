@@ -1,6 +1,6 @@
 # Nice-Scale 3D Chart Bench
 
-仅通过生成器 JSON Schema 与字面引用检查；尚未完成全套静态语义复审、独立数学验证、离线启动与正式入库验收。
+本页为生成草稿，通过生成器 JSON Schema 与字面引用检查。静态复审与自动修订由同一模型执行，状态逐题列示；未经独立数学验证、离线启动或正式入库验收。
 
 ID: 56d00cb9-87e0-50b2-a4e1-8c0a936b764c
 类型: creation | 变体: specific | 能力: parametric_geometry
@@ -83,3 +83,6 @@ Build a single-page Three.js app called “Nice-Scale 3D Chart Bench” from the
   }
 ]
 ```
+
+静态复审: perfect
+自动修订: no_record

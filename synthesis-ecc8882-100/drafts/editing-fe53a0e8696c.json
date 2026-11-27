@@ -69,5 +69,8 @@
     "repository": "inannan423/csspano",
     "commit": "3e01bf06e2d048a8856ef84e9018bb6e69af9f97",
     "url": "https://github.com/inannan423/csspano/tree/3e01bf06e2d048a8856ef84e9018bb6e69af9f97"
-  }
+  },
+  "static_review_decision": "minor_revision",
+  "review_status": "completed",
+  "auto_correction_status": "no_record"
 }

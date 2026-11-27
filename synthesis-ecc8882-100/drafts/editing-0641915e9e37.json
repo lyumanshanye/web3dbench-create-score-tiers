@@ -78,5 +78,8 @@
     "repository": "bjr3ady/3d-viewer",
     "commit": "697c67b866cb38362c205adb69c80492768d55a5",
     "url": "https://github.com/bjr3ady/3d-viewer/tree/697c67b866cb38362c205adb69c80492768d55a5"
-  }
+  },
+  "static_review_decision": "minor_revision",
+  "review_status": "completed",
+  "auto_correction_status": "corrected"
 }

@@ -1,6 +1,6 @@
 # Frost Refraction Bench
 
-仅通过生成器 JSON Schema 与字面引用检查；尚未完成全套静态语义复审、独立数学验证、离线启动与正式入库验收。
+本页为生成草稿，通过生成器 JSON Schema 与字面引用检查。静态复审与自动修订由同一模型执行，状态逐题列示；未经独立数学验证、离线启动或正式入库验收。
 
 ID: 878fd832-7ed6-5479-8b13-bb678d66addc
 类型: creation | 变体: technical | 能力: parametric_geometry
@@ -92,3 +92,6 @@ Build a self-contained Three.js browser page called “Frost Refraction Bench”
   }
 ]
 ```
+
+静态复审: minor_revision
+自动修订: corrected

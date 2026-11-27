@@ -69,5 +69,8 @@
     "repository": "kwb020312/ChobbyRoom",
     "commit": "0d1b2ed36135ffe461e92b55c3a5df13f48c8df9",
     "url": "https://github.com/kwb020312/ChobbyRoom/tree/0d1b2ed36135ffe461e92b55c3a5df13f48c8df9"
-  }
+  },
+  "static_review_decision": "minor_revision",
+  "review_status": "completed",
+  "auto_correction_status": "no_record"
 }

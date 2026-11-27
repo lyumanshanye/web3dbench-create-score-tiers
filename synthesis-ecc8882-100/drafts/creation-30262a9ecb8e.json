@@ -78,5 +78,8 @@
     "repository": "Rototu/procedural-sckyscraper-city-generator-and-shader",
     "commit": "c1ac28c2819f80005e194e6adbbcdaed65dada50",
     "url": "https://github.com/Rototu/procedural-sckyscraper-city-generator-and-shader/tree/c1ac28c2819f80005e194e6adbbcdaed65dada50"
-  }
+  },
+  "static_review_decision": "minor_revision",
+  "review_status": "completed",
+  "auto_correction_status": "correction_failed"
 }

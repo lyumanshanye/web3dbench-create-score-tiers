@@ -1,0 +1,72 @@
+{
+  "title": "Camera focus and marker picking layer for the slot-machine viewer",
+  "family": "cameras_picking",
+  "variation": "technical",
+  "requires_vision": false,
+  "candidate_instruction": "The project at this commit is a Create React App + three.js slot-machine demo. `src/App.jsx` builds a `PerspectiveCamera` at `(0, 1.2, 2)` looking at `(0, 1, 0)`, and `src/eventHooks.js` already performs raycast picking against the scene for the `spin_frame`, `plus_btn` and `minus_btn` meshes. Keep all of that working. Add a self-contained camera-focus and picking layer on top of it; do not modify the GLB assets or the existing `EventHook` bindings.\n\n1. **Marker rig.** In `componentDidMount`, add a `THREE.Group` named `pick_rig` to `this.scene` containing three `THREE.Mesh` spheres with `SphereGeometry(0.08, 16, 12)` and a `MeshStandardMaterial`. Name them `marker_a`, `marker_b`, `marker_c` and place them at world positions `(0.6, 1.2, 0.4)`, `(0, 1.2, 0.4)` and `(-0.6, 1.2, 0.4)` respectively. Each marker carries `userData.markerId` equal to `\"a\"`, `\"b\"`, `\"c\"`.\n\n2. **Deterministic picking API.** Expose `window.pickAt(ndcX, ndcY)` that builds a `THREE.Raycaster` from `this.camera` at the given normalized device coordinates, intersects only the `pick_rig` group (recursive), and returns the `markerId` of the nearest hit, or `null` when nothing is hit. Expose `window.getPickState()` returning `{ hovered, selected, cameraPosition, cameraTarget }` where `hovered` and `selected` are marker ids or `null`, `cameraPosition` is `[x, y, z]` of the live camera, and `cameraTarget` is `[x, y, z]` of the current look-at point.\n\n3. **Hover highlight.** On `pointermove` over the canvas, raycast the same way; the hovered marker's material `emissive` must be set to `0x2266ff` and every non-hovered marker's `emissive` to `0x000000`. Hovering empty space clears all highlights.\n\n4. **Click focus.** On `click`, if a marker is hit, set `selected` to its id and animate the camera over 0.5 s (linear interpolation, driven from the existing `animate()` loop) from its current position to `markerPosition + (0, 0.15, 1.0)`, with the look-at point moving to the marker position. Clicking empty space clears `selected` and animates the camera back to position `(0, 1.2, 2)` with look-at `(0, 1, 0)` over the same 0.5 s.\n\n5. **No regressions.** The existing `spin_frame`, `plus_btn` and `minus_btn` raycast bindings must still fire (in particular `spin_frame` stays bound to `mouseup` and `mousedown`, as in the baseline), and the render loop must keep drawing both `scene` and `HUDScene`.",
+  "acceptance_checks": [
+    {
+      "id": "T01",
+      "requirement_quote": "add a `THREE.Group` named `pick_rig` to `this.scene` containing three `THREE.Mesh` spheres",
+      "action": "After the app mounts, traverse the live scene for a Group named `pick_rig` and list its direct Mesh children.",
+      "expected": "Exactly one Group named `pick_rig` exists with three Mesh children named `marker_a`, `marker_b`, `marker_c`, each using a SphereGeometry whose radius is 0.08.",
+      "observation": "geometry",
+      "tolerance": "Names must match exactly; sphere radius within 0.001 of 0.08.",
+      "critical": true
+    },
+    {
+      "id": "T02",
+      "requirement_quote": "place them at world positions `(0.6, 1.2, 0.4)`, `(0, 1.2, 0.4)` and `(-0.6, 1.2, 0.4)` respectively",
+      "action": "Read each marker's world position via `getWorldPosition` and compare against the specified coordinates.",
+      "expected": "marker_a at (0.6, 1.2, 0.4), marker_b at (0, 1.2, 0.4), marker_c at (-0.6, 1.2, 0.4).",
+      "observation": "transforms",
+      "tolerance": "±0.001 units on each axis.",
+      "critical": true
+    },
+    {
+      "id": "T03",
+      "requirement_quote": "returns the `markerId` of the nearest hit, or `null` when nothing is hit",
+      "action": "Project each marker's world position through the live camera to obtain NDC, call `window.pickAt(ndc.x, ndc.y)` for each, then call `window.pickAt(0.99, 0.99)` for empty space.",
+      "expected": "`pickAt` returns \"a\", \"b\", \"c\" for the three projected marker positions and `null` for the empty-space NDC.",
+      "observation": "picking",
+      "tolerance": "Exact string / null match; NDC derived from the live camera, not hard-coded.",
+      "critical": true
+    },
+    {
+      "id": "T04",
+      "requirement_quote": "the hovered marker's material `emissive` must be set to `0x2266ff`",
+      "action": "Dispatch a synthetic `pointermove` at the projected NDC of marker_a, then read `material.emissive.getHex()` on all three markers.",
+      "expected": "marker_a emissive is 0x2266ff while marker_b and marker_c emissive are 0x000000; `getPickState().hovered` is \"a\".",
+      "observation": "picking",
+      "tolerance": "Exact hex values; hovered id exact string match.",
+      "critical": false
+    },
+    {
+      "id": "T05",
+      "requirement_quote": "animate the camera over 0.5 s (linear interpolation, driven from the existing `animate()` loop) from its current position to `markerPosition + (0, 0.15, 1.0)`",
+      "action": "Dispatch a synthetic `click` at the projected NDC of marker_c, wait 700 ms, then read `window.getPickState()`.",
+      "expected": "`cameraPosition` is approximately (-0.6, 1.35, 1.4), `cameraTarget` is approximately (-0.6, 1.2, 0.4), and `selected` is \"c\".",
+      "observation": "camera",
+      "tolerance": "±0.02 units per axis; selected exact string match.",
+      "critical": true
+    },
+    {
+      "id": "T06",
+      "requirement_quote": "Clicking empty space clears `selected` and animates the camera back to position `(0, 1.2, 2)` with look-at `(0, 1, 0)` over the same 0.5 s.",
+      "action": "After T05, dispatch a synthetic `click` at NDC (0.99, 0.99), wait 700 ms, then read `window.getPickState()`.",
+      "expected": "`cameraPosition` is approximately (0, 1.2, 2), `cameraTarget` is approximately (0, 1, 0), and `selected` is `null`.",
+      "observation": "camera",
+      "tolerance": "±0.02 units per axis; selected must be null.",
+      "critical": false
+    },
+    {
+      "id": "T07",
+      "requirement_quote": "The existing `spin_frame`, `plus_btn` and `minus_btn` raycast bindings must still fire (in particular `spin_frame` stays bound to `mouseup` and `mousedown`, as in the baseline), and the render loop must keep drawing both `scene` and `HUDScene`.",
+      "action": "Inspect the live `EventHook` instance for registered handlers on `spin_frame`, `plus_btn` and `minus_btn`, confirming `spin_frame` still has a `mouseup` handler; if the GLB assets loaded, project the `spin_frame` mesh and dispatch a synthetic `mouseup` (not `click`) to confirm `rollers.isRolling` flips to true. Then wrap `renderer.render` in a counting spy and sample one animation frame.",
+      "expected": "All three named bindings remain registered, `spin_frame` still toggles the rolling state on `mouseup` when the mesh is present, and each frame still calls `renderer.render(scene, camera)` followed by `renderer.render(HUDScene, HUDCamera)`.",
+      "observation": "picking",
+      "tolerance": "Boolean; binding presence and the `mouseup` registration are exact, the rolling-state flip is boolean, and the render spy must record exactly one call per scene per frame.",
+      "critical": false
+    }
+  ]
+}

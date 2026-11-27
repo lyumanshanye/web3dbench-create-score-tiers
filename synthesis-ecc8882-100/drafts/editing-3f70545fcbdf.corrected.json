@@ -1,0 +1,54 @@
+{
+  "title": "Reuse the globe and add a surface pin",
+  "family": "scene_transforms",
+  "variation": "casual",
+  "requires_vision": false,
+  "candidate_instruction": "Hey, the layer buttons on the little Three.js globe are driving me nuts: every click seems to stack another canvas and spin loop, so the page gets heavier and the globe spins like crazy. Can you make the layer switch reuse the globe that’s already there instead of building a new one? The layer switch must reuse the same globe and Earth mesh instance, keep exactly one canvas, and not start another requestAnimationFrame loop; the texture should just swap on the existing Earth sphere, comparing texture URLs after normalizing them to absolute URLs. The old controls (drag to spin, wheel/arrow zoom) should keep working: wheel/arrow zoom still changes camera distance within [350, 1000], drag changes rotation by more than 0.01 rad, and auto-spin resumes after release.\n\nWhile you’re in there, I’d love a small pin sitting right on the surface on the Earth's local +X side at the equator, attached to the Earth so it turns with the globe. Parent it to the Earth mesh and place it at local (200, 0, 0), within 1 unit on each axis; a little sphere is fine, just make it clearly visible and name it `surfacePin`. After about 1 second of auto-rotation, its world position should change by more than 0.1 units while its local position stays (200,0,0) within 0.01. Please also expose a tiny `window.globeState()` helper that returns `{ canvasCount, layer, pinWorld }` — how many canvases are alive, which layer is selected, and the pin’s world position — so I can check it from the console. It should report canvasCount === 1, layer exactly the selected layer name, and pinWorld as a 3-number array within 0.5 units of the pin's live world position. For a concrete check, selecting the 'Cloud Fraction' layer should leave canvasCount at 1 and make layer exactly 'Cloud Fraction'.",
+  "acceptance_checks": [
+    {
+      "id": "T01",
+      "requirement_quote": "The layer switch must reuse the same globe and Earth mesh instance, keep exactly one canvas, and not start another requestAnimationFrame loop; the texture should just swap on the existing Earth sphere, comparing texture URLs after normalizing them to absolute URLs.",
+      "action": "Instrument requestAnimationFrame to count scheduled callbacks, record the live DAT.Globe and Earth mesh identities plus canvas count and Earth texture URL, click the 'Cloud Fraction' layer icon, wait 500 ms, then re-check all values.",
+      "expected": "The same DAT.Globe and Earth mesh instances remain, canvas count stays 1, no additional requestAnimationFrame loop is started, and the Earth material's texture URL, normalized to absolute form, equals the Cloud Fraction textureImg normalized to absolute form.",
+      "observation": "runtime",
+      "tolerance": "exact instance identity; canvas count exactly 1; exactly one recurring RAF chain; normalized texture URLs must match exactly",
+      "critical": true
+    },
+    {
+      "id": "T02",
+      "requirement_quote": "a small pin sitting right on the surface on the Earth's local +X side at the equator",
+      "action": "Traverse the live scene for an object named surfacePin; read its parent and local position.",
+      "expected": "surfacePin is a child of the Earth mesh and its local position is (200, 0, 0) within 1 unit on each axis, i.e. on the local +X equator at radius 200.",
+      "observation": "transforms",
+      "tolerance": "±1.0 unit on each axis",
+      "critical": true
+    },
+    {
+      "id": "T03",
+      "requirement_quote": "attached to the Earth so it turns with the globe",
+      "action": "Read surfacePin's world position, let the globe auto-rotate for about 1 second, then read it again.",
+      "expected": "The pin's world position changes by more than 0.1 units as the Earth rotates while its local position stays (200,0,0) within 0.01; it is parented to the Earth mesh, not the scene root.",
+      "observation": "transforms",
+      "tolerance": "world position changes by more than 0.1 units; local position unchanged within 0.01",
+      "critical": false
+    },
+    {
+      "id": "T04",
+      "requirement_quote": "returns `{ canvasCount, layer, pinWorld }`",
+      "action": "Call window.globeState() after selecting the 'Cloud Fraction' layer.",
+      "expected": "Returns an object with canvasCount === 1, layer === 'Cloud Fraction', and pinWorld as a 3-number array within 0.5 units of the pin's live world position.",
+      "observation": "runtime",
+      "tolerance": "exact layer string; canvasCount exactly 1; pinWorld components within 0.5 units of the scene value",
+      "critical": false
+    },
+    {
+      "id": "T05",
+      "requirement_quote": "The old controls (drag to spin, wheel/arrow zoom) should keep working",
+      "action": "Simulate a wheel zoom, an arrow-key zoom, and a drag on the globe, then release; inspect camera distance and rotation.",
+      "expected": "Wheel/arrow zoom still changes camera distance within [350, 1000]; drag still changes rotation by more than 0.01 rad and auto-spin resumes after release.",
+      "observation": "camera",
+      "tolerance": "distance stays within [350, 1000]; rotation changes by more than 0.01 rad",
+      "critical": false
+    }
+  ]
+}

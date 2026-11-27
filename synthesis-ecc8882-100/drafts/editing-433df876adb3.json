@@ -60,5 +60,8 @@
     "repository": "Robpayot/threejs-boilerplate",
     "commit": "2064c5f8c531aed900b1357fca7e1ffa7156751c",
     "url": "https://github.com/Robpayot/threejs-boilerplate/tree/2064c5f8c531aed900b1357fca7e1ffa7156751c"
-  }
+  },
+  "static_review_decision": "minor_revision",
+  "review_status": "completed",
+  "auto_correction_status": "no_record"
 }

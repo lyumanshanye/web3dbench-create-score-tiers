@@ -1,6 +1,6 @@
 # Rally Replay
 
-仅通过生成器 JSON Schema 与字面引用检查；尚未完成全套静态语义复审、独立数学验证、离线启动与正式入库验收。
+本页为生成草稿，通过生成器 JSON Schema 与字面引用检查。静态复审与自动修订由同一模型执行，状态逐题列示；未经独立数学验证、离线启动或正式入库验收。
 
 ID: d573f374-70f5-5687-be61-02f4b3b861e6
 类型: creation | 变体: casual | 能力: animation_data
@@ -53,3 +53,6 @@ Build me a small Three.js “Rally Replay” scene: a dark arena with a paddle a
   }
 ]
 ```
+
+静态复审: perfect
+自动修订: no_record

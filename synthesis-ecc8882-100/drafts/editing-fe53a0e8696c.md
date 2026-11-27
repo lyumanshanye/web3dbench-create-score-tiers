@@ -1,6 +1,6 @@
 # Data-driven spherical hotspot layer with raycast picking
 
-仅通过生成器 JSON Schema 与字面引用检查；尚未完成全套静态语义复审、独立数学验证、离线启动与正式入库验收。
+本页为生成草稿，通过生成器 JSON Schema 与字面引用检查。静态复审与自动修订由同一模型执行，状态逐题列示；未经独立数学验证、离线启动或正式入库验收。
 
 ID: fe53a0e8-696c-515d-bfce-9a54c312b6e5
 类型: editing | 变体: technical | 能力: parametric_geometry
@@ -87,3 +87,6 @@ You are extending the existing Vue 2 + three.js panorama viewer in `src/view/Mai
   }
 ]
 ```
+
+静态复审: minor_revision
+自动修订: no_record

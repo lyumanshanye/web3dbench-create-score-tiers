@@ -60,5 +60,8 @@
     "repository": "extraymond/aframe-mouse-dragndrop",
     "commit": "cc7eefe515fd5720e8a4f6574dfccca6c04a939d",
     "url": "https://github.com/extraymond/aframe-mouse-dragndrop/tree/cc7eefe515fd5720e8a4f6574dfccca6c04a939d"
-  }
+  },
+  "static_review_decision": "minor_revision",
+  "review_status": "completed",
+  "auto_correction_status": "corrected"
 }

@@ -60,5 +60,8 @@
     "repository": "neungkl/fire-simulation",
     "commit": "52b75e8685694a9cb320be7d827ba2b1b546002f",
     "url": "https://github.com/neungkl/fire-simulation/tree/52b75e8685694a9cb320be7d827ba2b1b546002f"
-  }
+  },
+  "static_review_decision": "perfect",
+  "review_status": "completed",
+  "auto_correction_status": "no_record"
 }

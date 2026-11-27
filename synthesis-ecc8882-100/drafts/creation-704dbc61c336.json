@@ -60,5 +60,8 @@
     "repository": "codedalex/Fizzi-3D-Website",
     "commit": "4a5045064f39648811072159e862af6b7de792dd",
     "url": "https://github.com/codedalex/Fizzi-3D-Website/tree/4a5045064f39648811072159e862af6b7de792dd"
-  }
+  },
+  "static_review_decision": "minor_revision",
+  "review_status": "completed",
+  "auto_correction_status": "corrected"
 }

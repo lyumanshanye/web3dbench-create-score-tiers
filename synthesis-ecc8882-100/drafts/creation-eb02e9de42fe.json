@@ -78,5 +78,8 @@
     "repository": "nicoptere/FluffyPredator",
     "commit": "a857d75cab12ef3e5bdca0bf74e3d1b089e74932",
     "url": "https://github.com/nicoptere/FluffyPredator/tree/a857d75cab12ef3e5bdca0bf74e3d1b089e74932"
-  }
+  },
+  "static_review_decision": "perfect",
+  "review_status": "completed",
+  "auto_correction_status": "no_record"
 }

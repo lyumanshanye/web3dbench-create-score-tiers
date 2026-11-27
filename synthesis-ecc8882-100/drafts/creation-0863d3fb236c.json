@@ -69,5 +69,8 @@
     "repository": "equinor/videx-3d",
     "commit": "f85a6251367b5b953d01210fa9d530864ab1d548",
     "url": "https://github.com/equinor/videx-3d/tree/f85a6251367b5b953d01210fa9d530864ab1d548"
-  }
+  },
+  "static_review_decision": "minor_revision",
+  "review_status": "completed",
+  "auto_correction_status": "no_record"
 }

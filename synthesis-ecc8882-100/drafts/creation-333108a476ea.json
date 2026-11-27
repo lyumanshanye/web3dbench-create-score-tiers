@@ -78,5 +78,9 @@
     "repository": "halvves/three-quickvr",
     "commit": "16154f91eeafcb92779b8a98f1dc1d4624645054",
     "url": "https://github.com/halvves/three-quickvr/tree/16154f91eeafcb92779b8a98f1dc1d4624645054"
-  }
+  },
+  "static_review_decision": null,
+  "review_status": "error",
+  "auto_correction_status": "no_record",
+  "review_error_category": "empty_response"
 }

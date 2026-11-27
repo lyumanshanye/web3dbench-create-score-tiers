@@ -69,5 +69,8 @@
     "repository": "huningxin/depthcam_three.js",
     "commit": "64de4c9e42a9a83697ecfc85eca9633fc1412384",
     "url": "https://github.com/huningxin/depthcam_three.js/tree/64de4c9e42a9a83697ecfc85eca9633fc1412384"
-  }
+  },
+  "static_review_decision": "perfect",
+  "review_status": "completed",
+  "auto_correction_status": "no_record"
 }

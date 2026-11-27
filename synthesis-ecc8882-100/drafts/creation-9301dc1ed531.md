@@ -1,6 +1,6 @@
 # Tabletop Grab Bench
 
-仅通过生成器 JSON Schema 与字面引用检查；尚未完成全套静态语义复审、独立数学验证、离线启动与正式入库验收。
+本页为生成草稿，通过生成器 JSON Schema 与字面引用检查。静态复审与自动修订由同一模型执行，状态逐题列示；未经独立数学验证、离线启动或正式入库验收。
 
 ID: 9301dc1e-d531-556a-ae12-8f50f7c59122
 类型: creation | 变体: casual | 能力: cameras_picking
@@ -62,3 +62,6 @@ I’d like a small Three.js workbench where I can grab three colored blocks on a
   }
 ]
 ```
+
+静态复审: minor_revision
+自动修订: corrected

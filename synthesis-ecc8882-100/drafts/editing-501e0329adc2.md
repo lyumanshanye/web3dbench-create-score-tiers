@@ -1,6 +1,6 @@
 # Terrain Probe: analytic height field, click picking, and marker
 
-仅通过生成器 JSON Schema 与字面引用检查；尚未完成全套静态语义复审、独立数学验证、离线启动与正式入库验收。
+本页为生成草稿，通过生成器 JSON Schema 与字面引用检查。静态复审与自动修订由同一模型执行，状态逐题列示；未经独立数学验证、离线启动或正式入库验收。
 
 ID: 501e0329-adc2-50cc-8be9-4e175531f9e8
 类型: editing | 变体: specific | 能力: parametric_geometry
@@ -101,3 +101,6 @@ The constants are the current terrain uniform values reused as a fixed analytic 
   }
 ]
 ```
+
+静态复审: minor_revision
+自动修订: corrected

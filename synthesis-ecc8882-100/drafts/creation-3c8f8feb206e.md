@@ -1,6 +1,6 @@
 # Pillar Focus Gallery
 
-仅通过生成器 JSON Schema 与字面引用检查；尚未完成全套静态语义复审、独立数学验证、离线启动与正式入库验收。
+本页为生成草稿，通过生成器 JSON Schema 与字面引用检查。静态复审与自动修订由同一模型执行，状态逐题列示；未经独立数学验证、离线启动或正式入库验收。
 
 ID: 3c8f8feb-206e-5030-b725-6c7f07ec090a
 类型: creation | 变体: casual | 能力: cameras_picking
@@ -62,3 +62,6 @@ Build me a little Three.js gallery I can explore with the mouse. Put six colored
   }
 ]
 ```
+
+静态复审: minor_revision
+自动修订: corrected

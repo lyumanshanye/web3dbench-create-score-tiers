@@ -69,5 +69,8 @@
     "repository": "wildy13/three.js",
     "commit": "972f4bd4f590b29692ea19a5bc9c7a37e6aeeeb3",
     "url": "https://github.com/wildy13/three.js/tree/972f4bd4f590b29692ea19a5bc9c7a37e6aeeeb3"
-  }
+  },
+  "static_review_decision": "perfect",
+  "review_status": "completed",
+  "auto_correction_status": "no_record"
 }

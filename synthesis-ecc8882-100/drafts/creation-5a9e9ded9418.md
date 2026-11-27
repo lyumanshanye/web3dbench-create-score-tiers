@@ -1,6 +1,6 @@
 # Blob Tide Scrubber
 
-仅通过生成器 JSON Schema 与字面引用检查；尚未完成全套静态语义复审、独立数学验证、离线启动与正式入库验收。
+本页为生成草稿，通过生成器 JSON Schema 与字面引用检查。静态复审与自动修订由同一模型执行，状态逐题列示；未经独立数学验证、离线启动或正式入库验收。
 
 ID: 5a9e9ded-9418-5bbf-95b8-59ae1d6193c1
 类型: creation | 变体: casual | 能力: animation_data
@@ -62,3 +62,6 @@ I'd love a little Three.js page where a handful of gooey blobs drift around and 
   }
 ]
 ```
+
+静态复审: minor_revision
+自动修订: corrected

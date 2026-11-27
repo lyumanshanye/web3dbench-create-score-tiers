@@ -1,6 +1,6 @@
 # Mouse-driven astronaut rotation and scale control
 
-仅通过生成器 JSON Schema 与字面引用检查；尚未完成全套静态语义复审、独立数学验证、离线启动与正式入库验收。
+本页为生成草稿，通过生成器 JSON Schema 与字面引用检查。静态复审与自动修订由同一模型执行，状态逐题列示；未经独立数学验证、离线启动或正式入库验收。
 
 ID: 120dca95-ca3d-5859-b967-2522834c70cc
 类型: editing | 变体: casual | 能力: scene_transforms
@@ -62,3 +62,6 @@ Right now moving the mouse does nothing to the astronaut — the handler is ther
   }
 ]
 ```
+
+静态复审: minor_revision
+自动修订: no_record

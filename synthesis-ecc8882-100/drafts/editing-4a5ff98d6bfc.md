@@ -1,6 +1,6 @@
 # Seeded, step-controllable replay for the fire simulation
 
-仅通过生成器 JSON Schema 与字面引用检查；尚未完成全套静态语义复审、独立数学验证、离线启动与正式入库验收。
+本页为生成草稿，通过生成器 JSON Schema 与字面引用检查。静态复审与自动修订由同一模型执行，状态逐题列示；未经独立数学验证、离线启动或正式入库验收。
 
 ID: 4a5ff98d-6bfc-5129-a2be-a776abb6726a
 类型: editing | 变体: casual | 能力: animation_data
@@ -70,3 +70,6 @@ Please keep the look, the GUI colours, the orbit camera and the restart button w
   }
 ]
 ```
+
+静态复审: minor_revision
+自动修订: corrected

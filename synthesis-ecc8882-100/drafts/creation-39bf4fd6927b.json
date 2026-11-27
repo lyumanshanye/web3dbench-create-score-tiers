@@ -60,5 +60,8 @@
     "repository": "sdf963963a/pano",
     "commit": "7d2546906e903697bc9349cee212eed602ebc707",
     "url": "https://github.com/sdf963963a/pano/tree/7d2546906e903697bc9349cee212eed602ebc707"
-  }
+  },
+  "static_review_decision": "minor_revision",
+  "review_status": "completed",
+  "auto_correction_status": "corrected"
 }

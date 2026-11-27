@@ -1,6 +1,6 @@
 # Parametric Folded Canopy Bench
 
-仅通过生成器 JSON Schema 与字面引用检查；尚未完成全套静态语义复审、独立数学验证、离线启动与正式入库验收。
+本页为生成草稿，通过生成器 JSON Schema 与字面引用检查。静态复审与自动修订由同一模型执行，状态逐题列示；未经独立数学验证、离线启动或正式入库验收。
 
 ID: 41730ba6-a06a-5e54-af2c-173289f4a2c8
 类型: creation | 变体: specific | 能力: parametric_geometry
@@ -83,3 +83,6 @@ Build a self-contained Three.js browser workbench called “Parametric Folded Ca
   }
 ]
 ```
+
+静态复审: perfect
+自动修订: no_record

@@ -1,0 +1,54 @@
+{
+  "title": "Click-to-focus sphere picking in the starter scene",
+  "family": "cameras_picking",
+  "variation": "casual",
+  "requires_vision": false,
+  "candidate_instruction": "Hey, I’ve got this little Three.js starter scene with one spinning sphere and orbit controls. I’d like to turn it into a click-to-focus demo: keep the existing sphere spinning, but add two smaller spheres nearby so there are three clickable objects. When I click a sphere, it should become the selected one, get a clear highlight (like a brighter material or an outline), and the camera should ease over to a closer view that frames that sphere while still letting me orbit around it; the camera distance to the clicked sphere should end up smaller than it was before the click. Clicking empty space should clear the selection and ease the camera back to the original wide view. Please keep the existing orbit controls and the current animation loop working. Also expose a tiny `window.getPickState()` helper that returns `{ selectedId, camera: { x, y, z }, objectCount }` so I can check what’s selected and where the camera ended up; `selectedId` should be `null` when nothing is selected. On load, before any click, `window.getPickState()` should report `objectCount` 3, `selectedId` null, and camera at `(0, 0, 50)` (distance 50 from the origin); the three spheres should have stable ids `sphere-a`, `sphere-b`, and `sphere-c`, stored on each mesh as `mesh.userData.id`, and the original sphere should be `sphere-a`.",
+  "acceptance_checks": [
+    {
+      "id": "T01",
+      "requirement_quote": "On load, before any click, `window.getPickState()` should report `objectCount` 3, `selectedId` null, and camera at `(0, 0, 50)` (distance 50 from the origin); the three spheres should have stable ids `sphere-a`, `sphere-b`, and `sphere-c`, stored on each mesh as `mesh.userData.id`, and the original sphere should be `sphere-a`.",
+      "action": "Load the app, wait for the first rendered frame, and inspect the live scene graph or call window.getPickState().",
+      "expected": "objectCount is 3, selectedId is null, camera is at (0, 0, 50) with distance 50 from the origin, and the scene contains three distinct sphere meshes whose mesh.userData.id values are sphere-a, sphere-b, and sphere-c.",
+      "observation": "geometry",
+      "tolerance": "exact count, id strings, and initial camera values",
+      "critical": true
+    },
+    {
+      "id": "T02",
+      "requirement_quote": "When I click a sphere, it should become the selected one, get a clear highlight",
+      "action": "Dispatch a click/pointer event at the projected screen position of sphere-b, then call window.getPickState() and compare the selected sphere's material and any outline state against the unselected spheres.",
+      "expected": "selectedId equals 'sphere-b' and the selected sphere has a visibly different highlight material or outline state from the unselected spheres.",
+      "observation": "picking",
+      "tolerance": "exact id match; highlight is qualitative",
+      "critical": true
+    },
+    {
+      "id": "T03",
+      "requirement_quote": "the camera distance to the clicked sphere should end up smaller than it was before the click",
+      "action": "Record the camera distance to sphere-b before clicking, click sphere-b, sample the camera immediately and again after the easing settles, then read the live camera and window.getPickState().",
+      "expected": "The camera distance to sphere-b decreases over the transition and settles at a closer view than the pre-click distance, with the camera forward direction pointing at sphere-b.",
+      "observation": "camera",
+      "tolerance": "qualitative; distance decreases and settles closer than pre-click",
+      "critical": true
+    },
+    {
+      "id": "T04",
+      "requirement_quote": "Clicking empty space should clear the selection and ease the camera back to the original wide view.",
+      "action": "Click a canvas point that is not covered by any sphere, wait for the easing to settle, then call window.getPickState() and inspect the live camera.",
+      "expected": "selectedId is null and the camera returns to the original wide view.",
+      "observation": "camera",
+      "tolerance": "qualitative; selectedId null and camera returns to wide view",
+      "critical": false
+    },
+    {
+      "id": "T05",
+      "requirement_quote": "keep the existing orbit controls and the current animation loop working",
+      "action": "Drag on the canvas to orbit and observe sphere-a over several frames.",
+      "expected": "Orbit controls still change the camera orientation, and sphere-a continues rotating in the animation loop.",
+      "observation": "animation",
+      "tolerance": "qualitative",
+      "critical": false
+    }
+  ]
+}

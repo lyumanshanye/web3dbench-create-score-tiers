@@ -78,5 +78,8 @@
     "repository": "morandd/aframe-heatmap3d",
     "commit": "f8739de89241b395a6187f1545b82b5329646162",
     "url": "https://github.com/morandd/aframe-heatmap3d/tree/f8739de89241b395a6187f1545b82b5329646162"
-  }
+  },
+  "static_review_decision": "minor_revision",
+  "review_status": "completed",
+  "auto_correction_status": "corrected"
 }

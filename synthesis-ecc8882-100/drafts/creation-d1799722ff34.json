@@ -69,5 +69,8 @@
     "repository": "vinhhien112/Three.js-Object-Sculptor-Codex-Plugin",
     "commit": "659718b9d27e5aabfa870b4111a87b56d7faa36a",
     "url": "https://github.com/vinhhien112/Three.js-Object-Sculptor-Codex-Plugin/tree/659718b9d27e5aabfa870b4111a87b56d7faa36a"
-  }
+  },
+  "static_review_decision": "minor_revision",
+  "review_status": "completed",
+  "auto_correction_status": "corrected"
 }

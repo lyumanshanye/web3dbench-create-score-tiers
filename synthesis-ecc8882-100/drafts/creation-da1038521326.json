@@ -78,5 +78,8 @@
     "repository": "ProProgramming101/PolySnap",
     "commit": "07769c15e17d9a9c68c6be51d029d48fe7fa2a93",
     "url": "https://github.com/ProProgramming101/PolySnap/tree/07769c15e17d9a9c68c6be51d029d48fe7fa2a93"
-  }
+  },
+  "static_review_decision": "minor_revision",
+  "review_status": "completed",
+  "auto_correction_status": "corrected"
 }

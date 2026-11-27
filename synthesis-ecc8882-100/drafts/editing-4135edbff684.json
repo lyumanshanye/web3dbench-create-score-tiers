@@ -60,5 +60,8 @@
     "repository": "mathiasbno/three-starmap",
     "commit": "abc802c139ffb3cb017c3a04c78bb73075ea1d5f",
     "url": "https://github.com/mathiasbno/three-starmap/tree/abc802c139ffb3cb017c3a04c78bb73075ea1d5f"
-  }
+  },
+  "static_review_decision": "perfect",
+  "review_status": "completed",
+  "auto_correction_status": "no_record"
 }

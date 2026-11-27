@@ -60,5 +60,8 @@
     "repository": "rapyuta-robotics/amphion",
     "commit": "28c213a4471472a027b64ebe1280f367d3f9d647",
     "url": "https://github.com/rapyuta-robotics/amphion/tree/28c213a4471472a027b64ebe1280f367d3f9d647"
-  }
+  },
+  "static_review_decision": "perfect",
+  "review_status": "completed",
+  "auto_correction_status": "no_record"
 }

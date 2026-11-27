@@ -69,5 +69,8 @@
     "repository": "forge-gfx/forge-react-r3f",
     "commit": "7d70c3239a63f218153cd8e265ce97142d2ee7d3",
     "url": "https://github.com/forge-gfx/forge-react-r3f/tree/7d70c3239a63f218153cd8e265ce97142d2ee7d3"
-  }
+  },
+  "static_review_decision": "perfect",
+  "review_status": "completed",
+  "auto_correction_status": "no_record"
 }

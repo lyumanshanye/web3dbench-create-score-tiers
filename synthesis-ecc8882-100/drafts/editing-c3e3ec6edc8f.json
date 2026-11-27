@@ -60,5 +60,8 @@
     "repository": "ASouthernCat/simple-muscle-car",
     "commit": "194709f75fae97fb50983179c4c6620a34676e2c",
     "url": "https://github.com/ASouthernCat/simple-muscle-car/tree/194709f75fae97fb50983179c4c6620a34676e2c"
-  }
+  },
+  "static_review_decision": "minor_revision",
+  "review_status": "completed",
+  "auto_correction_status": "corrected"
 }

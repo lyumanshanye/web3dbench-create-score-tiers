@@ -69,5 +69,8 @@
     "repository": "frenski/threegraphs-lib",
     "commit": "b366c41e8004956044b0411202d3d38a59246ff8",
     "url": "https://github.com/frenski/threegraphs-lib/tree/b366c41e8004956044b0411202d3d38a59246ff8"
-  }
+  },
+  "static_review_decision": "perfect",
+  "review_status": "completed",
+  "auto_correction_status": "no_record"
 }

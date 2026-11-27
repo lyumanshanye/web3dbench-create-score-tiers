@@ -69,5 +69,8 @@
     "repository": "tonyb486/stlviewer",
     "commit": "1abc568f3f0b211c57188a0f2aa66161543ce5ad",
     "url": "https://github.com/tonyb486/stlviewer/tree/1abc568f3f0b211c57188a0f2aa66161543ce5ad"
-  }
+  },
+  "static_review_decision": "minor_revision",
+  "review_status": "completed",
+  "auto_correction_status": "no_record"
 }

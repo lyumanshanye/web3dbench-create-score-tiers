@@ -1,6 +1,6 @@
 # Ground grid, hover tile inspector, and traffic wrap fix for the looping city
 
-仅通过生成器 JSON Schema 与字面引用检查；尚未完成全套静态语义复审、独立数学验证、离线启动与正式入库验收。
+本页为生成草稿，通过生成器 JSON Schema 与字面引用检查。静态复审与自动修订由同一模型执行，状态逐题列示；未经独立数学验证、离线启动或正式入库验收。
 
 ID: 14eb6632-904c-50c1-9c73-9084036435f7
 类型: editing | 变体: technical | 能力: parametric_geometry
@@ -72,3 +72,6 @@ You are extending the `looping_city` three.js demo (three.js r93, global scripts
   }
 ]
 ```
+
+静态复审: minor_revision
+自动修订: corrected

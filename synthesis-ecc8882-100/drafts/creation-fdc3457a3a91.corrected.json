@@ -1,0 +1,54 @@
+{
+  "title": "Cage Peek: Subdivision Cage Picker",
+  "family": "cameras_picking",
+  "variation": "casual",
+  "requires_vision": false,
+  "candidate_instruction": "Build me a small Three.js page called “Cage Peek” where I can orbit around a blocky control cage and see the smooth surface it turns into. Start with a simple six-quad cube cage. I want to click a face on the cage and have it highlight and show which face I picked (0–5) in a small status line. Let me switch between showing the cage, the smooth surface, or both, and let me change the smoothing level from 0 to 3. At level 0 the smooth surface should just match the cage with the same 8 corner vertices; each higher level should strictly increase the smooth mesh's vertex count (Catmull–Clark on a cube gives 8, 26, 98, and 386), and at level 3 the smooth mesh's bounding-box diagonal should be at most 0.95× the cage's bounding-box diagonal. The camera should orbit with the mouse and zoom with the wheel. Keep everything local—no model files, textures, or external network calls; the only requests allowed are for the local Three.js and OrbitControls files served from the same origin.",
+  "acceptance_checks": [
+    {
+      "id": "T01",
+      "requirement_quote": "click a face on the cage and have it highlight and show which face I picked (0–5) in a small status line",
+      "action": "Load the page, click the center of one visible cage face, then inspect the highlighted face and status text.",
+      "expected": "Exactly one cage face is highlighted and the status line reports an integer face index from 0 through 5.",
+      "observation": "picking",
+      "tolerance": "qualitative",
+      "critical": true
+    },
+    {
+      "id": "T02",
+      "requirement_quote": "The camera should orbit with the mouse and zoom with the wheel.",
+      "action": "Drag the pointer across the canvas, then use the mouse wheel; compare camera position and distance before and after.",
+      "expected": "Dragging changes the camera's orbit position around the cage; wheel input changes camera distance; the scene remains rendered.",
+      "observation": "camera",
+      "tolerance": "qualitative",
+      "critical": true
+    },
+    {
+      "id": "T03",
+      "requirement_quote": "switch between showing the cage, the smooth surface, or both",
+      "action": "Use the mode control to cycle cage-only, smooth-only, and both; inspect visible scene objects after each change.",
+      "expected": "Cage-only hides the smooth mesh, smooth-only hides the cage wireframe, and both shows both.",
+      "observation": "geometry",
+      "tolerance": "qualitative",
+      "critical": false
+    },
+    {
+      "id": "T04",
+      "requirement_quote": "At level 0 the smooth surface should just match the cage with the same 8 corner vertices; each higher level should strictly increase the smooth mesh's vertex count (Catmull–Clark on a cube gives 8, 26, 98, and 386), and at level 3 the smooth mesh's bounding-box diagonal should be at most 0.95× the cage's bounding-box diagonal.",
+      "action": "Set the smoothing level to 0, then step through 1, 2, and 3; after each change read the smooth mesh's vertex count from the scene graph and compute its bounding-box diagonal, comparing it against the cage's bounding-box diagonal.",
+      "expected": "Level 0 smooth mesh has 8 vertices at the cage corners; vertex counts strictly increase with each level (8 → 26 → 98 → 386 for Catmull–Clark); at level 3 the smooth mesh's bounding-box diagonal is at most 0.95× the cage's bounding-box diagonal.",
+      "observation": "geometry",
+      "tolerance": "vertex counts must be strictly increasing; level-3 bounding-box diagonal ratio ≤ 0.95",
+      "critical": false
+    },
+    {
+      "id": "T05",
+      "requirement_quote": "Keep everything local—no model files, textures, or external network calls",
+      "action": "Open the browser network panel, reload the page, and exercise the mode and smoothing controls; inspect the URL and host of every request.",
+      "expected": "Only same-origin requests for the page itself and the local Three.js and OrbitControls files appear; no external/remote hosts, model files, or textures are requested.",
+      "observation": "runtime",
+      "tolerance": "qualitative",
+      "critical": false
+    }
+  ]
+}
