@@ -74,4 +74,4 @@ Modify the frozen `three-iges-loader` demo so every successful IGES load is norm
 ```
 
 静态复审: minor_revision
-自动修订: no_record
+自动修订: corrected

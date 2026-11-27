@@ -3,7 +3,7 @@
 <h1>100 道生成草稿 · 检阅</h1><p class="notice">本页为生成草稿，通过生成器 JSON Schema 与字面引用检查。静态复审与自动修订由同一模型执行，状态逐题列示；未经独立数学验证、离线启动或正式入库验收。<br>本页展示 100 道可阅读草稿，不代表 100 道已通过正式评测的题目。</p>
 <p>生成模型：<strong>deepseek-v4.1-flash</strong><br>流水线提交：<code>ecc8882be054ef1035ea3de0d00bed3c8c4d5c82</code><br>选取：先首批、后补充批次，各批按题目 UUID 稳定排序；仅按 draft 状态选择并去重，未按分数筛选。</p>
 <h2>全部任务与尝试记录</h2><p>当前状态合计：{&quot;defer&quot;: 11, &quot;draft&quot;: 108, &quot;invalid&quot;: 78, &quot;transport_failed&quot;: 3}<br>全部尝试合计：{&quot;defer&quot;: 11, &quot;draft&quot;: 108, &quot;invalid&quot;: 78, &quot;transport_failed&quot;: 5}。draft / invalid / defer / transport_failed / not_attempted 分开保留。</p>
-<h2>自动静态复审状态</h2><p>固定选取的 100 道：{&quot;draft_count&quot;: 100, &quot;review_errors&quot;: 14, &quot;review_decisions&quot;: {&quot;perfect&quot;: 18, &quot;minor_revision&quot;: 68, &quot;major_revision&quot;: 0, &quot;unusable&quot;: 0, &quot;pending&quot;: 0}, &quot;auto_correction_statuses&quot;: {&quot;corrected&quot;: 49, &quot;correction_failed&quot;: 3, &quot;no_record&quot;: 48}}<br>全部 108 道生成草稿：{&quot;draft_count&quot;: 108, &quot;review_errors&quot;: 15, &quot;review_decisions&quot;: {&quot;perfect&quot;: 22, &quot;minor_revision&quot;: 71, &quot;major_revision&quot;: 0, &quot;unusable&quot;: 0, &quot;pending&quot;: 0}, &quot;auto_correction_statuses&quot;: {&quot;corrected&quot;: 52, &quot;correction_failed&quot;: 3, &quot;no_record&quot;: 53}}</p><p>perfect＝模型判为无需修订；minor_revision＝需小修；major_revision＝需大修；unusable＝模型语义判为不可用；pending＝尚无有效复审记录。ERROR / 复核异常表示接口或解析失败，单独计数，不表示题目不可用，也不计为质量零分。corrected＝已有自动修订；未修订成功仍需后续处理。选取清单不因复审结果变化，未声称 100 道全部获批。</p>
+<h2>自动静态复审状态</h2><p>固定选取的 100 道：{&quot;draft_count&quot;: 100, &quot;review_errors&quot;: 5, &quot;review_decisions&quot;: {&quot;perfect&quot;: 21, &quot;minor_revision&quot;: 72, &quot;major_revision&quot;: 2, &quot;unusable&quot;: 0, &quot;pending&quot;: 0}, &quot;auto_correction_statuses&quot;: {&quot;corrected&quot;: 68, &quot;correction_failed&quot;: 4, &quot;no_record&quot;: 28}}<br>全部 108 道生成草稿：{&quot;draft_count&quot;: 108, &quot;review_errors&quot;: 6, &quot;review_decisions&quot;: {&quot;perfect&quot;: 25, &quot;minor_revision&quot;: 75, &quot;major_revision&quot;: 2, &quot;unusable&quot;: 0, &quot;pending&quot;: 0}, &quot;auto_correction_statuses&quot;: {&quot;corrected&quot;: 71, &quot;correction_failed&quot;: 4, &quot;no_record&quot;: 33}}</p><p>perfect＝模型判为无需修订；minor_revision＝需小修；major_revision＝需大修；unusable＝模型语义判为不可用；pending＝尚无有效复审记录。ERROR / 复核异常表示接口或解析失败，单独计数，不表示题目不可用，也不计为质量零分。corrected＝已有自动修订；未修订成功仍需后续处理。选取清单不因复审结果变化，未声称 100 道全部获批。</p>
 <div class="table"><table><thead><tr><th>批次</th><th>计划任务</th><th>各任务当前状态</th><th>全部尝试状态</th></tr></thead><tbody><tr><td>generation</td><td>100</td><td>{&quot;defer&quot;: 8, &quot;draft&quot;: 54, &quot;invalid&quot;: 38}</td><td>{&quot;defer&quot;: 8, &quot;draft&quot;: 54, &quot;invalid&quot;: 38, &quot;transport_failed&quot;: 2}</td></tr><tr><td>generation-topup</td><td>100</td><td>{&quot;defer&quot;: 3, &quot;draft&quot;: 54, &quot;invalid&quot;: 40, &quot;transport_failed&quot;: 3}</td><td>{&quot;defer&quot;: 3, &quot;draft&quot;: 54, &quot;invalid&quot;: 40, &quot;transport_failed&quot;: 3}</td></tr></tbody></table></div>
 <p><a href="manifest.json">下载检阅清单</a>。正文与验收规则保持原语言；源码摘录、原始响应及私密配置不公开。</p>
 <label>类型<select id="type"><option value="">全部</option><option value="creation">创建</option><option value="editing">修改</option></select></label><label>变体<select id="variation"><option value="">全部</option><option>technical</option><option>casual</option><option>specific</option></select></label><span id="count">100 / 100</span>
@@ -111,7 +111,7 @@
   }
 ]</pre></details></article><article data-type="creation" data-variation="specific">
 <h2>003 · Wellbore Depth Playback Console</h2><p class="meta">创建 · specific · animation_data · creation-0863d3fb236c</p>
-<p>自动静态复审：<strong>minor_revision</strong> · 自动修订：<strong>暂无修订记录</strong></p>
+<p>自动静态复审：<strong>minor_revision</strong> · 自动修订：<strong>corrected / 已自动修订</strong></p>
 <p><a href="https://github.com/equinor/videx-3d/tree/f85a6251367b5b953d01210fa9d530864ab1d548">equinor/videx-3d@f85a6251367b</a> · <a href="drafts/creation-0863d3fb236c.json">JSON</a> · <a href="drafts/creation-0863d3fb236c.md">Markdown</a></p>
 <details><summary>查看题面</summary><pre>Build a standalone Three.js browser app called “Wellbore Depth Playback Console” for replaying a bundled wellbore trajectory. Use the clean starter (an HTML page plus an ES module entry; three is available locally). Do not fetch models, textures, fonts, or other network assets. Use meters and a Y-up, right-handed scene: +X east, +Y up, +Z south. Depth is positive down, so a station at TVD 1500 m has y = -1500.
 
@@ -194,6 +194,97 @@ At md = 1200 the marker must be exactly at (45, -1175, 25). At md = 1500 it must
     &quot;expected&quot;: &quot;playing is false, md is 1800, and the marker is at (300, -1580, 220) m.&quot;,
     &quot;observation&quot;: &quot;animation&quot;,
     &quot;tolerance&quot;: &quot;0.01 m and exact boolean&quot;,
+    &quot;critical&quot;: true
+  }
+]</pre></details><details><summary>自动修订题面及验收</summary><p>原始草稿保留供对照；自动修订不等于独立验证通过。<a href="drafts/creation-0863d3fb236c.corrected.json">下载修订 JSON</a></p><pre>Build a standalone Three.js browser app called “Wellbore Depth Playback Console” for replaying a bundled wellbore trajectory. Use the clean starter (an HTML page plus an ES module entry; three is available locally). Do not fetch models, textures, fonts, or other network assets. Use meters and a Y-up, right-handed scene: +X east, +Y up, +Z south. Depth is positive down, so a station at TVD 1500 m has y = -1500.
+
+1. Trajectory fixture. Use exactly these nine survey stations, where md is measured depth in meters and x/y/z are scene coordinates in meters:
+[
+  {&quot;md&quot;:1000,&quot;x&quot;:0,&quot;y&quot;:-1000,&quot;z&quot;:0},
+  {&quot;md&quot;:1100,&quot;x&quot;:20,&quot;y&quot;:-1090,&quot;z&quot;:10},
+  {&quot;md&quot;:1200,&quot;x&quot;:45,&quot;y&quot;:-1175,&quot;z&quot;:25},
+  {&quot;md&quot;:1300,&quot;x&quot;:75,&quot;y&quot;:-1255,&quot;z&quot;:45},
+  {&quot;md&quot;:1400,&quot;x&quot;:110,&quot;y&quot;:-1330,&quot;z&quot;:70},
+  {&quot;md&quot;:1500,&quot;x&quot;:150,&quot;y&quot;:-1400,&quot;z&quot;:100},
+  {&quot;md&quot;:1600,&quot;x&quot;:195,&quot;y&quot;:-1465,&quot;z&quot;:135},
+  {&quot;md&quot;:1700,&quot;x&quot;:245,&quot;y&quot;:-1525,&quot;z&quot;:175},
+  {&quot;md&quot;:1800,&quot;x&quot;:300,&quot;y&quot;:-1580,&quot;z&quot;:220}
+]
+Create a visible polyline named &quot;wellbore-trajectory&quot; through all nine station positions in order. Use a THREE.Line whose geometry position attribute holds exactly the nine station coordinates in order; do not use a tube, so the centerline is directly readable from the geometry. The polyline must be a real 3D object in the scene, not a DOM overlay. Use a distinct color (for example #d97706).
+
+2. Tool marker. Create a sphere named &quot;tool-marker&quot; with radius 8 m. Its position at a measured depth md is the linear interpolation between the two bracketing stations by md:
+t = (md - md0) / (md1 - md0)
+position = p0 + t * (p1 - p0)
+At md = 1200 the marker must be exactly at (45, -1175, 25). At md = 1240 it must be exactly at (57, -1207, 33). At md = 1500 it must be exactly at (150, -1400, 100). At md = 1800 it must be exactly at (300, -1580, 220). Clamp md to [1200, 1800] for playback and marker placement.
+
+3. Playback. Start with md = 1200 and playing = false. Pressing Play advances md at 40 m/s of measured depth. When md reaches 1800, set playing = false and keep the marker at the final station. Pressing Play while md = 1800 must reset md to 1200 and start playing. Pressing Pause stops advancement without changing md. Reset sets md = 1200 and playing = false. Dragging the MD slider sets md to the slider value and pauses playback.
+
+4. UI. Provide an HTML overlay with a Play/Pause button, a Reset button, an MD range slider with min 1200, max 1800, step 1, and a readout formatted as &quot;MD: 1200.0 m&quot; (one decimal). The slider and readout must stay synchronized with the current md during playback.
+
+5. Camera and scene. Use a perspective camera with OrbitControls. The camera must look at the midpoint of the playback range, which is the marker position at md = 1500: (150, -1400, 100). Add a ground grid or depth reference at y = -1600 for orientation. Use at least one directional light and one ambient light.
+
+6. Debug API. Expose window.setPlaybackDepth(md) and window.getPlaybackState(). setPlaybackDepth clamps md to [1200, 1800], updates the marker, slider, and readout, and pauses playback. getPlaybackState returns an object with numeric md, boolean playing, and marker: {x, y, z} for the current marker position. These functions must operate on the live scene.</pre><pre>[
+  {
+    &quot;id&quot;: &quot;T01&quot;,
+    &quot;requirement_quote&quot;: &quot;Create a visible polyline named \&quot;wellbore-trajectory\&quot; through all nine station positions in order.&quot;,
+    &quot;action&quot;: &quot;Inspect the live scene graph for an object named wellbore-trajectory, confirm it is a THREE.Line, and compare the ordered vertices of its geometry position attribute to the nine-station fixture.&quot;,
+    &quot;expected&quot;: &quot;The object exists as a 3D polyline (THREE.Line, not a tube or DOM overlay) whose nine ordered vertices match the station coordinates within 0.01 m.&quot;,
+    &quot;observation&quot;: &quot;geometry&quot;,
+    &quot;tolerance&quot;: &quot;0.01 m per coordinate&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T02&quot;,
+    &quot;requirement_quote&quot;: &quot;At md = 1200 the marker must be exactly at (45, -1175, 25).&quot;,
+    &quot;action&quot;: &quot;Call window.setPlaybackDepth(1200), then read the world position of the object named tool-marker.&quot;,
+    &quot;expected&quot;: &quot;The marker world position is (45, -1175, 25) m.&quot;,
+    &quot;observation&quot;: &quot;transforms&quot;,
+    &quot;tolerance&quot;: &quot;0.01 m per axis&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T03&quot;,
+    &quot;requirement_quote&quot;: &quot;Pressing Play advances md at 40 m/s of measured depth.&quot;,
+    &quot;action&quot;: &quot;Call window.setPlaybackDepth(1200), click the Play button, wait 1.0 s of wall-clock time, then call window.getPlaybackState().&quot;,
+    &quot;expected&quot;: &quot;The reported md is approximately 1240 m, consistent with 40 m/s advancement.&quot;,
+    &quot;observation&quot;: &quot;animation&quot;,
+    &quot;tolerance&quot;: &quot;±3 m after 1.0 s&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T04&quot;,
+    &quot;requirement_quote&quot;: &quot;setPlaybackDepth clamps md to [1200, 1800], updates the marker, slider, and readout, and pauses playback.&quot;,
+    &quot;action&quot;: &quot;Call window.setPlaybackDepth(1500), then inspect the MD slider value, the readout text, and window.getPlaybackState().playing.&quot;,
+    &quot;expected&quot;: &quot;The slider value is 1500, the readout is exactly \&quot;MD: 1500.0 m\&quot;, and playing is false.&quot;,
+    &quot;observation&quot;: &quot;ui_state&quot;,
+    &quot;tolerance&quot;: &quot;exact text and integer slider value&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T05&quot;,
+    &quot;requirement_quote&quot;: &quot;Expose window.setPlaybackDepth(md) and window.getPlaybackState().&quot;,
+    &quot;action&quot;: &quot;Check that window.setPlaybackDepth and window.getPlaybackState are functions, call getPlaybackState, and verify the returned shape.&quot;,
+    &quot;expected&quot;: &quot;Both functions exist; getPlaybackState returns numeric md, boolean playing, and marker with numeric x, y, z.&quot;,
+    &quot;observation&quot;: &quot;runtime&quot;,
+    &quot;tolerance&quot;: &quot;exact type/shape&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T06&quot;,
+    &quot;requirement_quote&quot;: &quot;When md reaches 1800, set playing = false and keep the marker at the final station.&quot;,
+    &quot;action&quot;: &quot;Call window.setPlaybackDepth(1799), click the Play button, wait 0.1 s, then call window.getPlaybackState().&quot;,
+    &quot;expected&quot;: &quot;playing is false, md is 1800, and the marker is at (300, -1580, 220) m.&quot;,
+    &quot;observation&quot;: &quot;animation&quot;,
+    &quot;tolerance&quot;: &quot;0.01 m and exact boolean&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T07&quot;,
+    &quot;requirement_quote&quot;: &quot;At md = 1240 it must be exactly at (57, -1207, 33).&quot;,
+    &quot;action&quot;: &quot;Call window.setPlaybackDepth(1240), then read the world position of the object named tool-marker.&quot;,
+    &quot;expected&quot;: &quot;The marker world position is (57, -1207, 33) m, confirming interpolation by measured depth rather than by station index.&quot;,
+    &quot;observation&quot;: &quot;transforms&quot;,
+    &quot;tolerance&quot;: &quot;0.01 m per axis&quot;,
     &quot;critical&quot;: true
   }
 ]</pre></details></article><article data-type="creation" data-variation="casual">
@@ -382,7 +473,7 @@ At md = 1200 the marker must be exactly at (45, -1175, 25). At md = 1500 it must
   }
 ]</pre></details></article><article data-type="editing" data-variation="casual">
 <h2>006 · Mouse-driven astronaut rotation and scale control</h2><p class="meta">修改 · casual · scene_transforms · editing-120dca95ca3d</p>
-<p>自动静态复审：<strong>minor_revision</strong> · 自动修订：<strong>暂无修订记录</strong></p>
+<p>自动静态复审：<strong>minor_revision</strong> · 自动修订：<strong>corrected / 已自动修订</strong></p>
 <p><a href="https://github.com/J0SUKE/astronaut-envMap/tree/0788702e743c359fe2035087b65715181d7e87f5">J0SUKE/astronaut-envMap@0788702e743c</a> · <a href="drafts/editing-120dca95ca3d.json">JSON</a> · <a href="drafts/editing-120dca95ca3d.md">Markdown</a></p>
 <details><summary>查看题面</summary><pre>Right now moving the mouse does nothing to the astronaut — the handler is there but the rotation code is commented out. I&#x27;d like the astronaut to turn toward the cursor: yaw should follow the cursor&#x27;s horizontal position across ±45°, and pitch should follow the cursor&#x27;s vertical position across ±15°, so the right edge is +45° yaw and the top edge is +15° pitch. Please ease toward the target instead of snapping, and settle within 1° of the target after one second. Also add a &#x27;Scale&#x27; slider to the existing debug panel that scales the astronaut from 0.5 to 2.0 (start at 1.0), and expose a small window.getAstronautState() helper that returns an object with yaw, pitch, scale, rotationX, and rotationY (yaw and pitch in degrees) so I can check the numbers. Keep the orbit controls, the procedural environment map, and the bloom looking the same.</pre></details>
 <details><summary>查看原始验收检查（5 项）</summary><pre>[
@@ -427,6 +518,52 @@ At md = 1200 the marker must be exactly at (45, -1175, 25). At md = 1500 it must
     &quot;requirement_quote&quot;: &quot;scales the astronaut from 0.5 to 2.0&quot;,
     &quot;action&quot;: &quot;Set the Scale slider to 2.0, read window.getAstronautState().scale, then set it to 0.5 and read again.&quot;,
     &quot;expected&quot;: &quot;state.scale is 2.0 and 0.5 respectively within 0.01.&quot;,
+    &quot;observation&quot;: &quot;transforms&quot;,
+    &quot;tolerance&quot;: &quot;±0.01&quot;,
+    &quot;critical&quot;: false
+  }
+]</pre></details><details><summary>自动修订题面及验收</summary><p>原始草稿保留供对照；自动修订不等于独立验证通过。<a href="drafts/editing-120dca95ca3d.corrected.json">下载修订 JSON</a></p><pre>Right now moving the mouse does nothing to the astronaut — the handler is there but the rotation code is commented out. I&#x27;d like the astronaut to turn toward the cursor: yaw should follow the cursor&#x27;s horizontal position across ±45°, and pitch should follow the cursor&#x27;s vertical position across ±15°, so the right edge is +45° yaw and the top edge is +15° pitch. Please ease toward the target instead of snapping, and settle within 1° of the target after one second. Also add a &#x27;Scale&#x27; slider to the existing debug panel that scales the astronaut from 0.5 to 2.0 (start at 1.0), and expose a small window.getAstronautState() helper that returns an object with yaw, pitch, scale, rotationX, and rotationY (yaw and pitch in degrees) so I can check the numbers; the returned scale should match the astronaut group&#x27;s actual uniform scale. Also expose the astronaut group as window.astronautGroup so the actual scale can be checked. Keep the orbit controls, the procedural environment map, and the bloom looking the same.</pre><pre>[
+  {
+    &quot;id&quot;: &quot;T01&quot;,
+    &quot;requirement_quote&quot;: &quot;yaw should follow the cursor&#x27;s horizontal position across ±45°&quot;,
+    &quot;action&quot;: &quot;Dispatch a mousemove event with clientX = window.innerWidth and clientY = window.innerHeight / 2, wait 1 s, then call window.getAstronautState().&quot;,
+    &quot;expected&quot;: &quot;state.yaw is +45° within 1° and state.rotationY equals +45° in radians within 0.01745 rad.&quot;,
+    &quot;observation&quot;: &quot;transforms&quot;,
+    &quot;tolerance&quot;: &quot;±1° / ±0.01745 rad&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T02&quot;,
+    &quot;requirement_quote&quot;: &quot;pitch should follow the cursor&#x27;s vertical position across ±15°&quot;,
+    &quot;action&quot;: &quot;Dispatch a mousemove event with clientX = window.innerWidth / 2 and clientY = 0, wait 1 s, then call window.getAstronautState().&quot;,
+    &quot;expected&quot;: &quot;state.pitch is +15° within 1° and state.rotationX equals +15° in radians within 0.01745 rad.&quot;,
+    &quot;observation&quot;: &quot;transforms&quot;,
+    &quot;tolerance&quot;: &quot;±1° / ±0.01745 rad&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T03&quot;,
+    &quot;requirement_quote&quot;: &quot;add a &#x27;Scale&#x27; slider to the existing debug panel&quot;,
+    &quot;action&quot;: &quot;Inspect the lil-gui panel DOM for a control labeled &#x27;Scale&#x27; and read its min, max, and initial value.&quot;,
+    &quot;expected&quot;: &quot;A slider labeled Scale exists with min 0.5, max 2.0, and initial value 1.0.&quot;,
+    &quot;observation&quot;: &quot;ui_state&quot;,
+    &quot;tolerance&quot;: &quot;exact&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T04&quot;,
+    &quot;requirement_quote&quot;: &quot;expose a small window.getAstronautState() helper&quot;,
+    &quot;action&quot;: &quot;Call window.getAstronautState() before and after dispatching a mousemove event with clientX = window.innerWidth * 0.75 and clientY = window.innerHeight * 0.25, waiting 1 s after the event.&quot;,
+    &quot;expected&quot;: &quot;The function exists and returns an object with numeric yaw, pitch, scale, rotationX, and rotationY fields; yaw and pitch change from their initial values after the non-center mouse movement.&quot;,
+    &quot;observation&quot;: &quot;runtime&quot;,
+    &quot;tolerance&quot;: &quot;qualitative&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T05&quot;,
+    &quot;requirement_quote&quot;: &quot;scales the astronaut from 0.5 to 2.0&quot;,
+    &quot;action&quot;: &quot;Set the Scale slider to 2.0, read window.getAstronautState().scale and window.astronautGroup.scale.x, then set it to 0.5 and read both again.&quot;,
+    &quot;expected&quot;: &quot;state.scale and window.astronautGroup.scale.x are 2.0 and 0.5 respectively within 0.01.&quot;,
     &quot;observation&quot;: &quot;transforms&quot;,
     &quot;tolerance&quot;: &quot;±0.01&quot;,
     &quot;critical&quot;: false
@@ -598,7 +735,7 @@ At md = 1200 the marker must be exactly at (45, -1175, 25). At md = 1500 it must
   }
 ]</pre></details></article><article data-type="creation" data-variation="technical">
 <h2>009 · Scan Focus Inspector</h2><p class="meta">创建 · technical · cameras_picking · creation-214115343723</p>
-<p>自动静态复审：<strong>ERROR / 复核异常</strong> · 自动修订：<strong>暂无修订记录</strong></p>
+<p>自动静态复审：<strong>minor_revision</strong> · 自动修订：<strong>corrected / 已自动修订</strong></p>
 <p><a href="https://github.com/petrbroz/forge-potree-demo/tree/e7c9e4865ed2e7692d1c7ac2562090fdcf802a30">petrbroz/forge-potree-demo@e7c9e4865ed2</a> · <a href="drafts/creation-214115343723.json">JSON</a> · <a href="drafts/creation-214115343723.md">Markdown</a></p>
 <details><summary>查看题面</summary><pre>Build `Scan Focus Inspector`, a self-contained Three.js point-cloud inspection page from the provided clean starter (single HTML page plus module script; three and OrbitControls are already available locally). Use Y-up, meters, and no runtime network requests or external assets. 1. Scene: add a ground plane at y=0 and a 10 m x 10 m grid. Generate exactly 600 point-cloud points with a 32-bit LCG seeded at 20240517: state = (1664525 * state + 1013904223) mod 2^32; for each point draw three successive states and map them to x = -4 + 8 * (state / 2^32), y = 0 + 3 * (state / 2^32), z = -4 + 8 * (state / 2^32). Render the points as THREE.Points with size 0.08 and vertex colors that map y/3 from blue (0,0,1) to red (1,0,0). Add five pickable survey markers as spheres of radius 0.12 at M1 (-3,0.5,-3), M2 (3,0.5,-3), M3 (3,0.5,3), M4 (-3,0.5,3), and M5 (0,2.5,0); set userData.markerId to the marker id and color them cyan. 2. Camera: use a PerspectiveCamera with fov 50, near 0.1, far 100, initial position (7,6,9), and OrbitControls target (0,1.5,0). Enable damping. The camera must look at the target initially. 3. Fit Cloud: add a `Fit Cloud` button. On click, compute the point cloud bounding box, set controls.target to its center, and place the camera along the current view direction at distance = (R / sin(fov/2)) * 1.1, where R is the point cloud bounding sphere radius and fov is the vertical field of view in radians. Keep the camera looking at the target. 4. Picking: on pointerdown, raycast only against the five markers. If a marker is hit, set it as selected, scale it to 1.5, color it yellow, and set the status text to `Selected: &lt;id&gt; at (&lt;x&gt;, &lt;y&gt;, &lt;z&gt;)` with coordinates fixed to two decimals. Clicking empty space clears the selection, restores every marker to scale 1.0 and cyan, and sets the status text to `Selected: none`. 5. Expose a top-level `window.pickAtNDC(x, y)` function where x and y are normalized device coordinates in [-1,1]. It must perform the same marker raycast as pointerdown, update selection/highlight/status identically, and return the selected marker id string or null when nothing is hit.</pre></details>
 <details><summary>查看原始验收检查（6 项）</summary><pre>[
@@ -655,6 +792,70 @@ At md = 1200 the marker must be exactly at (45, -1175, 25). At md = 1500 it must
     &quot;observation&quot;: &quot;camera&quot;,
     &quot;tolerance&quot;: &quot;target +/-0.01 m; distance +/-0.05 m&quot;,
     &quot;critical&quot;: true
+  }
+]</pre></details><details><summary>自动修订题面及验收</summary><p>原始草稿保留供对照；自动修订不等于独立验证通过。<a href="drafts/creation-214115343723.corrected.json">下载修订 JSON</a></p><pre>Build `Scan Focus Inspector`, a self-contained Three.js point-cloud inspection page from the provided clean starter (single HTML page plus module script; three and OrbitControls are already available locally). Use Y-up, meters, and no runtime network requests or external assets. 1. Scene: add a ground plane at y=0 and a 10 m x 10 m grid. Generate exactly 600 point-cloud points with a 32-bit LCG seeded at 20240517: state = (1664525 * state + 1013904223) mod 2^32; for each point draw three successive states and map them to x = -4 + 8 * (state / 2^32), y = 0 + 3 * (state / 2^32), z = -4 + 8 * (state / 2^32). The first generated point must be approximately (-0.01954, 1.13795, -2.03306). Render the points as THREE.Points with size 0.08 and vertex colors that map y/3 from blue (0,0,1) to red (1,0,0). Add five pickable survey markers as spheres of radius 0.12 at M1 (-3,0.5,-3), M2 (3,0.5,-3), M3 (3,0.5,3), M4 (-3,0.5,3), and M5 (0,2.5,0); set userData.markerId to the marker id and color them cyan. 2. Camera: use a PerspectiveCamera with fov 50, near 0.1, far 100, initial position (7,6,9), and OrbitControls target (0,1.5,0). Enable damping. The camera must look at the target initially. 3. Fit Cloud: add a `Fit Cloud` button. On click, compute the point cloud bounding box, set controls.target to its center, and place the camera along the current view direction at distance = (R / sin(fov/2)) * 1.1, where R is the point cloud geometry.boundingSphere.radius after calling geometry.computeBoundingSphere() and fov is the vertical field of view in radians. The new camera position must equal target + normalize(previousCameraPosition - target) * distance. Keep the camera looking at the target. 4. Picking: on pointerdown, raycast only against the five markers. If a marker is hit, set it as selected, scale it to 1.5, color it yellow, and set the status text to `Selected: &lt;id&gt; at (&lt;x&gt;, &lt;y&gt;, &lt;z&gt;)` with coordinates fixed to two decimals. Clicking empty space clears the selection, restores every marker to scale 1.0 and cyan, and sets the status text to `Selected: none`. 5. Expose a top-level `window.pickAtNDC(x, y)` function where x and y are normalized device coordinates in [-1,1]. It must perform the same marker raycast as pointerdown, update selection/highlight/status identically, and return the selected marker id string or null when nothing is hit.</pre><pre>[
+  {
+    &quot;id&quot;: &quot;T01&quot;,
+    &quot;requirement_quote&quot;: &quot;Generate exactly 600 point-cloud points with a 32-bit LCG seeded at 20240517: state = (1664525 * state + 1013904223) mod 2^32; for each point draw three successive states and map them to x = -4 + 8 * (state / 2^32), y = 0 + 3 * (state / 2^32), z = -4 + 8 * (state / 2^32). The first generated point must be approximately (-0.01954, 1.13795, -2.03306). Render the points as THREE.Points with size 0.08 and vertex colors that map y/3 from blue (0,0,1) to red (1,0,0).&quot;,
+    &quot;action&quot;: &quot;Find the THREE.Points object, read its position attribute count, first point, min/max x, y, z, material size, and vertex color attribute; compare the first point to the seeded LCG result.&quot;,
+    &quot;expected&quot;: &quot;Count is exactly 600; first point is approximately (-0.01954, 1.13795, -2.03306); all points lie within x in [-4,4], y in [0,3], z in [-4,4]; material size is 0.08; vertex colors map y/3 from blue to red.&quot;,
+    &quot;observation&quot;: &quot;geometry&quot;,
+    &quot;tolerance&quot;: &quot;count exact; first point +/-0.0001 m; bounds +/-0.001 m; size +/-0.001; color endpoints exact (0,0,1) and (1,0,0)&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T02&quot;,
+    &quot;requirement_quote&quot;: &quot;Add five pickable survey markers as spheres of radius 0.12 at M1 (-3,0.5,-3), M2 (3,0.5,-3), M3 (3,0.5,3), M4 (-3,0.5,3), and M5 (0,2.5,0); set userData.markerId to the marker id and color them cyan.&quot;,
+    &quot;action&quot;: &quot;Find meshes with userData.markerId M1-M5 and read their sphere geometry radius, world positions, and material color.&quot;,
+    &quot;expected&quot;: &quot;All five markers exist with radius 0.12 at the listed positions and cyan color.&quot;,
+    &quot;observation&quot;: &quot;transforms&quot;,
+    &quot;tolerance&quot;: &quot;position +/-0.001 m; radius +/-0.001 m; color exact #00ffff&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T03&quot;,
+    &quot;requirement_quote&quot;: &quot;use a PerspectiveCamera with fov 50, near 0.1, far 100, initial position (7,6,9), and OrbitControls target (0,1.5,0). Enable damping. The camera must look at the target initially.&quot;,
+    &quot;action&quot;: &quot;Read camera.fov, camera.near, camera.far, camera.position, controls.target, and the camera&#x27;s initial forward direction immediately after load.&quot;,
+    &quot;expected&quot;: &quot;fov is 50, near is 0.1, far is 100, camera position is (7,6,9), target is (0,1.5,0), and the camera forward direction points from (7,6,9) toward (0,1.5,0).&quot;,
+    &quot;observation&quot;: &quot;camera&quot;,
+    &quot;tolerance&quot;: &quot;fov +/-0.01 deg; near/far +/-0.001; position/target +/-0.01 m; direction dot product &gt;= 0.999&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T04&quot;,
+    &quot;requirement_quote&quot;: &quot;Expose a top-level `window.pickAtNDC(x, y)` function where x and y are normalized device coordinates in [-1,1].&quot;,
+    &quot;action&quot;: &quot;Project M3 world position (3,0.5,3) to NDC with the current camera, call window.pickAtNDC(ndc.x, ndc.y), then inspect M3 and the status text.&quot;,
+    &quot;expected&quot;: &quot;Returns &#x27;M3&#x27;; M3 scale is 1.5 and color is yellow; status text contains &#x27;Selected: M3 at (3.00, 0.50, 3.00)&#x27;.&quot;,
+    &quot;observation&quot;: &quot;picking&quot;,
+    &quot;tolerance&quot;: &quot;NDC +/-0.01; scale +/-0.01; color exact #ffff00&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T05&quot;,
+    &quot;requirement_quote&quot;: &quot;on pointerdown, raycast only against the five markers. If a marker is hit, set it as selected, scale it to 1.5, color it yellow, and set the status text to `Selected: &lt;id&gt; at (&lt;x&gt;, &lt;y&gt;, &lt;z&gt;)` with coordinates fixed to two decimals. Clicking empty space clears the selection, restores every marker to scale 1.0 and cyan, and sets the status text to `Selected: none`.&quot;,
+    &quot;action&quot;: &quot;Dispatch a pointerdown event at the screen position of M1, inspect M1 and status, then dispatch a pointerdown event on empty space and inspect all markers and status.&quot;,
+    &quot;expected&quot;: &quot;Pointerdown on M1 selects M1 with scale 1.5 and yellow color and status &#x27;Selected: M1 at (-3.00, 0.50, -3.00)&#x27;; pointerdown on empty space clears the selection, returns every marker to scale 1.0 and cyan, and sets status to &#x27;Selected: none&#x27;.&quot;,
+    &quot;observation&quot;: &quot;picking&quot;,
+    &quot;tolerance&quot;: &quot;scale +/-0.01; color exact #ffff00 and #00ffff; status exact text&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T06&quot;,
+    &quot;requirement_quote&quot;: &quot;On click, compute the point cloud bounding box, set controls.target to its center, and place the camera along the current view direction at distance = (R / sin(fov/2)) * 1.1, where R is the point cloud geometry.boundingSphere.radius after calling geometry.computeBoundingSphere() and fov is the vertical field of view in radians. The new camera position must equal target + normalize(previousCameraPosition - target) * distance. Keep the camera looking at the target.&quot;,
+    &quot;action&quot;: &quot;Record the camera position and controls.target before clicking Fit Cloud, click the button, then read controls.target, camera position, and the point cloud geometry.boundingSphere.radius after computeBoundingSphere().&quot;,
+    &quot;expected&quot;: &quot;controls.target equals the point-cloud bounding-box center within 0.01 m; R equals geometry.boundingSphere.radius; camera distance from target equals (R / sin(fov/2)) * 1.1 within 0.05 m; camera position equals target + normalize(previousCameraPosition - target) * distance within 0.01 m.&quot;,
+    &quot;observation&quot;: &quot;camera&quot;,
+    &quot;tolerance&quot;: &quot;target +/-0.01 m; distance +/-0.05 m; direction position +/-0.01 m&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T07&quot;,
+    &quot;requirement_quote&quot;: &quot;add a ground plane at y=0 and a 10 m x 10 m grid.&quot;,
+    &quot;action&quot;: &quot;Find the ground plane and grid helper in the scene and read their dimensions and y positions.&quot;,
+    &quot;expected&quot;: &quot;A ground plane exists at y=0 and a 10 m x 10 m grid exists at y=0.&quot;,
+    &quot;observation&quot;: &quot;geometry&quot;,
+    &quot;tolerance&quot;: &quot;plane y +/-0.001 m; grid size +/-0.001 m&quot;,
+    &quot;critical&quot;: false
   }
 ]</pre></details></article><article data-type="editing" data-variation="casual">
 <h2>010 · Click-to-focus sphere picking in the starter scene</h2><p class="meta">修改 · casual · cameras_picking · editing-25c7e7224306</p>
@@ -755,7 +956,7 @@ At md = 1200 the marker must be exactly at (45, -1175, 25). At md = 1500 it must
   }
 ]</pre></details></article><article data-type="creation" data-variation="technical">
 <h2>011 · Framing &amp; Picking Bench</h2><p class="meta">创建 · technical · cameras_picking · creation-2c87a5cc2053</p>
-<p>自动静态复审：<strong>minor_revision</strong> · 自动修订：<strong>暂无修订记录</strong></p>
+<p>自动静态复审：<strong>minor_revision</strong> · 自动修订：<strong>corrected / 已自动修订</strong></p>
 <p><a href="https://github.com/tonyb486/stlviewer/tree/1abc568f3f0b211c57188a0f2aa66161543ce5ad">tonyb486/stlviewer@1abc568f3f0b</a> · <a href="drafts/creation-2c87a5cc2053.json">JSON</a> · <a href="drafts/creation-2c87a5cc2053.md">Markdown</a></p>
 <details><summary>查看题面</summary><pre>Build a single-page Three.js application called “Framing &amp; Picking Bench” from the clean starter. It must run locally with no network requests, no external models, textures, fonts, or data files. Use meters, Y-up, and a full-window WebGL canvas. All geometry is procedural.
 
@@ -822,6 +1023,80 @@ At md = 1200 the marker must be exactly at (45, -1175, 25). At md = 1500 it must
     &quot;observation&quot;: &quot;camera&quot;,
     &quot;tolerance&quot;: &quot;±0.02 m distance; ±0.01 per direction component&quot;,
     &quot;critical&quot;: false
+  }
+]</pre></details><details><summary>自动修订题面及验收</summary><p>原始草稿保留供对照；自动修订不等于独立验证通过。<a href="drafts/creation-2c87a5cc2053.corrected.json">下载修订 JSON</a></p><pre>Build a single-page Three.js application called “Framing &amp; Picking Bench” from the clean starter. It must run locally with no network requests, no external models, textures, fonts, or data files. Use meters, Y-up, and a full-window WebGL canvas. All geometry is procedural.
+
+1. Scene and parts. Create one group `assembly` at the origin containing exactly three named meshes: `plate` = BoxGeometry(3.0, 0.2, 2.0) at (0, 0.1, 0); `tower` = BoxGeometry(0.6, 1.4, 0.6) at (-0.9, 0.9, 0); `boss` = CylinderGeometry(0.35, 0.35, 0.8, 24) at (0.9, 0.6, 0). Use MeshStandardMaterial with distinct colors (plate 0x8899aa, tower 0xcc5533, boss 0x33aa77). Add a HemisphereLight and a DirectionalLight. Do not add other pickable meshes.
+
+2. Camera and framing. Use PerspectiveCamera(50, aspect, 0.1, 100). Compute the assembly&#x27;s world-space AABB. Let `c` be its center and `e = max(extentX, extentY, extentZ)`. The framing distance is `d = 1.4 * e / (2 * tan(fovRad / 2))`, where `fovRad = 50 * PI / 180`. Place the camera at `c + normalize(0.6, 0.5, 0.8) * d` and call `camera.lookAt(c)`. Apply this framing on load and whenever the user clicks a “Frame” button with id `frame`. Use OrbitControls with `target` set to `c`, `enableDamping = true`, `dampingFactor = 0.1`, `enableZoom = false`, and `enablePan = false`. Auto-rotate must be off.
+
+3. Picking. On pointer release, if the pointer moved no more than 5 CSS pixels since pointerdown, raycast from the camera through the pointer into `assembly`. Convert the pointer to NDC with `x = ((clientX - rect.left) / rect.width) * 2 - 1` and `y = -((clientY - rect.top) / rect.height) * 2 + 1`, where `rect` is the canvas bounding rectangle. If a part is hit, set `selectedId` to its name, set that mesh&#x27;s material `emissive` to 0x333300, reset all other parts&#x27; emissive to 0x000000, and show `Selected: &lt;id&gt;` in a status element with id `status`. If no part is hit, clear `selectedId`, reset all emissive values, set `lastPick = null`, and show `No selection`.
+
+4. Projection readout. When a part is picked, project the exact raycast intersection point to CSS pixels using the camera&#x27;s projection: `ndc = point.clone().project(camera)`, `x = (ndc.x * 0.5 + 0.5) * canvas.clientWidth`, `y = (-ndc.y * 0.5 + 0.5) * canvas.clientHeight`. Show `Screen: &lt;x&gt;,&lt;y&gt;` rounded to the nearest integer in the status element. Store the hit as `lastPick = { id, point, screen }`.
+
+5. Required functions and resize. Expose `window.frame_assembly()` to run the framing rule from requirement 2, and `window.log_state()` returning `{ camera: { position: [x,y,z], target: [x,y,z], fov, aspect }, selectedId, parts: [{ id, center: [x,y,z], size: [x,y,z] }], lastPick: { id, point: [x,y,z], screen: [x,y] } | null }`. On window resize, update renderer size, `camera.aspect`, and `camera.updateProjectionMatrix()`.</pre><pre>[
+  {
+    &quot;id&quot;: &quot;T01&quot;,
+    &quot;requirement_quote&quot;: &quot;Create one group `assembly` at the origin containing exactly three named meshes&quot;,
+    &quot;action&quot;: &quot;Load the page, call `window.log_state()`, and inspect the scene graph for meshes named `plate`, `tower`, and `boss`.&quot;,
+    &quot;expected&quot;: &quot;Exactly three pickable meshes exist with centers (0,0.1,0), (-0.9,0.9,0), (0.9,0.6,0) and sizes (3,0.2,2), (0.6,1.4,0.6), (0.7,0.8,0.7).&quot;,
+    &quot;observation&quot;: &quot;geometry&quot;,
+    &quot;tolerance&quot;: &quot;±0.01 m per center and size component&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T02&quot;,
+    &quot;requirement_quote&quot;: &quot;If a part is hit, set `selectedId` to its name, set that mesh&#x27;s material `emissive` to 0x333300, reset all other parts&#x27; emissive to 0x000000, and show `Selected: &lt;id&gt;` in a status element with id `status`.&quot;,
+    &quot;action&quot;: &quot;Project the center of `tower` to CSS pixels, dispatch pointerdown and pointerup at that point, then read `window.log_state()` and the `#status` text.&quot;,
+    &quot;expected&quot;: &quot;`selectedId` is `tower`, `lastPick.id` is `tower`, `#status` contains `Selected: tower` (it may also contain a `Screen: ...` line), and only the tower material has emissive 0x333300.&quot;,
+    &quot;observation&quot;: &quot;picking&quot;,
+    &quot;tolerance&quot;: &quot;±2 CSS pixels for the click point; `#status` substring must contain `Selected: tower`; emissive values exact&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T03&quot;,
+    &quot;requirement_quote&quot;: &quot;The framing distance is `d = 1.4 * e / (2 * tan(fovRad / 2))`, where `fovRad = 50 * PI / 180`.&quot;,
+    &quot;action&quot;: &quot;Click `#frame`, then read `window.log_state().camera`.&quot;,
+    &quot;expected&quot;: &quot;Camera target is (0,0.8,0); distance from target is 4.5035 m; position direction is normalize(0.6,0.5,0.8) = (0.5367,0.4472,0.7155).&quot;,
+    &quot;observation&quot;: &quot;camera&quot;,
+    &quot;tolerance&quot;: &quot;±0.02 m distance; ±0.01 per direction component&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T04&quot;,
+    &quot;requirement_quote&quot;: &quot;On window resize, update renderer size, `camera.aspect`, and `camera.updateProjectionMatrix()`.&quot;,
+    &quot;action&quot;: &quot;Resize the viewport to 800×600 CSS pixels and read `window.log_state().camera.aspect`.&quot;,
+    &quot;expected&quot;: &quot;`camera.aspect` is 800/600 = 1.3333 and the projection matrix reflects the new aspect.&quot;,
+    &quot;observation&quot;: &quot;camera&quot;,
+    &quot;tolerance&quot;: &quot;±0.001 aspect&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T05&quot;,
+    &quot;requirement_quote&quot;: &quot;If no part is hit, clear `selectedId`, reset all emissive values, set `lastPick = null`, and show `No selection`.&quot;,
+    &quot;action&quot;: &quot;Click a canvas corner that does not intersect any part, then read `window.log_state()` and `#status`.&quot;,
+    &quot;expected&quot;: &quot;`selectedId` is null, `lastPick` is null, all emissive values are 0x000000, and `#status` is `No selection`.&quot;,
+    &quot;observation&quot;: &quot;picking&quot;,
+    &quot;tolerance&quot;: &quot;qualitative&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T06&quot;,
+    &quot;requirement_quote&quot;: &quot;Expose `window.frame_assembly()` to run the framing rule from requirement 2&quot;,
+    &quot;action&quot;: &quot;Move the camera with an orbit drag, call `window.frame_assembly()`, and read `window.log_state().camera`.&quot;,
+    &quot;expected&quot;: &quot;Camera returns to the same framed position and target as T03.&quot;,
+    &quot;observation&quot;: &quot;camera&quot;,
+    &quot;tolerance&quot;: &quot;±0.02 m distance; ±0.01 per direction component&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T07&quot;,
+    &quot;requirement_quote&quot;: &quot;When a part is picked, project the exact raycast intersection point to CSS pixels using the camera&#x27;s projection: `ndc = point.clone().project(camera)`, `x = (ndc.x * 0.5 + 0.5) * canvas.clientWidth`, `y = (-ndc.y * 0.5 + 0.5) * canvas.clientHeight`. Show `Screen: &lt;x&gt;,&lt;y&gt;` rounded to the nearest integer in the status element. Store the hit as `lastPick = { id, point, screen }`.&quot;,
+    &quot;action&quot;: &quot;Pick `tower` by clicking its projected center, then read `window.log_state().lastPick`; project `lastPick.point` with the camera projection and compare to `lastPick.screen` and the `#status` text.&quot;,
+    &quot;expected&quot;: &quot;`lastPick.screen` matches the projection of `lastPick.point` within ±1 CSS pixel, and `#status` contains `Screen: &lt;x&gt;,&lt;y&gt;` with integer values matching the rounded projection.&quot;,
+    &quot;observation&quot;: &quot;picking&quot;,
+    &quot;tolerance&quot;: &quot;±1 CSS pixel for `lastPick.screen`; exact integer match for the `Screen:` status values&quot;,
+    &quot;critical&quot;: true
   }
 ]</pre></details></article><article data-type="creation" data-variation="technical">
 <h2>012 · Blockfront Zoning Studio</h2><p class="meta">创建 · technical · parametric_geometry · creation-30262a9ecb8e</p>
@@ -992,7 +1267,7 @@ At md = 1200 the marker must be exactly at (45, -1175, 25). At md = 1500 it must
   }
 ]</pre></details></article><article data-type="creation" data-variation="specific">
 <h2>014 · Projection Pick Bench</h2><p class="meta">创建 · specific · cameras_picking · creation-333108a476ea</p>
-<p>自动静态复审：<strong>ERROR / 复核异常</strong> · 自动修订：<strong>暂无修订记录</strong></p>
+<p>自动静态复审：<strong>perfect</strong> · 自动修订：<strong>暂无修订记录</strong></p>
 <p><a href="https://github.com/halvves/three-quickvr/tree/16154f91eeafcb92779b8a98f1dc1d4624645054">halvves/three-quickvr@16154f91eeaf</a> · <a href="drafts/creation-333108a476ea.json">JSON</a> · <a href="drafts/creation-333108a476ea.md">Markdown</a></p>
 <details><summary>查看题面</summary><pre>Build a standalone Three.js browser app called “Projection Pick Bench” for testing camera projection and click picking. Use the clean starter; all geometry is procedural and no network assets are needed. Use meters, Y-up, and a right-handed coordinate system. The page must fill the window with a WebGL canvas and a small HTML status panel.
 
@@ -1318,7 +1593,7 @@ At md = 1200 the marker must be exactly at (45, -1175, 25). At md = 1500 it must
   }
 ]</pre></details></article><article data-type="creation" data-variation="technical">
 <h2>018 · Aim Lab: Pointer Ray Observatory</h2><p class="meta">创建 · technical · cameras_picking · creation-4c306914da81</p>
-<p>自动静态复审：<strong>ERROR / 复核异常</strong> · 自动修订：<strong>暂无修订记录</strong></p>
+<p>自动静态复审：<strong>perfect</strong> · 自动修订：<strong>暂无修订记录</strong></p>
 <p><a href="https://github.com/gjmolter/web-3dmodel-threejs/tree/6132de3128a041f3c4ac3aa49f03cb9f137ab61a">gjmolter/web-3dmodel-threejs@6132de3128a0</a> · <a href="drafts/creation-4c306914da81.json">JSON</a> · <a href="drafts/creation-4c306914da81.md">Markdown</a></p>
 <details><summary>查看题面</summary><pre>Build a single-page Three.js app called “Aim Lab: Pointer Ray Observatory” from the clean starter. Use meters, Y-up, and a full-window WebGL canvas. Do not load models, textures, remote data, or network services; create all geometry procedurally.
 
@@ -1563,7 +1838,7 @@ The constants are the current terrain uniform values reused as a fixed analytic 
   }
 ]</pre></details></article><article data-type="creation" data-variation="specific">
 <h2>020 · Vortex Loom Tracer Playback</h2><p class="meta">创建 · specific · animation_data · creation-530e7d9a8e89</p>
-<p>自动静态复审：<strong>minor_revision</strong> · 自动修订：<strong>暂无修订记录</strong></p>
+<p>自动静态复审：<strong>minor_revision</strong> · 自动修订：<strong>corrected / 已自动修订</strong></p>
 <p><a href="https://github.com/WoodNeck/Fast-Fluid-Dynamics-Simulation-on-the-GPU/tree/f73b2e457262b756792fce001524bb2237b21c9c">WoodNeck/Fast-Fluid-Dynamics-Simulation-on-the-GPU@f73b2e457262</a> · <a href="drafts/creation-530e7d9a8e89.json">JSON</a> · <a href="drafts/creation-530e7d9a8e89.md">Markdown</a></p>
 <details><summary>查看题面</summary><pre>Build a single-page Three.js app called **Vortex Loom** that plays back a deterministic 3D tracer animation through an analytic vortex field. Use the clean starter; no network requests, model files, or textures. Units are meters, Y is up, and the floor is the plane y = 0.
 
@@ -1602,6 +1877,82 @@ The constants are the current terrain uniform values reused as a fixed analytic 
     &quot;requirement_quote&quot;: &quot;A timeline slider (range 0 to 6, step 0.01) sets t and re-simulates from t = 0 with the same fixed steps, so every t is reproducible.&quot;,
     &quot;action&quot;: &quot;Call window.log_state() at t = 0, scrub to t = 2.0 and log, scrub back to 0 and log, then scrub to 2.0 again and log.&quot;,
     &quot;expected&quot;: &quot;The two t = 2.0 logs have identical particle coordinates and speeds, the t = 0 logs match the seeded ring positions, and the t = 2.0 state differs from the t = 0 state.&quot;,
+    &quot;observation&quot;: &quot;animation&quot;,
+    &quot;tolerance&quot;: &quot;1e-6 between repeated runs&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T04&quot;,
+    &quot;requirement_quote&quot;: &quot;speed = |v| at that tracer&#x27;s position and the current t, rounded to 4 decimals&quot;,
+    &quot;action&quot;: &quot;At t = 0, read the five logged particles and recompute |v| for each from the stated vortex formula using the logged position and the interpolated s1, s2, L.&quot;,
+    &quot;expected&quot;: &quot;Tracer 0 at (2.6, 0.5, 0) reports speed 0.3149, and every other logged speed matches the recomputed |v|.&quot;,
+    &quot;observation&quot;: &quot;animation&quot;,
+    &quot;tolerance&quot;: &quot;1e-3 absolute&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T05&quot;,
+    &quot;requirement_quote&quot;: &quot;linearly interpolated in t and clamped outside the range&quot;,
+    &quot;action&quot;: &quot;Scrub to t = 1.0 and t = 5.0 and read the field object from window.log_state().&quot;,
+    &quot;expected&quot;: &quot;At t = 1.0 the field is s1 = 1.3, s2 = -0.9, L = 0.2; at t = 5.0 it is s1 = 0.8, s2 = -0.6, L = 0.55.&quot;,
+    &quot;observation&quot;: &quot;runtime&quot;,
+    &quot;tolerance&quot;: &quot;1e-3 absolute&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T06&quot;,
+    &quot;requirement_quote&quot;: &quot;After each step, clamp every tracer position into the domain box.&quot;,
+    &quot;action&quot;: &quot;Play or scrub to t = 6 and read all 240 instance translations from the live scene.&quot;,
+    &quot;expected&quot;: &quot;Every tracer satisfies -4 ≤ x ≤ 4, 0 ≤ y ≤ 3, and -4 ≤ z ≤ 4.&quot;,
+    &quot;observation&quot;: &quot;geometry&quot;,
+    &quot;tolerance&quot;: &quot;1e-6 on the box bounds&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T07&quot;,
+    &quot;requirement_quote&quot;: &quot;reaching t = 6 stops playback and holds the final state&quot;,
+    &quot;action&quot;: &quot;Press Play, wait until the timeline reaches its end, then sample window.log_state() twice several frames apart.&quot;,
+    &quot;expected&quot;: &quot;The first sample reports t = 6.000 with playing = false, and the second sample reports identical particle coordinates.&quot;,
+    &quot;observation&quot;: &quot;ui_state&quot;,
+    &quot;tolerance&quot;: &quot;exact on t and playing; 1e-6 on coordinates&quot;,
+    &quot;critical&quot;: false
+  }
+]</pre></details><details><summary>自动修订题面及验收</summary><p>原始草稿保留供对照；自动修订不等于独立验证通过。<a href="drafts/creation-530e7d9a8e89.corrected.json">下载修订 JSON</a></p><pre>Build a single-page Three.js app called **Vortex Loom** that plays back a deterministic 3D tracer animation through an analytic vortex field. Use the clean starter; no network requests, model files, or textures. Units are meters, Y is up, and the floor is the plane y = 0.
+
+1. **Scene and camera.** Add a perspective camera with fov 50 at (0, 6, 12) looking at (0, 1.5, 0), a 10×10 m ground grid at y = 0, and an ambient light plus a directional light. The simulation domain is the box x ∈ [-4, 4], y ∈ [0, 3], z ∈ [-4, 4]; draw its twelve edges as a LineSegments box so the domain is visible.
+
+2. **Velocity field.** Two vertical vortex columns plus a lift term define the field at point p = (x, y, z) and time t. Column 1 has center c1 = (-1.5, 1.5, 0) and axis a1 = (0, 1, 0); column 2 has center c2 = (1.5, 1.5, 0) and axis a2 = (0, -1, 0). Both use core radius r = 1.2. For each column, d = p - c_k, w = exp(-(d·d) / 2.88), and v_k = s_k(t) · w · (a_k × d). The total velocity is v = v1 + v2 + (0, L(t), 0).
+
+3. **Timeline data.** Strengths and lift come from this inline keyframe table, linearly interpolated in t and clamped outside the range: [{t:0, s1:1.0, s2:-0.6, L:0.0}, {t:2, s1:1.6, s2:-1.2, L:0.4}, {t:4, s1:0.4, s2:-0.2, L:0.9}, {t:6, s1:1.2, s2:-1.0, L:0.2}]. Playback spans t ∈ [0, 6] seconds.
+
+4. **Tracers.** Create exactly 240 tracers as one THREE.InstancedMesh of SphereGeometry(0.03, 8, 6). Initial positions are three horizontal rings of 80 tracers each at y = 0.5, 1.5, and 2.5, radius 2.6, where tracer index k within a ring sits at angle θ = 2πk/80, giving position (2.6·cos θ, y, 2.6·sin θ). Tracer 0 must start at (2.6, 0.5, 0).
+
+5. **Integration and playback.** Advance with fixed-step RK2 (midpoint) at dt = 1/60 s. Playback starts paused at t = 0. While playing, each animation frame advances exactly one step. A timeline slider (range 0 to 6, step 1/60 s) snaps to the nearest fixed-step grid, sets t = round(sliderValue/dt)·dt, and re-simulates from t = 0 with floor(t/dt) fixed steps, so every t is reproducible. A Play/Pause button toggles playback; reaching t = 6 stops playback and holds the final state. After each step, clamp every tracer position into the domain box.
+
+6. **State logging.** Expose window.log_state() returning {t, playing, count, field, particles}: t in seconds rounded to 3 decimals, count is 240, field is {s1, s2, L} rounded to 4 decimals, and particles lists the first 5 tracers as {i, x, y, z, speed} with coordinates rounded to 4 decimals and speed = |v| at that tracer&#x27;s position and the current t, rounded to 4 decimals.</pre><pre>[
+  {
+    &quot;id&quot;: &quot;T01&quot;,
+    &quot;requirement_quote&quot;: &quot;Create exactly 240 tracers as one THREE.InstancedMesh of SphereGeometry(0.03, 8, 6).&quot;,
+    &quot;action&quot;: &quot;Inspect the live scene graph and read the instanced mesh&#x27;s count, geometry parameters, and instance 0 matrix at t = 0.&quot;,
+    &quot;expected&quot;: &quot;Exactly one InstancedMesh with count 240 using SphereGeometry(0.03, 8, 6); instance 0&#x27;s translation is (2.6, 0.5, 0).&quot;,
+    &quot;observation&quot;: &quot;geometry&quot;,
+    &quot;tolerance&quot;: &quot;1e-6 on each coordinate&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T02&quot;,
+    &quot;requirement_quote&quot;: &quot;Add a perspective camera with fov 50 at (0, 6, 12) looking at (0, 1.5, 0)&quot;,
+    &quot;action&quot;: &quot;Read the active camera&#x27;s fov, world position, and view direction from the live scene.&quot;,
+    &quot;expected&quot;: &quot;fov = 50, position = (0, 6, 12), and the view direction points at (0, 1.5, 0).&quot;,
+    &quot;observation&quot;: &quot;camera&quot;,
+    &quot;tolerance&quot;: &quot;1e-3 on position and target&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T03&quot;,
+    &quot;requirement_quote&quot;: &quot;Playback starts paused at t = 0. While playing, each animation frame advances exactly one step. A timeline slider (range 0 to 6, step 1/60 s) snaps to the nearest fixed-step grid, sets t = round(sliderValue/dt)·dt, and re-simulates from t = 0 with floor(t/dt) fixed steps, so every t is reproducible.&quot;,
+    &quot;action&quot;: &quot;Call window.log_state() at t = 0, scrub to t = 2.0 and log, scrub back to 0 and log, then scrub to 2.0 again and log.&quot;,
+    &quot;expected&quot;: &quot;The initial log reports t = 0.000 with playing = false; the two t = 2.0 logs have identical particle coordinates and speeds; the t = 0 logs match the seeded ring positions; and the t = 2.0 state differs from the t = 0 state.&quot;,
     &quot;observation&quot;: &quot;animation&quot;,
     &quot;tolerance&quot;: &quot;1e-6 between repeated runs&quot;,
     &quot;critical&quot;: true
@@ -1813,7 +2164,7 @@ The constants are the current terrain uniform values reused as a fixed analytic 
   }
 ]</pre></details></article><article data-type="editing" data-variation="technical">
 <h2>023 · Deterministic dolly-zoom playground with picking and scripted playback</h2><p class="meta">修改 · technical · cameras_picking · editing-5efbf0b5cc95</p>
-<p>自动静态复审：<strong>ERROR / 复核异常</strong> · 自动修订：<strong>暂无修订记录</strong></p>
+<p>自动静态复审：<strong>major_revision</strong> · 自动修订：<strong>暂无修订记录</strong></p>
 <p><a href="https://github.com/rock-biter/vertigo-effect-01/tree/05ed4388e9cdd8b03ec2cd2db1714813dd73e900">rock-biter/vertigo-effect-01@05ed4388e9cd</a> · <a href="drafts/editing-5efbf0b5cc95.json">JSON</a> · <a href="drafts/editing-5efbf0b5cc95.md">Markdown</a></p>
 <details><summary>查看题面</summary><pre>This project is a small Three.js + Vite demo (`main.js`) that renders a 6×6 grid of boxes and applies a dolly zoom to the camera from a `lil-gui` slider. Extend it in place: keep the existing scene, renderer, resize handling and the constant-ratio dolly-zoom math, and add the following.
 
@@ -1885,7 +2236,7 @@ Keep the app runnable with `npm run dev`; do not add dependencies.</pre></detail
   }
 ]</pre></details></article><article data-type="creation" data-variation="technical">
 <h2>024 · Marker Pose Inspector</h2><p class="meta">创建 · technical · cameras_picking · creation-62291e288e05</p>
-<p>自动静态复审：<strong>ERROR / 复核异常</strong> · 自动修订：<strong>暂无修订记录</strong></p>
+<p>自动静态复审：<strong>minor_revision</strong> · 自动修订：<strong>corrected / 已自动修订</strong></p>
 <p><a href="https://github.com/lbelfield/augmented-reality/tree/82ac158de23d30234d89f2169a0f07ab827dcef4">lbelfield/augmented-reality@82ac158de23d</a> · <a href="drafts/creation-62291e288e05.json">JSON</a> · <a href="drafts/creation-62291e288e05.md">Markdown</a></p>
 <details><summary>查看题面</summary><pre>Build a standalone Three.js page called “Marker Pose Inspector” that simulates marker-anchored AR without a webcam. Use the clean starter; all geometry is procedural and no network assets are allowed. World units are meters, Y is up, and the tracking camera sits at the origin looking down -Z with up +Y. The canvas is 960 × 640 CSS pixels at pixelRatio 1. The vertical FOV starts at 50° and is adjustable from 30° to 70°.
 
@@ -1915,6 +2266,82 @@ Keep the app runnable with `npm run dev`; do not add dependencies.</pre></detail
     &quot;requirement_quote&quot;: &quot;F3 t=(0.05,0.10,-0.80), r=(10,-10,5);&quot;,
     &quot;action&quot;: &quot;Call goto_frame(3) and read log_stat(); also call goto_frame(0) and read log_stat().&quot;,
     &quot;expected&quot;: &quot;F3 markerPosition is [0.05,0.10,-0.80] and markerEuler is [10,-10,5]; F0 is [0,0,-1.00] and [0,0,0].&quot;,
+    &quot;observation&quot;: &quot;transforms&quot;,
+    &quot;tolerance&quot;: &quot;±0.001 m and ±0.1°&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T03&quot;,
+    &quot;requirement_quote&quot;: &quot;At F0 with FOV 50°, `core` projects to (480, 320), `ring` to about (525.8, 274.3), and `beacon` to about (433.2, 366.8).&quot;,
+    &quot;action&quot;: &quot;At F0 with FOV 50°, select each part or read selectedScreen from log_stat() after selecting it.&quot;,
+    &quot;expected&quot;: &quot;core screen position is (480,320); ring is (525.8,274.3) ±1 px; beacon is (433.2,366.8) ±1 px.&quot;,
+    &quot;observation&quot;: &quot;camera&quot;,
+    &quot;tolerance&quot;: &quot;±1.0 px&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T04&quot;,
+    &quot;requirement_quote&quot;: &quot;Clicking the canvas raycasts from the tracking camera through the pointer against `core`, `ring`, and `beacon`; select the nearest hit&quot;,
+    &quot;action&quot;: &quot;At F0, dispatch pointer clicks at (480,320), (548.6,274.3), (433.2,366.8), and (50,50); read selected from log_stat() after each.&quot;,
+    &quot;expected&quot;: &quot;Clicks select core, ring, beacon, then null; the selected mesh is highlighted while selected.&quot;,
+    &quot;observation&quot;: &quot;picking&quot;,
+    &quot;tolerance&quot;: &quot;exact id; ±2 px hit tolerance&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T05&quot;,
+    &quot;requirement_quote&quot;: &quot;Play advances one frame every 500 ms in the order 0 → 1 → 2 → 3 → 4 → 5 → 0, with no interpolation.&quot;,
+    &quot;action&quot;: &quot;Start playback from F0, wait 1.6 s, and read frame from log_stat(); then pause and wait 1.0 s.&quot;,
+    &quot;expected&quot;: &quot;Frame is 3 at 1.6 s (allow ±1 frame); after pause the frame remains unchanged.&quot;,
+    &quot;observation&quot;: &quot;animation&quot;,
+    &quot;tolerance&quot;: &quot;±1 frame&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T06&quot;,
+    &quot;requirement_quote&quot;: &quot;Expose `window.goto_frame(n)` to jump to frame `n` (0–5) and pause, and `window.log_stat()` returning a JSON string with keys&quot;,
+    &quot;action&quot;: &quot;At F0 select ring, call log_stat(), parse the JSON, and verify keys and values.&quot;,
+    &quot;expected&quot;: &quot;JSON contains frame=0, playing=false, selected=&#x27;ring&#x27;, markerPosition=[0,0,-1], markerEuler=[0,0,0], selectedWorld=[0.06,0.06,-0.90], selectedScreen=[525.8,274.3], fov=50.&quot;,
+    &quot;observation&quot;: &quot;serialization&quot;,
+    &quot;tolerance&quot;: &quot;exact keys; numeric ±0.001 m / ±1 px&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T07&quot;,
+    &quot;requirement_quote&quot;: &quot;The vertical FOV starts at 50° and is adjustable from 30° to 70°.&quot;,
+    &quot;action&quot;: &quot;Set the FOV slider to 70°, read fov and selectedScreen for ring at F0; then press reset.&quot;,
+    &quot;expected&quot;: &quot;fov becomes 70 and ring&#x27;s screen position becomes about (510.5, 289.5); reset returns frame=0, playing=false, selected=null, fov=50.&quot;,
+    &quot;observation&quot;: &quot;ui_state&quot;,
+    &quot;tolerance&quot;: &quot;fov exact; screen ±1 px&quot;,
+    &quot;critical&quot;: false
+  }
+]</pre></details><details><summary>自动修订题面及验收</summary><p>原始草稿保留供对照；自动修订不等于独立验证通过。<a href="drafts/creation-62291e288e05.corrected.json">下载修订 JSON</a></p><pre>Build a standalone Three.js page called “Marker Pose Inspector” that simulates marker-anchored AR without a webcam. Use the clean starter; all geometry is procedural and no network assets are allowed. World units are meters, Y is up, and the tracking camera sits at the origin looking down -Z with up +Y. The canvas is 960 × 640 CSS pixels at pixelRatio 1. The vertical FOV starts at 50° and is adjustable from 30° to 70°.
+
+1. Marker and anchored content. The marker is a 0.20 m × 0.20 m square plane in its local XY plane with normal +Z. Give it a dark face, a 0.01 m white border, and a 0.03 m white orientation square in the local +X/+Y corner. Attach three procedural parts as children of the marker group: `core` is a 0.08 m cube at local (0, 0, 0.05), blue; `ring` is a torus with radius 0.03 m and tube 0.008 m at local (0.06, 0.06, 0.10), orange; `beacon` is a sphere of radius 0.025 m at local (-0.06, -0.06, 0.12), green. The marker group’s world transform is `v_world = R * v_local + t`, where `R = Ry(yaw) * Rx(pitch) * Rz(roll)` and angles are in degrees.
+
+2. Pose log. Use exactly these six frames: F0 t=(0,0,-1.00), r=(0,0,0); F1 t=(0.15,0.05,-0.90), r=(20,0,0); F2 t=(-0.12,-0.04,-1.10), r=(0,15,0); F3 t=(0.05,0.10,-0.80), r=(10,-10,5); F4 t=(0,0,-1.20), r=(0,0,30); F5 t=(0.20,-0.08,-1.00), r=(-15,20,0). Start paused on F0. Provide previous/next buttons, a six-row frame list, and a reset button that returns to F0, paused, with no selection and FOV 50°.
+
+3. Projection and picking. Project a world point with the tracking camera: `ndc_x = (x / -z) / (tan(fov/2) * 1.5)`, `ndc_y = (y / -z) / tan(fov/2)`, `screen_x = (ndc_x * 0.5 + 0.5) * 960`, `screen_y = (0.5 - ndc_y * 0.5) * 640`. Clicking the canvas raycasts from the tracking camera through the pointer against `core`, `ring`, and `beacon`; select the nearest hit, highlight it (for example with emissive color or a 1.15× scale), and clear selection on an empty click. Show the selected id, its world position, and its projected screen position in a HUD.
+
+4. Playback. Play advances one frame every 500 ms in the order 0 → 1 → 2 → 3 → 4 → 5 → 0, with no interpolation. Pause holds the current frame. Stepping while playing pauses first.
+
+5. Deterministic logging. Expose `window.goto_frame(n)` to jump to frame `n` (0–5) and pause, and `window.log_stat()` returning a JSON string with keys `frame`, `playing`, `selected`, `markerPosition`, `markerEuler`, `selectedWorld`, `selectedScreen`, and `fov`. Use `null` for no selection. `selectedScreen` is `[x, y]` in CSS pixels.
+
+6. Acceptance examples. At F0 with FOV 50°, `core` projects to (480, 320), `ring` to about (525.8, 274.3), and `beacon` to about (433.2, 366.8). At F3 the marker position is (0.05, 0.10, -0.80) and Euler is (10, -10, 5). At F1, `core`&#x27;s world position is about (0.15, 0.0329, -0.8530).</pre><pre>[
+  {
+    &quot;id&quot;: &quot;T01&quot;,
+    &quot;requirement_quote&quot;: &quot;The marker is a 0.20 m × 0.20 m square plane in its local XY plane with normal +Z.&quot;,
+    &quot;action&quot;: &quot;Inspect the scene graph and measure the marker plane and the three anchored meshes in marker-local coordinates.&quot;,
+    &quot;expected&quot;: &quot;Marker plane is 0.20 × 0.20 m with a 0.01 m border and 0.03 m orientation square; core is a 0.08 m cube at (0,0,0.05); ring has radius 0.03 m and tube 0.008 m at (0.06,0.06,0.10); beacon has radius 0.025 m at (-0.06,-0.06,0.12).&quot;,
+    &quot;observation&quot;: &quot;geometry&quot;,
+    &quot;tolerance&quot;: &quot;±0.001 m&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T02&quot;,
+    &quot;requirement_quote&quot;: &quot;At F3 the marker position is (0.05, 0.10, -0.80) and Euler is (10, -10, 5). At F1, `core`&#x27;s world position is about (0.15, 0.0329, -0.8530).&quot;,
+    &quot;action&quot;: &quot;Call goto_frame(3) and read log_stat(); then call goto_frame(1), click the projected center of core to select it, and read selectedWorld from log_stat().&quot;,
+    &quot;expected&quot;: &quot;F3 markerPosition is [0.05,0.10,-0.80] and markerEuler is [10,-10,5]; at F1 core selectedWorld is about [0.15,0.0329,-0.8530].&quot;,
     &quot;observation&quot;: &quot;transforms&quot;,
     &quot;tolerance&quot;: &quot;±0.001 m and ±0.1°&quot;,
     &quot;critical&quot;: true
@@ -2243,7 +2670,7 @@ G0 X0 Y0 Z10</pre></details>
   }
 ]</pre></details></article><article data-type="editing" data-variation="technical">
 <h2>028 · Normalize and frame loaded IGES models with live stats</h2><p class="meta">修改 · technical · scene_transforms · editing-7343f7cca22a</p>
-<p>自动静态复审：<strong>minor_revision</strong> · 自动修订：<strong>暂无修订记录</strong></p>
+<p>自动静态复审：<strong>minor_revision</strong> · 自动修订：<strong>corrected / 已自动修订</strong></p>
 <p><a href="https://github.com/Konsept-Design/three-iges-loader/tree/8b08837134f5167d3459d733f790a0da84a89418">Konsept-Design/three-iges-loader@8b08837134f5</a> · <a href="drafts/editing-7343f7cca22a.json">JSON</a> · <a href="drafts/editing-7343f7cca22a.md">Markdown</a></p>
 <details><summary>查看题面</summary><pre>Modify the frozen `three-iges-loader` demo so every successful IGES load is normalized, framed, and inspectable. The existing page loads `../test/models/point.iges` and `../test/models/line.iges` through `IGESLoader`, adds the returned `THREE.Group` to a scene, and renders it with `OrbitControls`. Preserve the existing file dropdown, `GridHelper`, resize handler, and `THREE.Object3D.DefaultUp = new THREE.Vector3(0, 0, -1)`.
 
@@ -2302,9 +2729,83 @@ G0 X0 Y0 Z10</pre></details>
     &quot;tolerance&quot;: &quot;±0.5 on span; exact count&quot;,
     &quot;critical&quot;: false
   }
+]</pre></details><details><summary>自动修订题面及验收</summary><p>原始草稿保留供对照；自动修订不等于独立验证通过。<a href="drafts/editing-7343f7cca22a.corrected.json">下载修订 JSON</a></p><pre>Modify the frozen `three-iges-loader` demo so every successful IGES load is normalized, framed, and inspectable. The existing page loads `../test/models/point.iges` and `../test/models/line.iges` through `IGESLoader`, adds the returned `THREE.Group` to a scene, and renders it with `OrbitControls`. Preserve the existing file dropdown, `GridHelper`, resize handler, and `THREE.Object3D.DefaultUp = new THREE.Vector3(0, 0, -1)`.
+
+1. In the `loader.load` success callback, keep a reference to the returned Group and compute its world-space bounding box with `new THREE.Box3().setFromObject(group)`. Record the original min/max before any modification. Then recenter the Group so the center of that bounding box is at world origin `(0,0,0)`, and uniformly scale it so the largest bounding-box dimension becomes exactly `100` world units. If the largest dimension is `0` (degenerate geometry such as a single point), use scale `1` and only recenter. Do not mutate the original geometry buffers; apply the transform to the Group&#x27;s `position` and `scale`.
+
+2. Add a `Fit view` button to the existing `lil-gui` panel. When pressed, place the camera at `distance = 2.5 * 100 = 250` units from the origin along the normalized direction `(0, 1, 1)`, i.e. `camera.position.set(0, 250 / Math.sqrt(2), 250 / Math.sqrt(2))`, and set `controls.target` to `(0,0,0)`. Call the same fit routine automatically after every successful load. Keep `OrbitControls` enabled and preserve the existing file dropdown.
+
+3. Expose `window.getModelStats()` returning a plain object with exactly these keys: `fileName` (the URL string passed to `load`), `entityCount` (number of direct children of the loaded Group), `originalBounds` (`{ min: [x,y,z], max: [x,y,z] }` in world space before normalization), `normalizedBounds` (`{ min: [x,y,z], max: [x,y,z] }` after normalization), and `scale` (the uniform scale factor applied). All numbers must be finite and rounded to 6 decimal places.
+
+4. Switching the IGES file through the dropdown must discard the previous Group, reset `getModelStats()` to the new file, and re-run normalization and fit. The initial page load must also produce valid stats for `point.iges`.
+
+5. Do not change the IGES parser&#x27;s entity output or the existing `-Math.PI / 2` X rotation applied to loaded objects; the normalization must operate on the world-space result of that rotation.</pre><pre>[
+  {
+    &quot;id&quot;: &quot;T01&quot;,
+    &quot;requirement_quote&quot;: &quot;compute its world-space bounding box with `new THREE.Box3().setFromObject(group)`&quot;,
+    &quot;action&quot;: &quot;Load `line.iges`, wait for the load callback, then call `window.getModelStats()` and read `originalBounds`.&quot;,
+    &quot;expected&quot;: &quot;`originalBounds.min` ≈ [-30.133802, 0, -42.651436] and `originalBounds.max` ≈ [31.404655, 0, -13.591600] (world space after the loader&#x27;s -π/2 X rotation).&quot;,
+    &quot;observation&quot;: &quot;geometry&quot;,
+    &quot;tolerance&quot;: &quot;±0.01 on each coordinate&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T02&quot;,
+    &quot;requirement_quote&quot;: &quot;uniformly scale it so the largest bounding-box dimension becomes exactly `100` world units&quot;,
+    &quot;action&quot;: &quot;With `line.iges` loaded, call `window.getModelStats()` and inspect `normalizedBounds` and `scale`.&quot;,
+    &quot;expected&quot;: &quot;`normalizedBounds.max[0] - normalizedBounds.min[0]` = 100 ± 0.5; bounding-box center = (0,0,0) ± 0.01; `scale` ≈ 1.625 ± 0.01.&quot;,
+    &quot;observation&quot;: &quot;transforms&quot;,
+    &quot;tolerance&quot;: &quot;±0.5 on span, ±0.01 on center and scale&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T03&quot;,
+    &quot;requirement_quote&quot;: &quot;If the largest dimension is `0` (degenerate geometry such as a single point), use scale `1` and only recenter.&quot;,
+    &quot;action&quot;: &quot;Load `point.iges`, call `window.getModelStats()`, and inspect `scale` and `normalizedBounds`.&quot;,
+    &quot;expected&quot;: &quot;`scale` = 1; `normalizedBounds.min` and `normalizedBounds.max` both equal [0,0,0] ± 0.001; `entityCount` = 1.&quot;,
+    &quot;observation&quot;: &quot;transforms&quot;,
+    &quot;tolerance&quot;: &quot;±0.001 on coordinates&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T04&quot;,
+    &quot;requirement_quote&quot;: &quot;Add a `Fit view` button to the existing `lil-gui` panel. When pressed, place the camera at `distance = 2.5 * 100 = 250` units from the origin along the normalized direction `(0, 1, 1)`, i.e. `camera.position.set(0, 250 / Math.sqrt(2), 250 / Math.sqrt(2))`, and set `controls.target` to `(0,0,0)`. Call the same fit routine automatically after every successful load.&quot;,
+    &quot;action&quot;: &quot;After `line.iges` loads, read `camera.position` and `controls.target`; then locate the `lil-gui` control labeled `Fit view`, invoke it, and read them again.&quot;,
+    &quot;expected&quot;: &quot;Both after load and after pressing `Fit view`, `camera.position.length()` = 250 ± 1; normalized direction ≈ (0, 0.707107, 0.707107) ± 0.01; `controls.target` = (0,0,0) ± 0.01.&quot;,
+    &quot;observation&quot;: &quot;camera&quot;,
+    &quot;tolerance&quot;: &quot;±1 on distance, ±0.01 on direction and target&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T05&quot;,
+    &quot;requirement_quote&quot;: &quot;Switching the IGES file through the dropdown must discard the previous Group, reset `getModelStats()` to the new file, and re-run normalization and fit.&quot;,
+    &quot;action&quot;: &quot;Load `point.iges`, switch the dropdown to `line.iges`, then call `window.getModelStats()` and count loaded Groups in the scene.&quot;,
+    &quot;expected&quot;: &quot;`fileName` ends with `line.iges`; `entityCount` = 1; `normalizedBounds` x-span = 100 ± 0.5; exactly one loaded IGES Group remains in the scene.&quot;,
+    &quot;observation&quot;: &quot;ui_state&quot;,
+    &quot;tolerance&quot;: &quot;±0.5 on span; exact count&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T06&quot;,
+    &quot;requirement_quote&quot;: &quot;returning a plain object with exactly these keys: `fileName` (the URL string passed to `load`), `entityCount` (number of direct children of the loaded Group), `originalBounds` (`{ min: [x,y,z], max: [x,y,z] }` in world space before normalization), `normalizedBounds` (`{ min: [x,y,z], max: [x,y,z] }` after normalization), and `scale` (the uniform scale factor applied). All numbers must be finite and rounded to 6 decimal places.&quot;,
+    &quot;action&quot;: &quot;Load `line.iges`, call `window.getModelStats()`, and inspect `Object.keys(stats)`, `Object.keys(stats.originalBounds)`, `Object.keys(stats.normalizedBounds)`, and every numeric value.&quot;,
+    &quot;expected&quot;: &quot;Keys are exactly `fileName`, `entityCount`, `originalBounds`, `normalizedBounds`, `scale`; bounds objects have exactly `min` and `max` arrays of length 3; every number is finite and satisfies `Number(value.toFixed(6)) === value`.&quot;,
+    &quot;observation&quot;: &quot;runtime&quot;,
+    &quot;tolerance&quot;: &quot;exact on keys and array lengths; exact on 6-decimal rounding&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T07&quot;,
+    &quot;requirement_quote&quot;: &quot;Do not mutate the original geometry buffers; apply the transform to the Group&#x27;s `position` and `scale`.&quot;,
+    &quot;action&quot;: &quot;Load `line.iges`, then inspect the loaded Group&#x27;s child geometry position attribute and the Group&#x27;s own `position`/`scale`.&quot;,
+    &quot;expected&quot;: &quot;The child `BufferGeometry` position attribute still contains the fixture&#x27;s local endpoints (-30.13380241394043, 13.59160041809082, 0) and (31.40465545654297, 42.65143585205078, 0) within ±0.001; no translation or scale is baked into the attribute, while the Group&#x27;s `position`/`scale` carry the normalization.&quot;,
+    &quot;observation&quot;: &quot;geometry&quot;,
+    &quot;tolerance&quot;: &quot;±0.001 on buffer values; ±0.001 on group transform&quot;,
+    &quot;critical&quot;: false
+  }
 ]</pre></details></article><article data-type="editing" data-variation="technical">
 <h2>029 · Deterministic metaball timeline and state API</h2><p class="meta">修改 · technical · animation_data · editing-79ae4359ef67</p>
-<p>自动静态复审：<strong>ERROR / 复核异常</strong> · 自动修订：<strong>暂无修订记录</strong></p>
+<p>自动静态复审：<strong>major_revision</strong> · 自动修订：<strong>暂无修订记录</strong></p>
 <p><a href="https://github.com/juniorxsound/Metaball_Simulation/tree/7649821f4b59bb2a49327a4b3b83e9dc656c1724">juniorxsound/Metaball_Simulation@7649821f4b59</a> · <a href="drafts/editing-79ae4359ef67.json">JSON</a> · <a href="drafts/editing-79ae4359ef67.md">Markdown</a></p>
 <details><summary>查看题面</summary><pre>You are extending the existing Three.js metaball demo (index.html, js/app.js, js/MarchingCubes.js). Keep the current scene, materials, OrbitControls, dat.GUI folders, and the per-ball placement formulas in updateCubes unchanged. Add a deterministic simulation timeline and a state-inspection API.
 
@@ -4504,7 +5005,7 @@ Scene conventions: world units match the existing scene (SCENE_SIZE = 1000). The
   }
 ]</pre></details></article><article data-type="editing" data-variation="specific">
 <h2>050 · Pick Lab control-vertex picking and camera framing</h2><p class="meta">修改 · specific · cameras_picking · editing-f1fdebc6787a</p>
-<p>自动静态复审：<strong>minor_revision</strong> · 自动修订：<strong>暂无修订记录</strong></p>
+<p>自动静态复审：<strong>minor_revision</strong> · 自动修订：<strong>pending / 未修订成功</strong></p>
 <p><a href="https://github.com/wadetb/subd/tree/833c5066af9b55b070cc2cfd0a924c3808e94ae3">wadetb/subd@833c5066af9b</a> · <a href="drafts/editing-f1fdebc6787a.json">JSON</a> · <a href="drafts/editing-f1fdebc6787a.md">Markdown</a></p>
 <details><summary>查看题面</summary><pre>Extend the existing WebGL SubD viewer with a deterministic Pick Lab mode for control-vertex picking and camera framing. Preserve all current model links, keyboard shortcuts (0-3, C, V, W, S), OrbitControls behavior, and the default head.obj startup flow. Add the following requirements. 1. Add a header link with id `pick-lab` and text `pick lab`. Clicking it, or calling `window.loadPickLab()`, must load a fresh control mesh identical to the existing `cylinderSubD` fixture: vertices V0=(-1,-1,-1), V1=(-1,-1,1), V2=(-1,1,-1), V3=(-1,1,1), V4=(1,-1,-1), V5=(1,-1,1), V6=(1,1,-1), V7=(1,1,1) and quad faces [0,1,3,2], [4,0,2,6], [5,4,6,7], [1,5,7,3]. Clone the fixture before calling `fitSubD(subd, 4.0)` so repeated loads are idempotent. After fitting, the expected world positions are V0=(-2,0,-2), V1=(-2,0,2), V2=(-2,4,-2), V3=(-2,4,2), V4=(2,0,-2), V5=(2,0,2), V6=(2,4,-2), V7=(2,4,2). Set the camera to position (1,3,8) and OrbitControls target to (0,2,0), then update and render. 2. In Pick Lab mode, add one pickable marker per control vertex. Each marker is a `THREE.Mesh` using `SphereGeometry(0.08, 12, 8)` and a material with color 0x2266ff. Store the vertex index in `marker.userData.vertexIndex`. Markers must be visible and must not replace the existing control wireframe or smooth surface. 3. Implement `window.pickAtNDC(x, y)` where x and y are normalized device coordinates in [-1,1]. It must cast a ray from the live camera through (x,y), intersect only the Pick Lab markers, and return the selected vertex index (0-7) or -1 if no marker is hit. On a hit, set the selected marker scale to 1.5 and color to 0xffaa00; reset all other markers to scale 1.0 and color 0x2266ff. On a miss, clear the selection and reset all markers. Also perform the same picking on a left-button pointerdown on the canvas, using the event&#x27;s client coordinates converted to NDC. 4. Add a HUD element with id `pick-info`. When a vertex is selected, show `Selected: V&lt;index&gt; (&lt;x&gt;, &lt;y&gt;, &lt;z&gt;)` using the fitted world position with exactly two decimal places, e.g. `Selected: V0 (-2.00, 0.00, -2.00)`. When nothing is selected, show `Selected: none`. 5. Implement `window.frameSelected()`. If a vertex is selected, set `controls.target` to that vertex&#x27;s world position, set the camera position to vertex + (0, 1.5, 4.0), call `controls.update()`, render, and return true. If no vertex is selected, do nothing and return false. Pressing `F` must call the same behavior. 6. Pressing `R` must clear the selection, reset all marker scales/colors, set the HUD to `Selected: none`, and restore the camera to position (1,3,8) with target (0,2,0). Do not change the existing 0-3, C, V, W, or S shortcuts.</pre></details>
 <details><summary>查看原始验收检查（7 项）</summary><pre>[
@@ -4862,7 +5363,7 @@ For checking, expose `window.getReplayState()` returning `{time, playing, select
   }
 ]</pre></details></article><article data-type="editing" data-variation="technical">
 <h2>054 · Data-driven spherical hotspot layer with raycast picking</h2><p class="meta">修改 · technical · parametric_geometry · editing-fe53a0e8696c</p>
-<p>自动静态复审：<strong>minor_revision</strong> · 自动修订：<strong>暂无修订记录</strong></p>
+<p>自动静态复审：<strong>minor_revision</strong> · 自动修订：<strong>corrected / 已自动修订</strong></p>
 <p><a href="https://github.com/inannan423/csspano/tree/3e01bf06e2d048a8856ef84e9018bb6e69af9f97">inannan423/csspano@3e01bf06e2d0</a> · <a href="drafts/editing-fe53a0e8696c.json">JSON</a> · <a href="drafts/editing-fe53a0e8696c.md">Markdown</a></p>
 <details><summary>查看题面</summary><pre>You are extending the existing Vue 2 + three.js panorama viewer in `src/view/Main.vue`. The current view renders a single equirectangular panorama on a `THREE.SphereGeometry(130, 256, 256)` with `side: THREE.DoubleSide`, an `OrbitControls` camera at `(0, 0, 10)`, and a keyframe auto-rotate animation. Keep all of that working. Your job is to add a data-driven hotspot layer.
 
@@ -4936,9 +5437,89 @@ For checking, expose `window.getReplayState()` returning `{time, playing, select
     &quot;tolerance&quot;: &quot;exact null&quot;,
     &quot;critical&quot;: false
   }
+]</pre></details><details><summary>自动修订题面及验收</summary><p>原始草稿保留供对照；自动修订不等于独立验证通过。<a href="drafts/editing-fe53a0e8696c.corrected.json">下载修订 JSON</a></p><pre>You are extending the existing Vue 2 + three.js panorama viewer in `src/view/Main.vue`. The current view renders a single equirectangular panorama on a `THREE.SphereGeometry(130, 256, 256)` with `side: THREE.DoubleSide`, an `OrbitControls` camera at `(0, 0, 10)`, and a keyframe auto-rotate animation. Keep all of that working. Your job is to add a data-driven hotspot layer.
+
+1. Hotspot registry. Add an inline JSON array of four hotspots, each with `id`, `label`, `azimuth` (degrees), `elevation` (degrees), and `target`:
+   - `{&quot;id&quot;:&quot;h1&quot;,&quot;label&quot;:&quot;闪现&quot;,&quot;azimuth&quot;:0,&quot;elevation&quot;:0,&quot;target&quot;:&quot;enter&quot;}`
+   - `{&quot;id&quot;:&quot;h2&quot;,&quot;label&quot;:&quot;返回&quot;,&quot;azimuth&quot;:90,&quot;elevation&quot;:0,&quot;target&quot;:&quot;backtrack&quot;}`
+   - `{&quot;id&quot;:&quot;h3&quot;,&quot;label&quot;:&quot;内景&quot;,&quot;azimuth&quot;:180,&quot;elevation&quot;:0,&quot;target&quot;:&quot;enter&quot;}`
+   - `{&quot;id&quot;:&quot;h4&quot;,&quot;label&quot;:&quot;出口&quot;,&quot;azimuth&quot;:270,&quot;elevation&quot;:0,&quot;target&quot;:&quot;backtrack&quot;}`
+
+2. Position formula. For sphere radius `R = 130`, compute each hotspot&#x27;s world position as `x = R·cos(elevation)·sin(azimuth)`, `y = R·sin(elevation)`, `z = R·cos(elevation)·cos(azimuth)`, with angles in degrees.
+
+3. Geometry. Create one `THREE.PlaneGeometry(16, 10)` mesh per hotspot, set `mesh.name` to the hotspot `id`, place it at the computed position, give it a `side: THREE.DoubleSide` material, and add it to the scene. Do not include the panorama sphere in the hotspot set.
+
+4. State logging. Expose `window.log_hotspots()` returning an array of `{id, position:[x,y,z]}` for all four hotspots, in registry order.
+
+5. Picking. Expose `window.pick_at(ndcX, ndcY)` that builds a `THREE.Raycaster` from the current camera through the given normalized device coordinates, intersects only the hotspot planes, and returns the `id` of the nearest hit, or `null` if nothing is hit.
+
+6. Preserve behavior. Keep the sphere radius 130, the `DoubleSide` sphere material, the `OrbitControls` setup, and the auto-rotate `AnimationMixer` clip running; do not regress the existing double-click scene-switch interaction.</pre><pre>[
+  {
+    &quot;id&quot;: &quot;T01&quot;,
+    &quot;requirement_quote&quot;: &quot;Create one `THREE.PlaneGeometry(16, 10)` mesh per hotspot, set `mesh.name` to the hotspot `id`&quot;,
+    &quot;action&quot;: &quot;Inspect the live scene graph after mount and list all meshes whose name is h1, h2, h3, or h4, reading each mesh&#x27;s world position, geometry.parameters.width/height, and material.side.&quot;,
+    &quot;expected&quot;: &quot;Four meshes named h1..h4 exist at world positions h1=(0,0,130), h2=(130,0,0), h3=(0,0,-130), h4=(-130,0,0); each uses PlaneGeometry with width 16 and height 10 and a material with side THREE.DoubleSide.&quot;,
+    &quot;observation&quot;: &quot;geometry&quot;,
+    &quot;tolerance&quot;: &quot;±0.5 units on each coordinate; width/height exactly 16/10; side must equal THREE.DoubleSide&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T02&quot;,
+    &quot;requirement_quote&quot;: &quot;Expose `window.log_hotspots()` returning an array of `{id, position:[x,y,z]}` for all four hotspots, in registry order.&quot;,
+    &quot;action&quot;: &quot;Call window.log_hotspots() and compare the returned array to the expected registry-order positions.&quot;,
+    &quot;expected&quot;: &quot;Returns four entries in order h1,h2,h3,h4 with positions (0,0,130), (130,0,0), (0,0,-130), (-130,0,0).&quot;,
+    &quot;observation&quot;: &quot;transforms&quot;,
+    &quot;tolerance&quot;: &quot;±0.5 units on each coordinate&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T03&quot;,
+    &quot;requirement_quote&quot;: &quot;returns the `id` of the nearest hit, or `null` if nothing is hit&quot;,
+    &quot;action&quot;: &quot;Call window.pick_at(0, 0) with the default camera at (0,0,10) looking at the origin.&quot;,
+    &quot;expected&quot;: &quot;Returns the string &#x27;h3&#x27; (the hotspot at (0,0,-130) directly ahead of the camera).&quot;,
+    &quot;observation&quot;: &quot;picking&quot;,
+    &quot;tolerance&quot;: &quot;exact string match&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T04&quot;,
+    &quot;requirement_quote&quot;: &quot;Keep the sphere radius 130, the `DoubleSide` sphere material&quot;,
+    &quot;action&quot;: &quot;Inspect the panorama sphere mesh in the scene graph and read its geometry parameters and material side.&quot;,
+    &quot;expected&quot;: &quot;The sphere geometry has radius 130 and the material side is THREE.DoubleSide.&quot;,
+    &quot;observation&quot;: &quot;geometry&quot;,
+    &quot;tolerance&quot;: &quot;exact radius 130; side must equal THREE.DoubleSide&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T05&quot;,
+    &quot;requirement_quote&quot;: &quot;the auto-rotate `AnimationMixer` clip running&quot;,
+    &quot;action&quot;: &quot;Check that an AnimationMixer with a running clip targeting the sphere rotation still exists and advances over time.&quot;,
+    &quot;expected&quot;: &quot;The auto-rotate clip is present and playing (mixer/action not paused by default).&quot;,
+    &quot;observation&quot;: &quot;animation&quot;,
+    &quot;tolerance&quot;: &quot;qualitative&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T06&quot;,
+    &quot;requirement_quote&quot;: &quot;intersects only the hotspot planes&quot;,
+    &quot;action&quot;: &quot;Call window.pick_at(0.95, 0.95) with the default camera.&quot;,
+    &quot;expected&quot;: &quot;Returns null because the corner ray misses all four hotspot planes.&quot;,
+    &quot;observation&quot;: &quot;picking&quot;,
+    &quot;tolerance&quot;: &quot;exact null&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T07&quot;,
+    &quot;requirement_quote&quot;: &quot;the `OrbitControls` setup, and the auto-rotate `AnimationMixer` clip running; do not regress the existing double-click scene-switch interaction.&quot;,
+    &quot;action&quot;: &quot;After mount, read the OrbitControls instance and confirm target (0,0,0), maxPolarAngle Math.PI, minDistance 0, maxDistance 70, enablePan false; trigger the existing double-click handler on the render container and confirm it still runs the scene-switch raycast path without throwing.&quot;,
+    &quot;expected&quot;: &quot;OrbitControls retains target (0,0,0), maxPolarAngle Math.PI, minDistance 0, maxDistance 70, enablePan false; the double-click scene-switch interaction remains bound and executes without error.&quot;,
+    &quot;observation&quot;: &quot;ui_state&quot;,
+    &quot;tolerance&quot;: &quot;qualitative&quot;,
+    &quot;critical&quot;: false
+  }
 ]</pre></details></article><article data-type="editing" data-variation="technical">
 <h2>055 · Raycast Planet Picking and Camera Focus</h2><p class="meta">修改 · technical · cameras_picking · editing-05a5d4675bf2</p>
-<p>自动静态复审：<strong>minor_revision</strong> · 自动修订：<strong>暂无修订记录</strong></p>
+<p>自动静态复审：<strong>minor_revision</strong> · 自动修订：<strong>corrected / 已自动修订</strong></p>
 <p><a href="https://github.com/ANONYMOUS-U7P4L/BEST/tree/6bc3bf40fc89464d9cd5527a9ceb5e3dfd124cdc">ANONYMOUS-U7P4L/BEST@6bc3bf40fc89</a> · <a href="drafts/editing-05a5d4675bf2.json">JSON</a> · <a href="drafts/editing-05a5d4675bf2.md">Markdown</a></p>
 <details><summary>查看题面</summary><pre>Edit the existing canvas-sketch solar-system demo in `sketch.js`. Preserve the current scene, textures, OrbitControls, and per-frame animation. Add deterministic pointer picking and camera focus.
 
@@ -5012,6 +5593,84 @@ For checking, expose `window.getReplayState()` returning `{time, playing, select
     &quot;id&quot;: &quot;T07&quot;,
     &quot;requirement_quote&quot;: &quot;Do not remove or pause the existing per-body rotation updates in `render({ time })`&quot;,
     &quot;action&quot;: &quot;Record `getPickState().bodies.earth` at t0 and t0+0.5 s while no selection is active.&quot;,
+    &quot;expected&quot;: &quot;positions differ by more than 0.01 in at least one component, proving animation continues.&quot;,
+    &quot;observation&quot;: &quot;animation&quot;,
+    &quot;tolerance&quot;: &quot;&gt;0.01 change&quot;,
+    &quot;critical&quot;: false
+  }
+]</pre></details><details><summary>自动修订题面及验收</summary><p>原始草稿保留供对照；自动修订不等于独立验证通过。<a href="drafts/editing-05a5d4675bf2.corrected.json">下载修订 JSON</a></p><pre>Edit the existing canvas-sketch solar-system demo in `sketch.js`. Preserve the current scene, textures, OrbitControls, and per-frame animation. Add deterministic pointer picking and camera focus.
+
+1. **Body registry.** Assign `userData.bodyId` to each rendered body mesh using these exact IDs: `sun`, `mercury`, `venus`, `earth`, `moon`, `mars`, `jupiter`, and maintain a lookup from bodyId to mesh. The Moon is nested under Earth; use its world position for focus. The Moon&#x27;s local offset is `(1.4, 0.4, 0)`, so focus must use its world position, not that local offset. Do not include Saturn in the pickable set because `saturnGroup` is not added to the scene in the baseline.
+
+2. **Click picking.** On `pointerdown` on the canvas (`context.canvas`), record the client position. On `pointerup`, if the pointer moved no more than 4 CSS pixels, convert the release position to normalized device coordinates using the canvas bounding rect and raycast with `THREE.Raycaster` against the pickable meshes (recursive `true`). If the first intersection&#x27;s object has a `bodyId`, set `selectedBodyId` to that ID; otherwise set it to `null`. Do not pick on drags larger than 4 pixels.
+
+3. **Camera focus.** When a body is selected, disable OrbitControls (`controls.enabled = false`) and linearly animate the camera over 0.6 seconds to `bodyWorld + normalize(camera.position - bodyWorld) * 8`, using the camera position and body world position captured at selection time. During the transition, call `camera.lookAt(bodyWorld)`. After the transition, set `controls.target.copy(bodyWorld)` and re-enable OrbitControls (`controls.enabled = true`). If the camera is exactly at `bodyWorld`, use direction `(0, 0, 1)`.
+
+4. **Reset.** Pressing `Escape` clears `selectedBodyId` and linearly animates the camera back to `(21, 2, -100)` with target `(0, 0, 0)` over 0.6 seconds, then re-enables OrbitControls.
+
+5. **State logging.** Expose `window.getPickState()` returning `{ selectedBodyId, camera: [x,y,z], target: [x,y,z], bodyWorld: [x,y,z] | null, pickableBodyIds: string[], bodies: { [id]: [x,y,z] } }`, where `bodyWorld` is the focus target captured at selection time, or `null` when no body is selected, and `bodies` maps each pickable ID to its live world position. Also expose `window.getBodyScreenPosition(bodyId)` returning `[x, y]` in CSS pixels relative to the canvas, or `null` if the ID is not pickable. These functions must read live scene state.
+
+6. **Preserve animation.** Do not remove or pause the existing per-body rotation updates in `render({ time })`; picking and camera transitions must not stop the render loop. The Moon&#x27;s world position must continue to change by more than 0.01 in at least one component over a 0.5 second interval as `moonGroup.rotation.y` advances.
+
+For verification, camera distance is checked with ±0.2 tolerance and target components with ±0.01; reset camera with ±0.1 and target with ±0.01; Moon world position with ±0.1; animation change must exceed 0.01.</pre><pre>[
+  {
+    &quot;id&quot;: &quot;T01&quot;,
+    &quot;requirement_quote&quot;: &quot;Assign `userData.bodyId` to each rendered body mesh using these exact IDs: `sun`, `mercury`, `venus`, `earth`, `moon`, `mars`, `jupiter`, and maintain a lookup from bodyId to mesh.&quot;,
+    &quot;action&quot;: &quot;Read `window.getPickState().pickableBodyIds`; also verify via `window.getBodyScreenPosition` that each ID returns a non-null position.&quot;,
+    &quot;expected&quot;: &quot;pickableBodyIds equals the seven IDs in any order; each ID returns non-null from getBodyScreenPosition; Saturn returns null.&quot;,
+    &quot;observation&quot;: &quot;geometry&quot;,
+    &quot;tolerance&quot;: &quot;exact set equality&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T02&quot;,
+    &quot;requirement_quote&quot;: &quot;If the first intersection&#x27;s object has a `bodyId`, set `selectedBodyId` to that ID; otherwise set it to `null`.&quot;,
+    &quot;action&quot;: &quot;Call `window.getBodyScreenPosition(&#x27;earth&#x27;)`, dispatch pointerdown and pointerup at that CSS pixel, then read `window.getPickState().selectedBodyId`.&quot;,
+    &quot;expected&quot;: &quot;selectedBodyId === &#x27;earth&#x27;.&quot;,
+    &quot;observation&quot;: &quot;picking&quot;,
+    &quot;tolerance&quot;: &quot;exact string&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T03&quot;,
+    &quot;requirement_quote&quot;: &quot;Do not pick on drags larger than 4 pixels.&quot;,
+    &quot;action&quot;: &quot;First select Earth via `getBodyScreenPosition(&#x27;earth&#x27;)` and a click. Then dispatch pointerdown at (100,100), pointermove to `getBodyScreenPosition(&#x27;mars&#x27;)`, and pointerup at that Mars position; read `selectedBodyId`.&quot;,
+    &quot;expected&quot;: &quot;selectedBodyId remains &#x27;earth&#x27; (no new pick).&quot;,
+    &quot;observation&quot;: &quot;picking&quot;,
+    &quot;tolerance&quot;: &quot;exact&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T04&quot;,
+    &quot;requirement_quote&quot;: &quot;linearly animate the camera over 0.6 seconds to `bodyWorld + normalize(camera.position - bodyWorld) * 8`, using the camera position and body world position captured at selection time&quot;,
+    &quot;action&quot;: &quot;Select Earth, wait 0.7 s, read `getPickState()`; compute distance from camera to bodyWorld and compare target to bodyWorld.&quot;,
+    &quot;expected&quot;: &quot;distance = 8 ± 0.2; target equals bodyWorld within 0.01 per component.&quot;,
+    &quot;observation&quot;: &quot;camera&quot;,
+    &quot;tolerance&quot;: &quot;±0.2 distance, ±0.01 components&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T05&quot;,
+    &quot;requirement_quote&quot;: &quot;Pressing `Escape` clears `selectedBodyId` and linearly animates the camera back to `(21, 2, -100)` with target `(0, 0, 0)` over 0.6 seconds&quot;,
+    &quot;action&quot;: &quot;After selecting Earth, dispatch Escape, wait 0.7 s, read `getPickState()`.&quot;,
+    &quot;expected&quot;: &quot;selectedBodyId null; bodyWorld null; camera ≈ (21,2,-100) ±0.1; target ≈ (0,0,0) ±0.01.&quot;,
+    &quot;observation&quot;: &quot;camera&quot;,
+    &quot;tolerance&quot;: &quot;±0.1 camera, ±0.01 target&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T06&quot;,
+    &quot;requirement_quote&quot;: &quot;where `bodyWorld` is the focus target captured at selection time, or `null` when no body is selected, and `bodies` maps each pickable ID to its live world position&quot;,
+    &quot;action&quot;: &quot;Select Moon via `getBodyScreenPosition(&#x27;moon&#x27;)`, then immediately read `getPickState().bodyWorld` and `bodies.moon`.&quot;,
+    &quot;expected&quot;: &quot;bodyWorld is within 0.1 of bodies.moon and is not the local offset (1.4,0.4,0).&quot;,
+    &quot;observation&quot;: &quot;transforms&quot;,
+    &quot;tolerance&quot;: &quot;±0.1&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T07&quot;,
+    &quot;requirement_quote&quot;: &quot;The Moon&#x27;s world position must continue to change by more than 0.01 in at least one component over a 0.5 second interval as `moonGroup.rotation.y` advances.&quot;,
+    &quot;action&quot;: &quot;Record `getPickState().bodies.moon` at t0 and t0+0.5 s while no selection is active.&quot;,
     &quot;expected&quot;: &quot;positions differ by more than 0.01 in at least one component, proving animation continues.&quot;,
     &quot;observation&quot;: &quot;animation&quot;,
     &quot;tolerance&quot;: &quot;&gt;0.01 change&quot;,
@@ -5765,7 +6424,7 @@ For checking, expose `window.getReplayState()` returning `{time, playing, select
   }
 ]</pre></details></article><article data-type="creation" data-variation="technical">
 <h2>063 · Dollhouse Picker</h2><p class="meta">创建 · technical · cameras_picking · creation-35ea2d1165b5</p>
-<p>自动静态复审：<strong>minor_revision</strong> · 自动修订：<strong>暂无修订记录</strong></p>
+<p>自动静态复审：<strong>minor_revision</strong> · 自动修订：<strong>corrected / 已自动修订</strong></p>
 <p><a href="https://github.com/kwb020312/ChobbyRoom/tree/0d1b2ed36135ffe461e92b55c3a5df13f48c8df9">kwb020312/ChobbyRoom@0d1b2ed36135</a> · <a href="drafts/creation-35ea2d1165b5.json">JSON</a> · <a href="drafts/creation-35ea2d1165b5.md">Markdown</a></p>
 <details><summary>查看题面</summary><pre>Build a self-contained Three.js browser app called “Dollhouse Picker” from the clean starter. Use Y-up world coordinates, meters, and a full-window WebGL canvas. Do not load remote assets, models, textures, or network resources; create all geometry procedurally.
 
@@ -5835,9 +6494,85 @@ Use tolerances of ±0.01 m for authored dimensions, positions, and camera values
     &quot;tolerance&quot;: &quot;±0.01 m&quot;,
     &quot;critical&quot;: false
   }
+]</pre></details><details><summary>自动修订题面及验收</summary><p>原始草稿保留供对照；自动修订不等于独立验证通过。<a href="drafts/creation-35ea2d1165b5.corrected.json">下载修订 JSON</a></p><pre>Build a self-contained Three.js browser app called “Dollhouse Picker” from the clean starter. Use Y-up world coordinates, meters, and a full-window WebGL canvas. Do not load remote assets, models, textures, or network resources; create all geometry procedurally.
+
+1. Scene: add a 12 m × 12 m floor plane centered at the origin at y = 0. Add exactly five furniture boxes with these IDs, sizes (width, height, depth), and centers: desk (2.0, 0.8, 1.0) at (2.0, 0.4, -1.0); chair (0.8, 1.0, 0.8) at (2.0, 0.5, 0.2); shelf (1.2, 2.4, 0.5) at (-2.5, 1.2, -2.0); bed (2.0, 0.6, 3.0) at (-2.0, 0.3, 1.5); lamp (0.4, 1.6, 0.4) at (0.0, 0.8, 2.5). Each box must sit on the floor and use its ID as the mesh name. All furniture meshes start with emissive 0x000000.
+
+2. Cameras: create an orthographic camera at (8, 8, 8) looking at (0, 1, 0) with frustum height 10 and aspect from the canvas, and a perspective camera at (8, 6, 8) looking at (0, 1, 0) with fov 45. The orthographic camera is active initially. A “Camera” button and the C key toggle the active camera; only the active camera may render and raycast. Expose window.set_camera_mode(mode), where mode is &quot;ortho&quot; or &quot;persp&quot;; it switches the active camera and returns the active mode. An invalid mode must leave the state unchanged and return the current mode.
+
+3. Picking: on a primary pointer click, raycast from the active camera through the pointer’s normalized device coordinates against the five furniture meshes only. On a hit, set the selected mesh material emissive to 0x2266ff with emissiveIntensity 0.6, restore the previous selection to emissive 0x000000, and set the status text to “Selected: &lt;id&gt;”. On empty space, clear the selection and set the status text to “Selected: none”. The status text starts as “Selected: none”. The bed&#x27;s top face is visible near its back-left corner at (-2.8, 0.6, 0.2). Expose window.log_pick() returning a JSON string with the last pick as {&quot;id&quot;: string|null, &quot;point&quot;: [x,y,z]|null, &quot;camera&quot;: &quot;ortho&quot;|&quot;persp&quot;}; empty picks use null id and null point.
+
+4. Navigation: left-drag orbits the active camera around target (0, 1, 0); wheel zoom changes orthographic frustum height within [4, 20] or perspective distance from the target within [4, 20]. Clamp values at the bounds.
+
+5. Reset: a “Reset” button restores the orthographic camera to its initial position, target, and frustum height, clears the selection and status, and leaves the five furniture boxes unchanged.
+
+Use tolerances of ±0.01 m for authored dimensions, positions, and camera values, and ±0.05 m for reported pick points.</pre><pre>[
+  {
+    &quot;id&quot;: &quot;T01&quot;,
+    &quot;requirement_quote&quot;: &quot;Add exactly five furniture boxes with these IDs, sizes (width, height, depth), and centers&quot;,
+    &quot;action&quot;: &quot;Inspect the live scene graph and each furniture mesh&#x27;s geometry and world position.&quot;,
+    &quot;expected&quot;: &quot;Exactly five meshes named desk, chair, shelf, bed, and lamp exist with BoxGeometry dimensions and world centers matching the fixture within ±0.01 m; every box bottom is at y = 0.&quot;,
+    &quot;observation&quot;: &quot;geometry&quot;,
+    &quot;tolerance&quot;: &quot;±0.01 m&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T02&quot;,
+    &quot;requirement_quote&quot;: &quot;create an orthographic camera at (8, 8, 8) looking at (0, 1, 0) with frustum height 10&quot;,
+    &quot;action&quot;: &quot;Read the active camera immediately after load.&quot;,
+    &quot;expected&quot;: &quot;The active camera is an OrthographicCamera at (8, 8, 8) looking at (0, 1, 0), with top minus bottom equal to 10 and aspect equal to canvas width divided by canvas height.&quot;,
+    &quot;observation&quot;: &quot;camera&quot;,
+    &quot;tolerance&quot;: &quot;±0.01 m; aspect ±0.001&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T03&quot;,
+    &quot;requirement_quote&quot;: &quot;On a hit, set the selected mesh material emissive to 0x2266ff with emissiveIntensity 0.6, restore the previous selection to emissive 0x000000, and set the status text to “Selected: &lt;id&gt;”. On empty space, clear the selection and set the status text to “Selected: none”. The status text starts as “Selected: none”.&quot;,
+    &quot;action&quot;: &quot;Immediately after load, read the status text; click an empty screen point away from all furniture; call window.log_pick(); then click the projected center of the desk mesh and call window.log_pick() again.&quot;,
+    &quot;expected&quot;: &quot;Initial status is “Selected: none”; the empty click yields JSON with id null, point null, camera \&quot;ortho\&quot; and status “Selected: none”; the desk click yields id \&quot;desk\&quot;, camera \&quot;ortho\&quot;, and a non-null point inside the desk AABB expanded by 0.05 m.&quot;,
+    &quot;observation&quot;: &quot;picking&quot;,
+    &quot;tolerance&quot;: &quot;±0.05 m&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T04&quot;,
+    &quot;requirement_quote&quot;: &quot;set the selected mesh material emissive to 0x2266ff with emissiveIntensity 0.6, restore the previous selection to emissive 0x000000, and set the status text to “Selected: &lt;id&gt;”&quot;,
+    &quot;action&quot;: &quot;Click the chair, then click the desk, then inspect both materials and the status element.&quot;,
+    &quot;expected&quot;: &quot;Desk material emissive hex is 0x2266ff and emissiveIntensity is 0.6; chair material emissive is 0x000000; status text is “Selected: desk”.&quot;,
+    &quot;observation&quot;: &quot;ui_state&quot;,
+    &quot;tolerance&quot;: &quot;exact hex; intensity ±0.001&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T05&quot;,
+    &quot;requirement_quote&quot;: &quot;A “Camera” button and the C key toggle the active camera; only the active camera may render and raycast. Expose window.set_camera_mode(mode), where mode is \&quot;ortho\&quot; or \&quot;persp\&quot;; it switches the active camera and returns the active mode. An invalid mode must leave the state unchanged and return the current mode.&quot;,
+    &quot;action&quot;: &quot;Press C and read the active mode; click the “Camera” button and read the active mode; then call window.set_camera_mode(\&quot;persp\&quot;), click the projected center of the desk, call window.log_pick(), then call window.set_camera_mode(\&quot;side\&quot;).&quot;,
+    &quot;expected&quot;: &quot;C toggles ortho to persp; the button toggles back to ortho; after set_camera_mode(\&quot;persp\&quot;) the active camera is perspective; log_pick reports camera \&quot;persp\&quot; and id \&quot;desk\&quot;; the invalid mode returns \&quot;persp\&quot; and leaves the active camera unchanged.&quot;,
+    &quot;observation&quot;: &quot;camera&quot;,
+    &quot;tolerance&quot;: &quot;exact string&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T06&quot;,
+    &quot;requirement_quote&quot;: &quot;restores the orthographic camera to its initial position, target, and frustum height&quot;,
+    &quot;action&quot;: &quot;Switch to perspective, click the bed&#x27;s visible top-face point at (-2.8, 0.6, 0.2), verify window.log_pick() reports id \&quot;bed\&quot;, then click Reset.&quot;,
+    &quot;expected&quot;: &quot;Before Reset, log_pick reports id \&quot;bed\&quot; and camera \&quot;persp\&quot;; after Reset the active camera is orthographic at (8, 8, 8) with target (0, 1, 0) and frustum height 10; status is “Selected: none”; no furniture mesh has emissive 0x2266ff; the five boxes remain at authored positions.&quot;,
+    &quot;observation&quot;: &quot;camera&quot;,
+    &quot;tolerance&quot;: &quot;±0.01 m&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T07&quot;,
+    &quot;requirement_quote&quot;: &quot;left-drag orbits the active camera around target (0, 1, 0); wheel zoom changes orthographic frustum height within [4, 20] or perspective distance from the target within [4, 20]. Clamp values at the bounds.&quot;,
+    &quot;action&quot;: &quot;In orthographic mode, drag left to orbit and wheel zoom far in and far out; repeat in perspective mode; inspect camera position, target, and zoom.&quot;,
+    &quot;expected&quot;: &quot;Orbit changes the active camera position around target (0, 1, 0); orthographic frustum height clamps to [4, 20]; perspective distance from target clamps to [4, 20].&quot;,
+    &quot;observation&quot;: &quot;camera&quot;,
+    &quot;tolerance&quot;: &quot;±0.01 m&quot;,
+    &quot;critical&quot;: false
+  }
 ]</pre></details></article><article data-type="editing" data-variation="technical">
 <h2>064 · Slope-aware terrain vertex banding with an inspection hook</h2><p class="meta">修改 · technical · parametric_geometry · editing-366798c45833</p>
-<p>自动静态复审：<strong>minor_revision</strong> · 自动修订：<strong>暂无修订记录</strong></p>
+<p>自动静态复审：<strong>minor_revision</strong> · 自动修订：<strong>corrected / 已自动修订</strong></p>
 <p><a href="https://github.com/dgreenheck/threejs-vibecode-rpg/tree/fd2f5488149a6d65d0a08a2c38b53ed68b78239c">dgreenheck/threejs-vibecode-rpg@fd2f5488149a</a> · <a href="drafts/editing-366798c45833.json">JSON</a> · <a href="drafts/editing-366798c45833.md">Markdown</a></p>
 <details><summary>查看题面</summary><pre>The project is a Vite + Three.js low-poly world. `src/world/Terrain.js` builds each chunk&#x27;s terrain mesh and colors it by height alone. Rework that module so terrain shading is slope-aware and the mesh is easy to inspect. Keep `getHeight(x, z)` and the existing chunk-offset noise sampling exactly as they are, and keep the `MeshLambertMaterial` with `vertexColors: true` and `flatShading: true`.
 
@@ -5899,6 +6634,78 @@ Declare the band thresholds and the slope step as named constants at the top of 
     &quot;requirement_quote&quot;: &quot;expose `window.log_stat()` returning `{ vertices, dirt, grass, stone, minHeight, maxHeight }`&quot;,
     &quot;action&quot;: &quot;Call window.log_stat() after the world has loaded and cross-check its fields against window.__terrainMesh geometry.&quot;,
     &quot;expected&quot;: &quot;vertices === 1681, dirt + grass + stone === vertices, and minHeight/maxHeight bracket the actual Y range of the position attribute.&quot;,
+    &quot;tolerance&quot;: &quot;Exact integer counts; heights within 1e-4.&quot;,
+    &quot;observation&quot;: &quot;runtime&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T06&quot;,
+    &quot;requirement_quote&quot;: &quot;keep the `MeshLambertMaterial` with `vertexColors: true` and `flatShading: true`&quot;,
+    &quot;action&quot;: &quot;Inspect window.__terrainMesh.material and read its type and flags.&quot;,
+    &quot;expected&quot;: &quot;material.isMeshLambertMaterial === true, material.vertexColors === true, and material.flatShading === true.&quot;,
+    &quot;tolerance&quot;: &quot;Exact boolean match.&quot;,
+    &quot;observation&quot;: &quot;runtime&quot;,
+    &quot;critical&quot;: false
+  }
+]</pre></details><details><summary>自动修订题面及验收</summary><p>原始草稿保留供对照；自动修订不等于独立验证通过。<a href="drafts/editing-366798c45833.corrected.json">下载修订 JSON</a></p><pre>The project is a Vite + Three.js low-poly world. `src/world/Terrain.js` builds each chunk&#x27;s terrain mesh and colors it by height alone. Rework that module so terrain shading is slope-aware and the mesh is easy to inspect. Keep `getHeight(x, z)` and the existing chunk-offset noise sampling exactly as they are, and keep the `MeshLambertMaterial` with `vertexColors: true` and `flatShading: true`.
+
+1. **Grid resolution.** Build the chunk plane with `CHUNK_SIZE` segments per side instead of `CHUNK_SIZE - 1`, rotated so it lies in the XZ plane with +Y up. Vertex spacing must be 1.0 world unit within 1e-4, so `geometry.attributes.position.count` equals `(CHUNK_SIZE + 1) ** 2` (1681 at the default `CHUNK_SIZE = 40`). Adjacent vertices along a row must differ by exactly 1.0 in X, and adjacent vertices along a column must differ by exactly 1.0 in Z; compare coordinate deltas, not Euclidean distance after Y displacement.
+
+2. **Slope query.** Add a public method `getSlope(x, z)` on `Terrain` that estimates terrain gradient magnitude with central differences at step `e = 0.5`: `sx = (getHeight(x + e, z) - getHeight(x - e, z)) / (2 * e)`, `sz = (getHeight(x, z + e) - getHeight(x, z - e)) / (2 * e)`, returning `Math.hypot(sx, sz)`. The returned value must match this formula within 1e-6.
+
+3. **Height + slope color bands.** For each vertex, evaluate these rules in order using the vertex&#x27;s world position (local vertex plus the chunk world offset) and its height `h`:
+   - `h &lt; WATER_LEVEL * MAX_HEIGHT + 0.2` → `COLORS.dirt` (4.7 at the default `WATER_LEVEL = 0.3` and `MAX_HEIGHT = 15`)
+   - else if `getSlope(worldX, worldZ) &gt; 1.0` → `COLORS.stone`
+   - else if `h &gt; MAX_HEIGHT * 0.7` → `COLORS.stone` (10.5 at the default `MAX_HEIGHT = 15`)
+   - else → `COLORS.grass`
+   Write the result into the `color` attribute as normalized RGB floats (checked within 1e-3 per channel).
+
+4. **Normals.** After displacing vertices and writing colors, call `computeVertexNormals()`; every normal in `geometry.attributes.normal` must be unit length within 1e-3, and the normal attribute count must equal the position attribute count.
+
+5. **Inspection hooks.** Name each terrain mesh `terrain`, keep the most recently built one at `window.__terrainMesh`, expose the live `Terrain` instance at `window.__terrain`, and expose `window.log_stat()` returning `{ vertices, dirt, grass, stone, minHeight, maxHeight }` for that mesh, where the three band counts sum to `vertices` and `minHeight`/`maxHeight` are exactly the minimum and maximum Y values in the mesh&#x27;s `position` attribute (within 1e-4).
+
+Declare the band thresholds and the slope step as named constants at the top of the module so they are easy to audit.</pre><pre>[
+  {
+    &quot;id&quot;: &quot;T01&quot;,
+    &quot;requirement_quote&quot;: &quot;Adjacent vertices along a row must differ by exactly 1.0 in X, and adjacent vertices along a column must differ by exactly 1.0 in Z&quot;,
+    &quot;action&quot;: &quot;Read window.__terrainMesh.geometry.attributes.position, count vertices, and measure |Δx| between adjacent vertices along a row and |Δz| between adjacent vertices along a column.&quot;,
+    &quot;expected&quot;: &quot;position.count === 1681 and adjacent coordinate deltas are exactly 1.0 in X and Z (|Δx| = 1.0 along rows, |Δz| = 1.0 along columns), with the plane lying in XZ and +Y up.&quot;,
+    &quot;tolerance&quot;: &quot;±1e-4 world units; exact integer count.&quot;,
+    &quot;observation&quot;: &quot;geometry&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T02&quot;,
+    &quot;requirement_quote&quot;: &quot;Add a public method `getSlope(x, z)` on `Terrain`&quot;,
+    &quot;action&quot;: &quot;Call window.__terrain.getSlope(x, z) at three sample points and compare each result against a manual central-difference computation using window.__terrain.getHeight with e = 0.5.&quot;,
+    &quot;expected&quot;: &quot;Returned values match Math.hypot((h(x+e,z)-h(x-e,z))/(2e), (h(x,z+e)-h(x,z-e))/(2e)) at every sample point.&quot;,
+    &quot;tolerance&quot;: &quot;1e-6 absolute.&quot;,
+    &quot;observation&quot;: &quot;geometry&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T03&quot;,
+    &quot;requirement_quote&quot;: &quot;else if `getSlope(worldX, worldZ) &gt; 1.0` → `COLORS.stone`&quot;,
+    &quot;action&quot;: &quot;For every vertex of window.__terrainMesh, recompute world X/Z from the local position plus the mesh&#x27;s world offset, height h via window.__terrain.getHeight, and slope s via window.__terrain.getSlope, then compare the stored color attribute against the four-band rule in priority order.&quot;,
+    &quot;expected&quot;: &quot;Each vertex color equals dirt when h &lt; 4.7, stone when s &gt; 1.0, stone when h &gt; 10.5, and grass otherwise, in that priority order, matching the COLORS values.&quot;,
+    &quot;tolerance&quot;: &quot;1e-3 per color channel.&quot;,
+    &quot;observation&quot;: &quot;geometry&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T04&quot;,
+    &quot;requirement_quote&quot;: &quot;every normal in `geometry.attributes.normal` must be unit length within 1e-3, and the normal attribute count must equal the position attribute count&quot;,
+    &quot;action&quot;: &quot;Iterate geometry.attributes.normal and compute the length of each normal vector.&quot;,
+    &quot;expected&quot;: &quot;All normal lengths are within 1e-3 of 1.0 and the normal attribute count equals the position attribute count.&quot;,
+    &quot;tolerance&quot;: &quot;1e-3.&quot;,
+    &quot;observation&quot;: &quot;geometry&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T05&quot;,
+    &quot;requirement_quote&quot;: &quot;expose `window.log_stat()` returning `{ vertices, dirt, grass, stone, minHeight, maxHeight }`&quot;,
+    &quot;action&quot;: &quot;Call window.log_stat() after the world has loaded and cross-check its fields against window.__terrainMesh geometry.&quot;,
+    &quot;expected&quot;: &quot;vertices === 1681, dirt + grass + stone === vertices, and minHeight/maxHeight equal the exact minimum and maximum Y of the position attribute within 1e-4.&quot;,
     &quot;tolerance&quot;: &quot;Exact integer counts; heights within 1e-4.&quot;,
     &quot;observation&quot;: &quot;runtime&quot;,
     &quot;critical&quot;: false
@@ -6184,7 +6991,7 @@ While you’re in there, I’d love a small pin sitting right on the surface on 
   }
 ]</pre></details></article><article data-type="editing" data-variation="technical">
 <h2>068 · Ground-picking waypoint marker with a testable camera-ray API</h2><p class="meta">修改 · technical · cameras_picking · editing-421dbb4b9e7c</p>
-<p>自动静态复审：<strong>minor_revision</strong> · 自动修订：<strong>暂无修订记录</strong></p>
+<p>自动静态复审：<strong>minor_revision</strong> · 自动修订：<strong>corrected / 已自动修订</strong></p>
 <p><a href="https://github.com/yasmeen2001234/r3f-Third-person-joysticks/tree/8dbcc54f1de8c0f6eb8cd61f3a76a9ef8415bfa1">yasmeen2001234/r3f-Third-person-joysticks@8dbcc54f1de8</a> · <a href="drafts/editing-421dbb4b9e7c.json">JSON</a> · <a href="drafts/editing-421dbb4b9e7c.md">Markdown</a></p>
 <details><summary>查看题面</summary><pre>This Next.js + React Three Fiber demo renders a third-person character over a large gray ground mesh. The `&lt;Canvas&gt;` in `components/MainScene.tsx` already has an `onPointerDown` handler, but it only stores a screen-centered offset in `state` that nothing ever reads. Replace that dead hook with a real ground-picking system and expose a small deterministic API so the behavior can be checked without inspecting pixels.
 
@@ -6263,9 +7070,85 @@ While you’re in there, I’d love a small pin sitting right on the surface on 
     &quot;tolerance&quot;: &quot;±0.001 on y&quot;,
     &quot;critical&quot;: false
   }
+]</pre></details><details><summary>自动修订题面及验收</summary><p>原始草稿保留供对照；自动修订不等于独立验证通过。<a href="drafts/editing-421dbb4b9e7c.corrected.json">下载修订 JSON</a></p><pre>This Next.js + React Three Fiber demo renders a third-person character over a large gray ground mesh. The `&lt;Canvas&gt;` in `components/MainScene.tsx` already has an `onPointerDown` handler, but it only stores a screen-centered offset in `state` that nothing ever reads. Replace that dead hook with a real ground-picking system and expose a small deterministic API so the behavior can be checked without inspecting pixels.
+
+1. **NDC mapping.** Add `window.to_ndc(clientX, clientY)` returning `{x, y}`. Read the live `&lt;canvas&gt;` element&#x27;s `getBoundingClientRect()` and map with `x = ((clientX - rect.left) / rect.width) * 2 - 1` and `y = -((clientY - rect.top) / rect.height) * 2 + 1`. Round both components to 4 decimals.
+
+2. **Camera ray.** Add `window.make_ray(ndcX, ndcY, cam)` where `cam = {position:[px,py,pz], target:[tx,ty,tz], fov, aspect, near, far}`. Build a `THREE.PerspectiveCamera`, set its `fov`, `aspect`, `near`, and `far` from `cam`, set its position, call `lookAt(target)`, call `updateMatrixWorld()`, then use `THREE.Raycaster.setFromCamera(new THREE.Vector2(ndcX, ndcY), camera)`. Return `{origin:[x,y,z], direction:[x,y,z]}` with the direction normalized and every component rounded to 4 decimals. For `cam = {position:[0,5,10], target:[0,0,0], fov:45, aspect:1, near:0.1, far:1000}` and `ndcX=0, ndcY=0` the result must be origin `[0,5,10]` and direction `[0,-0.4472,-0.8944]`.
+
+3. **Ground intersection.** Add `window.pick_ground(ndcX, ndcY, cam)` that intersects the ray from requirement 2 with the horizontal plane `y = -0.5`, the top face of the existing ground mesh at `position={[0,-1,1]}` with a unit box scaled `[1000,1,1000]`. Return `{hit, point, distance}`. When the ray is parallel to the plane or points away from it, return `{hit:false, point:null, distance:null}`. For the example camera above at NDC `(0,0)` the result must be `point = [0,-0.5,-1]` and `distance ≈ 12.2984`.
+
+4. **Marker.** Add a flat ring mesh named `pick-marker` (inner radius 0.4, outer radius 0.5, 32 segments) that starts hidden. Add `window.set_marker(x, z)` which places it at `(x, -0.49, z)`, rotates it `-Math.PI/2` about X so it lies on the ground, makes it visible, calls `invalidate()` from `useThree` so the `frameloop=&#x27;demand&#x27;` canvas redraws, and returns the marker&#x27;s world position as `[x, y, z]`. Add `window.log_marker()` returning `{visible, position:[x,y,z], rotation:[x,y,z], geometry:{innerRadius, outerRadius, thetaSegments}}` for the `pick-marker` ring so the geometry can be inspected without scene-graph access.
+
+5. **Wiring.** The `&lt;Canvas&gt;` `onPointerDown` must call `to_ndc` and then `pick_ground`, using the live camera&#x27;s world position, `target = camera world position + camera forward direction`, and its `fov`, `aspect`, `near`, `far`. On a hit, move the marker to the hit point. Delete the unused `state`/`setState` pair.
+
+6. **Preserve** the existing character, `Floor` collider, sky, lights, ground mesh, and camera options. The picking feature must keep working when the FBX character fails to load.</pre><pre>[
+  {
+    &quot;id&quot;: &quot;T01&quot;,
+    &quot;requirement_quote&quot;: &quot;`x = ((clientX - rect.left) / rect.width) * 2 - 1`&quot;,
+    &quot;action&quot;: &quot;Set the browser viewport so the canvas bounding rect is left=0, top=0, width=800, height=600, then call `window.to_ndc(600, 150)`.&quot;,
+    &quot;expected&quot;: &quot;Returns `{x: 0.5, y: 0.5}`; also verify `window.to_ndc(0, 0)` returns `{x: -1, y: 1}` and `window.to_ndc(800, 600)` returns `{x: 1, y: -1}`.&quot;,
+    &quot;observation&quot;: &quot;camera&quot;,
+    &quot;tolerance&quot;: &quot;±0.0001&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T02&quot;,
+    &quot;requirement_quote&quot;: &quot;the result must be origin `[0,5,10]` and direction `[0,-0.4472,-0.8944]`&quot;,
+    &quot;action&quot;: &quot;Call `window.make_ray(0, 0, {position:[0,5,10], target:[0,0,0], fov:45, aspect:1, near:0.1, far:1000})`.&quot;,
+    &quot;expected&quot;: &quot;Returns origin `[0, 5, 10]` and a unit-length direction `[0, -0.4472, -0.8944]`.&quot;,
+    &quot;observation&quot;: &quot;camera&quot;,
+    &quot;tolerance&quot;: &quot;±0.0002 per component&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T03&quot;,
+    &quot;requirement_quote&quot;: &quot;the result must be `point = [0,-0.5,-1]` and `distance ≈ 12.2984`&quot;,
+    &quot;action&quot;: &quot;Call `window.pick_ground(0, 0, {position:[0,5,10], target:[0,0,0], fov:45, aspect:1, near:0.1, far:1000})`.&quot;,
+    &quot;expected&quot;: &quot;Returns `hit: true`, `point` equal to `[0, -0.5, -1]`, and `distance` equal to 12.2984.&quot;,
+    &quot;observation&quot;: &quot;picking&quot;,
+    &quot;tolerance&quot;: &quot;±0.001&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T04&quot;,
+    &quot;requirement_quote&quot;: &quot;When the ray is parallel to the plane or points away from it, return `{hit:false, point:null, distance:null}`&quot;,
+    &quot;action&quot;: &quot;Call `window.pick_ground(0, 0, {position:[0,5,10], target:[10,5,10], fov:45, aspect:1, near:0.1, far:1000})` (horizontal ray) and then `window.pick_ground(0, 0, {position:[0,5,10], target:[0,20,10], fov:45, aspect:1, near:0.1, far:1000})` (ray pointing up).&quot;,
+    &quot;expected&quot;: &quot;Both calls return `{hit: false, point: null, distance: null}` and do not throw.&quot;,
+    &quot;observation&quot;: &quot;picking&quot;,
+    &quot;tolerance&quot;: &quot;exact&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T05&quot;,
+    &quot;requirement_quote&quot;: &quot;Add a flat ring mesh named `pick-marker` (inner radius 0.4, outer radius 0.5, 32 segments) that starts hidden.&quot;,
+    &quot;action&quot;: &quot;After page load, call `window.log_marker()` (the debug hook) and read its `geometry` field and `visible` flag.&quot;,
+    &quot;expected&quot;: &quot;The `pick-marker` ring geometry has `geometry.innerRadius` 0.4, `geometry.outerRadius` 0.5, `geometry.thetaSegments` 32, and `visible` is `false` before any pick.&quot;,
+    &quot;observation&quot;: &quot;geometry&quot;,
+    &quot;tolerance&quot;: &quot;exact&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T06&quot;,
+    &quot;requirement_quote&quot;: &quot;places it at `(x, -0.49, z)`, rotates it `-Math.PI/2` about X&quot;,
+    &quot;action&quot;: &quot;Call `window.set_marker(2, -3)` and then `window.log_marker()`.&quot;,
+    &quot;expected&quot;: &quot;`log_marker()` reports `visible: true`, `position` equal to `[2, -0.49, -3]`, and `rotation` equal to `[-1.5708, 0, 0]`; the returned value of `set_marker` matches the same position.&quot;,
+    &quot;observation&quot;: &quot;transforms&quot;,
+    &quot;tolerance&quot;: &quot;±0.001&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T07&quot;,
+    &quot;requirement_quote&quot;: &quot;The `&lt;Canvas&gt;` `onPointerDown` must call `to_ndc` and then `pick_ground`&quot;,
+    &quot;action&quot;: &quot;Dispatch a `pointerdown` event at the center of the canvas element, then call `window.log_marker()`.&quot;,
+    &quot;expected&quot;: &quot;The marker becomes visible and its `position[1]` equals -0.49, confirming the click path ran through `to_ndc` and `pick_ground` and updated the marker.&quot;,
+    &quot;observation&quot;: &quot;picking&quot;,
+    &quot;tolerance&quot;: &quot;±0.001 on y&quot;,
+    &quot;critical&quot;: false
+  }
 ]</pre></details></article><article data-type="editing" data-variation="casual">
 <h2>069 · Click-to-pick cube with hit marker and readout</h2><p class="meta">修改 · casual · cameras_picking · editing-433df876adb3</p>
-<p>自动静态复审：<strong>minor_revision</strong> · 自动修订：<strong>暂无修订记录</strong></p>
+<p>自动静态复审：<strong>minor_revision</strong> · 自动修订：<strong>corrected / 已自动修订</strong></p>
 <p><a href="https://github.com/Robpayot/threejs-boilerplate/tree/2064c5f8c531aed900b1357fca7e1ffa7156751c">Robpayot/threejs-boilerplate@2064c5f8c531</a> · <a href="drafts/editing-433df876adb3.json">JSON</a> · <a href="drafts/editing-433df876adb3.md">Markdown</a></p>
 <details><summary>查看题面</summary><pre>Hey, I&#x27;m using this little three.js boilerplate and I&#x27;d like to make the cube clickable. Please keep the white background, the black 1x1x1 cube at the origin, the axes helper, the camera at (5,5,5), the OrbitControls, the resize handling, and the render loop as they are. Add a pointer click interaction: raycast from the camera through the pointer against the cube only. If it hits, select the cube by changing its material color to 0xff6600, and put a small red marker sphere (radius 0.08) at the exact world-space hit point. Name the cube `pick-cube` and the marker `pick-marker`. If the click misses the cube, clear the selection, set the cube back to 0x000000, and remove the marker. Only count it as a click if the pointer moves less than 5 pixels between pointerdown and pointerup, so orbiting still works. Also show the hit point in a readout element with id `hit-readout` using the format `Hit: x=&lt;x&gt;, y=&lt;y&gt;, z=&lt;z&gt;` with each coordinate to two decimals; on a miss show `No hit`. The marker position should match the raycast intersection within 0.01 world units. Please don&#x27;t add any other objects or change the existing controls.</pre></details>
 <details><summary>查看原始验收检查（5 项）</summary><pre>[
@@ -6312,6 +7195,52 @@ While you’re in there, I’d love a small pin sitting right on the surface on 
     &quot;expected&quot;: &quot;Text matches Hit: x=&lt;x&gt;, y=&lt;y&gt;, z=&lt;z&gt; with two decimals; each coordinate is within 0.01 of pick-marker.position; after a miss the text is No hit.&quot;,
     &quot;observation&quot;: &quot;ui_state&quot;,
     &quot;tolerance&quot;: &quot;0.01 numeric; exact format&quot;,
+    &quot;critical&quot;: false
+  }
+]</pre></details><details><summary>自动修订题面及验收</summary><p>原始草稿保留供对照；自动修订不等于独立验证通过。<a href="drafts/editing-433df876adb3.corrected.json">下载修订 JSON</a></p><pre>Hey, I&#x27;m using this little three.js boilerplate and I&#x27;d like to make the cube clickable. Please keep the white background, the black 1x1x1 cube at the origin, the axes helper, the camera at (5,5,5), the OrbitControls, the resize handling, and the render loop as they are. Add a pointer click interaction: raycast from the camera through the pointer against the cube only. If it hits, select the cube by changing its material color to 0xff6600, and put a small red (0xff0000) marker sphere (radius 0.08) at the exact world-space hit point. Name the cube `pick-cube` and the marker `pick-marker`. If the click misses the cube, clear the selection, set the cube back to 0x000000, and remove the marker. Only count it as a click if the pointer moves less than 5 pixels between pointerdown and pointerup, so orbiting still works. Also show the hit point in a readout element with id `hit-readout` using the format `Hit: x=&lt;x&gt;, y=&lt;y&gt;, z=&lt;z&gt;` with each coordinate to two decimals; on a miss show `No hit`. The marker position should match the raycast intersection within 0.01 world units. Please don&#x27;t add any other objects or change the existing controls.</pre><pre>[
+  {
+    &quot;id&quot;: &quot;T01&quot;,
+    &quot;requirement_quote&quot;: &quot;If it hits, select the cube by changing its material color to 0xff6600, and put a small red (0xff0000) marker sphere (radius 0.08) at the exact world-space hit point.&quot;,
+    &quot;action&quot;: &quot;Click the visible cube at its screen center in a live browser, then inspect the scene graph.&quot;,
+    &quot;expected&quot;: &quot;pick-cube.material.color.getHex() === 0xff6600; a mesh named pick-marker exists; pick-marker.material.color.getHex() === 0xff0000; pick-marker geometry radius is 0.08.&quot;,
+    &quot;observation&quot;: &quot;picking&quot;,
+    &quot;tolerance&quot;: &quot;exact colors; radius 0.08 ± 0.001; marker presence boolean&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T02&quot;,
+    &quot;requirement_quote&quot;: &quot;Also show the hit point in a readout element with id `hit-readout` using the format `Hit: x=&lt;x&gt;, y=&lt;y&gt;, z=&lt;z&gt;` with each coordinate to two decimals; on a miss show `No hit`. The marker position should match the raycast intersection within 0.01 world units.&quot;,
+    &quot;action&quot;: &quot;Click the cube, recompute the ray from the camera through the click NDC, intersect pick-cube, compare the intersection point to pick-marker.position, and read #hit-readout.textContent.&quot;,
+    &quot;expected&quot;: &quot;World-space distance between the intersection point and pick-marker.position is &lt;= 0.01; #hit-readout text matches Hit: x=&lt;x&gt;, y=&lt;y&gt;, z=&lt;z&gt; with two decimals and each coordinate is within 0.01 of pick-marker.position; after a miss the text is No hit.&quot;,
+    &quot;observation&quot;: &quot;transforms&quot;,
+    &quot;tolerance&quot;: &quot;0.01 world units; 0.01 numeric; exact format&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T03&quot;,
+    &quot;requirement_quote&quot;: &quot;If the click misses the cube, clear the selection, set the cube back to 0x000000, and remove the marker.&quot;,
+    &quot;action&quot;: &quot;Click a background pixel at least 50 px away from the cube, then inspect the scene graph and readout.&quot;,
+    &quot;expected&quot;: &quot;No pick-marker exists; pick-cube.material.color.getHex() === 0x000000; #hit-readout text is No hit.&quot;,
+    &quot;observation&quot;: &quot;picking&quot;,
+    &quot;tolerance&quot;: &quot;exact state&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T04&quot;,
+    &quot;requirement_quote&quot;: &quot;Only count it as a click if the pointer moves less than 5 pixels between pointerdown and pointerup, so orbiting still works.&quot;,
+    &quot;action&quot;: &quot;Pointerdown on the cube, move 20 px, pointerup, then inspect camera orientation and selection state.&quot;,
+    &quot;expected&quot;: &quot;OrbitControls camera orientation changes and no pick-marker is created; pick-cube remains 0x000000.&quot;,
+    &quot;observation&quot;: &quot;camera&quot;,
+    &quot;tolerance&quot;: &quot;camera orientation change &gt; 0; selection state exact&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T05&quot;,
+    &quot;requirement_quote&quot;: &quot;Please keep the white background, the black 1x1x1 cube at the origin, the axes helper, the camera at (5,5,5), the OrbitControls, the resize handling, and the render loop as they are.&quot;,
+    &quot;action&quot;: &quot;Inspect scene.background, scene children for AxesHelper, camera.position, then dispatch a window resize and sample two RAF frames.&quot;,
+    &quot;expected&quot;: &quot;scene.background.getHex() === 0xffffff; an AxesHelper exists in the scene; camera.position equals (5,5,5) within 0.001; window resize updates camera.aspect and renderer size; the requestAnimationFrame loop continues (frame count increases).&quot;,
+    &quot;observation&quot;: &quot;runtime&quot;,
+    &quot;tolerance&quot;: &quot;exact background; camera position 0.001; resize and RAF observable&quot;,
     &quot;critical&quot;: false
   }
 ]</pre></details></article><article data-type="creation" data-variation="technical">
@@ -6489,7 +7418,7 @@ Please keep the look, the GUI colours, the orbit camera and the restart button w
   }
 ]</pre></details></article><article data-type="creation" data-variation="technical">
 <h2>072 · Cube-Face Pano Picker</h2><p class="meta">创建 · technical · cameras_picking · creation-4d278337486c</p>
-<p>自动静态复审：<strong>ERROR / 复核异常</strong> · 自动修订：<strong>暂无修订记录</strong></p>
+<p>自动静态复审：<strong>minor_revision</strong> · 自动修订：<strong>corrected / 已自动修订</strong></p>
 <p><a href="https://github.com/avansel/viewer/tree/bf6c95167b43a8dced502d5e967163eea3242ef6">avansel/viewer@bf6c95167b43</a> · <a href="drafts/creation-4d278337486c.json">JSON</a> · <a href="drafts/creation-4d278337486c.md">Markdown</a></p>
 <details><summary>查看题面</summary><pre>Build a standalone Three.js page called “Cube-Face Pano Picker” in the provided clean starter. Use only local code and procedural geometry; do not load images, textures, models, or network assets. The page must render a live 3D scene and use pointer raycasting, not HTML overlays, for face/tile selection.
 
@@ -6555,6 +7484,71 @@ Please keep the look, the GUI colours, the orbit camera and the restart button w
     &quot;expected&quot;: &quot;Each of the six faces has a 4×4 grid: 5 vertical and 5 horizontal line segments (10 lines per face, 60 total).&quot;,
     &quot;observation&quot;: &quot;geometry&quot;,
     &quot;tolerance&quot;: &quot;exact count; line color differs from face color&quot;,
+    &quot;critical&quot;: false
+  }
+]</pre></details><details><summary>自动修订题面及验收</summary><p>原始草稿保留供对照；自动修订不等于独立验证通过。<a href="drafts/creation-4d278337486c.corrected.json">下载修订 JSON</a></p><pre>Build a standalone Three.js page called “Cube-Face Pano Picker” in the provided clean starter. Use only local code and procedural geometry; do not load images, textures, models, or network assets. The page must render a live 3D scene and use pointer raycasting, not HTML overlays, for face/tile selection.
+
+1. Create a cube of side 20 units centered at the origin, with six inward-facing square faces named f (z=+10), b (z=-10), l (x=-10), r (x=+10), u (y=+10), d (y=-10). Each face is a 20×20 PlaneGeometry whose front side points toward the origin. Give each face a distinct solid color. On each face, draw a 4×4 grid of thin line segments (tile borders) in a contrasting color; the grid must be part of the 3D scene, not a CSS overlay. A 4×4 cell grid uses 5 vertical and 5 horizontal border lines including outer edges (10 line segments per face); you may implement each face&#x27;s grid as a single LineSegments object or separate line objects. When viewed from the origin, each face’s local +x is right and local +y is up.
+
+2. Place the PerspectiveCamera at (0,0,0). Initial view: yaw=0° (looking toward +z), pitch=0°, vertical fov=70°. Yaw is in [0,360), pitch in [-85,85], fov in [30,100]. Mouse drag changes yaw/pitch; wheel changes fov. Clamp pitch and fov to those ranges, and normalize yaw into [0,360) by modulo. Use a crosshair at the exact canvas center.
+
+3. On pointer move and on click, raycast from the camera through the pointer position against the six face meshes. If a face is hit, compute tile indices from the intersection UV: col = min(3, floor(uv.x * 4)), row = min(3, floor(uv.y * 4)), with row 0 at the bottom. Report the hit as `&lt;face&gt;-&lt;col&gt;-&lt;row&gt;` (e.g. `f-2-2`) in a visible status line. If no face is hit, report `none`. The center crosshair must use the same picking path as the pointer.
+
+4. Expose `window.set_view(yaw, pitch, fov)` to set the camera view deterministically (normalizing/clamping as above) and `window.get_state()` to return a JSON object with numeric `yaw`, `pitch`, `fov`, and string `lastPick`. `set_view` must update the camera immediately and re-run center picking. `get_state` must reflect the current values.
+
+5. Keep the scene interactive and deterministic: no random values, no time-based animation, and no external assets. The page must work from a static local server.</pre><pre>[
+  {
+    &quot;id&quot;: &quot;T01&quot;,
+    &quot;requirement_quote&quot;: &quot;six inward-facing square faces named f (z=+10), b (z=-10), l (x=-10), r (x=+10), u (y=+10), d (y=-10)&quot;,
+    &quot;action&quot;: &quot;Inspect the live scene graph and verify there are six face meshes named f, b, l, r, u, d, each a 20×20 plane at the specified axis position with its front side facing the origin.&quot;,
+    &quot;expected&quot;: &quot;Six named face meshes exist at z=±10, x=±10, y=±10; each plane is 20×20 and inward-facing.&quot;,
+    &quot;observation&quot;: &quot;geometry&quot;,
+    &quot;tolerance&quot;: &quot;exact names and positions; plane size within 0.01 units&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T02&quot;,
+    &quot;requirement_quote&quot;: &quot;Initial view: yaw=0° (looking toward +z), pitch=0°, vertical fov=70°.&quot;,
+    &quot;action&quot;: &quot;Load the page and call window.get_state(); read yaw, pitch, and fov.&quot;,
+    &quot;expected&quot;: &quot;yaw=0, pitch=0, fov=70.&quot;,
+    &quot;observation&quot;: &quot;camera&quot;,
+    &quot;tolerance&quot;: &quot;exact numeric equality&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T03&quot;,
+    &quot;requirement_quote&quot;: &quot;Report the hit as `&lt;face&gt;-&lt;col&gt;-&lt;row&gt;` (e.g. `f-2-2`)&quot;,
+    &quot;action&quot;: &quot;Call window.set_view(0,0,70), then read window.get_state().lastPick.&quot;,
+    &quot;expected&quot;: &quot;lastPick is `f-2-2` because the center ray hits the front face at UV (0.5,0.5).&quot;,
+    &quot;observation&quot;: &quot;picking&quot;,
+    &quot;tolerance&quot;: &quot;exact string match&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T04&quot;,
+    &quot;requirement_quote&quot;: &quot;col = min(3, floor(uv.x * 4)), row = min(3, floor(uv.y * 4))&quot;,
+    &quot;action&quot;: &quot;Call window.set_view(180,0,70), then read window.get_state().lastPick.&quot;,
+    &quot;expected&quot;: &quot;lastPick is `b-2-2` because the center ray hits the back face at UV (0.5,0.5).&quot;,
+    &quot;observation&quot;: &quot;picking&quot;,
+    &quot;tolerance&quot;: &quot;exact string match&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T05&quot;,
+    &quot;requirement_quote&quot;: &quot;Clamp pitch and fov to those ranges, and normalize yaw into [0,360) by modulo.&quot;,
+    &quot;action&quot;: &quot;Call window.set_view(400,100,200), then read window.get_state().&quot;,
+    &quot;expected&quot;: &quot;yaw=40, pitch=85, fov=100.&quot;,
+    &quot;observation&quot;: &quot;camera&quot;,
+    &quot;tolerance&quot;: &quot;exact numeric equality&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T06&quot;,
+    &quot;requirement_quote&quot;: &quot;A 4×4 cell grid uses 5 vertical and 5 horizontal border lines including outer edges (10 line segments per face)&quot;,
+    &quot;action&quot;: &quot;Inspect each face&#x27;s grid geometry and count line segments/vertices, not line objects; a single LineSegments object per face is acceptable.&quot;,
+    &quot;expected&quot;: &quot;Each face&#x27;s grid geometry contains 5 vertical and 5 horizontal border lines including outer edges (10 line segments per face, 60 total); line color differs from face color.&quot;,
+    &quot;observation&quot;: &quot;geometry&quot;,
+    &quot;tolerance&quot;: &quot;exact segment count; one LineSegments object per face allowed; line color differs from face color&quot;,
     &quot;critical&quot;: false
   }
 ]</pre></details></article><article data-type="editing" data-variation="specific">
@@ -6719,7 +7713,7 @@ Tolerances: positions and sizes within 1e-3; counts exact.</pre></details>
   }
 ]</pre></details></article><article data-type="editing" data-variation="specific">
 <h2>075 · Heightmap terrain grid replacing the single triangle in basic_triangle</h2><p class="meta">修改 · specific · parametric_geometry · editing-6a95d16cb234</p>
-<p>自动静态复审：<strong>minor_revision</strong> · 自动修订：<strong>暂无修订记录</strong></p>
+<p>自动静态复审：<strong>minor_revision</strong> · 自动修订：<strong>corrected / 已自动修订</strong></p>
 <p><a href="https://github.com/yomotsu/threejs-examples/tree/99d5ef2d9948d2f36707124e544e6db51abd2942">yomotsu/threejs-examples@99d5ef2d9948</a> · <a href="drafts/editing-6a95d16cb234.json">JSON</a> · <a href="drafts/editing-6a95d16cb234.md">Markdown</a></p>
 <details><summary>查看题面</summary><pre>You are editing the frozen demo at `basic_triangle/index.html` (three.js r49, loaded from `../lib/Three_r49.js`). The page currently builds one hand-written triangle from three `THREE.Vector3` vertices, pushes a single `THREE.Face3(0,1,2)`, calls `geom.computeFaceNormals()`, and renders once with `MeshNormalMaterial`. Keep the page self-contained (no network assets, no new libraries) and keep the existing `DOMContentLoaded` bootstrap, renderer creation, and single-render flow. Replace the single triangle with a parametric heightmap terrain.
 
@@ -6772,6 +7766,87 @@ The total face count must be 32, and every face normal produced by `computeFaceN
     &quot;requirement_quote&quot;: &quot;The first face&#x27;s UVs are therefore `(0,0)`, `(0,0.25)`, `(0.25,0.25)`.&quot;,
     &quot;action&quot;: &quot;Read `geometry.faceVertexUvs[0]` and inspect the first entry, then confirm the array length matches the face count.&quot;,
     &quot;expected&quot;: &quot;`faceVertexUvs[0]` has 32 entries; entry 0 is [(0,0), (0,0.25), (0.25,0.25)] in that vertex order.&quot;,
+    &quot;observation&quot;: &quot;geometry&quot;,
+    &quot;tolerance&quot;: &quot;+/- 0.0001 per UV component&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T05&quot;,
+    &quot;requirement_quote&quot;: &quot;returns `{ vertexCount, faceCount, minY, maxY }`, where `minY` and `maxY` are world-space Y extents (height * 10)&quot;,
+    &quot;action&quot;: &quot;Call `window.buildTerrain(HEIGHTS)` from the console with the fixture array and inspect the returned object.&quot;,
+    &quot;expected&quot;: &quot;Returns `{ vertexCount: 25, faceCount: 32, minY: 0, maxY: 60 }`.&quot;,
+    &quot;observation&quot;: &quot;runtime&quot;,
+    &quot;tolerance&quot;: &quot;counts exact; minY/maxY +/- 0.001&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T06&quot;,
+    &quot;requirement_quote&quot;: &quot;accepts a rectangular 2D array (rows = Z, columns = X, at least 2x2), replaces the current terrain geometry on the existing mesh&quot;,
+    &quot;action&quot;: &quot;Call `window.buildTerrain([[0,0],[0,0]])` and then re-read the live scene mesh&#x27;s geometry.&quot;,
+    &quot;expected&quot;: &quot;The call returns `{ vertexCount: 4, faceCount: 2, minY: 0, maxY: 0 }` and the scene mesh now holds a geometry with 4 vertices and 2 faces (the previous 25-vertex geometry is gone).&quot;,
+    &quot;observation&quot;: &quot;geometry&quot;,
+    &quot;tolerance&quot;: &quot;counts exact; minY/maxY +/- 0.001&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T07&quot;,
+    &quot;requirement_quote&quot;: &quot;set `camera.position.set(40, 120, 160)` and `camera.lookAt(new THREE.Vector3(40, 0, 40))`&quot;,
+    &quot;action&quot;: &quot;After load, read the camera position and derive its world forward vector as the negated third column of `camera.matrixWorld`.&quot;,
+    &quot;expected&quot;: &quot;Camera position is (40, 120, 160) and the forward vector has dot product greater than 0.999 with normalize((0, -120, -120)).&quot;,
+    &quot;observation&quot;: &quot;camera&quot;,
+    &quot;tolerance&quot;: &quot;position +/- 0.5 units; direction dot &gt; 0.999 (about 2.6 degrees)&quot;,
+    &quot;critical&quot;: false
+  }
+]</pre></details><details><summary>自动修订题面及验收</summary><p>原始草稿保留供对照；自动修订不等于独立验证通过。<a href="drafts/editing-6a95d16cb234.corrected.json">下载修订 JSON</a></p><pre>You are editing the frozen demo at `basic_triangle/index.html` (three.js r49, loaded from `../lib/Three_r49.js`). The page currently builds one hand-written triangle from three `THREE.Vector3` vertices, pushes a single `THREE.Face3(0,1,2)`, calls `geom.computeFaceNormals()`, and renders once with `MeshNormalMaterial`. Keep the page self-contained (no network assets, no new libraries) and keep the existing `DOMContentLoaded` bootstrap and renderer creation. The baseline renders exactly once; after the edit, rendering happens inside `buildTerrain` on every call, and the initial load may render once more after the camera is positioned, so an extra render at load time is allowed. Replace the single triangle with a parametric heightmap terrain.
+
+1. Grid fixture and vertex layout. Use this inline fixture, where rows index Z and columns index X:
+`var HEIGHTS = [[0,1,2,1,0],[1,3,4,3,1],[2,4,6,4,2],[1,3,4,3,1],[0,1,2,1,0]];`
+The grid is 5 columns by 5 rows. Cell spacing is 20 units in X and 20 units in Z. The vertex for column `c` and row `r` sits at `x = c*20`, `y = HEIGHTS[r][c]*10`, `z = r*20`, and its index is `r*5 + c`. The terrain therefore has 25 vertices and spans X 0..80, Z 0..80, Y 0..60.
+
+2. Faces. For every cell `(c, r)` with `c` in 0..3 and `r` in 0..3, push exactly two triangles in this order, using `i(c,r) = r*5 + c`:
+- `Face3(i(c,r), i(c,r+1), i(c+1,r+1))`
+- `Face3(i(c,r), i(c+1,r+1), i(c+1,r))`
+The total face count must be 32, and every face normal produced by `computeFaceNormals()` must have a positive Y component.
+
+3. UVs. Push one entry into `geom.faceVertexUvs[0]` per face, in the same vertex order as that face. For a grid with `cols` columns and `rows` rows, the vertex at column `c`, row `r` gets `u = c/(cols-1)` and `v = r/(rows-1)`; for the 5x5 fixture that is `u = c/4` and `v = r/4`. The first face&#x27;s UVs are therefore `(0,0)`, `(0,0.25)`, `(0.25,0.25)`.
+
+4. Rebuild API. Expose a top-level `window.buildTerrain(heights)` that accepts a rectangular 2D array (rows = Z, columns = X, at least 2x2), replaces the current terrain geometry on the existing mesh, re-renders the scene once, and returns `{ vertexCount, faceCount, minY, maxY }`, where `minY` and `maxY` are world-space Y extents (height * 10). Hoist the renderer, scene, camera, and mesh references out of the `DOMContentLoaded` closure as needed so the function can reach them. On page load, call `window.buildTerrain(HEIGHTS)` with the fixture above.
+
+5. Camera. After the terrain is built, set `camera.position.set(40, 120, 160)` and `camera.lookAt(new THREE.Vector3(40, 0, 40))` so the whole terrain is framed, then render.
+
+6. Material. Keep `THREE.MeshNormalMaterial` on the terrain mesh; do not add lights, textures, or animation loops.</pre><pre>[
+  {
+    &quot;id&quot;: &quot;T01&quot;,
+    &quot;requirement_quote&quot;: &quot;The terrain therefore has 25 vertices and spans X 0..80, Z 0..80, Y 0..60.&quot;,
+    &quot;action&quot;: &quot;Load the page, locate the terrain mesh in the scene, and read its geometry vertex count and computed bounding box.&quot;,
+    &quot;expected&quot;: &quot;The terrain geometry has exactly 25 vertices, and its bounding box is X 0..80, Y 0..60, Z 0..80 (within 1e-3).&quot;,
+    &quot;observation&quot;: &quot;geometry&quot;,
+    &quot;tolerance&quot;: &quot;vertex count exact; bounding box +/- 0.001 units&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T02&quot;,
+    &quot;requirement_quote&quot;: &quot;The vertex for column `c` and row `r` sits at `x = c*20`, `y = HEIGHTS[r][c]*10`, `z = r*20`, and its index is `r*5 + c`.&quot;,
+    &quot;action&quot;: &quot;Read the terrain geometry&#x27;s vertices (in r49 `THREE.Geometry` these live in `geometry.vertices`; only if the candidate migrated to `BufferGeometry`, read the position attribute instead) and inspect the vertex at index 12 (column 2, row 2).&quot;,
+    &quot;expected&quot;: &quot;Vertex index 12 is at (40, 60, 40); vertex index 0 is at (0, 0, 0) and vertex index 24 is at (80, 0, 80).&quot;,
+    &quot;observation&quot;: &quot;geometry&quot;,
+    &quot;tolerance&quot;: &quot;+/- 0.001 units per component&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T03&quot;,
+    &quot;requirement_quote&quot;: &quot;The total face count must be 32, and every face normal produced by `computeFaceNormals()` must have a positive Y component.&quot;,
+    &quot;action&quot;: &quot;Count the faces in the terrain geometry and read every face normal after the page has rendered.&quot;,
+    &quot;expected&quot;: &quot;Exactly 32 faces, and all 32 face normals have a Y component strictly greater than 0 (the minimum observed value is about 0.577 for the steepest cell).&quot;,
+    &quot;observation&quot;: &quot;geometry&quot;,
+    &quot;tolerance&quot;: &quot;face count exact; normal Y sign strict, magnitude not scored&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T04&quot;,
+    &quot;requirement_quote&quot;: &quot;for the 5x5 fixture that is `u = c/4` and `v = r/4`. The first face&#x27;s UVs are therefore `(0,0)`, `(0,0.25)`, `(0.25,0.25)`.&quot;,
+    &quot;action&quot;: &quot;Read `geometry.faceVertexUvs[0]` and inspect the first entry, then confirm the array length matches the face count.&quot;,
+    &quot;expected&quot;: &quot;`faceVertexUvs[0]` has 32 entries; entry 0 is [(0,0), (0,0.25), (0.25,0.25)] in that vertex order, consistent with the general rule u = c/(cols-1), v = r/(rows-1) evaluated at cols = rows = 5.&quot;,
     &quot;observation&quot;: &quot;geometry&quot;,
     &quot;tolerance&quot;: &quot;+/- 0.0001 per UV component&quot;,
     &quot;critical&quot;: false
@@ -6902,7 +7977,7 @@ The total face count must be 32, and every face normal produced by `computeFaceN
   }
 ]</pre></details></article><article data-type="creation" data-variation="specific">
 <h2>077 · Fizz Can Choreography Bench</h2><p class="meta">创建 · specific · animation_data · creation-7af49c13f4d1</p>
-<p>自动静态复审：<strong>ERROR / 复核异常</strong> · 自动修订：<strong>暂无修订记录</strong></p>
+<p>自动静态复审：<strong>perfect</strong> · 自动修订：<strong>暂无修订记录</strong></p>
 <p><a href="https://github.com/Jossyboydgenius/Fizziy/tree/871d72d197af55b381c7416bb43626575ed5454f">Jossyboydgenius/Fizziy@871d72d197af</a> · <a href="drafts/creation-7af49c13f4d1.json">JSON</a> · <a href="drafts/creation-7af49c13f4d1.md">Markdown</a></p>
 <details><summary>查看题面</summary><pre>Build a single-page Three.js application called “Fizz Can Choreography Bench” from the clean starter. Use only local code and the inline fixture below; do not load models, textures, HDR files, fonts, or network resources. Work in meters, Y-up, with the can centered at the origin and its base at y = 0. The page must contain a full-window WebGL canvas, a flavor name readout, Previous/Next buttons, a Reset button, and a timeline range input.
 
@@ -7413,7 +8488,7 @@ Keep the scene responsive to window resize and use basic lighting so the weapons
   }
 ]</pre></details></article><article data-type="creation" data-variation="specific">
 <h2>082 · Panorama Hotspot Tour</h2><p class="meta">创建 · specific · cameras_picking · creation-8d5a1c9021e4</p>
-<p>自动静态复审：<strong>minor_revision</strong> · 自动修订：<strong>暂无修订记录</strong></p>
+<p>自动静态复审：<strong>minor_revision</strong> · 自动修订：<strong>corrected / 已自动修订</strong></p>
 <p><a href="https://github.com/DomonJi/panoVR/tree/63f32a9cf8445f88e15335b7fad9f0a2417af881">DomonJi/panoVR@63f32a9cf844</a> · <a href="drafts/creation-8d5a1c9021e4.json">JSON</a> · <a href="drafts/creation-8d5a1c9021e4.md">Markdown</a></p>
 <details><summary>查看题面</summary><pre>Build a self-contained Three.js page called &quot;Panorama Hotspot Tour&quot; from the clean starter. Use meters, Y-up, and no external assets, textures, models, or network requests. The scene is a cylindrical gallery wall of radius 8 m and height 6 m, centered on the Y axis with its base at y=0. Render the wall as an open-ended cylinder (radius 8, height 6, 64 radial segments) with `side: THREE.BackSide` and a neutral gray material. Add a floor disc at y=0 with radius 8 and a dark material. Place the camera at (0, 1.6, 0). The camera direction is defined by yaw θ in degrees and pitch φ in degrees: direction = (sin θ · cos φ, sin φ, −cos θ · cos φ). Yaw 0° looks toward −Z, 90° toward +X, 180° toward +Z, 270° toward −X. Pitch is positive upward. Clamp pitch to [−30, 30] and vertical FOV to [45, 90]. Initial view is yaw 0°, pitch 0°, FOV 75°.
 
@@ -7488,6 +8563,91 @@ For a hotspot at yaw θ, its center is (7.95·sin θ, y, −7.95·cos θ). Its n
     &quot;requirement_quote&quot;: &quot;Wheel zoom: each wheel event changes FOV by −sign(deltaY) × 5°, clamped to [45, 90].&quot;,
     &quot;action&quot;: &quot;Call setView(0,0,75); dispatch wheel with deltaY=-100; dispatch wheel with deltaY=100; call setView(0,0,48); dispatch wheel with deltaY=-100; call setView(0,0,88); dispatch wheel with deltaY=-100.&quot;,
     &quot;expected&quot;: &quot;FOV sequence is 80, 75, 45, 90.&quot;,
+    &quot;observation&quot;: &quot;camera&quot;,
+    &quot;tolerance&quot;: &quot;±0.1°&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T07&quot;,
+    &quot;requirement_quote&quot;: &quot;`window.setView(yaw, pitch, fov)` clamps pitch and FOV, wraps yaw into [0, 360), applies the view, and returns the applied `{yaw, pitch, fov}`.&quot;,
+    &quot;action&quot;: &quot;Call setView(370,45,30) and setView(-10,-45,100).&quot;,
+    &quot;expected&quot;: &quot;First returns {yaw:10,pitch:30,fov:45}; second returns {yaw:350,pitch:-30,fov:90}.&quot;,
+    &quot;observation&quot;: &quot;camera&quot;,
+    &quot;tolerance&quot;: &quot;±0.1°&quot;,
+    &quot;critical&quot;: false
+  }
+]</pre></details><details><summary>自动修订题面及验收</summary><p>原始草稿保留供对照；自动修订不等于独立验证通过。<a href="drafts/creation-8d5a1c9021e4.corrected.json">下载修订 JSON</a></p><pre>Build a self-contained Three.js page called &quot;Panorama Hotspot Tour&quot; from the clean starter. Use meters, Y-up, and no external assets, textures, models, or network requests. The scene is a cylindrical gallery wall of radius 8 m and height 6 m, centered on the Y axis with its base at y=0. The cylinder mesh is therefore positioned at y=3. Render the wall as an open-ended cylinder (radius 8, height 6, 64 radial segments) with `side: THREE.BackSide` and a neutral gray material. Add a floor disc at y=0 with radius 8 and a dark material. Place the camera at (0, 1.6, 0). The camera direction is defined by yaw θ in degrees and pitch φ in degrees: direction = (sin θ · cos φ, sin φ, −cos θ · cos φ). Yaw 0° looks toward −Z, 90° toward +X, 180° toward +Z, 270° toward −X. Pitch is positive upward. Clamp pitch to [−30, 30] and vertical FOV to [45, 90]. Initial view is yaw 0°, pitch 0°, FOV 75°.
+
+1. Add exactly four circular hotspot discs, each a `CircleGeometry` of radius 0.45 m, mounted 0.05 m inside the wall (radial distance 7.95 m) and facing the center. Their data are:
+H1: yaw 0°, y=1.6, color 0xff5533, target &quot;Atrium&quot;
+H2: yaw 90°, y=2.2, color 0x33aaff, target &quot;Workshop&quot;
+H3: yaw 180°, y=1.2, color 0x55cc66, target &quot;Garden&quot;
+H4: yaw 270°, y=2.8, color 0xffcc33, target &quot;Archive&quot;
+For a hotspot at yaw θ, its center is (7.95·sin θ, y, −7.95·cos θ). Its normal must point inward toward the cylinder axis.
+
+2. Pointer interaction: on pointer move, raycast from the camera through the pointer’s normalized device coordinates. If the ray hits a hotspot disc, set that hotspot as hovered, set the cursor to `pointer`, and scale the hovered disc to 1.15; otherwise clear hover and use `default` cursor. On click while a hotspot is hovered, make it active, set the camera yaw to that hotspot’s yaw, pitch to 0°, and FOV to 60°, and update a visible status line with id `status` to `Active: &lt;id&gt; — &lt;target&gt;`. Only one hotspot may be active; active disc scale is 1.25. Non-hovered, non-active discs use scale 1.0.
+
+3. Wheel zoom: each wheel event changes FOV by −sign(deltaY) × 5°, clamped to [45, 90]. Do not change yaw or pitch on wheel.
+
+4. Expose these top-level functions:
+- `window.setView(yaw, pitch, fov)` clamps pitch and FOV, wraps yaw into [0, 360), applies the view, and returns the applied `{yaw, pitch, fov}`.
+- `window.getView()` returns the current `{yaw, pitch, fov}`.
+- `window.pickAt(ndcX, ndcY)` raycasts at the given NDC coordinates and returns the hovered hotspot id or `null`.
+- `window.getHotspotState()` returns `{activeId, hoveredId, hotspots}` where `hotspots` is an array of `{id, yaw, y, target}` in H1–H4 order.
+
+5. Use a perspective camera with aspect ratio from the window and near/far 0.1/100. Add a `Reset View` button that calls `setView(0, 0, 75)`.
+
+6. The page must render continuously with `requestAnimationFrame`.</pre><pre>[
+  {
+    &quot;id&quot;: &quot;T01&quot;,
+    &quot;requirement_quote&quot;: &quot;The scene is a cylindrical gallery wall of radius 8 m and height 6 m, centered on the Y axis with its base at y=0.&quot;,
+    &quot;action&quot;: &quot;Inspect the scene graph for the gallery wall and floor meshes.&quot;,
+    &quot;expected&quot;: &quot;Cylinder geometry has radius 8, height 6, radialSegments 64, openEnded true, and BackSide material, with the cylinder mesh positioned at y=3 so its base sits at y=0; floor disc has radius 8 at y=0.&quot;,
+    &quot;observation&quot;: &quot;geometry&quot;,
+    &quot;tolerance&quot;: &quot;±0.01 m; radialSegments exactly 64&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T02&quot;,
+    &quot;requirement_quote&quot;: &quot;H1: yaw 0°, y=1.6, color 0xff5533, target \&quot;Atrium\&quot;&quot;,
+    &quot;action&quot;: &quot;Inspect the four hotspot disc meshes and their world positions, radii, and material colors.&quot;,
+    &quot;expected&quot;: &quot;H1 at (0,1.6,-7.95), H2 at (7.95,2.2,0), H3 at (0,1.2,7.95), H4 at (-7.95,2.8,0); each disc radius 0.45; colors match fixture.&quot;,
+    &quot;observation&quot;: &quot;geometry&quot;,
+    &quot;tolerance&quot;: &quot;±0.01 m; colors exact&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T03&quot;,
+    &quot;requirement_quote&quot;: &quot;Initial view is yaw 0°, pitch 0°, FOV 75°.&quot;,
+    &quot;action&quot;: &quot;Call window.getView() immediately after load.&quot;,
+    &quot;expected&quot;: &quot;getView() returns {yaw:0,pitch:0,fov:75}.&quot;,
+    &quot;observation&quot;: &quot;camera&quot;,
+    &quot;tolerance&quot;: &quot;±0.1°&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T04&quot;,
+    &quot;requirement_quote&quot;: &quot;`window.pickAt(ndcX, ndcY)` raycasts at the given NDC coordinates and returns the hovered hotspot id or `null`.&quot;,
+    &quot;action&quot;: &quot;Call setView(0,0,75) then pickAt(0,0); call setView(180,0,75) then pickAt(0,0); call pickAt(0.9,0.9).&quot;,
+    &quot;expected&quot;: &quot;pickAt returns \&quot;H1\&quot;, then \&quot;H3\&quot;, then null.&quot;,
+    &quot;observation&quot;: &quot;picking&quot;,
+    &quot;tolerance&quot;: &quot;exact id strings&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T05&quot;,
+    &quot;requirement_quote&quot;: &quot;On click while a hotspot is hovered, make it active, set the camera yaw to that hotspot’s yaw, pitch to 0°, and FOV to 60°, and update a visible status line with id `status` to `Active: &lt;id&gt; — &lt;target&gt;`.&quot;,
+    &quot;action&quot;: &quot;Call setView(0,0,75), pickAt(0,0), dispatch a click at canvas center, then read getView(), getHotspotState(), and #status.textContent.&quot;,
+    &quot;expected&quot;: &quot;getView() is {yaw:0,pitch:0,fov:60}; activeId is \&quot;H1\&quot;; status text is \&quot;Active: H1 — Atrium\&quot;.&quot;,
+    &quot;observation&quot;: &quot;picking&quot;,
+    &quot;tolerance&quot;: &quot;exact text; ±0.1°&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T06&quot;,
+    &quot;requirement_quote&quot;: &quot;Wheel zoom: each wheel event changes FOV by −sign(deltaY) × 5°, clamped to [45, 90].&quot;,
+    &quot;action&quot;: &quot;Call setView(0,0,75); dispatch wheel with deltaY=-100; dispatch wheel with deltaY=100; call setView(0,0,48); dispatch wheel with deltaY=-100; call setView(0,0,88); dispatch wheel with deltaY=-100.&quot;,
+    &quot;expected&quot;: &quot;FOV sequence is 80, 75, 53, 90.&quot;,
     &quot;observation&quot;: &quot;camera&quot;,
     &quot;tolerance&quot;: &quot;±0.1°&quot;,
     &quot;critical&quot;: false
@@ -7932,7 +9092,7 @@ function mulberry32(a) {
   }
 ]</pre></details></article><article data-type="editing" data-variation="casual">
 <h2>087 · Offline Depth Fixture and Click-to-Sample for depthcam_three.js</h2><p class="meta">修改 · casual · cameras_picking · editing-a9ec117f3524</p>
-<p>自动静态复审：<strong>minor_revision</strong> · 自动修订：<strong>暂无修订记录</strong></p>
+<p>自动静态复审：<strong>minor_revision</strong> · 自动修订：<strong>corrected / 已自动修订</strong></p>
 <p><a href="https://github.com/huningxin/depthcam_three.js/tree/64de4c9e42a9a83697ecfc85eca9633fc1412384">huningxin/depthcam_three.js@64de4c9e42a9</a> · <a href="drafts/editing-a9ec117f3524.json">JSON</a> · <a href="drafts/editing-a9ec117f3524.md">Markdown</a></p>
 <details><summary>查看题面</summary><pre>Could you make this depth-camera demo usable without a real camera? I&#x27;d like to open it with `?fixture=1` and have it skip the camera prompt, then build the same 640×480 point cloud from a generated depth image instead of the video. Use a centered rectangle that is half the frame width and half the frame height at depth 0.5, with the rest of the image at 1.0 so the shader discards it. Keep the existing point grid, shader projection, and mouse look-around/camera framing (camera starts at 0, 0, 500 and looks at 0, 0, -1000). I also want to click on the cloud and see the depth under the cursor; map the click to the 640×480 depth image and show the sampled depth in a small overlay or console. Please add a `window.depthcamState()` helper that returns `pointCount`, `visiblePointCount`, `cameraPosition` (x/y/z), and `lastPick.depth` so I can check it. The normal camera path should still work when `?fixture=1` is absent.</pre></details>
 <details><summary>查看原始验收检查（5 项）</summary><pre>[
@@ -7979,6 +9139,52 @@ function mulberry32(a) {
     &quot;expected&quot;: &quot;Initial camera position is (0, 0, 500) and the lookAt target is (0, 0, -1000); mouse movement still produces the baseline parallax lerp.&quot;,
     &quot;observation&quot;: &quot;camera&quot;,
     &quot;tolerance&quot;: &quot;position ±0.5 units; lookAt target ±0.5 units&quot;,
+    &quot;critical&quot;: false
+  }
+]</pre></details><details><summary>自动修订题面及验收</summary><p>原始草稿保留供对照；自动修订不等于独立验证通过。<a href="drafts/editing-a9ec117f3524.corrected.json">下载修订 JSON</a></p><pre>Could you make this depth-camera demo usable without a real camera? I&#x27;d like to open it with `?fixture=1` and have it skip the camera prompt, then build the same 640×480 point cloud from a generated depth image instead of the video. Use a centered rectangle that is half the frame width and half the frame height at depth 0.5, with the rest of the image at 1.0 so the shader discards it. Keep the existing point grid, shader projection, and mouse look-around/camera framing (camera starts at 0, 0, 500 and looks at 0, 0, -1000), and the normal camera path should still work when `?fixture=1` is absent. I also want to click on the cloud and see the depth under the cursor; map the click to the 640×480 depth image and show the sampled depth in a small overlay or console. Please add a `window.depthcamState()` helper that returns `pointCount`, `visiblePointCount`, `cameraPosition` (x/y/z), `cameraLookAt` (x/y/z), and `lastPick.depth` so I can check it.</pre><pre>[
+  {
+    &quot;id&quot;: &quot;T01&quot;,
+    &quot;requirement_quote&quot;: &quot;open it with `?fixture=1` and have it skip the camera prompt&quot;,
+    &quot;action&quot;: &quot;Load index.html with the query string ?fixture=1 in a browser with no camera permission granted; wait for the scene to initialize.&quot;,
+    &quot;expected&quot;: &quot;The page does not call getUserMedia or show a camera-permission prompt; the point-cloud scene and renderer are created, and window.depthcamState() is available.&quot;,
+    &quot;observation&quot;: &quot;runtime&quot;,
+    &quot;tolerance&quot;: &quot;no prompt; ready within 5 s&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T02&quot;,
+    &quot;requirement_quote&quot;: &quot;build the same 640×480 point cloud from a generated depth image&quot;,
+    &quot;action&quot;: &quot;In fixture mode, read window.depthcamState().pointCount and inspect the scene&#x27;s point geometry.&quot;,
+    &quot;expected&quot;: &quot;pointCount is 307200 (640 × 480), matching the baseline point grid.&quot;,
+    &quot;observation&quot;: &quot;geometry&quot;,
+    &quot;tolerance&quot;: &quot;exact integer&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T03&quot;,
+    &quot;requirement_quote&quot;: &quot;a centered rectangle that is half the frame width and half the frame height at depth 0.5&quot;,
+    &quot;action&quot;: &quot;In fixture mode, read window.depthcamState().visiblePointCount and compare it with the number of vertices whose normalized x and y both fall in the middle half of the frame.&quot;,
+    &quot;expected&quot;: &quot;visiblePointCount is 76800 (320 × 240), because the background at depth 1.0 is discarded by the shader.&quot;,
+    &quot;observation&quot;: &quot;geometry&quot;,
+    &quot;tolerance&quot;: &quot;exact integer&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T04&quot;,
+    &quot;requirement_quote&quot;: &quot;click on the cloud and see the depth under the cursor; map the click to the 640×480 depth image and show the sampled depth in a small overlay or console&quot;,
+    &quot;action&quot;: &quot;In fixture mode, dispatch a click at the center of the WebGL canvas, then read window.depthcamState().lastPick.depth and inspect the overlay or console output.&quot;,
+    &quot;expected&quot;: &quot;lastPick.depth is 0.5, the depth of the centered rectangle at the canvas center, and the overlay or console shows the sampled depth (for example, contains 0.5 or 0.50).&quot;,
+    &quot;observation&quot;: &quot;picking&quot;,
+    &quot;tolerance&quot;: &quot;depth ±0.01; displayed value matches within ±0.01&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T05&quot;,
+    &quot;requirement_quote&quot;: &quot;camera starts at 0, 0, 500 and looks at 0, 0, -1000), and the normal camera path should still work when `?fixture=1` is absent.&quot;,
+    &quot;action&quot;: &quot;In fixture mode, read window.depthcamState().cameraPosition and window.depthcamState().cameraLookAt; then load index.html without ?fixture=1 and observe startup.&quot;,
+    &quot;expected&quot;: &quot;Initial camera position is (0, 0, 500) and cameraLookAt is (0, 0, -1000); without ?fixture=1 the page follows the normal camera path (attempts getUserMedia or shows a camera prompt) and does not enter fixture mode.&quot;,
+    &quot;observation&quot;: &quot;camera&quot;,
+    &quot;tolerance&quot;: &quot;position ±0.5 units; lookAt target ±0.5 units; non-fixture path attempts camera acquisition&quot;,
     &quot;critical&quot;: false
   }
 ]</pre></details></article><article data-type="creation" data-variation="technical">
@@ -8343,7 +9549,7 @@ HUD and test hooks. Show a text HUD with the selected id (or `none`), camera pos
   }
 ]</pre></details></article><article data-type="editing" data-variation="technical">
 <h2>091 · Deterministic path-following animation with an offline fixture and debug API</h2><p class="meta">修改 · technical · animation_data · editing-b1c563b5c8c6</p>
-<p>自动静态复审：<strong>minor_revision</strong> · 自动修订：<strong>暂无修订记录</strong></p>
+<p>自动静态复审：<strong>minor_revision</strong> · 自动修订：<strong>corrected / 已自动修订</strong></p>
 <p><a href="https://github.com/wass08/r3f-sims-online-part-4/tree/1539ce28d59de186e967767e690bb57d5fbb11dd">wass08/r3f-sims-online-part-4@1539ce28d59d</a> · <a href="drafts/editing-b1c563b5c8c6.json">JSON</a> · <a href="drafts/editing-b1c563b5c8c6.md">Markdown</a></p>
 <details><summary>查看题面</summary><pre>Goal: make character path-following in the React Three Fiber client deterministic and inspectable, and let the scene run without the Socket.IO server.
 
@@ -8423,6 +9629,83 @@ Requirements:
     &quot;tolerance&quot;: &quot;+/-0.5 grid cells on the x axis&quot;,
     &quot;critical&quot;: false
   }
+]</pre></details><details><summary>自动修订题面及验收</summary><p>原始草稿保留供对照；自动修订不等于独立验证通过。<a href="drafts/editing-b1c563b5c8c6.corrected.json">下载修订 JSON</a></p><pre>Goal: make character path-following in the React Three Fiber client deterministic and inspectable, and let the scene run without the Socket.IO server.
+
+Context: `client/src/components/Experience.jsx` renders one `&lt;AnimatedWoman&gt;` per entry in `charactersAtom`, passing `path={character.path}` and `position={gridToVector3(character.position)}`. `mapAtom` is `null` until the server&#x27;s `hello` event arrives, and `Experience` calls `useState(map.items)`, so the client currently cannot render without a server.
+
+Requirements:
+
+1. Offline fixture. If no `hello` event has been received within 1.5 s of mount, seed `mapAtom` with `{ size: [10, 10], gridDivision: 2, items: [] }` and `charactersAtom` with exactly one character `{ id: &quot;local&quot;, position: [2, 2], path: [] }`. The floor plane and that character must render, and the fixture character must be a scene object named `character-local`. If `hello` arrives later, server data wins and the fixture character is removed.
+
+2. Deterministic path following. A character with a non-empty `path` moves toward `path[pathIndex]` at a constant 2.0 grid cells per second. `pathIndex` starts at 0. When the character is within 1e-6 of `path[pathIndex]`, `pathIndex` increments and any leftover distance is applied to the next segment within the same step, so the character never overshoots a waypoint. When `pathIndex === path.length`, the character stops exactly on the last waypoint and `pathIndex` stays at `path.length`.
+
+3. Frame-rate independence. Per-frame advancement must use the frame delta (speed * delta), not a fixed per-frame constant, so the distance travelled over a given wall-clock interval is the same at 30 fps and 144 fps.
+
+4. Heading. While moving, the character&#x27;s rotation about world Y is `Math.atan2(dgx, dgy)` radians, where `(dgx, dgy)` is the normalized grid-space direction to the current target waypoint (grid +x maps to world +x, grid +y maps to world +z). When idle, the yaw keeps its last value.
+
+5. Animation clip. The active clip is `Run` while the character is moving and `Idle` when `pathIndex === path.length`.
+
+6. Debug API. Expose these on `window`:
+   - `setCharacterPath(id, path)`: replace that character&#x27;s path with an array of `[gx, gy]` grid waypoints and reset `pathIndex` to 0.
+   - `setAutoAdvance(enabled)`: when `false`, the render loop stops advancing characters; default `true`.
+   - `advanceSimulation(seconds)`: advance every character by `seconds` of simulated time using fixed 1/60 s sub-steps (clamping the final sub-step so the total advanced time equals `seconds`), regardless of `setAutoAdvance`, and return `logCharacterState()`.
+   - `logCharacterState()`: return an array of `{ id, gridPosition: [gx, gy], pathIndex, pathLength, yaw, clip }` for every character, where `gridPosition` is the current continuous grid position.
+
+7. Preserve the existing build-mode editor, drop validation, and socket event handling.</pre><pre>[
+  {
+    &quot;id&quot;: &quot;T01&quot;,
+    &quot;requirement_quote&quot;: &quot;moves toward `path[pathIndex]` at a constant 2.0 grid cells per second&quot;,
+    &quot;action&quot;: &quot;Load the client with no Socket.IO server, wait for the offline fixture, call `window.setAutoAdvance(false)`, then `window.setCharacterPath(\&quot;local\&quot;, [[2,2],[12,2]])`, then `window.advanceSimulation(1.0)` and read the returned array.&quot;,
+    &quot;expected&quot;: &quot;One entry with id \&quot;local\&quot;, `gridPosition` approximately [4.0, 2.0], `pathIndex` equal to 1, `pathLength` equal to 2, and `clip` equal to \&quot;Run\&quot;.&quot;,
+    &quot;observation&quot;: &quot;serialization&quot;,
+    &quot;tolerance&quot;: &quot;gridPosition within +/-0.05 grid cells on each axis; pathIndex and pathLength exact&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T02&quot;,
+    &quot;requirement_quote&quot;: &quot;When `pathIndex === path.length`, the character stops exactly on the last waypoint&quot;,
+    &quot;action&quot;: &quot;From a fresh page load with no server, wait 2 s for the offline fixture, call `window.setAutoAdvance(false)`, `window.setCharacterPath(\&quot;local\&quot;, [[2,2],[12,2]])`, then `window.advanceSimulation(5.5)` and read the returned array.&quot;,
+    &quot;expected&quot;: &quot;`gridPosition` approximately [12.0, 2.0] (clamped at the final waypoint, no overshoot), `pathIndex` equal to 2, `pathLength` equal to 2, and `clip` equal to \&quot;Idle\&quot;.&quot;,
+    &quot;observation&quot;: &quot;animation&quot;,
+    &quot;tolerance&quot;: &quot;gridPosition within +/-0.05 grid cells; pathIndex and clip exact&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T03&quot;,
+    &quot;requirement_quote&quot;: &quot;the character&#x27;s rotation about world Y is `Math.atan2(dgx, dgy)` radians&quot;,
+    &quot;action&quot;: &quot;With the offline fixture active, call `window.setAutoAdvance(false)`, `window.setCharacterPath(\&quot;local\&quot;, [[2,2],[12,2]])`, `window.advanceSimulation(0.5)`, then read `yaw` from `window.logCharacterState()` and also read the live scene object named `character-local` to compare its world Y rotation.&quot;,
+    &quot;expected&quot;: &quot;`yaw` is approximately 1.5708 rad (pi/2) for travel along grid +x, and the live object&#x27;s rotation.y matches the reported `yaw`.&quot;,
+    &quot;observation&quot;: &quot;transforms&quot;,
+    &quot;tolerance&quot;: &quot;yaw within +/-0.01 rad; live rotation.y within +/-0.01 rad of the reported yaw&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T04&quot;,
+    &quot;requirement_quote&quot;: &quot;If no `hello` event has been received within 1.5 s of mount&quot;,
+    &quot;action&quot;: &quot;Load the client with the Socket.IO server stopped and wait 2.5 s, then inspect the rendered scene and call `window.logCharacterState()`.&quot;,
+    &quot;expected&quot;: &quot;A floor plane is rendered, exactly one character object named `character-local` exists, and `logCharacterState()` returns a single entry with id \&quot;local\&quot; and `gridPosition` approximately [2.0, 2.0].&quot;,
+    &quot;observation&quot;: &quot;geometry&quot;,
+    &quot;tolerance&quot;: &quot;gridPosition within +/-0.05 grid cells; entry count exact&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T05&quot;,
+    &quot;requirement_quote&quot;: &quot;return an array of `{ id, gridPosition: [gx, gy], pathIndex, pathLength, yaw, clip }` for every character&quot;,
+    &quot;action&quot;: &quot;Call `window.logCharacterState()` with the offline fixture active and inspect the shape of the returned value.&quot;,
+    &quot;expected&quot;: &quot;The return value is an array; each element has exactly the keys `id`, `gridPosition`, `pathIndex`, `pathLength`, `yaw`, `clip`; `gridPosition` is a two-element numeric array; `pathIndex` and `pathLength` are numbers; `clip` is a string.&quot;,
+    &quot;observation&quot;: &quot;serialization&quot;,
+    &quot;tolerance&quot;: &quot;qualitative&quot;,
+    &quot;critical&quot;: false
+  },
+  {
+    &quot;id&quot;: &quot;T06&quot;,
+    &quot;requirement_quote&quot;: &quot;Per-frame advancement must use the frame delta (speed * delta)&quot;,
+    &quot;action&quot;: &quot;With the offline fixture active and `setAutoAdvance` left at its default, call `window.setCharacterPath(\&quot;local\&quot;, [[2,2],[12,2]])`, wait 1000 ms of wall-clock time in a visible tab, then read `gridPosition` from `window.logCharacterState()`.&quot;,
+    &quot;expected&quot;: &quot;The character has advanced roughly 2.0 grid cells along +x, i.e. `gridPosition[0]` is near 4.0, showing that advancement scales with elapsed time rather than with a fixed per-frame constant.&quot;,
+    &quot;observation&quot;: &quot;runtime&quot;,
+    &quot;tolerance&quot;: &quot;+/-0.5 grid cells on the x axis&quot;,
+    &quot;critical&quot;: false
+  }
 ]</pre></details></article><article data-type="creation" data-variation="casual">
 <h2>092 · Campfire Drift Simulator</h2><p class="meta">创建 · casual · animation_data · creation-b77da6300213</p>
 <p>自动静态复审：<strong>perfect</strong> · 自动修订：<strong>暂无修订记录</strong></p>
@@ -8476,7 +9759,7 @@ Requirements:
   }
 ]</pre></details></article><article data-type="editing" data-variation="technical">
 <h2>093 · Deterministic Bloch State-Transition Animation and Trail</h2><p class="meta">修改 · technical · animation_data · editing-c119be66629c</p>
-<p>自动静态复审：<strong>ERROR / 复核异常</strong> · 自动修订：<strong>暂无修订记录</strong></p>
+<p>自动静态复审：<strong>minor_revision</strong> · 自动修订：<strong>corrected / 已自动修订</strong></p>
 <p><a href="https://github.com/Teddy55Codes/BlochSphere/tree/731a7ce2f33cd7f7ae8de2f732348195e15673cc">Teddy55Codes/BlochSphere@731a7ce2f33c</a> · <a href="drafts/editing-c119be66629c.json">JSON</a> · <a href="drafts/editing-c119be66629c.md">Markdown</a></p>
 <details><summary>查看题面</summary><pre>Extend the existing Interactive Bloch Sphere demo so every qubit state change is animated deterministically. Preserve the current sphere wireframe, axis arrows, six basis dots and labels, OrbitControls camera, lil-gui folders, and the α/β/θ/φ info readout. Do not replace the existing Qubit/Gates math.
 
@@ -8542,6 +9825,80 @@ Requirements:
     &quot;expected&quot;: &quot;Text contains Alpha, Beta, φ: 90° and θ: 90° (or equivalent formatting) and contains no NaN values.&quot;,
     &quot;observation&quot;: &quot;ui_state&quot;,
     &quot;tolerance&quot;: &quot;qualitative&quot;,
+    &quot;critical&quot;: false
+  }
+]</pre></details><details><summary>自动修订题面及验收</summary><p>原始草稿保留供对照；自动修订不等于独立验证通过。<a href="drafts/editing-c119be66629c.corrected.json">下载修订 JSON</a></p><pre>Extend the existing Interactive Bloch Sphere demo so every qubit state change is animated deterministically. Preserve the current sphere wireframe, axis arrows, six basis dots and labels, OrbitControls camera, lil-gui folders, and the α/β/θ/φ info readout. Do not replace the existing Qubit/Gates math.
+
+1. Expose the live widget as `window.blochSphere` and add `window.log_stat()` that returns a plain object `{theta, phi, animating, progress, arrowDirection}`. `theta` and `phi` are the qubit angles in radians from `Qubit.polarCoordinates()` (the target state after a click); `arrowDirection` is the current state-arrow tip direction as a unit `[x,y,z]` array; `progress` is 0 before a transition, 1 after completion, and otherwise the eased progress. `log_stat()` must not mutate the qubit or scene.
+
+2. When `setState(state)` or `applyGate(gate)` changes the qubit, animate the state arrow from its current orientation to the new target over exactly 600 ms. Use smoothstep easing `s = t*t*(3-2*t)` with `t = clamp(elapsed/600, 0, 1)`. At `t=0` the arrow must equal the pre-change orientation; at `t=1` it must equal the target orientation computed by the existing `polarCoordinates()` and nested Y/X rotation scheme. No CSS transitions.
+
+3. If another state or gate is applied while a transition is running, start a new 600 ms transition from the current interpolated arrow orientation, not from the previous target, and reset `progress` to 0. When a transition completes, set the exact target orientation and `animating=false`.
+
+4. Add a `THREE.Line` named `stateTrail` to the scene. During each transition, sample the arrow tip position at `i * 25` ms for `i = 0..23` (24 vertices) and update the line geometry. Clear the trail at the start of every transition by resetting all 24 vertices to the current arrow tip position. The line must use `LineBasicMaterial` with color `0xff8800` and opacity `0.6`, and must be hidden before the first transition. The trail vertices must lie at the arrow tip radius (16 units from the origin), not at the sphere radius.
+
+5. Keep the existing GUI labels and button order. The info readout must continue to show α, β, φ and θ in degrees. Resetting to a basis state must clear any in-flight animation and trail before starting the new transition.</pre><pre>[
+  {
+    &quot;id&quot;: &quot;T01&quot;,
+    &quot;requirement_quote&quot;: &quot;Expose the live widget as `window.blochSphere` and add `window.log_stat()`&quot;,
+    &quot;action&quot;: &quot;Load the page, wait for the first render, and call `window.log_stat()` before any interaction.&quot;,
+    &quot;expected&quot;: &quot;Returns an object with numeric theta/phi, boolean animating=false, progress=0, and a 3-element unit arrowDirection; `window.blochSphere` is the live instance.&quot;,
+    &quot;observation&quot;: &quot;runtime&quot;,
+    &quot;tolerance&quot;: &quot;theta/phi ±0.02 rad; arrowDirection length 1 ±0.01&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T02&quot;,
+    &quot;requirement_quote&quot;: &quot;animate the state arrow from its current orientation to the new target over exactly 600 ms&quot;,
+    &quot;action&quot;: &quot;Click the |+⟩ button, then sample `window.log_stat()` at 0 ms, 300 ms, and 650 ms after the click.&quot;,
+    &quot;expected&quot;: &quot;At 0 ms arrowDirection is near |0⟩ (0,1,0); at 300 ms progress≈0.5 and direction is approximately (0,0.707,0.707); at 650 ms animating=false, progress=1, and direction is the |+⟩ target (0,0,1).&quot;,
+    &quot;observation&quot;: &quot;animation&quot;,
+    &quot;tolerance&quot;: &quot;time ±30 ms; direction ±0.09 (covers smoothstep progress 0.425–0.575 at the 300 ms sample)&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T03&quot;,
+    &quot;requirement_quote&quot;: &quot;Add a `THREE.Line` named `stateTrail` to the scene.&quot;,
+    &quot;action&quot;: &quot;After clicking |+⟩ and waiting 650 ms, inspect the scene children for `stateTrail`.&quot;,
+    &quot;expected&quot;: &quot;A THREE.Line named stateTrail exists with exactly 24 position vertices, LineBasicMaterial color 0xff8800 and opacity 0.6, and world-space vertices at radius 16 ±0.1 from the origin.&quot;,
+    &quot;observation&quot;: &quot;geometry&quot;,
+    &quot;tolerance&quot;: &quot;vertex count exactly 24; radius ±0.1&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T04&quot;,
+    &quot;requirement_quote&quot;: &quot;If another state or gate is applied while a transition is running, start a new 600 ms transition from the current interpolated arrow orientation&quot;,
+    &quot;action&quot;: &quot;Click H, wait 200 ms, click T, then sample `window.log_stat()` immediately and again 650 ms after the second click.&quot;,
+    &quot;expected&quot;: &quot;Immediately after the second click progress resets near 0 and arrowDirection equals the interrupted interpolated direction, not the H target; after 650 ms animating=false and direction matches T applied to H, approximately (0.707,0,0.707).&quot;,
+    &quot;observation&quot;: &quot;animation&quot;,
+    &quot;tolerance&quot;: &quot;progress ±0.05; direction ±0.03&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T05&quot;,
+    &quot;requirement_quote&quot;: &quot;When a transition completes, set the exact target orientation and `animating=false`.&quot;,
+    &quot;action&quot;: &quot;Click |1⟩ and wait 700 ms; inspect `window.log_stat()`, `qubitAnchor.rotation.y`, and `qubitArrow.rotation.x`.&quot;,
+    &quot;expected&quot;: &quot;animating=false, progress=1, arrowDirection=(0,-1,0), theta=π, phi=0; the nested rotations produce the |1⟩ pole.&quot;,
+    &quot;observation&quot;: &quot;transforms&quot;,
+    &quot;tolerance&quot;: &quot;theta ±0.02 rad; direction ±0.02&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T06&quot;,
+    &quot;requirement_quote&quot;: &quot;Resetting to a basis state must clear any in-flight animation and trail before starting the new transition.&quot;,
+    &quot;action&quot;: &quot;Click |+⟩, wait 200 ms, then click |1⟩; within ~30 ms of the second click inspect `window.log_stat()` and the `stateTrail` position attribute, then inspect both again 700 ms after the second click.&quot;,
+    &quot;expected&quot;: &quot;Immediately after the reset click animating=true, progress≈0, and all 24 trail vertices lie within 0.5 units of the current arrow tip, so no vertex from the interrupted |+⟩ path survives; after 700 ms animating=false, progress=1, arrowDirection=(0,-1,0), and the trail contains only samples from the |1⟩ transition.&quot;,
+    &quot;observation&quot;: &quot;animation&quot;,
+    &quot;tolerance&quot;: &quot;progress ±0.05; vertex-to-tip distance ±0.5; direction ±0.03&quot;,
+    &quot;critical&quot;: true
+  },
+  {
+    &quot;id&quot;: &quot;T07&quot;,
+    &quot;requirement_quote&quot;: &quot;Preserve the current sphere wireframe, axis arrows, six basis dots and labels, OrbitControls camera, lil-gui folders, and the α/β/θ/φ info readout.&quot;,
+    &quot;action&quot;: &quot;Load the page, walk the scene graph and DOM, then click |+i⟩ and read the text content of `#interactive-blochsphere-info`.&quot;,
+    &quot;expected&quot;: &quot;Scene still contains the three great-circle wireframe LineSegments, six axis ArrowHelpers, and six basis dots each carrying a text sprite; the lil-gui folders and button labels/order are unchanged; OrbitControls still orbits the camera on drag; the info text contains Alpha, Beta, φ: 90° and θ: 90° (or equivalent formatting) with no NaN values.&quot;,
+    &quot;observation&quot;: &quot;ui_state&quot;,
+    &quot;tolerance&quot;: &quot;qualitative; object counts exact&quot;,
     &quot;critical&quot;: false
   }
 ]</pre></details></article><article data-type="editing" data-variation="casual">

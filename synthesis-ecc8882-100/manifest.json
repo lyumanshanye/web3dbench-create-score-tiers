@@ -90,34 +90,34 @@
   "static_review_summary": {
     "selected_100": {
       "draft_count": 100,
-      "review_errors": 14,
+      "review_errors": 5,
       "review_decisions": {
-        "perfect": 18,
-        "minor_revision": 68,
-        "major_revision": 0,
+        "perfect": 21,
+        "minor_revision": 72,
+        "major_revision": 2,
         "unusable": 0,
         "pending": 0
       },
       "auto_correction_statuses": {
-        "corrected": 49,
-        "correction_failed": 3,
-        "no_record": 48
+        "corrected": 68,
+        "correction_failed": 4,
+        "no_record": 28
       }
     },
     "all_drafts": {
       "draft_count": 108,
-      "review_errors": 15,
+      "review_errors": 6,
       "review_decisions": {
-        "perfect": 22,
-        "minor_revision": 71,
-        "major_revision": 0,
+        "perfect": 25,
+        "minor_revision": 75,
+        "major_revision": 2,
         "unusable": 0,
         "pending": 0
       },
       "auto_correction_statuses": {
-        "corrected": 52,
-        "correction_failed": 3,
-        "no_record": 53
+        "corrected": 71,
+        "correction_failed": 4,
+        "no_record": 33
       }
     }
   },
@@ -178,7 +178,7 @@
       },
       "static_review_decision": "minor_revision",
       "review_status": "completed",
-      "auto_correction_status": "no_record"
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "creation-0c752d1c5257",
@@ -236,7 +236,7 @@
       },
       "static_review_decision": "minor_revision",
       "review_status": "completed",
-      "auto_correction_status": "no_record"
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "creation-17ba9dbcf7be",
@@ -291,10 +291,9 @@
         "commit": "e7c9e4865ed2e7692d1c7ac2562090fdcf802a30",
         "url": "https://github.com/petrbroz/forge-potree-demo/tree/e7c9e4865ed2e7692d1c7ac2562090fdcf802a30"
       },
-      "static_review_decision": null,
-      "review_status": "error",
-      "auto_correction_status": "no_record",
-      "review_error_category": "empty_response"
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "editing-25c7e7224306",
@@ -332,7 +331,7 @@
       },
       "static_review_decision": "minor_revision",
       "review_status": "completed",
-      "auto_correction_status": "no_record"
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "creation-30262a9ecb8e",
@@ -387,10 +386,9 @@
         "commit": "16154f91eeafcb92779b8a98f1dc1d4624645054",
         "url": "https://github.com/halvves/three-quickvr/tree/16154f91eeafcb92779b8a98f1dc1d4624645054"
       },
-      "static_review_decision": null,
-      "review_status": "error",
-      "auto_correction_status": "no_record",
-      "review_error_category": "empty_response"
+      "static_review_decision": "perfect",
+      "review_status": "completed",
+      "auto_correction_status": "no_record"
     },
     {
       "sample_id": "creation-3c8f8feb206e",
@@ -464,10 +462,9 @@
         "commit": "6132de3128a041f3c4ac3aa49f03cb9f137ab61a",
         "url": "https://github.com/gjmolter/web-3dmodel-threejs/tree/6132de3128a041f3c4ac3aa49f03cb9f137ab61a"
       },
-      "static_review_decision": null,
-      "review_status": "error",
-      "auto_correction_status": "no_record",
-      "review_error_category": "empty_response"
+      "static_review_decision": "perfect",
+      "review_status": "completed",
+      "auto_correction_status": "no_record"
     },
     {
       "sample_id": "editing-501e0329adc2",
@@ -505,7 +502,7 @@
       },
       "static_review_decision": "minor_revision",
       "review_status": "completed",
-      "auto_correction_status": "no_record"
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "creation-56d00cb987e0",
@@ -560,10 +557,9 @@
         "commit": "05ed4388e9cdd8b03ec2cd2db1714813dd73e900",
         "url": "https://github.com/rock-biter/vertigo-effect-01/tree/05ed4388e9cdd8b03ec2cd2db1714813dd73e900"
       },
-      "static_review_decision": null,
-      "review_status": "error",
-      "auto_correction_status": "no_record",
-      "review_error_category": "empty_response"
+      "static_review_decision": "major_revision",
+      "review_status": "completed",
+      "auto_correction_status": "no_record"
     },
     {
       "sample_id": "creation-62291e288e05",
@@ -580,10 +576,9 @@
         "commit": "82ac158de23d30234d89f2169a0f07ab827dcef4",
         "url": "https://github.com/lbelfield/augmented-reality/tree/82ac158de23d30234d89f2169a0f07ab827dcef4"
       },
-      "static_review_decision": null,
-      "review_status": "error",
-      "auto_correction_status": "no_record",
-      "review_error_category": "empty_response"
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "creation-6dcb309dc19d",
@@ -660,7 +655,7 @@
       },
       "static_review_decision": "minor_revision",
       "review_status": "completed",
-      "auto_correction_status": "no_record"
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "editing-79ae4359ef67",
@@ -677,10 +672,9 @@
         "commit": "7649821f4b59bb2a49327a4b3b83e9dc656c1724",
         "url": "https://github.com/juniorxsound/Metaball_Simulation/tree/7649821f4b59bb2a49327a4b3b83e9dc656c1724"
       },
-      "static_review_decision": null,
-      "review_status": "error",
-      "auto_correction_status": "no_record",
-      "review_error_category": "empty_response"
+      "static_review_decision": "major_revision",
+      "review_status": "completed",
+      "auto_correction_status": "no_record"
     },
     {
       "sample_id": "editing-7ab9ce0f3c36",
@@ -1081,7 +1075,7 @@
       },
       "static_review_decision": "minor_revision",
       "review_status": "completed",
-      "auto_correction_status": "no_record"
+      "auto_correction_status": "correction_failed"
     },
     {
       "sample_id": "creation-f47535ce8e80",
@@ -1157,7 +1151,7 @@
       },
       "static_review_decision": "minor_revision",
       "review_status": "completed",
-      "auto_correction_status": "no_record"
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "editing-05a5d4675bf2",
@@ -1176,7 +1170,7 @@
       },
       "static_review_decision": "minor_revision",
       "review_status": "completed",
-      "auto_correction_status": "no_record"
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "editing-063f64e4965b",
@@ -1328,7 +1322,7 @@
       },
       "static_review_decision": "minor_revision",
       "review_status": "completed",
-      "auto_correction_status": "no_record"
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "editing-366798c45833",
@@ -1347,7 +1341,7 @@
       },
       "static_review_decision": "minor_revision",
       "review_status": "completed",
-      "auto_correction_status": "no_record"
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "creation-39bf4fd6927b",
@@ -1423,7 +1417,7 @@
       },
       "static_review_decision": "minor_revision",
       "review_status": "completed",
-      "auto_correction_status": "no_record"
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "editing-433df876adb3",
@@ -1442,7 +1436,7 @@
       },
       "static_review_decision": "minor_revision",
       "review_status": "completed",
-      "auto_correction_status": "no_record"
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "creation-4743b51a9d83",
@@ -1497,10 +1491,9 @@
         "commit": "bf6c95167b43a8dced502d5e967163eea3242ef6",
         "url": "https://github.com/avansel/viewer/tree/bf6c95167b43a8dced502d5e967163eea3242ef6"
       },
-      "static_review_decision": null,
-      "review_status": "error",
-      "auto_correction_status": "no_record",
-      "review_error_category": "empty_response"
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "editing-5b1b58f67c3b",
@@ -1557,7 +1550,7 @@
       },
       "static_review_decision": "minor_revision",
       "review_status": "completed",
-      "auto_correction_status": "no_record"
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "editing-74b1fd0718ca",
@@ -1593,10 +1586,9 @@
         "commit": "871d72d197af55b381c7416bb43626575ed5454f",
         "url": "https://github.com/Jossyboydgenius/Fizziy/tree/871d72d197af55b381c7416bb43626575ed5454f"
       },
-      "static_review_decision": null,
-      "review_status": "error",
-      "auto_correction_status": "no_record",
-      "review_error_category": "empty_response"
+      "static_review_decision": "perfect",
+      "review_status": "completed",
+      "auto_correction_status": "no_record"
     },
     {
       "sample_id": "editing-7d897f4e2cae",
@@ -1691,7 +1683,7 @@
       },
       "static_review_decision": "minor_revision",
       "review_status": "completed",
-      "auto_correction_status": "no_record"
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "creation-9301dc1ed531",
@@ -1787,7 +1779,7 @@
       },
       "static_review_decision": "minor_revision",
       "review_status": "completed",
-      "auto_correction_status": "no_record"
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "creation-aa9b09d9a569",
@@ -1863,7 +1855,7 @@
       },
       "static_review_decision": "minor_revision",
       "review_status": "completed",
-      "auto_correction_status": "no_record"
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "creation-b77da6300213",
@@ -1899,10 +1891,9 @@
         "commit": "731a7ce2f33cd7f7ae8de2f732348195e15673cc",
         "url": "https://github.com/Teddy55Codes/BlochSphere/tree/731a7ce2f33cd7f7ae8de2f732348195e15673cc"
       },
-      "static_review_decision": null,
-      "review_status": "error",
-      "auto_correction_status": "no_record",
-      "review_error_category": "empty_response"
+      "static_review_decision": "minor_revision",
+      "review_status": "completed",
+      "auto_correction_status": "corrected"
     },
     {
       "sample_id": "editing-c5183ae1bc83",

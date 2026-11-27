@@ -82,5 +82,5 @@ Build a single-page Three.js app called “Aim Lab: Pointer Ray Observatory” f
 ]
 ```
 
-静态复审: ERROR / 复核异常（不代表题目不可用）
+静态复审: perfect
 自动修订: no_record

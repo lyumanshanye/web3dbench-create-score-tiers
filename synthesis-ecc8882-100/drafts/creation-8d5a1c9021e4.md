@@ -103,4 +103,4 @@ For a hotspot at yaw θ, its center is (7.95·sin θ, y, −7.95·cos θ). Its n
 ```
 
 静态复审: minor_revision
-自动修订: no_record
+自动修订: corrected

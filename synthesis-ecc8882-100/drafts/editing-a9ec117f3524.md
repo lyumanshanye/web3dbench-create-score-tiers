@@ -64,4 +64,4 @@ Could you make this depth-camera demo usable without a real camera? I'd like to 
 ```
 
 静态复审: minor_revision
-自动修订: no_record
+自动修订: corrected

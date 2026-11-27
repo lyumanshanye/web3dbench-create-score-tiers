@@ -72,5 +72,5 @@
   },
   "static_review_decision": "minor_revision",
   "review_status": "completed",
-  "auto_correction_status": "no_record"
+  "auto_correction_status": "corrected"
 }

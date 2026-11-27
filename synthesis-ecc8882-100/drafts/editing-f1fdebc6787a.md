@@ -82,4 +82,4 @@ Extend the existing WebGL SubD viewer with a deterministic Pick Lab mode for con
 ```
 
 静态复审: minor_revision
-自动修订: no_record
+自动修订: pending / 未修订成功

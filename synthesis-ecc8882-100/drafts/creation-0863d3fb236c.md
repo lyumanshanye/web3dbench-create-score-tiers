@@ -100,4 +100,4 @@ At md = 1200 the marker must be exactly at (45, -1175, 25). At md = 1500 it must
 ```
 
 静态复审: minor_revision
-自动修订: no_record
+自动修订: corrected

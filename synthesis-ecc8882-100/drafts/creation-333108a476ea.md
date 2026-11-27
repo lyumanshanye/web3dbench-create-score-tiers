@@ -93,5 +93,5 @@ Build a standalone Three.js browser app called “Projection Pick Bench” for t
 ]
 ```
 
-静态复审: ERROR / 复核异常（不代表题目不可用）
+静态复审: perfect
 自动修订: no_record

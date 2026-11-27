@@ -92,5 +92,5 @@ You are extending the existing Three.js metaball demo (index.html, js/app.js, js
 ]
 ```
 
-静态复审: ERROR / 复核异常（不代表题目不可用）
+静态复审: major_revision
 自动修订: no_record

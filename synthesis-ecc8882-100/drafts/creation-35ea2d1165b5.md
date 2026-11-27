@@ -85,4 +85,4 @@ Use tolerances of ±0.01 m for authored dimensions, positions, and camera values
 ```
 
 静态复审: minor_revision
-自动修订: no_record
+自动修订: corrected

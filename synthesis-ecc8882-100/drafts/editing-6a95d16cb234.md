@@ -99,4 +99,4 @@ The total face count must be 32, and every face normal produced by `computeFaceN
 ```
 
 静态复审: minor_revision
-自动修订: no_record
+自动修订: corrected

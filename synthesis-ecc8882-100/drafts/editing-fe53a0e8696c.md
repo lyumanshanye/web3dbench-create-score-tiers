@@ -89,4 +89,4 @@ You are extending the existing Vue 2 + three.js panorama viewer in `src/view/Mai
 ```
 
 静态复审: minor_revision
-自动修订: no_record
+自动修订: corrected

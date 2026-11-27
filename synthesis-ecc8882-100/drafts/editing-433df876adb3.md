@@ -64,4 +64,4 @@ Hey, I'm using this little three.js boilerplate and I'd like to make the cube cl
 ```
 
 静态复审: minor_revision
-自动修订: no_record
+自动修订: corrected

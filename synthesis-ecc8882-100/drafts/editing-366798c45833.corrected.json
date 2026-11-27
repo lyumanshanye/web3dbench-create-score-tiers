@@ -1,0 +1,63 @@
+{
+  "title": "Slope-aware terrain vertex banding with an inspection hook",
+  "family": "parametric_geometry",
+  "variation": "technical",
+  "requires_vision": false,
+  "candidate_instruction": "The project is a Vite + Three.js low-poly world. `src/world/Terrain.js` builds each chunk's terrain mesh and colors it by height alone. Rework that module so terrain shading is slope-aware and the mesh is easy to inspect. Keep `getHeight(x, z)` and the existing chunk-offset noise sampling exactly as they are, and keep the `MeshLambertMaterial` with `vertexColors: true` and `flatShading: true`.\n\n1. **Grid resolution.** Build the chunk plane with `CHUNK_SIZE` segments per side instead of `CHUNK_SIZE - 1`, rotated so it lies in the XZ plane with +Y up. Vertex spacing must be 1.0 world unit within 1e-4, so `geometry.attributes.position.count` equals `(CHUNK_SIZE + 1) ** 2` (1681 at the default `CHUNK_SIZE = 40`). Adjacent vertices along a row must differ by exactly 1.0 in X, and adjacent vertices along a column must differ by exactly 1.0 in Z; compare coordinate deltas, not Euclidean distance after Y displacement.\n\n2. **Slope query.** Add a public method `getSlope(x, z)` on `Terrain` that estimates terrain gradient magnitude with central differences at step `e = 0.5`: `sx = (getHeight(x + e, z) - getHeight(x - e, z)) / (2 * e)`, `sz = (getHeight(x, z + e) - getHeight(x, z - e)) / (2 * e)`, returning `Math.hypot(sx, sz)`. The returned value must match this formula within 1e-6.\n\n3. **Height + slope color bands.** For each vertex, evaluate these rules in order using the vertex's world position (local vertex plus the chunk world offset) and its height `h`:\n   - `h < WATER_LEVEL * MAX_HEIGHT + 0.2` → `COLORS.dirt` (4.7 at the default `WATER_LEVEL = 0.3` and `MAX_HEIGHT = 15`)\n   - else if `getSlope(worldX, worldZ) > 1.0` → `COLORS.stone`\n   - else if `h > MAX_HEIGHT * 0.7` → `COLORS.stone` (10.5 at the default `MAX_HEIGHT = 15`)\n   - else → `COLORS.grass`\n   Write the result into the `color` attribute as normalized RGB floats (checked within 1e-3 per channel).\n\n4. **Normals.** After displacing vertices and writing colors, call `computeVertexNormals()`; every normal in `geometry.attributes.normal` must be unit length within 1e-3, and the normal attribute count must equal the position attribute count.\n\n5. **Inspection hooks.** Name each terrain mesh `terrain`, keep the most recently built one at `window.__terrainMesh`, expose the live `Terrain` instance at `window.__terrain`, and expose `window.log_stat()` returning `{ vertices, dirt, grass, stone, minHeight, maxHeight }` for that mesh, where the three band counts sum to `vertices` and `minHeight`/`maxHeight` are exactly the minimum and maximum Y values in the mesh's `position` attribute (within 1e-4).\n\nDeclare the band thresholds and the slope step as named constants at the top of the module so they are easy to audit.",
+  "acceptance_checks": [
+    {
+      "id": "T01",
+      "requirement_quote": "Adjacent vertices along a row must differ by exactly 1.0 in X, and adjacent vertices along a column must differ by exactly 1.0 in Z",
+      "action": "Read window.__terrainMesh.geometry.attributes.position, count vertices, and measure |Δx| between adjacent vertices along a row and |Δz| between adjacent vertices along a column.",
+      "expected": "position.count === 1681 and adjacent coordinate deltas are exactly 1.0 in X and Z (|Δx| = 1.0 along rows, |Δz| = 1.0 along columns), with the plane lying in XZ and +Y up.",
+      "tolerance": "±1e-4 world units; exact integer count.",
+      "observation": "geometry",
+      "critical": true
+    },
+    {
+      "id": "T02",
+      "requirement_quote": "Add a public method `getSlope(x, z)` on `Terrain`",
+      "action": "Call window.__terrain.getSlope(x, z) at three sample points and compare each result against a manual central-difference computation using window.__terrain.getHeight with e = 0.5.",
+      "expected": "Returned values match Math.hypot((h(x+e,z)-h(x-e,z))/(2e), (h(x,z+e)-h(x,z-e))/(2e)) at every sample point.",
+      "tolerance": "1e-6 absolute.",
+      "observation": "geometry",
+      "critical": false
+    },
+    {
+      "id": "T03",
+      "requirement_quote": "else if `getSlope(worldX, worldZ) > 1.0` → `COLORS.stone`",
+      "action": "For every vertex of window.__terrainMesh, recompute world X/Z from the local position plus the mesh's world offset, height h via window.__terrain.getHeight, and slope s via window.__terrain.getSlope, then compare the stored color attribute against the four-band rule in priority order.",
+      "expected": "Each vertex color equals dirt when h < 4.7, stone when s > 1.0, stone when h > 10.5, and grass otherwise, in that priority order, matching the COLORS values.",
+      "tolerance": "1e-3 per color channel.",
+      "observation": "geometry",
+      "critical": true
+    },
+    {
+      "id": "T04",
+      "requirement_quote": "every normal in `geometry.attributes.normal` must be unit length within 1e-3, and the normal attribute count must equal the position attribute count",
+      "action": "Iterate geometry.attributes.normal and compute the length of each normal vector.",
+      "expected": "All normal lengths are within 1e-3 of 1.0 and the normal attribute count equals the position attribute count.",
+      "tolerance": "1e-3.",
+      "observation": "geometry",
+      "critical": false
+    },
+    {
+      "id": "T05",
+      "requirement_quote": "expose `window.log_stat()` returning `{ vertices, dirt, grass, stone, minHeight, maxHeight }`",
+      "action": "Call window.log_stat() after the world has loaded and cross-check its fields against window.__terrainMesh geometry.",
+      "expected": "vertices === 1681, dirt + grass + stone === vertices, and minHeight/maxHeight equal the exact minimum and maximum Y of the position attribute within 1e-4.",
+      "tolerance": "Exact integer counts; heights within 1e-4.",
+      "observation": "runtime",
+      "critical": false
+    },
+    {
+      "id": "T06",
+      "requirement_quote": "keep the `MeshLambertMaterial` with `vertexColors: true` and `flatShading: true`",
+      "action": "Inspect window.__terrainMesh.material and read its type and flags.",
+      "expected": "material.isMeshLambertMaterial === true, material.vertexColors === true, and material.flatShading === true.",
+      "tolerance": "Exact boolean match.",
+      "observation": "runtime",
+      "critical": false
+    }
+  ]
+}

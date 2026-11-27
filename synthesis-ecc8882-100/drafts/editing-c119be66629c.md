@@ -82,5 +82,5 @@ Extend the existing Interactive Bloch Sphere demo so every qubit state change is
 ]
 ```
 
-静态复审: ERROR / 复核异常（不代表题目不可用）
-自动修订: no_record
+静态复审: minor_revision
+自动修订: corrected
