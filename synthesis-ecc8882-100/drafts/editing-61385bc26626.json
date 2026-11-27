@@ -1,0 +1,82 @@
+{
+  "sample_id": "editing-61385bc26626",
+  "testcase_id": "61385bc2-6626-5bc1-8f05-d2eef1b1c5fd",
+  "cohort": "generation-topup",
+  "status": "draft",
+  "title": "Deterministic golden-angle particle field with live count control",
+  "task_type": "editing",
+  "variation": "specific",
+  "family": "parametric_geometry",
+  "requires_vision": false,
+  "candidate_instruction": "You are editing the frozen three.js soft-particle demo (index.html, script.js). Keep the existing soft-particle pipeline intact: the two-pass depth pre-render, the RawShaderMaterial and its vertex/fragment shaders, the Fox.glb model with its AnimationMixer, the floor, the lights, OrbitControls, and the Tweakpane panel must all keep working. Only the particle placement becomes deterministic, and you add a small query/control API.\n\n1. Deterministic layout. Replace the Math.random() placement in createParticle() with a golden-angle spiral. For particle index i in [0, N) (N = particle count, default 100), with R = 6 world units on the XZ plane, golden angle G = 2.399963229728653 rad, sizeMin = 1.2 and sizeRange = 2.0:\n- theta = i * G\n- radius = R * Math.sqrt((i + 0.5) / N)\n- px = radius * Math.cos(theta)\n- pz = radius * Math.sin(theta)\n- py = -0.1 - 0.4 * ((i + 0.5) / N)\n- size = sizeMin + sizeRange * ((i + 0.5) / N)\nAll four vertices of a quad share the same px, py, pz and the same size. Keep the existing per-quad attribute layout: index (Uint16, itemSize 1) = i repeated 4 times; offset (Float32, 2) = (-1,-1),(1,-1),(1,1),(-1,1); uv (Uint16, 2) = (0,0),(1,0),(1,1),(0,1); position (Float32, 3); size (Float32, 2) = (size, size); color (Float32, 3) with any deterministic per-particle color. The index buffer has 6 indices per quad, [0,1,2, 2,3,0] offset by 4*i.\n\n2. window.getParticleMesh() returns the live particle THREE.Mesh that is added to the scene, and must return the current mesh after any rebuild.\n\n3. window.setParticleCount(n) rebuilds the particle geometry with N = Math.floor(n) clamped to [1, 2000], assigns it to the existing particle mesh (dispose the old geometry), preserves the material and its uniforms, and returns the actual N used. The scene must still contain exactly one particle mesh.\n\n4. window.log_stat() returns null until the particle mesh exists, then an object with: particleCount (N), vertexCount (4N), indexCount (6N); first = {x, y, z, size} for i = 0; last = {x, y, z, size} for i = N-1; centroid = {x, y, z} as the arithmetic mean of all particle positions; maxRadius = the maximum over particles of Math.sqrt(px*px + pz*pz).\n\n5. Preserve the shader animation. The vertex shader must keep moveSpeed = .9 and the mod((uTime + index * 200.) / moveSpeed, 1.) phase; do not change the fragment shader's depth-fade formula.\n\nTolerances: positions and sizes within 1e-3; counts exact.",
+  "acceptance_checks": [
+    {
+      "id": "T01",
+      "requirement_quote": "particleCount (N), vertexCount (4N), indexCount (6N)",
+      "action": "Load the page, wait until window.log_stat() returns a non-null object, and read particleCount, vertexCount, indexCount.",
+      "expected": "particleCount === 100, vertexCount === 400, indexCount === 600.",
+      "observation": "geometry",
+      "tolerance": "exact integer equality",
+      "critical": true
+    },
+    {
+      "id": "T02",
+      "requirement_quote": "first = {x, y, z, size} for i = 0",
+      "action": "Read log_stat().first for the default N=100 and compare against the golden-angle formula at i=0.",
+      "expected": "x ≈ 0.4243, y = -0.102, z = 0, size = 1.21.",
+      "observation": "geometry",
+      "tolerance": "abs diff <= 1e-3",
+      "critical": true
+    },
+    {
+      "id": "T03",
+      "requirement_quote": "maxRadius = the maximum over particles of Math.sqrt(px*px + pz*pz)",
+      "action": "Read log_stat().last and log_stat().maxRadius for N=100.",
+      "expected": "last.size = 3.19, last.y = -0.498, maxRadius ≈ 5.9850 and <= 6.",
+      "observation": "geometry",
+      "tolerance": "abs diff <= 1e-3",
+      "critical": false
+    },
+    {
+      "id": "T04",
+      "requirement_quote": "centroid = {x, y, z} as the arithmetic mean of all particle positions",
+      "action": "Read log_stat().centroid for N=100.",
+      "expected": "centroid.y = -0.3 (mean of -0.1 - 0.4*(i+0.5)/N over i=0..99).",
+      "observation": "geometry",
+      "tolerance": "abs diff <= 1e-3",
+      "critical": false
+    },
+    {
+      "id": "T05",
+      "requirement_quote": "rebuilds the particle geometry with N = Math.floor(n) clamped to [1, 2000]",
+      "action": "Call window.setParticleCount(50), then read the return value and window.log_stat().",
+      "expected": "returns 50; vertexCount === 200; indexCount === 300; first.x = 0.6, first.y = -0.104, first.size = 1.22.",
+      "observation": "geometry",
+      "tolerance": "counts exact; positions/sizes abs diff <= 1e-3",
+      "critical": true
+    },
+    {
+      "id": "T06",
+      "requirement_quote": "clamped to [1, 2000]",
+      "action": "Call window.setParticleCount(0), window.setParticleCount(5000), window.setParticleCount(12.7) and read each return value.",
+      "expected": "returns 1, 2000, and 12 respectively.",
+      "observation": "runtime",
+      "tolerance": "exact integer equality",
+      "critical": false
+    },
+    {
+      "id": "T07",
+      "requirement_quote": "window.getParticleMesh() returns the live particle THREE.Mesh",
+      "action": "Call window.getParticleMesh() and compare its geometry attribute counts to log_stat(); call log_stat() twice and compare.",
+      "expected": "mesh.geometry.attributes.position.count === 4 * log_stat().particleCount; two consecutive log_stat() calls are deeply equal (deterministic, no Math.random).",
+      "observation": "geometry",
+      "tolerance": "exact equality",
+      "critical": true
+    }
+  ],
+  "provenance": {
+    "repository": "takumifukasawa/threejsSoftParticleDemo",
+    "commit": "b9b1565de7c77c12425a9caeee9bdc2cacb9e2d0",
+    "url": "https://github.com/takumifukasawa/threejsSoftParticleDemo/tree/b9b1565de7c77c12425a9caeee9bdc2cacb9e2d0"
+  }
+}

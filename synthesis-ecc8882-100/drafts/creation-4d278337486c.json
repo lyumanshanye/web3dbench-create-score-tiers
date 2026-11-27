@@ -1,0 +1,73 @@
+{
+  "sample_id": "creation-4d278337486c",
+  "testcase_id": "4d278337-486c-552f-a256-d5ec719b456e",
+  "cohort": "generation-topup",
+  "status": "draft",
+  "title": "Cube-Face Pano Picker",
+  "task_type": "creation",
+  "variation": "technical",
+  "family": "cameras_picking",
+  "requires_vision": false,
+  "candidate_instruction": "Build a standalone Three.js page called “Cube-Face Pano Picker” in the provided clean starter. Use only local code and procedural geometry; do not load images, textures, models, or network assets. The page must render a live 3D scene and use pointer raycasting, not HTML overlays, for face/tile selection.\n\n1. Create a cube of side 20 units centered at the origin, with six inward-facing square faces named f (z=+10), b (z=-10), l (x=-10), r (x=+10), u (y=+10), d (y=-10). Each face is a 20×20 PlaneGeometry whose front side points toward the origin. Give each face a distinct solid color. On each face, draw a 4×4 grid of thin line segments (tile borders) in a contrasting color; the grid must be part of the 3D scene, not a CSS overlay. When viewed from the origin, each face’s local +x is right and local +y is up.\n\n2. Place the PerspectiveCamera at (0,0,0). Initial view: yaw=0° (looking toward +z), pitch=0°, vertical fov=70°. Yaw is in [0,360), pitch in [-85,85], fov in [30,100]. Mouse drag changes yaw/pitch; wheel changes fov. Clamp pitch and fov to those ranges, and normalize yaw into [0,360) by modulo. Use a crosshair at the exact canvas center.\n\n3. On pointer move and on click, raycast from the camera through the pointer position against the six face meshes. If a face is hit, compute tile indices from the intersection UV: col = min(3, floor(uv.x * 4)), row = min(3, floor(uv.y * 4)), with row 0 at the bottom. Report the hit as `<face>-<col>-<row>` (e.g. `f-2-2`) in a visible status line. If no face is hit, report `none`. The center crosshair must use the same picking path as the pointer.\n\n4. Expose `window.set_view(yaw, pitch, fov)` to set the camera view deterministically (normalizing/clamping as above) and `window.get_state()` to return a JSON object with numeric `yaw`, `pitch`, `fov`, and string `lastPick`. `set_view` must update the camera immediately and re-run center picking. `get_state` must reflect the current values.\n\n5. Keep the scene interactive and deterministic: no random values, no time-based animation, and no external assets. The page must work from a static local server.",
+  "acceptance_checks": [
+    {
+      "id": "T01",
+      "requirement_quote": "six inward-facing square faces named f (z=+10), b (z=-10), l (x=-10), r (x=+10), u (y=+10), d (y=-10)",
+      "action": "Inspect the live scene graph and verify there are six face meshes named f, b, l, r, u, d, each a 20×20 plane at the specified axis position with its front side facing the origin.",
+      "expected": "Six named face meshes exist at z=±10, x=±10, y=±10; each plane is 20×20 and inward-facing.",
+      "observation": "geometry",
+      "tolerance": "exact names and positions; plane size within 0.01 units",
+      "critical": true
+    },
+    {
+      "id": "T02",
+      "requirement_quote": "Initial view: yaw=0° (looking toward +z), pitch=0°, vertical fov=70°.",
+      "action": "Load the page and call window.get_state(); read yaw, pitch, and fov.",
+      "expected": "yaw=0, pitch=0, fov=70.",
+      "observation": "camera",
+      "tolerance": "exact numeric equality",
+      "critical": true
+    },
+    {
+      "id": "T03",
+      "requirement_quote": "Report the hit as `<face>-<col>-<row>` (e.g. `f-2-2`)",
+      "action": "Call window.set_view(0,0,70), then read window.get_state().lastPick.",
+      "expected": "lastPick is `f-2-2` because the center ray hits the front face at UV (0.5,0.5).",
+      "observation": "picking",
+      "tolerance": "exact string match",
+      "critical": true
+    },
+    {
+      "id": "T04",
+      "requirement_quote": "col = min(3, floor(uv.x * 4)), row = min(3, floor(uv.y * 4))",
+      "action": "Call window.set_view(180,0,70), then read window.get_state().lastPick.",
+      "expected": "lastPick is `b-2-2` because the center ray hits the back face at UV (0.5,0.5).",
+      "observation": "picking",
+      "tolerance": "exact string match",
+      "critical": false
+    },
+    {
+      "id": "T05",
+      "requirement_quote": "Clamp pitch and fov to those ranges, and normalize yaw into [0,360) by modulo.",
+      "action": "Call window.set_view(400,100,200), then read window.get_state().",
+      "expected": "yaw=40, pitch=85, fov=100.",
+      "observation": "camera",
+      "tolerance": "exact numeric equality",
+      "critical": false
+    },
+    {
+      "id": "T06",
+      "requirement_quote": "On each face, draw a 4×4 grid of thin line segments (tile borders) in a contrasting color",
+      "action": "Inspect the live scene graph and count grid line objects on each face.",
+      "expected": "Each of the six faces has a 4×4 grid: 5 vertical and 5 horizontal line segments (10 lines per face, 60 total).",
+      "observation": "geometry",
+      "tolerance": "exact count; line color differs from face color",
+      "critical": false
+    }
+  ],
+  "provenance": {
+    "repository": "avansel/viewer",
+    "commit": "bf6c95167b43a8dced502d5e967163eea3242ef6",
+    "url": "https://github.com/avansel/viewer/tree/bf6c95167b43a8dced502d5e967163eea3242ef6"
+  }
+}

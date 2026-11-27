@@ -1,0 +1,64 @@
+{
+  "sample_id": "editing-25c7e7224306",
+  "testcase_id": "25c7e722-4306-5a9a-96f9-7c950422200c",
+  "cohort": "generation",
+  "status": "draft",
+  "title": "Click-to-focus sphere picking in the starter scene",
+  "task_type": "editing",
+  "variation": "casual",
+  "family": "cameras_picking",
+  "requires_vision": false,
+  "candidate_instruction": "Hey, I’ve got this little Three.js starter scene with one spinning sphere and orbit controls. I’d like to turn it into a click-to-focus demo: keep the existing sphere spinning, but add two smaller spheres nearby so there are three clickable objects. When I click a sphere, it should become the selected one, get a clear highlight (like a brighter material or an outline), and the camera should ease over to a closer view that frames that sphere while still letting me orbit around it. Clicking empty space should clear the selection and ease the camera back to the original wide view. Please keep the existing orbit controls and the current animation loop working. Also expose a tiny `window.getPickState()` helper that returns `{ selectedId, camera: { x, y, z }, objectCount }` so I can check what’s selected and where the camera ended up; `selectedId` should be `null` when nothing is selected. The three spheres should have stable ids `sphere-a`, `sphere-b`, and `sphere-c`, and the original sphere should be `sphere-a`.",
+  "acceptance_checks": [
+    {
+      "id": "T01",
+      "requirement_quote": "add two smaller spheres nearby so there are three clickable objects",
+      "action": "Load the app, wait for the first rendered frame, and inspect the live scene graph or call window.getPickState().",
+      "expected": "objectCount is 3; the scene contains three distinct sphere meshes with stable ids sphere-a, sphere-b, and sphere-c.",
+      "observation": "geometry",
+      "tolerance": "exact count and id strings",
+      "critical": true
+    },
+    {
+      "id": "T02",
+      "requirement_quote": "When I click a sphere, it should become the selected one, get a clear highlight",
+      "action": "Dispatch a click/pointer event at the projected screen position of sphere-b, then call window.getPickState() and inspect the selected mesh material.",
+      "expected": "selectedId equals 'sphere-b' and the selected sphere has a visibly different highlight material or outline from the unselected spheres.",
+      "observation": "picking",
+      "tolerance": "exact id match; highlight is qualitative",
+      "critical": true
+    },
+    {
+      "id": "T03",
+      "requirement_quote": "the camera should ease over to a closer view that frames that sphere",
+      "action": "Record the camera distance to sphere-b before clicking, click sphere-b, sample the camera immediately and again after the easing settles, then read the live camera and window.getPickState().",
+      "expected": "The camera distance to sphere-b decreases over the transition and settles at a closer view with the camera forward direction pointing at sphere-b.",
+      "observation": "camera",
+      "tolerance": "qualitative; distance decreases and settles closer",
+      "critical": true
+    },
+    {
+      "id": "T04",
+      "requirement_quote": "Clicking empty space should clear the selection and ease the camera back to the original wide view.",
+      "action": "Click a canvas point that is not covered by any sphere, wait for the easing to settle, then call window.getPickState() and inspect the live camera.",
+      "expected": "selectedId is null and the camera returns to the original wide view.",
+      "observation": "camera",
+      "tolerance": "qualitative; selectedId null and camera returns to wide view",
+      "critical": false
+    },
+    {
+      "id": "T05",
+      "requirement_quote": "keep the existing orbit controls and the current animation loop working",
+      "action": "Drag on the canvas to orbit and observe sphere-a over several frames.",
+      "expected": "Orbit controls still change the camera orientation, and sphere-a continues rotating in the animation loop.",
+      "observation": "animation",
+      "tolerance": "qualitative",
+      "critical": false
+    }
+  ],
+  "provenance": {
+    "repository": "arnaudrocca/three-js-starter-kit",
+    "commit": "71f7b2370a113cc239f0947a1e593f4dffff50a3",
+    "url": "https://github.com/arnaudrocca/three-js-starter-kit/tree/71f7b2370a113cc239f0947a1e593f4dffff50a3"
+  }
+}

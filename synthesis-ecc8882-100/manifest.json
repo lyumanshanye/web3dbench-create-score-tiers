@@ -1,0 +1,1693 @@
+{
+  "pipeline_commit": "ecc8882be054ef1035ea3de0d00bed3c8c4d5c82",
+  "selection_policy": "First cohort then stable testcase UUID; draft status only; no score filtering; unique testcase_id and sample_id.",
+  "selected_drafts": 100,
+  "latest_outcomes": {
+    "defer": 11,
+    "draft": 108,
+    "invalid": 78,
+    "transport_failed": 3
+  },
+  "all_attempt_outcomes": {
+    "defer": 11,
+    "draft": 108,
+    "invalid": 78,
+    "transport_failed": 5
+  },
+  "cohorts": [
+    {
+      "cohort": "generation",
+      "model": "deepseek-v4.1-flash",
+      "expected_jobs": 100,
+      "latest_outcomes": {
+        "defer": 8,
+        "draft": 54,
+        "invalid": 38
+      },
+      "all_attempt_outcomes": {
+        "defer": 8,
+        "draft": 54,
+        "invalid": 38,
+        "transport_failed": 2
+      },
+      "attempt_count": 102,
+      "outcomes_by_type": {
+        "creation": {
+          "draft": 36,
+          "invalid": 14
+        },
+        "editing": {
+          "defer": 8,
+          "draft": 18,
+          "invalid": 24
+        }
+      },
+      "source_repository_count": 50,
+      "variation_weights": {
+        "technical": 1.0,
+        "casual": 1.0,
+        "specific": 1.0
+      }
+    },
+    {
+      "cohort": "generation-topup",
+      "model": "deepseek-v4.1-flash",
+      "expected_jobs": 100,
+      "latest_outcomes": {
+        "defer": 3,
+        "draft": 54,
+        "invalid": 40,
+        "transport_failed": 3
+      },
+      "all_attempt_outcomes": {
+        "defer": 3,
+        "draft": 54,
+        "invalid": 40,
+        "transport_failed": 3
+      },
+      "attempt_count": 100,
+      "outcomes_by_type": {
+        "creation": {
+          "draft": 29,
+          "invalid": 19,
+          "transport_failed": 2
+        },
+        "editing": {
+          "defer": 3,
+          "draft": 25,
+          "invalid": 21,
+          "transport_failed": 1
+        }
+      },
+      "source_repository_count": 50,
+      "variation_weights": {
+        "technical": 1.0,
+        "casual": 1.0,
+        "specific": 1.0
+      }
+    }
+  ],
+  "validation_limits": "仅通过生成器 JSON Schema 与字面引用检查；尚未完成全套静态语义复审、独立数学验证、离线启动与正式入库验收。",
+  "drafts": [
+    {
+      "sample_id": "creation-01f74af3531e",
+      "testcase_id": "01f74af3-531e-595c-826c-bd9518ee5207",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Living Heightfield Playground",
+      "task_type": "creation",
+      "variation": "casual",
+      "family": "parametric_geometry",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "Claeb101/procedural-mesh-animation",
+        "commit": "b2032d4e4aead0d78140db2c01dba4bbcf7e5868",
+        "url": "https://github.com/Claeb101/procedural-mesh-animation/tree/b2032d4e4aead0d78140db2c01dba4bbcf7e5868"
+      }
+    },
+    {
+      "sample_id": "creation-02090673a10f",
+      "testcase_id": "02090673-a10f-5d60-aea4-e3a33b427685",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Wireframe Spin Gallery",
+      "task_type": "creation",
+      "variation": "casual",
+      "family": "animation_data",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "okode/ionic-threejs",
+        "commit": "8f2553689e6834cbc95508aa13a4931fcc65d102",
+        "url": "https://github.com/okode/ionic-threejs/tree/8f2553689e6834cbc95508aa13a4931fcc65d102"
+      }
+    },
+    {
+      "sample_id": "creation-0863d3fb236c",
+      "testcase_id": "0863d3fb-236c-5189-92ee-714689f9314d",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Wellbore Depth Playback Console",
+      "task_type": "creation",
+      "variation": "specific",
+      "family": "animation_data",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "equinor/videx-3d",
+        "commit": "f85a6251367b5b953d01210fa9d530864ab1d548",
+        "url": "https://github.com/equinor/videx-3d/tree/f85a6251367b5b953d01210fa9d530864ab1d548"
+      }
+    },
+    {
+      "sample_id": "creation-0c752d1c5257",
+      "testcase_id": "0c752d1c-5257-5981-ba65-908a4c10a719",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Pocket Orbit Diorama",
+      "task_type": "creation",
+      "variation": "casual",
+      "family": "parametric_geometry",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "J0SUKE/astronaut-envMap",
+        "commit": "0788702e743c359fe2035087b65715181d7e87f5",
+        "url": "https://github.com/J0SUKE/astronaut-envMap/tree/0788702e743c359fe2035087b65715181d7e87f5"
+      }
+    },
+    {
+      "sample_id": "editing-0f25f84d4214",
+      "testcase_id": "0f25f84d-4214-5ea9-85bc-e1fc3aa61276",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Time-Based Keyframe Animation for SceneGraph",
+      "task_type": "editing",
+      "variation": "specific",
+      "family": "animation_data",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "okode/ionic-threejs",
+        "commit": "8f2553689e6834cbc95508aa13a4931fcc65d102",
+        "url": "https://github.com/okode/ionic-threejs/tree/8f2553689e6834cbc95508aa13a4931fcc65d102"
+      }
+    },
+    {
+      "sample_id": "editing-120dca95ca3d",
+      "testcase_id": "120dca95-ca3d-5859-b967-2522834c70cc",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Mouse-driven astronaut rotation and scale control",
+      "task_type": "editing",
+      "variation": "casual",
+      "family": "scene_transforms",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "J0SUKE/astronaut-envMap",
+        "commit": "0788702e743c359fe2035087b65715181d7e87f5",
+        "url": "https://github.com/J0SUKE/astronaut-envMap/tree/0788702e743c359fe2035087b65715181d7e87f5"
+      }
+    },
+    {
+      "sample_id": "creation-17ba9dbcf7be",
+      "testcase_id": "17ba9dbc-f7be-5624-ac5d-b67b64d63524",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Pandemic Pulse Globe",
+      "task_type": "creation",
+      "variation": "casual",
+      "family": "animation_data",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "ladybug-tools/spider-covid-19-viz-3d",
+        "commit": "6195f1346a36855980a563b1ddec9e2a6c435053",
+        "url": "https://github.com/ladybug-tools/spider-covid-19-viz-3d/tree/6195f1346a36855980a563b1ddec9e2a6c435053"
+      }
+    },
+    {
+      "sample_id": "editing-1bad30260882",
+      "testcase_id": "1bad3026-0882-51bd-b20e-f2621ef9b589",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Add orthographic camera pointer picking to the CRT terminal scene",
+      "task_type": "editing",
+      "variation": "technical",
+      "family": "cameras_picking",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "remojansen/remojansen.github.io",
+        "commit": "0b4960204c593f3bfae362e12da63295b3c0ae6d",
+        "url": "https://github.com/remojansen/remojansen.github.io/tree/0b4960204c593f3bfae362e12da63295b3c0ae6d"
+      }
+    },
+    {
+      "sample_id": "creation-214115343723",
+      "testcase_id": "21411534-3723-5c0d-9479-be3c6fcb543a",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Scan Focus Inspector",
+      "task_type": "creation",
+      "variation": "technical",
+      "family": "cameras_picking",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "petrbroz/forge-potree-demo",
+        "commit": "e7c9e4865ed2e7692d1c7ac2562090fdcf802a30",
+        "url": "https://github.com/petrbroz/forge-potree-demo/tree/e7c9e4865ed2e7692d1c7ac2562090fdcf802a30"
+      }
+    },
+    {
+      "sample_id": "editing-25c7e7224306",
+      "testcase_id": "25c7e722-4306-5a9a-96f9-7c950422200c",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Click-to-focus sphere picking in the starter scene",
+      "task_type": "editing",
+      "variation": "casual",
+      "family": "cameras_picking",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "arnaudrocca/three-js-starter-kit",
+        "commit": "71f7b2370a113cc239f0947a1e593f4dffff50a3",
+        "url": "https://github.com/arnaudrocca/three-js-starter-kit/tree/71f7b2370a113cc239f0947a1e593f4dffff50a3"
+      }
+    },
+    {
+      "sample_id": "creation-2c87a5cc2053",
+      "testcase_id": "2c87a5cc-2053-56a4-928d-b19d0012c9b9",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Framing & Picking Bench",
+      "task_type": "creation",
+      "variation": "technical",
+      "family": "cameras_picking",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "tonyb486/stlviewer",
+        "commit": "1abc568f3f0b211c57188a0f2aa66161543ce5ad",
+        "url": "https://github.com/tonyb486/stlviewer/tree/1abc568f3f0b211c57188a0f2aa66161543ce5ad"
+      }
+    },
+    {
+      "sample_id": "creation-30262a9ecb8e",
+      "testcase_id": "30262a9e-cb8e-5d98-af1e-1e0051886901",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Blockfront Zoning Studio",
+      "task_type": "creation",
+      "variation": "technical",
+      "family": "parametric_geometry",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "Rototu/procedural-sckyscraper-city-generator-and-shader",
+        "commit": "c1ac28c2819f80005e194e6adbbcdaed65dada50",
+        "url": "https://github.com/Rototu/procedural-sckyscraper-city-generator-and-shader/tree/c1ac28c2819f80005e194e6adbbcdaed65dada50"
+      }
+    },
+    {
+      "sample_id": "creation-3228676dc849",
+      "testcase_id": "3228676d-c849-5e69-9d3c-50b34b599417",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Sketch Import Bench",
+      "task_type": "creation",
+      "variation": "casual",
+      "family": "parametric_geometry",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "Konsept-Design/three-iges-loader",
+        "commit": "8b08837134f5167d3459d733f790a0da84a89418",
+        "url": "https://github.com/Konsept-Design/three-iges-loader/tree/8b08837134f5167d3459d733f790a0da84a89418"
+      }
+    },
+    {
+      "sample_id": "creation-333108a476ea",
+      "testcase_id": "333108a4-76ea-5304-b1b1-895e15c0aabe",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Projection Pick Bench",
+      "task_type": "creation",
+      "variation": "specific",
+      "family": "cameras_picking",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "halvves/three-quickvr",
+        "commit": "16154f91eeafcb92779b8a98f1dc1d4624645054",
+        "url": "https://github.com/halvves/three-quickvr/tree/16154f91eeafcb92779b8a98f1dc1d4624645054"
+      }
+    },
+    {
+      "sample_id": "creation-3c8f8feb206e",
+      "testcase_id": "3c8f8feb-206e-5030-b725-6c7f07ec090a",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Pillar Focus Gallery",
+      "task_type": "creation",
+      "variation": "casual",
+      "family": "cameras_picking",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "simondevyoutube/ThreeJS_Tutorial_PostProcessing",
+        "commit": "0c9f62e14636b8cfa29dfbca0f40a814b6000130",
+        "url": "https://github.com/simondevyoutube/ThreeJS_Tutorial_PostProcessing/tree/0c9f62e14636b8cfa29dfbca0f40a814b6000130"
+      }
+    },
+    {
+      "sample_id": "editing-40c57b64ce25",
+      "testcase_id": "40c57b64-ce25-5200-aed6-683fd371e339",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Record, replay, and 3D auto-stir for the fluid demo",
+      "task_type": "editing",
+      "variation": "casual",
+      "family": "animation_data",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "WoodNeck/Fast-Fluid-Dynamics-Simulation-on-the-GPU",
+        "commit": "f73b2e457262b756792fce001524bb2237b21c9c",
+        "url": "https://github.com/WoodNeck/Fast-Fluid-Dynamics-Simulation-on-the-GPU/tree/f73b2e457262b756792fce001524bb2237b21c9c"
+      }
+    },
+    {
+      "sample_id": "editing-4135edbff684",
+      "testcase_id": "4135edbf-f684-5bad-b11a-5155c1cfc006",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Add a deterministic sky time-lapse play/pause to the star map demo",
+      "task_type": "editing",
+      "variation": "casual",
+      "family": "animation_data",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "mathiasbno/three-starmap",
+        "commit": "abc802c139ffb3cb017c3a04c78bb73075ea1d5f",
+        "url": "https://github.com/mathiasbno/three-starmap/tree/abc802c139ffb3cb017c3a04c78bb73075ea1d5f"
+      }
+    },
+    {
+      "sample_id": "creation-4c306914da81",
+      "testcase_id": "4c306914-da81-5eff-a3b4-366e379706a1",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Aim Lab: Pointer Ray Observatory",
+      "task_type": "creation",
+      "variation": "technical",
+      "family": "cameras_picking",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "gjmolter/web-3dmodel-threejs",
+        "commit": "6132de3128a041f3c4ac3aa49f03cb9f137ab61a",
+        "url": "https://github.com/gjmolter/web-3dmodel-threejs/tree/6132de3128a041f3c4ac3aa49f03cb9f137ab61a"
+      }
+    },
+    {
+      "sample_id": "editing-501e0329adc2",
+      "testcase_id": "501e0329-adc2-50cc-8be9-4e175531f9e8",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Terrain Probe: analytic height field, click picking, and marker",
+      "task_type": "editing",
+      "variation": "specific",
+      "family": "parametric_geometry",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "brunosimon/experiment-holographic-terrain",
+        "commit": "5463a8d14a9eab92c6442e9c16689f35ccac9c0a",
+        "url": "https://github.com/brunosimon/experiment-holographic-terrain/tree/5463a8d14a9eab92c6442e9c16689f35ccac9c0a"
+      }
+    },
+    {
+      "sample_id": "creation-530e7d9a8e89",
+      "testcase_id": "530e7d9a-8e89-58a5-8b20-e3b25592edfd",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Vortex Loom Tracer Playback",
+      "task_type": "creation",
+      "variation": "specific",
+      "family": "animation_data",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "WoodNeck/Fast-Fluid-Dynamics-Simulation-on-the-GPU",
+        "commit": "f73b2e457262b756792fce001524bb2237b21c9c",
+        "url": "https://github.com/WoodNeck/Fast-Fluid-Dynamics-Simulation-on-the-GPU/tree/f73b2e457262b756792fce001524bb2237b21c9c"
+      }
+    },
+    {
+      "sample_id": "creation-56d00cb987e0",
+      "testcase_id": "56d00cb9-87e0-50b2-a4e1-8c0a936b764c",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Nice-Scale 3D Chart Bench",
+      "task_type": "creation",
+      "variation": "specific",
+      "family": "parametric_geometry",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "frenski/threegraphs-lib",
+        "commit": "b366c41e8004956044b0411202d3d38a59246ff8",
+        "url": "https://github.com/frenski/threegraphs-lib/tree/b366c41e8004956044b0411202d3d38a59246ff8"
+      }
+    },
+    {
+      "sample_id": "creation-5a9e9ded9418",
+      "testcase_id": "5a9e9ded-9418-5bbf-95b8-59ae1d6193c1",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Blob Tide Scrubber",
+      "task_type": "creation",
+      "variation": "casual",
+      "family": "animation_data",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "juniorxsound/Metaball_Simulation",
+        "commit": "7649821f4b59bb2a49327a4b3b83e9dc656c1724",
+        "url": "https://github.com/juniorxsound/Metaball_Simulation/tree/7649821f4b59bb2a49327a4b3b83e9dc656c1724"
+      }
+    },
+    {
+      "sample_id": "editing-5efbf0b5cc95",
+      "testcase_id": "5efbf0b5-cc95-5da1-a23e-526864f7548e",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Deterministic dolly-zoom playground with picking and scripted playback",
+      "task_type": "editing",
+      "variation": "technical",
+      "family": "cameras_picking",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "rock-biter/vertigo-effect-01",
+        "commit": "05ed4388e9cdd8b03ec2cd2db1714813dd73e900",
+        "url": "https://github.com/rock-biter/vertigo-effect-01/tree/05ed4388e9cdd8b03ec2cd2db1714813dd73e900"
+      }
+    },
+    {
+      "sample_id": "creation-62291e288e05",
+      "testcase_id": "62291e28-8e05-540e-8663-59afc26f1572",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Marker Pose Inspector",
+      "task_type": "creation",
+      "variation": "technical",
+      "family": "cameras_picking",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "lbelfield/augmented-reality",
+        "commit": "82ac158de23d30234d89f2169a0f07ab827dcef4",
+        "url": "https://github.com/lbelfield/augmented-reality/tree/82ac158de23d30234d89f2169a0f07ab827dcef4"
+      }
+    },
+    {
+      "sample_id": "creation-6dcb309dc19d",
+      "testcase_id": "6dcb309d-c19d-576e-a517-cbdecd9930c0",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Third-Person Pillar Playground",
+      "task_type": "creation",
+      "variation": "casual",
+      "family": "cameras_picking",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "wass08/r3f-3rd-person-controller-final",
+        "commit": "98e2489ee1aa3064e0c8c5ab65be64a2919f59d4",
+        "url": "https://github.com/wass08/r3f-3rd-person-controller-final/tree/98e2489ee1aa3064e0c8c5ab65be64a2919f59d4"
+      }
+    },
+    {
+      "sample_id": "creation-6ed39b5104cb",
+      "testcase_id": "6ed39b51-04cb-5990-bf09-facf0580d022",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Gantry G-code Playback Bench",
+      "task_type": "creation",
+      "variation": "technical",
+      "family": "animation_data",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "tmpvar/gcode-simulator",
+        "commit": "bc053d5a7b9e9c4ffb8d86904d47fcd3a09111e4",
+        "url": "https://github.com/tmpvar/gcode-simulator/tree/bc053d5a7b9e9c4ffb8d86904d47fcd3a09111e4"
+      }
+    },
+    {
+      "sample_id": "creation-704dbc61c336",
+      "testcase_id": "704dbc61-c336-5684-b470-fd502980cb48",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Flavor Parade Timeline",
+      "task_type": "creation",
+      "variation": "casual",
+      "family": "animation_data",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "codedalex/Fizzi-3D-Website",
+        "commit": "4a5045064f39648811072159e862af6b7de792dd",
+        "url": "https://github.com/codedalex/Fizzi-3D-Website/tree/4a5045064f39648811072159e862af6b7de792dd"
+      }
+    },
+    {
+      "sample_id": "editing-7343f7cca22a",
+      "testcase_id": "7343f7cc-a22a-5ec1-b4d1-af1e706c6c2d",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Normalize and frame loaded IGES models with live stats",
+      "task_type": "editing",
+      "variation": "technical",
+      "family": "scene_transforms",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "Konsept-Design/three-iges-loader",
+        "commit": "8b08837134f5167d3459d733f790a0da84a89418",
+        "url": "https://github.com/Konsept-Design/three-iges-loader/tree/8b08837134f5167d3459d733f790a0da84a89418"
+      }
+    },
+    {
+      "sample_id": "editing-79ae4359ef67",
+      "testcase_id": "79ae4359-ef67-5564-95ad-876e0a9b1702",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Deterministic metaball timeline and state API",
+      "task_type": "editing",
+      "variation": "technical",
+      "family": "animation_data",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "juniorxsound/Metaball_Simulation",
+        "commit": "7649821f4b59bb2a49327a4b3b83e9dc656c1724",
+        "url": "https://github.com/juniorxsound/Metaball_Simulation/tree/7649821f4b59bb2a49327a4b3b83e9dc656c1724"
+      }
+    },
+    {
+      "sample_id": "editing-7ab9ce0f3c36",
+      "testcase_id": "7ab9ce0f-3c36-5e9c-851d-39d6c3f477a7",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Fix the 3D Kintone gallery: real shapes and a steady, repeatable spin",
+      "task_type": "editing",
+      "variation": "casual",
+      "family": "animation_data",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "sean-kintone/3D-Kintone-Gallery",
+        "commit": "6f17a6bdd8956039a5121c111f288ca8dce6a8a6",
+        "url": "https://github.com/sean-kintone/3D-Kintone-Gallery/tree/6f17a6bdd8956039a5121c111f288ca8dce6a8a6"
+      }
+    },
+    {
+      "sample_id": "creation-878fd8327ed6",
+      "testcase_id": "878fd832-7ed6-5479-8b13-bb678d66addc",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Frost Refraction Bench",
+      "task_type": "creation",
+      "variation": "technical",
+      "family": "parametric_geometry",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "takuma-hmng8/frozen",
+        "commit": "15a98a5104951a0bd734eb23ab21b7f79741ab09",
+        "url": "https://github.com/takuma-hmng8/frozen/tree/15a98a5104951a0bd734eb23ab21b7f79741ab09"
+      }
+    },
+    {
+      "sample_id": "creation-8ae370aa2fc7",
+      "testcase_id": "8ae370aa-2fc7-53a4-8686-4d690f01aa11",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Dolly Zoom Calibration Bench",
+      "task_type": "creation",
+      "variation": "technical",
+      "family": "parametric_geometry",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "rock-biter/vertigo-effect-01",
+        "commit": "05ed4388e9cdd8b03ec2cd2db1714813dd73e900",
+        "url": "https://github.com/rock-biter/vertigo-effect-01/tree/05ed4388e9cdd8b03ec2cd2db1714813dd73e900"
+      }
+    },
+    {
+      "sample_id": "creation-94809247d326",
+      "testcase_id": "94809247-d326-50c2-ab17-8687599b9439",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Gallery Record Reel",
+      "task_type": "creation",
+      "variation": "technical",
+      "family": "animation_data",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "sean-kintone/3D-Kintone-Gallery",
+        "commit": "6f17a6bdd8956039a5121c111f288ca8dce6a8a6",
+        "url": "https://github.com/sean-kintone/3D-Kintone-Gallery/tree/6f17a6bdd8956039a5121c111f288ca8dce6a8a6"
+      }
+    },
+    {
+      "sample_id": "editing-9775f9cec0d4",
+      "testcase_id": "9775f9ce-c0d4-58b0-85c3-0236ed43c025",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Animated bar growth and click-to-pin selection in ThreeGraphs bar chart",
+      "task_type": "editing",
+      "variation": "casual",
+      "family": "animation_data",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "frenski/threegraphs-lib",
+        "commit": "b366c41e8004956044b0411202d3d38a59246ff8",
+        "url": "https://github.com/frenski/threegraphs-lib/tree/b366c41e8004956044b0411202d3d38a59246ff8"
+      }
+    },
+    {
+      "sample_id": "creation-a533cc7d9cb7",
+      "testcase_id": "a533cc7d-9cb7-5b56-87f4-4538711ed248",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Procedural Panorama Hotspot Inspector",
+      "task_type": "creation",
+      "variation": "technical",
+      "family": "parametric_geometry",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "inannan423/csspano",
+        "commit": "3e01bf06e2d048a8856ef84e9018bb6e69af9f97",
+        "url": "https://github.com/inannan423/csspano/tree/3e01bf06e2d048a8856ef84e9018bb6e69af9f97"
+      }
+    },
+    {
+      "sample_id": "creation-af6a3922ea7a",
+      "testcase_id": "af6a3922-ea7a-51ca-9733-00ceeb0e4372",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Relief Morph Bench",
+      "task_type": "creation",
+      "variation": "technical",
+      "family": "animation_data",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "morandd/aframe-heatmap3d",
+        "commit": "f8739de89241b395a6187f1545b82b5329646162",
+        "url": "https://github.com/morandd/aframe-heatmap3d/tree/f8739de89241b395a6187f1545b82b5329646162"
+      }
+    },
+    {
+      "sample_id": "creation-b794d500ab5e",
+      "testcase_id": "b794d500-ab5e-525d-8bb0-2ce1ccb43b1d",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Marker Corner Pose Bench",
+      "task_type": "creation",
+      "variation": "casual",
+      "family": "cameras_picking",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "zalomea/aframe-ar-camera-component",
+        "commit": "7520ea79609abb5f82809ec7743745a25637bf9c",
+        "url": "https://github.com/zalomea/aframe-ar-camera-component/tree/7520ea79609abb5f82809ec7743745a25637bf9c"
+      }
+    },
+    {
+      "sample_id": "creation-bbe209220d73",
+      "testcase_id": "bbe20922-0d73-5dea-91e9-2935c302cbfc",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Spin-and-Pin Globe",
+      "task_type": "creation",
+      "variation": "casual",
+      "family": "cameras_picking",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "arscan/encom-globe",
+        "commit": "8e49c01da28f8699fa78c42958db2f64697c501e",
+        "url": "https://github.com/arscan/encom-globe/tree/8e49c01da28f8699fa78c42958db2f64697c501e"
+      }
+    },
+    {
+      "sample_id": "editing-c3e3ec6edc8f",
+      "testcase_id": "c3e3ec6e-dc8f-5e7b-ac06-0f19a7c8b314",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Click-to-focus car camera with reset",
+      "task_type": "editing",
+      "variation": "casual",
+      "family": "cameras_picking",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "ASouthernCat/simple-muscle-car",
+        "commit": "194709f75fae97fb50983179c4c6620a34676e2c",
+        "url": "https://github.com/ASouthernCat/simple-muscle-car/tree/194709f75fae97fb50983179c4c6620a34676e2c"
+      }
+    },
+    {
+      "sample_id": "editing-c78a99557f16",
+      "testcase_id": "c78a9955-7f16-56a9-aaf6-450c5723309c",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Seeded city controls and height scaling",
+      "task_type": "editing",
+      "variation": "casual",
+      "family": "parametric_geometry",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "Rototu/procedural-sckyscraper-city-generator-and-shader",
+        "commit": "c1ac28c2819f80005e194e6adbbcdaed65dada50",
+        "url": "https://github.com/Rototu/procedural-sckyscraper-city-generator-and-shader/tree/c1ac28c2819f80005e194e6adbbcdaed65dada50"
+      }
+    },
+    {
+      "sample_id": "creation-d1799722ff34",
+      "testcase_id": "d1799722-ff34-5bb2-b512-892912e31be3",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Parametric Arch Rib Workbench",
+      "task_type": "creation",
+      "variation": "specific",
+      "family": "parametric_geometry",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "vinhhien112/Three.js-Object-Sculptor-Codex-Plugin",
+        "commit": "659718b9d27e5aabfa870b4111a87b56d7faa36a",
+        "url": "https://github.com/vinhhien112/Three.js-Object-Sculptor-Codex-Plugin/tree/659718b9d27e5aabfa870b4111a87b56d7faa36a"
+      }
+    },
+    {
+      "sample_id": "creation-da1038521326",
+      "testcase_id": "da103852-1326-54de-8b6a-957adf8bdedd",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Snap Placement Studio",
+      "task_type": "creation",
+      "variation": "specific",
+      "family": "cameras_picking",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "ProProgramming101/PolySnap",
+        "commit": "07769c15e17d9a9c68c6be51d029d48fe7fa2a93",
+        "url": "https://github.com/ProProgramming101/PolySnap/tree/07769c15e17d9a9c68c6be51d029d48fe7fa2a93"
+      }
+    },
+    {
+      "sample_id": "creation-da2b9cbeabcd",
+      "testcase_id": "da2b9cbe-abcd-556b-9179-ac1b82edcf83",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Pedestal Peek Gallery",
+      "task_type": "creation",
+      "variation": "casual",
+      "family": "cameras_picking",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "arnaudrocca/three-js-starter-kit",
+        "commit": "71f7b2370a113cc239f0947a1e593f4dffff50a3",
+        "url": "https://github.com/arnaudrocca/three-js-starter-kit/tree/71f7b2370a113cc239f0947a1e593f4dffff50a3"
+      }
+    },
+    {
+      "sample_id": "editing-dbcb0e84bf16",
+      "testcase_id": "dbcb0e84-bf16-5664-81ad-fe4f5e6fcc4e",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Deterministic instanced lattice with index-driven transforms",
+      "task_type": "editing",
+      "variation": "technical",
+      "family": "parametric_geometry",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "nicoptere/FluffyPredator",
+        "commit": "a857d75cab12ef3e5bdca0bf74e3d1b089e74932",
+        "url": "https://github.com/nicoptere/FluffyPredator/tree/a857d75cab12ef3e5bdca0bf74e3d1b089e74932"
+      }
+    },
+    {
+      "sample_id": "creation-dd8cb7cd3814",
+      "testcase_id": "dd8cb7cd-3814-5906-b347-fef3ae60ce3d",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "VR Stats Board",
+      "task_type": "creation",
+      "variation": "casual",
+      "family": "parametric_geometry",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "chenzlabs/stats-in-vr",
+        "commit": "9e96e07bed9a86a638d950845398490a366d1457",
+        "url": "https://github.com/chenzlabs/stats-in-vr/tree/9e96e07bed9a86a638d950845398490a366d1457"
+      }
+    },
+    {
+      "sample_id": "creation-dea9f7dcca8d",
+      "testcase_id": "dea9f7dc-ca8d-5737-a590-9277c2fcd3c0",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Sky Dial Rehearsal",
+      "task_type": "creation",
+      "variation": "technical",
+      "family": "animation_data",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "mathiasbno/three-starmap",
+        "commit": "abc802c139ffb3cb017c3a04c78bb73075ea1d5f",
+        "url": "https://github.com/mathiasbno/three-starmap/tree/abc802c139ffb3cb017c3a04c78bb73075ea1d5f"
+      }
+    },
+    {
+      "sample_id": "editing-e60b7401795e",
+      "testcase_id": "e60b7401-795e-5d13-a4db-6899435d5518",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Mouse and scripted vertex placement for Okyp's triangle modeler",
+      "task_type": "editing",
+      "variation": "specific",
+      "family": "parametric_geometry",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "marcteys/okyp",
+        "commit": "21b1fcce0ce6e2f7b66fb34108c9c62fecf63246",
+        "url": "https://github.com/marcteys/okyp/tree/21b1fcce0ce6e2f7b66fb34108c9c62fecf63246"
+      }
+    },
+    {
+      "sample_id": "creation-eb02e9de42fe",
+      "testcase_id": "eb02e9de-42fe-5873-97f3-4ab4a694a857",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Affine Triangle Weaver",
+      "task_type": "creation",
+      "variation": "technical",
+      "family": "parametric_geometry",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "nicoptere/FluffyPredator",
+        "commit": "a857d75cab12ef3e5bdca0bf74e3d1b089e74932",
+        "url": "https://github.com/nicoptere/FluffyPredator/tree/a857d75cab12ef3e5bdca0bf74e3d1b089e74932"
+      }
+    },
+    {
+      "sample_id": "creation-ee9132fdeff3",
+      "testcase_id": "ee9132fd-eff3-5982-8dcc-b19f5a634250",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Frustum Picking Range",
+      "task_type": "creation",
+      "variation": "technical",
+      "family": "cameras_picking",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "remojansen/remojansen.github.io",
+        "commit": "0b4960204c593f3bfae362e12da63295b3c0ae6d",
+        "url": "https://github.com/remojansen/remojansen.github.io/tree/0b4960204c593f3bfae362e12da63295b3c0ae6d"
+      }
+    },
+    {
+      "sample_id": "editing-f1fdebc6787a",
+      "testcase_id": "f1fdebc6-787a-571b-9cb7-22f70c5913d3",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Pick Lab control-vertex picking and camera framing",
+      "task_type": "editing",
+      "variation": "specific",
+      "family": "cameras_picking",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "wadetb/subd",
+        "commit": "833c5066af9b55b070cc2cfd0a924c3808e94ae3",
+        "url": "https://github.com/wadetb/subd/tree/833c5066af9b55b070cc2cfd0a924c3808e94ae3"
+      }
+    },
+    {
+      "sample_id": "creation-f47535ce8e80",
+      "testcase_id": "f47535ce-8e80-5c31-8779-5a113c1c1364",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "TF Frame Replay",
+      "task_type": "creation",
+      "variation": "casual",
+      "family": "animation_data",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "rapyuta-robotics/amphion",
+        "commit": "28c213a4471472a027b64ebe1280f367d3f9d647",
+        "url": "https://github.com/rapyuta-robotics/amphion/tree/28c213a4471472a027b64ebe1280f367d3f9d647"
+      }
+    },
+    {
+      "sample_id": "creation-f9a5c51242f4",
+      "testcase_id": "f9a5c512-42f4-5b54-96e1-071168675d8c",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Contour Valley Bench",
+      "task_type": "creation",
+      "variation": "technical",
+      "family": "parametric_geometry",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "brunosimon/experiment-holographic-terrain",
+        "commit": "5463a8d14a9eab92c6442e9c16689f35ccac9c0a",
+        "url": "https://github.com/brunosimon/experiment-holographic-terrain/tree/5463a8d14a9eab92c6442e9c16689f35ccac9c0a"
+      }
+    },
+    {
+      "sample_id": "creation-fdc3457a3a91",
+      "testcase_id": "fdc3457a-3a91-52db-884d-3f5fc2057ec2",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Cage Peek: Subdivision Cage Picker",
+      "task_type": "creation",
+      "variation": "casual",
+      "family": "cameras_picking",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "wadetb/subd",
+        "commit": "833c5066af9b55b070cc2cfd0a924c3808e94ae3",
+        "url": "https://github.com/wadetb/subd/tree/833c5066af9b55b070cc2cfd0a924c3808e94ae3"
+      }
+    },
+    {
+      "sample_id": "editing-fe53a0e8696c",
+      "testcase_id": "fe53a0e8-696c-515d-bfce-9a54c312b6e5",
+      "cohort": "generation",
+      "status": "draft",
+      "title": "Data-driven spherical hotspot layer with raycast picking",
+      "task_type": "editing",
+      "variation": "technical",
+      "family": "parametric_geometry",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "inannan423/csspano",
+        "commit": "3e01bf06e2d048a8856ef84e9018bb6e69af9f97",
+        "url": "https://github.com/inannan423/csspano/tree/3e01bf06e2d048a8856ef84e9018bb6e69af9f97"
+      }
+    },
+    {
+      "sample_id": "editing-05a5d4675bf2",
+      "testcase_id": "05a5d467-5bf2-5dff-9efc-96abfee3e07c",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Raycast Planet Picking and Camera Focus",
+      "task_type": "editing",
+      "variation": "technical",
+      "family": "cameras_picking",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "ANONYMOUS-U7P4L/BEST",
+        "commit": "6bc3bf40fc89464d9cd5527a9ceb5e3dfd124cdc",
+        "url": "https://github.com/ANONYMOUS-U7P4L/BEST/tree/6bc3bf40fc89464d9cd5527a9ceb5e3dfd124cdc"
+      }
+    },
+    {
+      "sample_id": "editing-063f64e4965b",
+      "testcase_id": "063f64e4-965b-562f-922c-a04ccc25a042",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Pause, speed, and simulated-day controls for the solar system animation",
+      "task_type": "editing",
+      "variation": "casual",
+      "family": "animation_data",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "dumitrux/solar-system-threejs",
+        "commit": "9663e5e409c85017f851f773554566c196459e06",
+        "url": "https://github.com/dumitrux/solar-system-threejs/tree/9663e5e409c85017f851f773554566c196459e06"
+      }
+    },
+    {
+      "sample_id": "editing-0641915e9e37",
+      "testcase_id": "0641915e-9e37-5c8e-9583-1d8589986b36",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Camera focus and marker picking layer for the slot-machine viewer",
+      "task_type": "editing",
+      "variation": "technical",
+      "family": "cameras_picking",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "bjr3ady/3d-viewer",
+        "commit": "697c67b866cb38362c205adb69c80492768d55a5",
+        "url": "https://github.com/bjr3ady/3d-viewer/tree/697c67b866cb38362c205adb69c80492768d55a5"
+      }
+    },
+    {
+      "sample_id": "editing-076aadd34027",
+      "testcase_id": "076aadd3-4027-5fcd-b5d2-5f6c78a6056d",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Animated pulsing hotspots on the globe",
+      "task_type": "editing",
+      "variation": "casual",
+      "family": "animation_data",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "pinelix74/globe_hotspot",
+        "commit": "73e24736abb379a800bf58e517600a71350bbf94",
+        "url": "https://github.com/pinelix74/globe_hotspot/tree/73e24736abb379a800bf58e517600a71350bbf94"
+      }
+    },
+    {
+      "sample_id": "creation-13f8d6f77c4f",
+      "testcase_id": "13f8d6f7-7c4f-5777-99e9-7f4959c25a8c",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Drift Chamber: 3D Smoke Tank",
+      "task_type": "creation",
+      "variation": "casual",
+      "family": "animation_data",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "yomotsu/stable-fluids-in-threejs",
+        "commit": "01ec7d568b52a93ca9e5728932c397affe06eb9e",
+        "url": "https://github.com/yomotsu/stable-fluids-in-threejs/tree/01ec7d568b52a93ca9e5728932c397affe06eb9e"
+      }
+    },
+    {
+      "sample_id": "editing-14eb6632904c",
+      "testcase_id": "14eb6632-904c-50c1-9c73-9084036435f7",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Ground grid, hover tile inspector, and traffic wrap fix for the looping city",
+      "task_type": "editing",
+      "variation": "technical",
+      "family": "parametric_geometry",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "liemhy-dev/looping_city",
+        "commit": "f7ba2b2e28fc07596d3517db15f5b2c1786fc3f8",
+        "url": "https://github.com/liemhy-dev/looping_city/tree/f7ba2b2e28fc07596d3517db15f5b2c1786fc3f8"
+      }
+    },
+    {
+      "sample_id": "creation-2422e68d6316",
+      "testcase_id": "2422e68d-6316-524c-a344-ee7cae022c15",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Model Shelf Camera Inspector",
+      "task_type": "creation",
+      "variation": "casual",
+      "family": "cameras_picking",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "pschatzmann/jupyterlab-viewer-3d",
+        "commit": "7485160635fc455834e520becc1d796d3c4054a5",
+        "url": "https://github.com/pschatzmann/jupyterlab-viewer-3d/tree/7485160635fc455834e520becc1d796d3c4054a5"
+      }
+    },
+    {
+      "sample_id": "creation-2f71ecaed15d",
+      "testcase_id": "2f71ecae-d15d-5e97-9235-bd0473e7054b",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Looping Box City",
+      "task_type": "creation",
+      "variation": "casual",
+      "family": "parametric_geometry",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "liemhy-dev/looping_city",
+        "commit": "f7ba2b2e28fc07596d3517db15f5b2c1786fc3f8",
+        "url": "https://github.com/liemhy-dev/looping_city/tree/f7ba2b2e28fc07596d3517db15f5b2c1786fc3f8"
+      }
+    },
+    {
+      "sample_id": "creation-35ea2d1165b5",
+      "testcase_id": "35ea2d11-65b5-5ec4-bea9-ad5004716d8c",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Dollhouse Picker",
+      "task_type": "creation",
+      "variation": "technical",
+      "family": "cameras_picking",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "kwb020312/ChobbyRoom",
+        "commit": "0d1b2ed36135ffe461e92b55c3a5df13f48c8df9",
+        "url": "https://github.com/kwb020312/ChobbyRoom/tree/0d1b2ed36135ffe461e92b55c3a5df13f48c8df9"
+      }
+    },
+    {
+      "sample_id": "editing-366798c45833",
+      "testcase_id": "366798c4-5833-5904-9ec8-787ee9e9ca0b",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Slope-aware terrain vertex banding with an inspection hook",
+      "task_type": "editing",
+      "variation": "technical",
+      "family": "parametric_geometry",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "dgreenheck/threejs-vibecode-rpg",
+        "commit": "fd2f5488149a6d65d0a08a2c38b53ed68b78239c",
+        "url": "https://github.com/dgreenheck/threejs-vibecode-rpg/tree/fd2f5488149a6d65d0a08a2c38b53ed68b78239c"
+      }
+    },
+    {
+      "sample_id": "creation-39bf4fd6927b",
+      "testcase_id": "39bf4fd6-927b-5cf5-9a35-9195fdc68bb2",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Procedural Room Lookaround",
+      "task_type": "creation",
+      "variation": "casual",
+      "family": "cameras_picking",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "sdf963963a/pano",
+        "commit": "7d2546906e903697bc9349cee212eed602ebc707",
+        "url": "https://github.com/sdf963963a/pano/tree/7d2546906e903697bc9349cee212eed602ebc707"
+      }
+    },
+    {
+      "sample_id": "editing-3f70545fcbdf",
+      "testcase_id": "3f70545f-cbdf-5928-ae4c-d3f636650c5e",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Reuse the globe and add a surface pin",
+      "task_type": "editing",
+      "variation": "casual",
+      "family": "scene_transforms",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "umangbhalodiya/ThreeJs-3d-Globe",
+        "commit": "768c7371db1bb844bc99bc21232709e8eb502002",
+        "url": "https://github.com/umangbhalodiya/ThreeJs-3d-Globe/tree/768c7371db1bb844bc99bc21232709e8eb502002"
+      }
+    },
+    {
+      "sample_id": "creation-41730ba6a06a",
+      "testcase_id": "41730ba6-a06a-5e54-af2c-173289f4a2c8",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Parametric Folded Canopy Bench",
+      "task_type": "creation",
+      "variation": "specific",
+      "family": "parametric_geometry",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "yomotsu/threejs-examples",
+        "commit": "99d5ef2d9948d2f36707124e544e6db51abd2942",
+        "url": "https://github.com/yomotsu/threejs-examples/tree/99d5ef2d9948d2f36707124e544e6db51abd2942"
+      }
+    },
+    {
+      "sample_id": "editing-421dbb4b9e7c",
+      "testcase_id": "421dbb4b-9e7c-57a8-abcd-3805cec099c1",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Ground-picking waypoint marker with a testable camera-ray API",
+      "task_type": "editing",
+      "variation": "technical",
+      "family": "cameras_picking",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "yasmeen2001234/r3f-Third-person-joysticks",
+        "commit": "8dbcc54f1de8c0f6eb8cd61f3a76a9ef8415bfa1",
+        "url": "https://github.com/yasmeen2001234/r3f-Third-person-joysticks/tree/8dbcc54f1de8c0f6eb8cd61f3a76a9ef8415bfa1"
+      }
+    },
+    {
+      "sample_id": "editing-433df876adb3",
+      "testcase_id": "433df876-adb3-56ee-96ad-6b0b54090d4a",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Click-to-pick cube with hit marker and readout",
+      "task_type": "editing",
+      "variation": "casual",
+      "family": "cameras_picking",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "Robpayot/threejs-boilerplate",
+        "commit": "2064c5f8c531aed900b1357fca7e1ffa7156751c",
+        "url": "https://github.com/Robpayot/threejs-boilerplate/tree/2064c5f8c531aed900b1357fca7e1ffa7156751c"
+      }
+    },
+    {
+      "sample_id": "creation-4743b51a9d83",
+      "testcase_id": "4743b51a-9d83-540a-8bcd-7e241ef73f7f",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Depth Luma Reprojection Bench",
+      "task_type": "creation",
+      "variation": "technical",
+      "family": "cameras_picking",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "huningxin/depthcam_three.js",
+        "commit": "64de4c9e42a9a83697ecfc85eca9633fc1412384",
+        "url": "https://github.com/huningxin/depthcam_three.js/tree/64de4c9e42a9a83697ecfc85eca9633fc1412384"
+      }
+    },
+    {
+      "sample_id": "editing-4a5ff98d6bfc",
+      "testcase_id": "4a5ff98d-6bfc-5129-a2be-a776abb6726a",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Seeded, step-controllable replay for the fire simulation",
+      "task_type": "editing",
+      "variation": "casual",
+      "family": "animation_data",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "neungkl/fire-simulation",
+        "commit": "52b75e8685694a9cb320be7d827ba2b1b546002f",
+        "url": "https://github.com/neungkl/fire-simulation/tree/52b75e8685694a9cb320be7d827ba2b1b546002f"
+      }
+    },
+    {
+      "sample_id": "creation-4d278337486c",
+      "testcase_id": "4d278337-486c-552f-a256-d5ec719b456e",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Cube-Face Pano Picker",
+      "task_type": "creation",
+      "variation": "technical",
+      "family": "cameras_picking",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "avansel/viewer",
+        "commit": "bf6c95167b43a8dced502d5e967163eea3242ef6",
+        "url": "https://github.com/avansel/viewer/tree/bf6c95167b43a8dced502d5e967163eea3242ef6"
+      }
+    },
+    {
+      "sample_id": "editing-5b1b58f67c3b",
+      "testcase_id": "5b1b58f6-7c3b-57cd-9ea4-42b792d31378",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Deterministic cube spin animation in VR draggable demo",
+      "task_type": "editing",
+      "variation": "specific",
+      "family": "animation_data",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "wildy13/three.js",
+        "commit": "972f4bd4f590b29692ea19a5bc9c7a37e6aeeeb3",
+        "url": "https://github.com/wildy13/three.js/tree/972f4bd4f590b29692ea19a5bc9c7a37e6aeeeb3"
+      }
+    },
+    {
+      "sample_id": "editing-61385bc26626",
+      "testcase_id": "61385bc2-6626-5bc1-8f05-d2eef1b1c5fd",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Deterministic golden-angle particle field with live count control",
+      "task_type": "editing",
+      "variation": "specific",
+      "family": "parametric_geometry",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "takumifukasawa/threejsSoftParticleDemo",
+        "commit": "b9b1565de7c77c12425a9caeee9bdc2cacb9e2d0",
+        "url": "https://github.com/takumifukasawa/threejsSoftParticleDemo/tree/b9b1565de7c77c12425a9caeee9bdc2cacb9e2d0"
+      }
+    },
+    {
+      "sample_id": "editing-6a95d16cb234",
+      "testcase_id": "6a95d16c-b234-52a5-bd87-d39fc27d661b",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Heightmap terrain grid replacing the single triangle in basic_triangle",
+      "task_type": "editing",
+      "variation": "specific",
+      "family": "parametric_geometry",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "yomotsu/threejs-examples",
+        "commit": "99d5ef2d9948d2f36707124e544e6db51abd2942",
+        "url": "https://github.com/yomotsu/threejs-examples/tree/99d5ef2d9948d2f36707124e544e6db51abd2942"
+      }
+    },
+    {
+      "sample_id": "editing-74b1fd0718ca",
+      "testcase_id": "74b1fd07-18ca-5f1d-afd1-54b4e5dbb847",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Visible Hotspot Hover Marker for panoVR Tour",
+      "task_type": "editing",
+      "variation": "casual",
+      "family": "cameras_picking",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "DomonJi/panoVR",
+        "commit": "63f32a9cf8445f88e15335b7fad9f0a2417af881",
+        "url": "https://github.com/DomonJi/panoVR/tree/63f32a9cf8445f88e15335b7fad9f0a2417af881"
+      }
+    },
+    {
+      "sample_id": "creation-7af49c13f4d1",
+      "testcase_id": "7af49c13-f4d1-589a-bae1-ff08c89b0ab6",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Fizz Can Choreography Bench",
+      "task_type": "creation",
+      "variation": "specific",
+      "family": "animation_data",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "Jossyboydgenius/Fizziy",
+        "commit": "871d72d197af55b381c7416bb43626575ed5454f",
+        "url": "https://github.com/Jossyboydgenius/Fizziy/tree/871d72d197af55b381c7416bb43626575ed5454f"
+      }
+    },
+    {
+      "sample_id": "editing-7d897f4e2cae",
+      "testcase_id": "7d897f4e-2cae-5b65-86a3-b9960637f450",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Click-to-focus planet camera with raycast picking",
+      "task_type": "editing",
+      "variation": "casual",
+      "family": "cameras_picking",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "ankitjha2603/solar-system3D",
+        "commit": "5c16a1132032515a9881fe9a3fbd5c07314fae68",
+        "url": "https://github.com/ankitjha2603/solar-system3D/tree/5c16a1132032515a9881fe9a3fbd5c07314fae68"
+      }
+    },
+    {
+      "sample_id": "creation-7dc6ce0e3b63",
+      "testcase_id": "7dc6ce0e-3b63-5852-9675-13c2e97f159a",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Orbit Cadence Studio",
+      "task_type": "creation",
+      "variation": "technical",
+      "family": "animation_data",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "dumitrux/solar-system-threejs",
+        "commit": "9663e5e409c85017f851f773554566c196459e06",
+        "url": "https://github.com/dumitrux/solar-system-threejs/tree/9663e5e409c85017f851f773554566c196459e06"
+      }
+    },
+    {
+      "sample_id": "creation-86c53bbd6efb",
+      "testcase_id": "86c53bbd-6efb-5df4-8fd8-c7490d1c0e4b",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Weapon Inspection Bay",
+      "task_type": "creation",
+      "variation": "technical",
+      "family": "cameras_picking",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "muonlineph/webgl-jsonloader",
+        "commit": "9d488070aa067180494100a36a3c4f224cad30c7",
+        "url": "https://github.com/muonlineph/webgl-jsonloader/tree/9d488070aa067180494100a36a3c4f224cad30c7"
+      }
+    },
+    {
+      "sample_id": "creation-8b08bff23691",
+      "testcase_id": "8b08bff2-3691-56a3-af34-615f10fdd2e9",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Third-Person Robot Picking Playground",
+      "task_type": "creation",
+      "variation": "casual",
+      "family": "cameras_picking",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "yasmeen2001234/r3f-Third-person-joysticks",
+        "commit": "8dbcc54f1de8c0f6eb8cd61f3a76a9ef8415bfa1",
+        "url": "https://github.com/yasmeen2001234/r3f-Third-person-joysticks/tree/8dbcc54f1de8c0f6eb8cd61f3a76a9ef8415bfa1"
+      }
+    },
+    {
+      "sample_id": "creation-8d5a1c9021e4",
+      "testcase_id": "8d5a1c90-21e4-56b4-a41d-ebfb9bea95da",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Panorama Hotspot Tour",
+      "task_type": "creation",
+      "variation": "specific",
+      "family": "cameras_picking",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "DomonJi/panoVR",
+        "commit": "63f32a9cf8445f88e15335b7fad9f0a2417af881",
+        "url": "https://github.com/DomonJi/panoVR/tree/63f32a9cf8445f88e15335b7fad9f0a2417af881"
+      }
+    },
+    {
+      "sample_id": "creation-9301dc1ed531",
+      "testcase_id": "9301dc1e-d531-556a-ae12-8f50f7c59122",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Tabletop Grab Bench",
+      "task_type": "creation",
+      "variation": "casual",
+      "family": "cameras_picking",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "extraymond/aframe-mouse-dragndrop",
+        "commit": "cc7eefe515fd5720e8a4f6574dfccca6c04a939d",
+        "url": "https://github.com/extraymond/aframe-mouse-dragndrop/tree/cc7eefe515fd5720e8a4f6574dfccca6c04a939d"
+      }
+    },
+    {
+      "sample_id": "creation-9421eef44a94",
+      "testcase_id": "9421eef4-4a94-54ae-99a5-d34064714446",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Spiral Cue Wall",
+      "task_type": "creation",
+      "variation": "technical",
+      "family": "animation_data",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "pchen66/pchen66.github.io",
+        "commit": "ea0d4d06d64f9d2cf7c43e64b28ea29ae2bbc5be",
+        "url": "https://github.com/pchen66/pchen66.github.io/tree/ea0d4d06d64f9d2cf7c43e64b28ea29ae2bbc5be"
+      }
+    },
+    {
+      "sample_id": "editing-94b19c610e8f",
+      "testcase_id": "94b19c61-0e8f-5652-94cf-76ad97c01ac0",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Click-to-select furniture picking in the orthographic room scene",
+      "task_type": "editing",
+      "variation": "casual",
+      "family": "cameras_picking",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "kwb020312/ChobbyRoom",
+        "commit": "0d1b2ed36135ffe461e92b55c3a5df13f48c8df9",
+        "url": "https://github.com/kwb020312/ChobbyRoom/tree/0d1b2ed36135ffe461e92b55c3a5df13f48c8df9"
+      }
+    },
+    {
+      "sample_id": "editing-987fa7318b8a",
+      "testcase_id": "987fa731-8b8a-5856-9ab8-41a84a133abb",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Deterministic seeded diamond-square island with a heightmap stats API",
+      "task_type": "editing",
+      "variation": "specific",
+      "family": "parametric_geometry",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "johnhckuo/Island_Generator",
+        "commit": "73aab094244d4ef5f4717f3766c3da4846a0c5be",
+        "url": "https://github.com/johnhckuo/Island_Generator/tree/73aab094244d4ef5f4717f3766c3da4846a0c5be"
+      }
+    },
+    {
+      "sample_id": "editing-a9ec117f3524",
+      "testcase_id": "a9ec117f-3524-55a6-8855-3e6be24a1154",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Offline Depth Fixture and Click-to-Sample for depthcam_three.js",
+      "task_type": "editing",
+      "variation": "casual",
+      "family": "cameras_picking",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "huningxin/depthcam_three.js",
+        "commit": "64de4c9e42a9a83697ecfc85eca9633fc1412384",
+        "url": "https://github.com/huningxin/depthcam_three.js/tree/64de4c9e42a9a83697ecfc85eca9633fc1412384"
+      }
+    },
+    {
+      "sample_id": "creation-aa9b09d9a569",
+      "testcase_id": "aa9b09d9-a569-54db-9f70-10fc2d448cb4",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Hotspot Orbit Replay",
+      "task_type": "creation",
+      "variation": "technical",
+      "family": "animation_data",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "pinelix74/globe_hotspot",
+        "commit": "73e24736abb379a800bf58e517600a71350bbf94",
+        "url": "https://github.com/pinelix74/globe_hotspot/tree/73e24736abb379a800bf58e517600a71350bbf94"
+      }
+    },
+    {
+      "sample_id": "creation-ab695fcc9d28",
+      "testcase_id": "ab695fcc-9d28-5f30-85c9-b59060a3e633",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Focus Rail Orrery",
+      "task_type": "creation",
+      "variation": "technical",
+      "family": "cameras_picking",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "ankitjha2603/solar-system3D",
+        "commit": "5c16a1132032515a9881fe9a3fbd5c07314fae68",
+        "url": "https://github.com/ankitjha2603/solar-system3D/tree/5c16a1132032515a9881fe9a3fbd5c07314fae68"
+      }
+    },
+    {
+      "sample_id": "creation-aee8a3488ccf",
+      "testcase_id": "aee8a348-8ccf-5d86-9ab2-7f99f33ac6d2",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Terrain LOD Flight Recorder",
+      "task_type": "creation",
+      "variation": "technical",
+      "family": "animation_data",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "mattrei/aframe-tangram-terrain-component",
+        "commit": "b9abeccca5db4b371718a9bda4060ab43ad4cc4c",
+        "url": "https://github.com/mattrei/aframe-tangram-terrain-component/tree/b9abeccca5db4b371718a9bda4060ab43ad4cc4c"
+      }
+    },
+    {
+      "sample_id": "editing-b1c563b5c8c6",
+      "testcase_id": "b1c563b5-c8c6-5148-b478-f1c045689738",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Deterministic path-following animation with an offline fixture and debug API",
+      "task_type": "editing",
+      "variation": "technical",
+      "family": "animation_data",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "wass08/r3f-sims-online-part-4",
+        "commit": "1539ce28d59de186e967767e690bb57d5fbb11dd",
+        "url": "https://github.com/wass08/r3f-sims-online-part-4/tree/1539ce28d59de186e967767e690bb57d5fbb11dd"
+      }
+    },
+    {
+      "sample_id": "creation-b77da6300213",
+      "testcase_id": "b77da630-0213-5187-b067-2b99b808e1fc",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Campfire Drift Simulator",
+      "task_type": "creation",
+      "variation": "casual",
+      "family": "animation_data",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "neungkl/fire-simulation",
+        "commit": "52b75e8685694a9cb320be7d827ba2b1b546002f",
+        "url": "https://github.com/neungkl/fire-simulation/tree/52b75e8685694a9cb320be7d827ba2b1b546002f"
+      }
+    },
+    {
+      "sample_id": "editing-c119be66629c",
+      "testcase_id": "c119be66-629c-5af2-8644-a5039e5cd001",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Deterministic Bloch State-Transition Animation and Trail",
+      "task_type": "editing",
+      "variation": "technical",
+      "family": "animation_data",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "Teddy55Codes/BlochSphere",
+        "commit": "731a7ce2f33cd7f7ae8de2f732348195e15673cc",
+        "url": "https://github.com/Teddy55Codes/BlochSphere/tree/731a7ce2f33cd7f7ae8de2f732348195e15673cc"
+      }
+    },
+    {
+      "sample_id": "editing-c5183ae1bc83",
+      "testcase_id": "c5183ae1-bc83-5289-9148-336646df7409",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Deterministic orbiting probe with a scrubbable animation clock",
+      "task_type": "editing",
+      "variation": "casual",
+      "family": "animation_data",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "brunosimon/webgl-black-hole",
+        "commit": "7dcca99dae1346472d77a76f7f4f12b0f68c6512",
+        "url": "https://github.com/brunosimon/webgl-black-hole/tree/7dcca99dae1346472d77a76f7f4f12b0f68c6512"
+      }
+    },
+    {
+      "sample_id": "creation-c7faab044f89",
+      "testcase_id": "c7faab04-4f89-536f-b22d-a65cdaa88091",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Terminator Sweep Globe",
+      "task_type": "creation",
+      "variation": "technical",
+      "family": "animation_data",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "karimbeyrouti/ThreeJSTSGlobe",
+        "commit": "9252d6ae3f8e907506d332f4fc366eddb6b88176",
+        "url": "https://github.com/karimbeyrouti/ThreeJSTSGlobe/tree/9252d6ae3f8e907506d332f4fc366eddb6b88176"
+      }
+    },
+    {
+      "sample_id": "creation-d118de08948a",
+      "testcase_id": "d118de08-948a-5907-8c62-8d7b21c7cf7e",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Bloch Sphere Gate-Sequence Playback",
+      "task_type": "creation",
+      "variation": "casual",
+      "family": "animation_data",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "Teddy55Codes/BlochSphere",
+        "commit": "731a7ce2f33cd7f7ae8de2f732348195e15673cc",
+        "url": "https://github.com/Teddy55Codes/BlochSphere/tree/731a7ce2f33cd7f7ae8de2f732348195e15673cc"
+      }
+    },
+    {
+      "sample_id": "creation-d573f37470f5",
+      "testcase_id": "d573f374-70f5-5687-be61-02f4b3b861e6",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Rally Replay",
+      "task_type": "creation",
+      "variation": "casual",
+      "family": "animation_data",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "ZentiNext/GameProject",
+        "commit": "b287c1bb253b60a1a55a7a9a02407273bbbb1486",
+        "url": "https://github.com/ZentiNext/GameProject/tree/b287c1bb253b60a1a55a7a9a02407273bbbb1486"
+      }
+    },
+    {
+      "sample_id": "creation-db3445b1749d",
+      "testcase_id": "db3445b1-749d-592a-8071-59dc1cea7cee",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Grid Path Replay Studio",
+      "task_type": "creation",
+      "variation": "specific",
+      "family": "animation_data",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "wass08/r3f-sims-online-part-4",
+        "commit": "1539ce28d59de186e967767e690bb57d5fbb11dd",
+        "url": "https://github.com/wass08/r3f-sims-online-part-4/tree/1539ce28d59de186e967767e690bb57d5fbb11dd"
+      }
+    },
+    {
+      "sample_id": "editing-e08eb7fd85d5",
+      "testcase_id": "e08eb7fd-85d5-5812-b25c-72f3bdb58ad7",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Add deterministic raycast picking and selection to the Spark R3F scene",
+      "task_type": "editing",
+      "variation": "technical",
+      "family": "cameras_picking",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "forge-gfx/forge-react-r3f",
+        "commit": "7d70c3239a63f218153cd8e265ce97142d2ee7d3",
+        "url": "https://github.com/forge-gfx/forge-react-r3f/tree/7d70c3239a63f218153cd8e265ce97142d2ee7d3"
+      }
+    },
+    {
+      "sample_id": "creation-e1da0f9097d8",
+      "testcase_id": "e1da0f90-97d8-5e98-8e29-173a38eba995",
+      "cohort": "generation-topup",
+      "status": "draft",
+      "title": "Pocket Planet Picker",
+      "task_type": "creation",
+      "variation": "casual",
+      "family": "cameras_picking",
+      "requires_vision": false,
+      "provenance": {
+        "repository": "ANONYMOUS-U7P4L/BEST",
+        "commit": "6bc3bf40fc89464d9cd5527a9ceb5e3dfd124cdc",
+        "url": "https://github.com/ANONYMOUS-U7P4L/BEST/tree/6bc3bf40fc89464d9cd5527a9ceb5e3dfd124cdc"
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "sample_id": "creation-02090673a10f",
+  "testcase_id": "02090673-a10f-5d60-aea4-e3a33b427685",
+  "cohort": "generation",
+  "status": "draft",
+  "title": "Wireframe Spin Gallery",
+  "task_type": "creation",
+  "variation": "casual",
+  "family": "animation_data",
+  "requires_vision": false,
+  "candidate_instruction": "Build me a little 3D spin gallery with Three.js in the clean starter. I want three wireframe shapes — a box, a sphere, and a cylinder — shown one at a time, with buttons to switch between them. The selected shape should spin steadily around its vertical axis at about one full turn every four seconds. Start with the box selected and show a small readout of the selected shape's current angle in degrees. I also want a Pause/Resume button that freezes and restarts the spin. Each shape should remember its own angle when I switch away and come back. Keep everything local and procedural; no models, textures, or network calls.",
+  "acceptance_checks": [
+    {
+      "id": "T01",
+      "requirement_quote": "three wireframe shapes — a box, a sphere, and a cylinder — shown one at a time",
+      "action": "Load the page and inspect the scene graph: count visible meshes and read their geometry types and material.wireframe.",
+      "expected": "Exactly one visible mesh is a box primitive with wireframe material; the sphere and cylinder are not visible.",
+      "observation": "geometry",
+      "tolerance": "qualitative",
+      "critical": true
+    },
+    {
+      "id": "T02",
+      "requirement_quote": "about one full turn every four seconds",
+      "action": "With the box selected and animation running, record mesh.rotation.y, wait 2.0 seconds, record it again, and compute the absolute shortest angular change in degrees.",
+      "expected": "The angle change is approximately 180 degrees, consistent with one half turn at 90 degrees per second.",
+      "observation": "animation",
+      "tolerance": "±15 degrees over 2.0 seconds",
+      "critical": true
+    },
+    {
+      "id": "T03",
+      "requirement_quote": "Each shape should remember its own angle when I switch away and come back",
+      "action": "Let the box spin for about 1 second, record its rotation.y, switch to the sphere, wait about 1 second, switch back to the box, and read rotation.y again.",
+      "expected": "The box rotation.y matches the recorded value within tolerance, showing per-shape angle persistence.",
+      "observation": "transforms",
+      "tolerance": "±5 degrees",
+      "critical": true
+    },
+    {
+      "id": "T04",
+      "requirement_quote": "Pause/Resume button that freezes and restarts the spin",
+      "action": "Click Pause, record the selected mesh rotation.y, wait 1.0 second, record it again, then click Resume and wait 1.0 second.",
+      "expected": "The angle is unchanged while paused and advances after Resume.",
+      "observation": "animation",
+      "tolerance": "≤0.5 degrees drift while paused; qualitative after resume",
+      "critical": false
+    },
+    {
+      "id": "T05",
+      "requirement_quote": "Start with the box selected and show a small readout of the selected shape's current angle in degrees",
+      "action": "Load the page, confirm the Box control is active and the visible mesh is the box, then read the angle readout; switch to Sphere and read it again.",
+      "expected": "The box is selected on load; the readout shows a numeric degree value for the selected shape and changes to the sphere's own angle after switching.",
+      "observation": "ui_state",
+      "tolerance": "qualitative",
+      "critical": false
+    }
+  ],
+  "provenance": {
+    "repository": "okode/ionic-threejs",
+    "commit": "8f2553689e6834cbc95508aa13a4931fcc65d102",
+    "url": "https://github.com/okode/ionic-threejs/tree/8f2553689e6834cbc95508aa13a4931fcc65d102"
+  }
+}

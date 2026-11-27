@@ -1,0 +1,64 @@
+{
+  "sample_id": "creation-2422e68d6316",
+  "testcase_id": "2422e68d-6316-524c-a344-ee7cae022c15",
+  "cohort": "generation-topup",
+  "status": "draft",
+  "title": "Model Shelf Camera Inspector",
+  "task_type": "creation",
+  "variation": "casual",
+  "family": "cameras_picking",
+  "requires_vision": false,
+  "candidate_instruction": "I'd like a small Three.js “model shelf” I can use to inspect a handful of procedural shapes. Put three simple objects on a shelf — a cube, a sphere, and a cylinder — each with a visible name label or legend, and let me orbit around them with the mouse. When I click an object, it should become selected (highlight it somehow) and the camera should smoothly move to frame just that object, using its bounding box so it fits nicely. A “Frame All” button should smoothly pull back to show the whole shelf again. Keep the scene, camera, and renderer on window so I can check things, and make sure clicking empty space clears the selection. No external models or network calls.",
+  "acceptance_checks": [
+    {
+      "id": "T01",
+      "requirement_quote": "When I click an object, it should become selected (highlight it somehow)",
+      "action": "Click the sphere mesh in the live 3D scene.",
+      "expected": "The sphere becomes selected and shows a visible highlight or material change, and the selection label or legend identifies it as the sphere.",
+      "observation": "picking",
+      "tolerance": "qualitative",
+      "critical": true
+    },
+    {
+      "id": "T02",
+      "requirement_quote": "the camera should smoothly move to frame just that object, using its bounding box so it fits nicely",
+      "action": "After selecting the cylinder, wait for the camera transition to settle.",
+      "expected": "The camera target is near the cylinder's bounding-box center and the cylinder is fully visible and comfortably framed in the viewport.",
+      "observation": "camera",
+      "tolerance": "qualitative",
+      "critical": true
+    },
+    {
+      "id": "T03",
+      "requirement_quote": "Put three simple objects on a shelf — a cube, a sphere, and a cylinder — each with a visible name label or legend",
+      "action": "Inspect the live scene graph and visible labels.",
+      "expected": "Exactly three procedural meshes named cube, sphere, and cylinder exist on or near a shelf, and a visible label or legend names them.",
+      "observation": "geometry",
+      "tolerance": "exact count 3; names case-insensitive",
+      "critical": false
+    },
+    {
+      "id": "T04",
+      "requirement_quote": "A “Frame All” button should smoothly pull back to show the whole shelf again.",
+      "action": "Click the “Frame All” button after selecting an object.",
+      "expected": "The camera smoothly returns to a view that contains all three shelf objects, and the button is present and usable.",
+      "observation": "camera",
+      "tolerance": "qualitative",
+      "critical": false
+    },
+    {
+      "id": "T05",
+      "requirement_quote": "make sure clicking empty space clears the selection",
+      "action": "Click an empty background area away from all three objects.",
+      "expected": "The selection highlight and selected-object label clear, and no object becomes newly selected.",
+      "observation": "picking",
+      "tolerance": "qualitative",
+      "critical": false
+    }
+  ],
+  "provenance": {
+    "repository": "pschatzmann/jupyterlab-viewer-3d",
+    "commit": "7485160635fc455834e520becc1d796d3c4054a5",
+    "url": "https://github.com/pschatzmann/jupyterlab-viewer-3d/tree/7485160635fc455834e520becc1d796d3c4054a5"
+  }
+}

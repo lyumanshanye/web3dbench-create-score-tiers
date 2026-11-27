@@ -1,0 +1,55 @@
+{
+  "sample_id": "creation-3228676dc849",
+  "testcase_id": "3228676d-c849-5e69-9d3c-50b34b599417",
+  "cohort": "generation",
+  "status": "draft",
+  "title": "Sketch Import Bench",
+  "task_type": "creation",
+  "variation": "casual",
+  "family": "parametric_geometry",
+  "requires_vision": false,
+  "candidate_instruction": "I've got a few tiny CAD-style sketch exports and I'd like a little Three.js page that actually draws them in 3D instead of just showing text. Each file is plain text with one entity per line in the form `TYPE,params...;` — type 116 is a point `116,x,y,z;`, type 110 is a line `110,x1,y1,z1,x2,y2,z2;`, and type 100 is a circular arc `100,cx,cy,cz,radius,startDeg,endDeg;` that lies in the local XY plane at the given z. Please bundle three sample files: a point at (10,20,30), a line from (-30,13,0) to (31,42,0), and an arc centered at (0,0,0) with radius 5 from 0° to 90°. The file coordinates are Z-up, so put everything in one imported group and rotate that group -90° around X to get Three's Y-up world; for example the point should end up at world (10,30,-20). I want a dropdown to switch between the three files, and switching should clear the old sketch and show only the new one. Draw points as visible point sprites, lines as blue line segments, and arcs as smooth sampled curves that respect the radius and angles (not a unit circle). Add a small readout that says how many entities were drawn and what type they were, and if a line has an unknown type, skip it and count it as skipped instead of crashing. Use OrbitControls so I can spin around the sketch, and keep everything local — no network, no model files, no image textures.",
+  "acceptance_checks": [
+    {
+      "id": "T01",
+      "requirement_quote": "for example the point should end up at world (10,30,-20)",
+      "action": "Load the page with the point fixture selected by default; inspect the imported group's rotation and the world position of its Points child.",
+      "expected": "The imported group has rotation.x approximately -1.5708 rad and the point's world position is (10, 30, -20) within 0.01 units.",
+      "observation": "transforms",
+      "tolerance": "±0.01 units; ±0.001 rad",
+      "critical": true
+    },
+    {
+      "id": "T02",
+      "requirement_quote": "switching should clear the old sketch and show only the new one",
+      "action": "Use the dropdown to select the line fixture; count the imported group's children and read the line geometry's endpoint positions in world space.",
+      "expected": "The group contains exactly one Line and no leftover point or arc children; endpoints are (-30, 0, -13) and (31, 0, -42) within 0.01 units.",
+      "observation": "geometry",
+      "tolerance": "±0.01 units",
+      "critical": true
+    },
+    {
+      "id": "T03",
+      "requirement_quote": "arcs as smooth sampled curves that respect the radius and angles (not a unit circle)",
+      "action": "Select the arc fixture; sample the arc geometry's points and measure their distance from the world origin and the first and last point positions.",
+      "expected": "All sampled points lie at radius 5 ±0.05 from the origin; the first point is (5, 0, 0) and the last is (0, 0, -5) within 0.05 units.",
+      "observation": "geometry",
+      "tolerance": "±0.05 units",
+      "critical": true
+    },
+    {
+      "id": "T04",
+      "requirement_quote": "count it as skipped instead of crashing",
+      "action": "Load a fixture containing one valid point and one unknown type line; inspect the readout and the scene graph.",
+      "expected": "The readout reports 1 drawn entity and 1 skipped entity; the scene contains one Points child and no crash or extra geometry.",
+      "observation": "ui_state",
+      "tolerance": "qualitative; counts must match exactly",
+      "critical": false
+    }
+  ],
+  "provenance": {
+    "repository": "Konsept-Design/three-iges-loader",
+    "commit": "8b08837134f5167d3459d733f790a0da84a89418",
+    "url": "https://github.com/Konsept-Design/three-iges-loader/tree/8b08837134f5167d3459d733f790a0da84a89418"
+  }
+}
